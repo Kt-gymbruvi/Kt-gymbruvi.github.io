@@ -885,8 +885,25 @@ function erzeugeInnen(aw,namen){
   $('seitenstil').textContent=`@page{size:A4 ${quer?'landscape':'portrait'};margin:10mm}`;
   $('blaetter').innerHTML=html;
   $('druck').innerHTML=html.replace(/<div class="blatt/g,'<div class="seitenumbruch"></div><div class="blatt').replace('<div class="seitenumbruch"></div>','');
-  $('seitenzahl').textContent=`Vorschau · ${seiten} ${seiten===1?'Bogen':'Bögen'} · ${anzahl} Merkmale`;
+  const fit=passeAnSeiteAn(quer);
+  $('seitenzahl').textContent=`Vorschau · ${seiten} ${seiten===1?'Bogen':'Bögen'} · ${anzahl} Merkmale`+(fit.klein?` · Druck verkleinert auf ${fit.klein} %`:'')+(fit.mehr?' · mehrere Seiten je Bogen':'');
   skaliere();
+}
+/* Druck: Ein Bogen soll auf EINE A4-Seite passen. Zu hohe Bögen werden im Druck mit zoom verkleinert (bis 70 %);
+   was auch dann nicht passt, läuft auf mehrere Seiten (Elemente werden nicht zerschnitten). */
+function passeAnSeiteAn(quer){
+  const mm=3.7795,breite=quer?277:190,hoehe=(quer?190:277)*mm*0.97;
+  const probe=document.createElement('div');probe.style.cssText=`position:absolute;left:-9999px;top:0;visibility:hidden;width:${breite}mm`;
+  probe.innerHTML=$('druck').innerHTML;document.body.appendChild(probe);
+  let klein=0,mehr=false;
+  const probeBlaetter=[...probe.querySelectorAll('.blatt')],echte=[...$('druck').querySelectorAll('.blatt')];
+  probeBlaetter.forEach((bl,i)=>{
+    bl.style.cssText='width:auto;min-height:0;padding:0;margin:0;box-shadow:none';
+    const h=bl.offsetHeight;let f=1;
+    if(h>hoehe){f=hoehe/h;if(f<0.7){f=1;mehr=true;}else klein=Math.max(klein,Math.round(f*100));}
+    if(f<1&&echte[i])echte[i].style.zoom=f.toFixed(3);
+  });
+  probe.remove();return {klein:klein,mehr:mehr};
 }
 function skaliere(){
   const r=$('rahmen'),b=$('blaetter'),blatt=b.querySelector('.blatt');if($('generator').hidden)return;
