@@ -17,30 +17,12 @@
 --schatten-hoch:0 2px 6px rgb(15 92 71/.08),0 18px 48px rgb(15 92 71/.18);
 --schatten-klein:0 1px 2px rgb(15 92 71/.06),0 2px 8px rgb(15 92 71/.05);
 --abdunkeln:rgb(5 30 24/.45);
---lernen:#b25a00;--lernen-hell:#fff0dc;--interaktion:#6a3fb8;--interaktion-hell:#efe9fb;
+--lernen:#8f4800;--lernen-hell:#fff0dc;--interaktion:#6a3fb8;--interaktion-hell:#efe9fb;
 --schrift:-apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,'Segoe UI Variable Text','Segoe UI',Roboto,Arial,sans-serif;
 --radius:.75rem;--radius-gross:1.25rem;--rund:1.375rem;--tippflaeche:3rem;--breite:84rem;--rand:.5rem;
 --schnell:160ms cubic-bezier(.25,.1,.25,1);--sanft:280ms cubic-bezier(.2,.8,.2,1);
 /* Papier-Farben des Bogens (bleiben auch im dunklen Modus hell, für den Druck) */
 --b-papier:#fff;--b-text:#0c3d31;--b-text-2:#5b6f68;--b-akzent:#0f5c47;--b-orange:#ff8a14;--b-hell:#e8efeb;--b-linie:#a3b8ae;--b-linie-d:#5b6f68;--b-zart:#f3f6f2}
-@media (prefers-color-scheme:dark){:root:not([data-design='hell']){color-scheme:dark;
---seite:#07241c;--flaeche:#0d3329;--flaeche-2:#144536;--flaeche-hoch:#1d5a47;--glas:rgb(13 51 41/.92);
---schwebe:rgb(255 255 255/.08);--druecken:rgb(255 255 255/.14);--text:#fff;--text-2:#b6d3c7;
---haarlinie:rgb(255 255 255/.1);--linie:#215545;--linie-stark:#3f7d68;--verweis:#ffb067;
---akzent:#ff8a14;--akzent-schwebe:#ffb067;--akzent-text:#2b1500;--akzent-hell:#3a2410;
---gewaehlt:#ff8a14;--gewaehlt-text:#2b1500;--fokus:#ffb067;--fehler:#ffb4ab;
---schatten:0 1px 2px rgb(0 0 0/.3),0 8px 28px rgb(0 0 0/.35);--schatten-hoch:0 2px 6px rgb(0 0 0/.35),0 18px 48px rgb(0 0 0/.5);
---schatten-klein:0 1px 2px rgb(0 0 0/.3),0 2px 8px rgb(0 0 0/.2);--abdunkeln:rgb(0 0 0/.6);
---lernen:#ffc980;--lernen-hell:#4d3105;--interaktion:#cdbbff;--interaktion-hell:#36257a}}
-:root[data-design='dunkel']{color-scheme:dark;
---seite:#07241c;--flaeche:#0d3329;--flaeche-2:#144536;--flaeche-hoch:#1d5a47;--glas:rgb(13 51 41/.92);
---schwebe:rgb(255 255 255/.08);--druecken:rgb(255 255 255/.14);--text:#fff;--text-2:#b6d3c7;
---haarlinie:rgb(255 255 255/.1);--linie:#215545;--linie-stark:#3f7d68;--verweis:#ffb067;
---akzent:#ff8a14;--akzent-schwebe:#ffb067;--akzent-text:#2b1500;--akzent-hell:#3a2410;
---gewaehlt:#ff8a14;--gewaehlt-text:#2b1500;--fokus:#ffb067;--fehler:#ffb4ab;
---schatten:0 1px 2px rgb(0 0 0/.3),0 8px 28px rgb(0 0 0/.35);--schatten-hoch:0 2px 6px rgb(0 0 0/.35),0 18px 48px rgb(0 0 0/.5);
---schatten-klein:0 1px 2px rgb(0 0 0/.3),0 2px 8px rgb(0 0 0/.2);--abdunkeln:rgb(0 0 0/.6);
---lernen:#ffc980;--lernen-hell:#4d3105;--interaktion:#cdbbff;--interaktion-hell:#36257a}
 
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:var(--seite);color:var(--text);font:1.0625rem/1.5 var(--schrift);letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
@@ -292,7 +274,6 @@ dialog h2{margin:0 0 .5rem;font-size:1.3rem}dialog p{margin:0 0 1rem;color:var(-
 <header class="nav"><div class="nav-innen">
   <span></span>
   <div class="nav-titel" id="navTitel">Beobachtungsbögen Sport</div>
-  <button class="rundknopf" id="modus" aria-label="Hell/Dunkel umschalten" title="Hell/Dunkel"><svg viewBox="0 0 24 24"><path d="M12 3a6.5 6.5 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg></button>
 </div></header>
 
 <main class="inhalt" id="generator">
@@ -964,7 +945,6 @@ function exportHTML(){
 }
 const DL=null; /* kein Dateispeichern über Claude: Drucken/PDF */
 $('drucken').className='knopf';$('ladeinfo').textContent='Im Druckdialog „Als PDF speichern“ wählen, um den Bogen abzulegen. Falls Farben fehlen: „Hintergrundgrafiken“ einschalten.';
-$('modus').onclick=()=>{const r=document.documentElement,dunkel=r.dataset.design?r.dataset.design==='dunkel':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.design=dunkel?'hell':'dunkel';};
 new IntersectionObserver(([e])=>$('navTitel').classList.toggle('sichtbar',!e.isIntersecting)).observe($('hTitel'));
 
 /* Start: beim ersten Besuch ein Beispiel vorwählen */
