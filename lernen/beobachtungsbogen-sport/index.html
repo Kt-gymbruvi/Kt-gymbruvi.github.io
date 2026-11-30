@@ -934,7 +934,13 @@ $('keine').onclick=()=>{Z.wahl[Z.sport]={};baueListe();alles();};
 ['thema','klasse','datum','lehrkraft','zeilen','ausr','durchg'].forEach(k=>$(k).addEventListener('input',()=>{Z[k]=k==='durchg'||k==='zeilen'?(+$(k).value||''):$(k).value;alles();}));
 ['bilder','bemerk','summe'].forEach(k=>$(k).addEventListener('change',()=>{Z[k]=$(k).checked;alles();}));
 let namenTimer;$('namen').addEventListener('input',()=>{clearTimeout(namenTimer);namenTimer=setTimeout(erzeuge,250);});
-$('drucken').onclick=()=>{try{window.print();}catch(e){}};
+$('drucken').onclick=()=>{
+  /* Bogen in eigenem Fenster öffnen (druckt zuverlässiger, auch auf iPad/Handy); dort gibt es zusätzlich einen Drucken-Knopf. Rückfall: diese Seite drucken. */
+  let w=null;try{w=window.open('','_blank');}catch(e){}
+  if(!w){try{window.print();}catch(e){}return;}
+  try{w.document.open();w.document.write(exportHTML());w.document.close();w.focus();setTimeout(()=>{try{w.print();}catch(e){}},500);}
+  catch(e){try{w.close();}catch(e2){}try{window.print();}catch(e3){}}
+};
 function exportHTML(){
   const titel=`Beobachtungsbogen ${(AUSWERT&&Z.ausfuellen?SPORTARTEN[AUSWERT.cfg.sport]:SPORTARTEN[Z.sport]).name}`;
   return `<!DOCTYPE html><html lang="de" data-design="hell"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${titel}</title><style>${$('stil').textContent}
