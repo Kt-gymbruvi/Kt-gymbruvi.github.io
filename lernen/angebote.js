@@ -58,6 +58,15 @@ window.ANGEBOTE = [
     datum: '2026-10-30',
   },
   {
+    ordner: 'waldnahrungsnetz',
+    titel: 'Waldnahrungsnetz',
+    fach: 'bio',
+    stufen: ['sek2'],
+    thema: 'oeko',
+    text: 'Das Nahrungsnetz im Buchenmischwald: Beziehungen erkunden, Arten entfernen und Folgen vermuten, dann dem Energiefluss durch die Trophieebenen folgen.',
+    datum: '2026-11-29',
+  },
+  {
     ordner: 'raeuber-beute',
     titel: 'Räuber-Beute-Modell',
     fach: 'bio',
