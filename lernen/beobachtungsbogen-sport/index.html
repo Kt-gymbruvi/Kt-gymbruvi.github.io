@@ -934,10 +934,26 @@ $('keine').onclick=()=>{Z.wahl[Z.sport]={};baueListe();alles();};
 ['thema','klasse','datum','lehrkraft','zeilen','ausr','durchg'].forEach(k=>$(k).addEventListener('input',()=>{Z[k]=k==='durchg'||k==='zeilen'?(+$(k).value||''):$(k).value;alles();}));
 ['bilder','bemerk','summe'].forEach(k=>$(k).addEventListener('change',()=>{Z[k]=$(k).checked;alles();}));
 let namenTimer;$('namen').addEventListener('input',()=>{clearTimeout(namenTimer);namenTimer=setTimeout(erzeuge,250);});
+async function appDruck(){
+  const r=await frage('Drucken in der App','In der Home-Bildschirm-App sperrt iOS das Drucken. Zwei Wege: den Bogen als Datei teilen (z. B. in „Dateien“ sichern, in Safari öffnen und dort Teilen › Drucken) oder die Adresse kopieren und die Seite direkt in Safari öffnen.',
+    [{t:'Bogen als Datei teilen'},{t:'Adresse kopieren',art:'zweit'},{t:'Abbrechen',art:'leise'}]);
+  if(r.wahl===0){
+    try{const f=new File([exportHTML()],'Beobachtungsbogen.html',{type:'text/html'});
+      if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:'Beobachtungsbogen'});
+      else await frage('Teilen nicht möglich','Dieses Gerät kann die Datei nicht teilen. Bitte die Adresse kopieren und in Safari öffnen.',[{t:'OK'}]);}
+    catch(e){}
+  }else if(r.wahl===1){
+    const adr=location.origin+location.pathname;
+    try{await navigator.clipboard.writeText(adr);await frage('Adresse kopiert','In Safari einfügen und dort „Drucken“ tippen. Ein Auftrag mit Merkmalen steht im Link nach dem #.',[{t:'OK'}]);}
+    catch(e){await frage('Adresse','Bitte diese Adresse in Safari öffnen:\n'+adr,[{t:'OK'}]);}
+  }
+}
 $('drucken').onclick=()=>{
   /* Bogen als eigene Seite öffnen (Blob-Adresse): druckt zuverlässiger; dort gibt es zusätzlich einen Drucken-Knopf.
      iPad/iPhone (Safari): kein automatischer Druckdialog, dort Teilen-Symbol › Drucken. Rückfall: diese Seite drucken. */
   const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  /* Home-Bildschirm-App (iOS): Drucken und neue Tabs sind dort gesperrt – Bogen als Datei teilen oder Seite in Safari öffnen */
+  if(ios&&(navigator.standalone===true||matchMedia('(display-mode: standalone)').matches)){appDruck();return;}
   let w=null,url='';
   try{url=URL.createObjectURL(new Blob([exportHTML()],{type:'text/html'}));w=window.open(url,'_blank');}catch(e){}
   if(!w){try{window.print();}catch(e){}return;}
