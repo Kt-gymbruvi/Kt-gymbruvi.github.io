@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waldnahrungsnetz</title>
+<style>
+/* VOICE: ruhiges Lehrwerkzeug im Lehrraum-Stil, sachlich, klar
+   IDEA: Bestimmungstafel im Biologieraum, die man anfassen kann
+   PICTURE: das Nahrungsnetz selbst, groß, Ebenen als Bänder
+   COLOUR+TYPE: Lehrraum-Tokens (Dunkelgrün, Orange), Systemschrift
+   LAYOUT: Navleiste, Kopf, Segment-Umschalter, Netz + Infokarte */
+:root{color-scheme:light;
+--navy:#0f5c47;--seite:#f3f6f2;--flaeche:#fff;--flaeche-2:#e8efeb;--flaeche-hoch:#fff;
+--glas:rgb(255 255 255/.78);--schwebe:rgb(15 92 71/.07);--druecken:rgb(15 92 71/.12);
+--text:#0c3d31;--text-2:#5b6f68;--haarlinie:rgb(15 92 71/.1);--linie:#d9e4de;--linie-stark:#a3b8ae;
+--verweis:#0f5c47;--akzent:#0f5c47;--akzent-schwebe:#0a4636;--akzent-text:#fff;--akzent-hell:#fff1e0;
+--gewaehlt:#0f5c47;--gewaehlt-text:#fff;--fokus:#d96d00;--fehler:#c4291f;
+--schatten:0 1px 2px rgb(15 92 71/.06),0 8px 28px rgb(15 92 71/.1);
+--schatten-hoch:0 2px 6px rgb(15 92 71/.08),0 18px 48px rgb(15 92 71/.18);
+--schatten-klein:0 1px 2px rgb(15 92 71/.06),0 2px 8px rgb(15 92 71/.05);
+--unterrichten:#1d4fc4;--unterrichten-hell:#e6eefc;--interaktion:#6a3fb8;--interaktion-hell:#efe9fb;
+--lernen:#b25a00;--lernen-hell:#fff0dc;--bibliothek:#2d6a2f;--bibliothek-hell:#e6f4e3;
+--signal-rot:#ff3b30;--signal-gelb:#ffcc00;--signal-gruen:#34c759;
+--schrift:-apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,'Segoe UI Variable Text','Segoe UI',Roboto,Arial,sans-serif;
+--radius:.75rem;--radius-gross:1.25rem;--rund:1.375rem;--breite:76rem;--rand:.5rem;
+--schnell:160ms cubic-bezier(.25,.1,.25,1);--sanft:280ms cubic-bezier(.2,.8,.2,1)}
+:root[data-theme=dark],:root[data-design=dunkel]{color-scheme:dark;
+--seite:#07241c;--flaeche:#0d3329;--flaeche-2:#144536;--flaeche-hoch:#1d5a47;--glas:rgb(13 51 41/.92);
+--schwebe:rgb(255 255 255/.08);--druecken:rgb(255 255 255/.14);--text:#fff;--text-2:#b6d3c7;
+--haarlinie:rgb(255 255 255/.1);--linie:#215545;--linie-stark:#3f7d68;--verweis:#ffb067;
+--akzent:#ff8a14;--akzent-schwebe:#ffb067;--akzent-text:#2b1500;--akzent-hell:#3a2410;
+--gewaehlt:#ff8a14;--gewaehlt-text:#2b1500;--fokus:#ffb067;--fehler:#ffb4ab;
+--schatten:0 1px 2px rgb(0 0 0/.3),0 8px 28px rgb(0 0 0/.35);--schatten-hoch:0 2px 6px rgb(0 0 0/.35),0 18px 48px rgb(0 0 0/.5);
+--schatten-klein:0 1px 2px rgb(0 0 0/.3),0 2px 8px rgb(0 0 0/.2);
+--unterrichten:#a9c5ff;--unterrichten-hell:#17357a;--interaktion:#cdbbff;--interaktion-hell:#36257a;
+--lernen:#ffc980;--lernen-hell:#4d3105;--bibliothek:#a6dba2;--bibliothek-hell:#1c4320}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]):not([data-design=hell]){color-scheme:dark;
+--seite:#07241c;--flaeche:#0d3329;--flaeche-2:#144536;--flaeche-hoch:#1d5a47;--glas:rgb(13 51 41/.92);
+--schwebe:rgb(255 255 255/.08);--druecken:rgb(255 255 255/.14);--text:#fff;--text-2:#b6d3c7;
+--haarlinie:rgb(255 255 255/.1);--linie:#215545;--linie-stark:#3f7d68;--verweis:#ffb067;
+--akzent:#ff8a14;--akzent-schwebe:#ffb067;--akzent-text:#2b1500;--akzent-hell:#3a2410;
+--gewaehlt:#ff8a14;--gewaehlt-text:#2b1500;--fokus:#ffb067;--fehler:#ffb4ab;
+--schatten:0 1px 2px rgb(0 0 0/.3),0 8px 28px rgb(0 0 0/.35);--schatten-hoch:0 2px 6px rgb(0 0 0/.35),0 18px 48px rgb(0 0 0/.5);
+--schatten-klein:0 1px 2px rgb(0 0 0/.3),0 2px 8px rgb(0 0 0/.2);
+--unterrichten:#a9c5ff;--unterrichten-hell:#17357a;--interaktion:#cdbbff;--interaktion-hell:#36257a;
+--lernen:#ffc980;--lernen-hell:#4d3105;--bibliothek:#a6dba2;--bibliothek-hell:#1c4320}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:var(--seite);color:var(--text);font:1.0625rem/1.5 var(--schrift);letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-weight:700;letter-spacing:-.02em;margin:0}
+a{color:var(--verweis)}
+:focus-visible{outline:3px solid var(--fokus);outline-offset:2px}
+.wrap{width:min(var(--breite),100% - 2rem);margin-inline:auto}
+.nav{position:sticky;top:0;z-index:30;padding:var(--rand)}
+.nav-in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:3.25rem;padding:.25rem;border:1px solid var(--haarlinie);border-radius:999px;background:var(--glas);box-shadow:var(--schatten);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);width:min(var(--breite),100%);margin-inline:auto}
+.zurueck{justify-self:start;display:inline-flex;align-items:center;min-height:2.75rem;padding:0 1rem;border-radius:999px;color:var(--verweis);text-decoration:none;font-weight:600}
+.zurueck:hover,.rundknopf:hover{background:var(--schwebe)}
+.nav-titel{font-weight:600;font-size:.95rem;opacity:0;transition:opacity var(--schnell)}
+.nav-titel.an{opacity:1}
+.rundknopf{justify-self:end;width:2.75rem;height:2.75rem;border-radius:50%;border:0;background:transparent;color:var(--text);display:grid;place-items:center;cursor:pointer}
+svg.sym{width:1.3rem;height:1.3rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.kopf{padding:1.25rem 0 1rem}
+.pfad{font-size:.9375rem;color:var(--text-2)}
+h1{font-size:clamp(1.9rem,4vw,2.5rem);line-height:1.1;margin:.2rem 0 .5rem;text-wrap:balance}
+.lead{color:var(--text-2);max-width:62ch;margin:0}
+.segment{display:inline-flex;gap:.25rem;padding:.25rem;border-radius:999px;background:var(--flaeche-2);margin:1rem 0}
+.segment button{min-height:2.5rem;padding:.4rem 1.1rem;border:0;border-radius:999px;background:transparent;color:var(--text);font:inherit;font-weight:500;cursor:pointer}
+.segment button[aria-selected=true]{background:var(--flaeche-hoch);box-shadow:var(--schatten-klein);font-weight:600}
+.karte{border:1px solid var(--haarlinie);border-radius:var(--radius-gross);background:var(--flaeche);box-shadow:var(--schatten-klein)}
+.raster{display:grid;grid-template-columns:minmax(0,1fr) 20rem;gap:1.25rem;align-items:start}
+@media(max-width:60rem){.raster{grid-template-columns:minmax(0,1fr)}}
+.netzkarte{padding:.75rem}
+.werkzeug{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;padding:.25rem .25rem .75rem}
+.knopf{display:inline-flex;align-items:center;gap:.4rem;min-height:3rem;padding:.5rem 1.25rem;border-radius:999px;border:0;font:inherit;font-weight:600;cursor:pointer;background:var(--akzent);color:var(--akzent-text);transition:transform var(--schnell)}
+.knopf:active{transform:scale(.96)}.knopf:disabled{opacity:.5;cursor:default}
+.knopf.zweit{background:var(--flaeche-2);color:var(--text)}
+.knopf.klein{min-height:2.25rem;padding:.3rem 1rem;font-size:.95rem}
+.knopf[aria-pressed=true]{background:var(--gewaehlt);color:var(--gewaehlt-text)}
+.hinweis{font-size:.9rem;color:var(--text-2)}
+.scroll{overflow-x:auto;border-radius:var(--radius)}
+#netz{display:block;width:100%;min-width:760px;height:auto}
+.kante{fill:none;stroke:var(--linie-stark);stroke-width:1.6;transition:opacity var(--schnell),stroke var(--schnell)}
+.kante.an{stroke:var(--akzent);stroke-width:2.6}
+.kante.aus{opacity:.12}
+.knoten{cursor:pointer}
+.knoten rect{stroke-width:1.5;transition:opacity var(--schnell)}
+.knoten text{font:600 14px var(--schrift);fill:var(--text);pointer-events:none}
+.knoten.aus{opacity:.25}
+.knoten.weg rect{stroke-dasharray:4 4}.knoten.weg text{text-decoration:line-through}
+.knoten.sel rect{stroke:var(--fokus);stroke-width:3}
+.knoten:focus{outline:none}.knoten:focus-visible rect{stroke:var(--fokus);stroke-width:3}
+.ebene-txt{font:600 12px var(--schrift);fill:var(--text-2);text-transform:none}
+.marke{font:700 15px var(--schrift)}
+.legende{display:flex;flex-wrap:wrap;gap:.5rem;padding:.75rem .25rem 0}
+.chip{display:inline-flex;align-items:center;gap:.4rem;padding:.25rem .75rem;border-radius:999px;background:var(--flaeche-2);color:var(--text-2);font-size:.8125rem;font-weight:500}
+.punkt{width:.65rem;height:.65rem;border-radius:50%}
+.seite-karte{padding:1.25rem;position:sticky;top:5rem}
+@media(max-width:60rem){.seite-karte{position:static}}
+.kleintitel{font-size:.8125rem;font-weight:600;text-transform:uppercase;letter-spacing:.02em;color:var(--text-2);margin:0 0 .4rem}
+.seite-karte h2{font-size:1.35rem;margin-bottom:.25rem}
+.seite-karte p{margin:.4rem 0}
+.zeile{display:flex;flex-wrap:wrap;gap:.35rem;margin:.3rem 0 .8rem}
+.leer{border-radius:var(--radius-gross);background:var(--flaeche-2);color:var(--text-2);text-align:center;padding:2rem 1rem}
+textarea{width:100%;min-height:5rem;font:inherit;font-size:1rem;padding:.75rem;border:0;border-radius:var(--radius);background:var(--flaeche-2);color:var(--text);resize:vertical}
+textarea:focus{outline:none;background:var(--flaeche);box-shadow:0 0 0 1px var(--haarlinie),0 0 0 4px color-mix(in srgb,var(--fokus) 35%,transparent)}
+ul.folgen{list-style:none;padding:0;margin:.5rem 0}
+ul.folgen li{padding:.55rem 0;border-top:1px solid var(--haarlinie);font-size:.95rem}
+ul.folgen b{display:block}
+.pfeil{font-weight:700}
+.rauf{color:var(--bibliothek)}.runter{color:var(--fehler)}.knapp{color:var(--lernen)}
+/* Energie */
+.energie{display:grid;grid-template-columns:minmax(0,1fr) 20rem;gap:1.25rem;align-items:start}
+@media(max-width:60rem){.energie{grid-template-columns:minmax(0,1fr)}}
+.pyr{padding:1.25rem}
+.stufe{display:grid;grid-template-columns:9.5rem minmax(0,1fr) 7.5rem;gap:.75rem;align-items:center;padding:.55rem 0;border-top:1px solid var(--haarlinie)}
+.stufe:first-of-type{border-top:0}
+.balken{height:1.6rem;border-radius:.5rem;background:var(--flaeche-2);overflow:hidden}
+.balken i{display:block;height:100%;border-radius:.5rem;transition:width var(--sanft)}
+.wert{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.stufe small{display:block;color:var(--text-2);font-weight:400;font-size:.8rem}
+@media(max-width:600px){.stufe{grid-template-columns:minmax(0,1fr) auto}.stufe .balken{grid-column:1/-1;grid-row:2}}
+input[type=range]{width:100%;accent-color:var(--akzent);min-height:2.5rem}
+.gross{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:700;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}
+details{margin-top:1rem;border-radius:var(--radius);background:var(--flaeche-2);padding:.75rem 1rem}
+summary{cursor:pointer;font-weight:600;min-height:2rem}
+.fuss{margin-top:3rem;padding:1.25rem 0 2rem;border-top:1px solid var(--linie);font-size:.95rem;color:var(--text-2)}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Seitennavigation">
+  <div class="nav-in">
+    <a class="zurueck" href="../">‹ Lernangebote</a>
+    <span class="nav-titel" id="navTitel">Waldnahrungsnetz</span>
+    <button class="rundknopf" id="design" aria-label="Hell oder dunkel umschalten">
+      <svg class="sym" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header class="kopf">
+    <div class="pfad">Biologie · Jahrgang 13 · Ökologie</div>
+    <h1 id="titel">Das Nahrungsnetz im Buchenmischwald</h1>
+    <p class="lead">Pfeile zeigen die Richtung des Energie- und Stoffflusses: vom Gefressenen zum Fressenden. Tippe eine Art an, entferne Arten und prüfe deine Vermutung, oder folge der Energie durch die Trophieebenen.</p>
+  </header>
+
+  <div class="segment" role="tablist" aria-label="Ansicht">
+    <button role="tab" id="tabNetz" aria-selected="true" aria-controls="ansichtNetz">Nahrungsnetz</button>
+    <button role="tab" id="tabEnergie" aria-selected="false" aria-controls="ansichtEnergie">Energiefluss</button>
+  </div>
+
+  <section id="ansichtNetz" role="tabpanel" aria-labelledby="tabNetz">
+    <div class="raster">
+      <div class="karte netzkarte">
+        <div class="werkzeug">
+          <button class="knopf zweit klein" id="modus" aria-pressed="false">Arten entfernen</button>
+          <button class="knopf zweit klein" id="zurueck" hidden>Alle zurücksetzen</button>
+          <span class="hinweis" id="modusHinweis">Tippe eine Art an, um ihre Beziehungen zu sehen.</span>
+        </div>
+        <div class="scroll"><svg id="netz" viewBox="0 0 1000 640" role="img" aria-label="Nahrungsnetz des Buchenmischwalds"></svg></div>
+        <div class="legende" id="legende"></div>
+      </div>
+      <aside class="karte seite-karte" id="info" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <section id="ansichtEnergie" role="tabpanel" aria-labelledby="tabEnergie" hidden>
+    <div class="energie">
+      <div class="karte pyr">
+        <p class="kleintitel">Energie pro Trophieebene</p>
+        <div id="stufen"></div>
+        <p class="hinweis" style="margin-top:.75rem">Balkenlänge proportional zur Energie. Ausgangswert: Nettoprimärproduktion eines mitteleuropäischen Buchenwalds, gerundeter Modellwert in der Größenordnung von 20&nbsp;000&nbsp;kJ pro m² und Jahr.</p>
+      </div>
+      <aside class="karte seite-karte">
+        <p class="kleintitel">Übertragungseffizienz</p>
+        <div class="gross" id="effWert">10 %</div>
+        <input type="range" id="eff" min="5" max="20" step="1" value="10" aria-label="Übertragungseffizienz in Prozent">
+        <p class="hinweis">Die 10-%-Regel ist eine Faustregel. Gemessene Werte liegen je nach Ökosystem und Tiergruppe meist zwischen etwa 5 und 20 %.</p>
+        <p class="kleintitel" style="margin-top:1rem">Wohin geht der Rest?</p>
+        <p style="margin:.2rem 0">Auf jeder Stufe wird nur ein kleiner Teil zu Körpermasse der nächsten Ebene. Der Rest geht über Zellatmung als Wärme verloren oder gelangt ungefressen, als Kot oder als tote Biomasse zu den Destruenten.</p>
+        <details>
+          <summary>Denkfrage: Warum sind Nahrungsketten kurz?</summary>
+          <p>Erst selbst antworten, dann aufklappen lassen. Erwartet: Mit jeder Stufe schrumpft die verfügbare Energie auf einen Bruchteil. Spitzenprädatoren brauchen deshalb große Reviere und kommen nur in geringer Dichte vor; eine weitere Ebene fände nicht genug Energie.</p>
+        </details>
+        <details>
+          <summary>Besonderheit Wald</summary>
+          <p>Im Wald wird nur ein kleiner Teil der Primärproduktion lebend gefressen. Der größte Teil fällt als Laub, Holz und Wurzeln an und wird von Destruenten abgebaut. Das Zersetzernetz im Boden ist im Wald deshalb der wichtigere Energiepfad.</p>
+        </details>
+      </aside>
+    </div>
+  </section>
+
+  <footer class="fuss">Schulzentrum Bruchhausen-Vilsen · Modell zur Unterrichtsreihe Ökologie. Das Netz ist vereinfacht: Viele Arten fressen mehr, als hier gezeigt, und Mischköstler stehen auf mehreren Ebenen.</footer>
+</main>
+
+<script>
+{
+const EBENEN = {
+  t:{name:'Tertiärkonsumenten',y:70,f:'--interaktion',h:'--interaktion-hell'},
+  s:{name:'Sekundärkonsumenten',y:200,f:'--unterrichten',h:'--unterrichten-hell'},
+  p:{name:'Primärkonsumenten',y:335,f:'--lernen',h:'--lernen-hell'},
+  e:{name:'Produzenten',y:465,f:'--bibliothek',h:'--bibliothek-hell'},
+  d:{name:'Destruenten',y:590,f:'--text-2',h:'--flaeche-2'}
+};
+const ARTEN = [
+  {id:'wolf',n:'Wolf',e:'t',x:260,frisst:['reh'],info:'Seit etwa 2000 wieder in Deutschland heimisch, auch in Niedersachsen. Jagt vor allem Rehe, Rothirsche und Wildschweine.'},
+  {id:'habicht',n:'Habicht',e:'t',x:680,frisst:['eichhoernchen','eichelhaeher','kohlmeise','buntspecht'],info:'Greifvogel des Waldes, jagt im wendigen Flug zwischen den Bäumen Vögel und Kleinsäuger.'},
+  {id:'fuchs',n:'Rotfuchs',e:'s',x:130,frisst:['roetelmaus','reh'],info:'Mischköstler. Frisst vor allem Mäuse, dazu Rehkitze, Aas, Insekten und Früchte.'},
+  {id:'waldkauz',n:'Waldkauz',e:'s',x:370,frisst:['roetelmaus','kohlmeise'],info:'Nachtaktive Eule. Mäuse sind ihre Hauptbeute, in mäusearmen Jahren mehr Kleinvögel.'},
+  {id:'kohlmeise',n:'Kohlmeise',e:'s',x:610,frisst:['raupen','buche'],info:'Füttert ihre Jungen fast nur mit Raupen. Im Winter frisst sie auch Bucheckern und andere Samen.'},
+  {id:'buntspecht',n:'Buntspecht',e:'s',x:850,frisst:['borkenkaefer','raupen','fichte'],info:'Hackt Käferlarven aus dem Holz. Im Winter öffnet er Fichtenzapfen in seiner „Spechtschmiede“.'},
+  {id:'reh',n:'Reh',e:'p',x:90,frisst:['buche','eiche','kraut'],info:'Frisst Knospen, Triebe und Kräuter. Bei hoher Dichte verhindert Verbiss, dass junge Bäume aufwachsen.'},
+  {id:'roetelmaus',n:'Rötelmaus',e:'p',x:255,frisst:['buche','kraut'],info:'Nach Mastjahren mit vielen Bucheckern steigt ihr Bestand stark an.'},
+  {id:'eichhoernchen',n:'Eichhörnchen',e:'p',x:430,frisst:['buche','eiche','fichte'],info:'Frisst Samen und Nüsse und legt Vorräte an. Vergessene Verstecke helfen bei der Verbreitung von Bäumen.'},
+  {id:'eichelhaeher',n:'Eichelhäher',e:'p',x:600,frisst:['eiche','buche','raupen'],info:'Mischköstler. Versteckt im Herbst tausende Eicheln und gilt als wichtiger Verbreiter der Eiche.'},
+  {id:'raupen',n:'Raupen',e:'p',x:765,frisst:['eiche','buche'],info:'Zum Beispiel Frostspanner. In manchen Jahren fressen sie Eichen fast kahl.'},
+  {id:'borkenkaefer',n:'Borkenkäfer',e:'p',x:925,frisst:['fichte'],info:'Der Buchdrucker befällt vor allem durch Trockenheit geschwächte Fichten. Massenvermehrungen haben große Fichtenbestände absterben lassen.'},
+  {id:'buche',n:'Rotbuche',e:'e',x:220,frisst:[],info:'Prägende Baumart Mitteleuropas. Bildet in Mastjahren besonders viele Bucheckern.'},
+  {id:'eiche',n:'Eiche',e:'e',x:470,frisst:[],info:'Auf ihr leben besonders viele Insektenarten. Eicheln sind energiereiche Nahrung.'},
+  {id:'fichte',n:'Fichte',e:'e',x:720,frisst:[],info:'In Niedersachsen oft forstlich gepflanzt. Durch Dürre und Borkenkäfer vielerorts abgestorben.'},
+  {id:'kraut',n:'Krautschicht',e:'e',x:920,frisst:[],info:'Gräser, Kräuter und Jungpflanzen am Waldboden. Wächst vor allem im Frühjahr, bevor sich das Kronendach schließt.'},
+  {id:'regenwurm',n:'Regenwurm',e:'d',x:300,frisst:[],info:'Zieht Laub in den Boden und zerkleinert es. Streng genommen ein Zersetzer, der Mikroorganismen die Arbeit erleichtert.'},
+  {id:'pilze',n:'Pilze & Bakterien',e:'d',x:640,frisst:[],info:'Bauen tote organische Substanz bis zu Mineralstoffen ab. Diese stehen den Produzenten wieder zur Verfügung.'}
+];
+const A = Object.fromEntries(ARTEN.map(a=>[a.id,a]));
+const fresser = id => ARTEN.filter(a=>a.frisst.includes(id)).map(a=>a.id);
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const svg = document.getElementById('netz');
+const info = document.getElementById('info');
+let gewaehlt = null, entfernen = false, weg = new Set(), aufgedeckt = false, vermutung = '';
+
+function breite(a){return Math.max(96, a.n.length*8.6+30)}
+
+function zeichne(){
+  const W=1000;
+  let h='<defs><marker id="spitze" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="'+css('--linie-stark')+'"/></marker>'+
+        '<marker id="spitzeAn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="'+css('--akzent')+'"/></marker></defs>';
+  for(const k in EBENEN){const E=EBENEN[k];
+    h+=`<rect x="6" y="${E.y-44}" width="${W-12}" height="${k==='d'?78:88}" rx="18" fill="${css(E.h)}" opacity=".45"/>`+
+       `<text class="ebene-txt" x="20" y="${E.y-28}">${E.name}</text>`;}
+  h+=`<text class="ebene-txt" x="${W-20}" y="${EBENEN.d.y-28}" text-anchor="end">bauen totes Material aus allen Ebenen ab</text>`;
+  const rel = gewaehlt ? new Set([gewaehlt,...A[gewaehlt].frisst,...fresser(gewaehlt)]) : null;
+  for(const a of ARTEN) for(const f of a.frisst){
+    const b=A[f], y1=EBENEN[b.e].y-17, y2=EBENEN[a.e].y+19;
+    const my=(y1+y2)/2;
+    const an = gewaehlt && (a.id===gewaehlt||f===gewaehlt);
+    const aus = (gewaehlt && !an) || weg.has(a.id) || weg.has(f);
+    h+=`<path class="kante${an?' an':''}${aus?' aus':''}" d="M${b.x} ${y1}C${b.x} ${my} ${a.x} ${my} ${a.x} ${y2}" marker-end="url(#${an?'spitzeAn':'spitze'})"/>`;
+  }
+  const folgen = aufgedeckt ? berechne() : {};
+  for(const a of ARTEN){const E=EBENEN[a.e],w=breite(a);
+    const cls=['knoten']; if(rel&&!rel.has(a.id))cls.push('aus'); if(weg.has(a.id))cls.push('weg'); if(gewaehlt===a.id)cls.push('sel');
+    const fo=folgen[a.id];
+    h+=`<g class="${cls.join(' ')}" data-id="${a.id}" tabindex="0" role="button" aria-label="${esc(a.n)}${weg.has(a.id)?' (entfernt)':''}">`+
+      `<rect x="${a.x-w/2}" y="${E.y-18}" width="${w}" height="36" rx="18" fill="${css('--flaeche')}" stroke="${css(E.f)}"/>`+
+      `<text x="${a.x}" y="${E.y+5}" text-anchor="middle">${esc(a.n)}</text>`+
+      (fo?`<circle cx="${a.x+w/2-2}" cy="${E.y-18}" r="11" fill="${css(fo.r>0?'--bibliothek':fo.stufe===1&&fo.r<-1?'--fehler':'--lernen')}"/><text class="marke" x="${a.x+w/2-2}" y="${E.y-13}" text-anchor="middle" fill="${css('--flaeche')}">${fo.r>0?'↑':'↓'}</text>`:'')+
+      `</g>`;
+  }
+  svg.innerHTML=h;
+}
+
+function berechne(){
+  const r={};
+  // Stufe 1: direkte Folgen
+  for(const a of ARTEN){ if(weg.has(a.id))continue;
+    const fehlt=a.frisst.filter(f=>weg.has(f));
+    if(a.frisst.length&&fehlt.length===a.frisst.length) r[a.id]={r:-2,stufe:1,txt:'Alle hier gezeigten Nahrungsquellen fehlen. Bestand bricht ein, falls keine andere Nahrung verfügbar ist.'};
+    else if(fehlt.length) r[a.id]={r:-1,stufe:1,txt:'Nahrung knapper: '+fehlt.map(f=>A[f].n).join(', ')+' fehlt.'};
+    const feinde=fresser(a.id), wegF=feinde.filter(f=>weg.has(f));
+    if(wegF.length&&!r[a.id]) r[a.id]={r:wegF.length===feinde.length?2:1,stufe:1,txt:'Weniger Fressfeinde ('+wegF.map(f=>A[f].n).join(', ')+'). Bestand kann zunehmen.'};
+  }
+  // Stufe 2: indirekte Folgen
+  const s1=Object.entries(r);
+  for(const [id,v] of s1){
+    if(v.r>0){ for(const f of A[id].frisst) if(!weg.has(f)&&!r[f]) r[f]={r:-1,stufe:2,txt:'Wird stärker gefressen, weil '+A[id].n+' zunimmt.'};
+               for(const p of fresser(id)) if(!weg.has(p)&&!r[p]) r[p]={r:1,stufe:2,txt:'Mehr Beute, weil '+A[id].n+' zunimmt.'}; }
+    else { for(const f of A[id].frisst) if(!weg.has(f)&&!r[f]) r[f]={r:1,stufe:2,txt:'Weniger gefressen, weil '+A[id].n+' abnimmt.'};
+           for(const p of fresser(id)) if(!weg.has(p)&&!r[p]) r[p]={r:-1,stufe:2,txt:'Weniger Beute, weil '+A[id].n+' abnimmt.'}; }
+  }
+  return r;
+}
+
+function zeigeInfo(){
+  if(entfernen){
+    if(!weg.size){info.innerHTML='<p class="kleintitel">Arten entfernen</p><div class="leer">Tippe im Netz eine oder mehrere Arten an, die verschwinden sollen. Zum Beispiel die Fichte nach Dürre und Borkenkäferbefall.</div>';return;}
+    const liste=[...weg].map(id=>A[id].n).join(', ');
+    if(!aufgedeckt){
+      info.innerHTML=`<p class="kleintitel">Entfernt</p><h2>${esc(liste)}</h2>
+        <p><b>Erst selbst denken:</b> Welche Arten nehmen zu, welche ab? Begründe mit den Pfeilen.</p>
+        <textarea id="verm" aria-label="Deine Vermutung" placeholder="Meine Vermutung …">${esc(vermutung)}</textarea>
+        <p><button class="knopf" id="aufdecken" ${vermutung.trim().length<10?'disabled':''}>Folgen zeigen</button></p>
+        <p class="hinweis">Der Knopf wird aktiv, sobald du eine Vermutung notiert hast.</p>`;
+      const t=document.getElementById('verm');
+      t.addEventListener('input',()=>{vermutung=t.value;document.getElementById('aufdecken').disabled=vermutung.trim().length<10;});
+      document.getElementById('aufdecken').addEventListener('click',()=>{aufgedeckt=true;zeichne();zeigeInfo();});
+      return;
+    }
+    const f=berechne(), e1=Object.entries(f).filter(([,v])=>v.stufe===1), e2=Object.entries(f).filter(([,v])=>v.stufe===2);
+    const li=([id,v])=>`<li><b><span class="pfeil ${v.r>0?'rauf':v.r<-1?'runter':'knapp'}">${v.r>0?'↑':'↓'}</span> ${esc(A[id].n)}</b>${esc(v.txt)}</li>`;
+    info.innerHTML=`<p class="kleintitel">Entfernt: ${esc(liste)}</p>
+      <p class="kleintitel" style="margin-top:.8rem">Direkte Folgen</p>${e1.length?'<ul class="folgen">'+e1.map(li).join('')+'</ul>':'<p class="hinweis">Keine direkten Fressbeziehungen betroffen.</p>'}
+      ${e2.length?'<p class="kleintitel">Indirekte Folgen</p><ul class="folgen">'+e2.map(li).join('')+'</ul>':''}
+      <p class="hinweis"><b>Modellgrenze:</b> Das Modell kennt nur die gezeigten Pfeile und nur Richtungen, keine Mengen. Reale Tiere weichen auf andere Nahrung aus, und Folgen können sich gegenseitig aufheben. Vergleiche mit deiner Vermutung: Wo hat das Modell recht, wo ist es zu einfach?</p>`;
+    return;
+  }
+  if(!gewaehlt){info.innerHTML='<p class="kleintitel">Art</p><div class="leer">Tippe im Netz eine Art an. Dann siehst du, wovon sie lebt und von wem sie gefressen wird.</div>';return;}
+  const a=A[gewaehlt], E=EBENEN[a.e];
+  const chips=ids=>ids.length?ids.map(i=>`<span class="chip">${esc(A[i].n)}</span>`).join(''):'<span class="hinweis">im Modell keine</span>';
+  info.innerHTML=`<p class="kleintitel">${E.name}</p><h2>${esc(a.n)}</h2><p>${esc(a.info)}</p>`+
+    (a.e==='d'?'<p class="kleintitel">Ernährt sich von</p><p>totem Laub, Holz, Kot und Leichen aus allen Ebenen.</p>':
+     a.e!=='e'?`<p class="kleintitel">Frisst</p><div class="zeile">${chips(a.frisst)}</div>`:'<p class="kleintitel">Energiequelle</p><p>Sonnenlicht (Fotosynthese)</p>')+
+    (a.e!=='d'?`<p class="kleintitel">Wird gefressen von</p><div class="zeile">${chips(fresser(a.id))}</div>`:'');
+}
+
+svg.addEventListener('click',e=>{const g=e.target.closest('.knoten');if(!g)return;waehle(g.dataset.id);});
+svg.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const g=e.target.closest('.knoten');if(!g)return;e.preventDefault();waehle(g.dataset.id);});
+function waehle(id){
+  if(entfernen){weg.has(id)?weg.delete(id):weg.add(id);aufgedeckt=false;document.getElementById('zurueck').hidden=!weg.size;}
+  else gewaehlt = gewaehlt===id?null:id;
+  zeichne();zeigeInfo();
+  const g=svg.querySelector(`[data-id="${id}"]`); if(g)g.focus({preventScroll:true});
+}
+const modusKnopf=document.getElementById('modus');
+modusKnopf.addEventListener('click',()=>{
+  entfernen=!entfernen; modusKnopf.setAttribute('aria-pressed',entfernen); gewaehlt=null;
+  if(!entfernen){weg.clear();aufgedeckt=false;vermutung='';document.getElementById('zurueck').hidden=true;}
+  document.getElementById('modusHinweis').textContent=entfernen?'Tippe Arten an, die verschwinden sollen.':'Tippe eine Art an, um ihre Beziehungen zu sehen.';
+  zeichne();zeigeInfo();
+});
+document.getElementById('zurueck').addEventListener('click',()=>{weg.clear();aufgedeckt=false;vermutung='';document.getElementById('zurueck').hidden=true;zeichne();zeigeInfo();});
+
+document.getElementById('legende').innerHTML=Object.values(EBENEN).map(E=>`<span class="chip"><span class="punkt" style="background:var(${E.f})"></span>${E.name}</span>`).join('')+
+  '<span class="chip">Pfeil: Energie fließt zum Fresser</span>';
+
+// Energie
+const STUFEN=[['Produzenten','Rotbuche, Eiche, Kräuter','--bibliothek'],['Primärkonsumenten','Reh, Rötelmaus, Raupen','--lernen'],['Sekundärkonsumenten','Fuchs, Waldkauz, Meise','--unterrichten'],['Tertiärkonsumenten','Habicht, Wolf','--interaktion'],['4. Konsumentenebene','im Modell keine Art','--text-2']];
+const NPP=20000, fmt=v=>v>=10?Math.round(v).toLocaleString('de-DE'):v.toLocaleString('de-DE',{maximumFractionDigits:v<0.1?3:2});
+const eff=document.getElementById('eff');
+function energie(){
+  const p=+eff.value/100; document.getElementById('effWert').textContent=eff.value+' %';
+  document.getElementById('stufen').innerHTML=STUFEN.map(([n,b,f],i)=>{const v=NPP*p**i;
+    return `<div class="stufe"><div><b>${n}</b><small>${b}</small></div><div class="balken"><i style="width:${Math.max(v/NPP*100,.6)}%;background:var(${f})"></i></div><div class="wert">${fmt(v)}<small>kJ/(m²·a)</small></div></div>`}).join('');
+}
+eff.addEventListener('input',energie);
+
+// Tabs
+const tabs=[['tabNetz','ansichtNetz'],['tabEnergie','ansichtEnergie']];
+for(const [t,p] of tabs) document.getElementById(t).addEventListener('click',()=>{
+  for(const [t2,p2] of tabs){document.getElementById(t2).setAttribute('aria-selected',t2===t);document.getElementById(p2).hidden=t2!==t;}
+  try{history.replaceState(null,'',t==='tabEnergie'?'#energie':'#netz')}catch(e){}
+});
+if(location.hash==='#energie')document.getElementById('tabEnergie').click();
+
+// Hell/Dunkel
+const root=document.documentElement;
+document.getElementById('design').addEventListener('click',()=>{
+  const dunkel=root.dataset.design?root.dataset.design==='dunkel':(root.dataset.theme==='dark'||(!root.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches));
+  root.dataset.design=dunkel?'hell':'dunkel'; if(root.dataset.theme)root.dataset.theme=dunkel?'light':'dark';
+  zeichne();
+});
+new MutationObserver(zeichne).observe(root,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',zeichne);
+
+// Kleiner Titel in der Navleiste
+new IntersectionObserver(([e])=>document.getElementById('navTitel').classList.toggle('an',!e.isIntersecting)).observe(document.getElementById('titel'));
+
+zeichne();zeigeInfo();energie();
+}
+</script>
+</body>
+</html>
