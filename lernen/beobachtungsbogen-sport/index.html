@@ -935,11 +935,14 @@ $('keine').onclick=()=>{Z.wahl[Z.sport]={};baueListe();alles();};
 ['bilder','bemerk','summe'].forEach(k=>$(k).addEventListener('change',()=>{Z[k]=$(k).checked;alles();}));
 let namenTimer;$('namen').addEventListener('input',()=>{clearTimeout(namenTimer);namenTimer=setTimeout(erzeuge,250);});
 $('drucken').onclick=()=>{
-  /* Bogen in eigenem Fenster öffnen (druckt zuverlässiger, auch auf iPad/Handy); dort gibt es zusätzlich einen Drucken-Knopf. Rückfall: diese Seite drucken. */
-  let w=null;try{w=window.open('','_blank');}catch(e){}
+  /* Bogen als eigene Seite öffnen (Blob-Adresse): druckt zuverlässiger; dort gibt es zusätzlich einen Drucken-Knopf.
+     iPad/iPhone (Safari): kein automatischer Druckdialog, dort Teilen-Symbol › Drucken. Rückfall: diese Seite drucken. */
+  const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  let w=null,url='';
+  try{url=URL.createObjectURL(new Blob([exportHTML()],{type:'text/html'}));w=window.open(url,'_blank');}catch(e){}
   if(!w){try{window.print();}catch(e){}return;}
-  try{w.document.open();w.document.write(exportHTML());w.document.close();w.focus();setTimeout(()=>{try{w.print();}catch(e){}},500);}
-  catch(e){try{w.close();}catch(e2){}try{window.print();}catch(e3){}}
+  if(!ios)setTimeout(()=>{try{w.print();}catch(e){}},700);
+  setTimeout(()=>{try{URL.revokeObjectURL(url);}catch(e){}},120000);
 };
 function exportHTML(){
   const titel=`Beobachtungsbogen ${(AUSWERT&&Z.ausfuellen?SPORTARTEN[AUSWERT.cfg.sport]:SPORTARTEN[Z.sport]).name}`;
@@ -947,7 +950,7 @@ function exportHTML(){
 .exportleiste{position:sticky;top:0;z-index:5;display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:.75rem 1rem;background:var(--glas);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-bottom:1px solid var(--haarlinie)}
 .exportleiste p{margin:0;font-size:.9rem;color:var(--text-2)}#druck{padding:1rem;overflow-x:auto}
 @media print{.exportleiste{display:none!important}#druck{padding:0}}</style><style>${$('seitenstil').textContent}</style></head>
-<body><div class="exportleiste"><p><b>${titel}</b> · Gymnasium Bruchhausen-Vilsen</p><button class="knopf" onclick="window.print()">Drucken / Als PDF speichern</button></div>${SVG_DEFS}<div id="druck" style="display:block">${$('druck').innerHTML}</div></body></html>`;
+<body><div class="exportleiste"><p><b>${titel}</b> · Gymnasium Bruchhausen-Vilsen<br><small>iPad/iPhone: Teilen-Symbol <b>›</b> Drucken (oder „Sichern als PDF“)</small></p><button class="knopf" onclick="window.print()">Drucken / Als PDF speichern</button></div>${SVG_DEFS}<div id="druck" style="display:block">${$('druck').innerHTML}</div></body></html>`;
 }
 const DL=null; /* kein Dateispeichern über Claude: Drucken/PDF */
 $('drucken').className='knopf';$('ladeinfo').textContent='Im Druckdialog „Als PDF speichern“ wählen, um den Bogen abzulegen. Falls Farben fehlen: „Hintergrundgrafiken“ einschalten.';
