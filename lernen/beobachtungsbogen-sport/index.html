@@ -362,11 +362,11 @@ dialog h2{margin:0 0 .5rem;font-size:1.3rem}dialog p{margin:0 0 1rem;color:var(-
     <section class="vorschau-spalte" aria-label="Vorschau">
       <div class="werkzeug">
         <div class="kleintitel" style="margin:0" id="seitenzahl">Vorschau</div>
-        <span style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="knopf zweit" id="drucken" title="Funktioniert, wenn die Seite in einem eigenen Browserfenster läuft"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>Drucken</button><button class="knopf" id="laden" hidden><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Bogen herunterladen</button></span>
+        <span style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="knopf zweit" id="drucken" title="Funktioniert, wenn die Seite in einem eigenen Browserfenster läuft"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>Drucken</button><button class="knopf" id="laden" ><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Als PDF speichern</button></span>
       </div>
       <div class="fertig" id="fuellHinweis" hidden></div>
       <div class="rahmen" id="rahmen"><div class="blaetter" id="blaetter"></div></div>
-      <p class="hinweis" id="ladeinfo">„Bogen herunterladen“ speichert eine druckfertige Datei. Öffnen, „Drucken“ tippen und dort „Als PDF speichern“ oder den Drucker wählen. Falls Farben fehlen: „Hintergrundgrafiken“ einschalten.</p>
+      <p class="hinweis" id="ladeinfo">„Als PDF speichern“ erzeugt eine PDF-Datei (A4) zum Sichern in „Dateien“, Teilen oder Drucken – auch in der iPad-App. Falls Farben beim Drucken fehlen: „Hintergrundgrafiken“ einschalten.</p>
     </section>
   </div>
   <footer class="fuss">Gymnasium Bruchhausen-Vilsen · Fachbereich Sport · Beobachtungsbogen-Generator</footer>
@@ -952,19 +952,82 @@ $('keine').onclick=()=>{Z.wahl[Z.sport]={};baueListe();alles();};
 ['bilder','bemerk','summe'].forEach(k=>$(k).addEventListener('change',()=>{Z[k]=$(k).checked;alles();}));
 let namenTimer;$('namen').addEventListener('input',()=>{clearTimeout(namenTimer);namenTimer=setTimeout(erzeuge,250);});
 async function appDruck(){
-  const r=await frage('Drucken in der App','In der Home-Bildschirm-App sperrt iOS das Drucken. Zwei Wege: den Bogen als Datei teilen (z. B. in „Dateien“ sichern, in Safari öffnen und dort Teilen › Drucken) oder die Adresse kopieren und die Seite direkt in Safari öffnen.',
-    [{t:'Bogen als Datei teilen'},{t:'Adresse kopieren',art:'zweit'},{t:'Abbrechen',art:'leise'}]);
-  if(r.wahl===0){
-    try{const f=new File([exportHTML()],'Beobachtungsbogen.html',{type:'text/html'});
-      if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:'Beobachtungsbogen'});
-      else await frage('Teilen nicht möglich','Dieses Gerät kann die Datei nicht teilen. Bitte die Adresse kopieren und in Safari öffnen.',[{t:'OK'}]);}
-    catch(e){}
-  }else if(r.wahl===1){
-    const adr=location.origin+location.pathname;
-    try{await navigator.clipboard.writeText(adr);await frage('Adresse kopiert','In Safari einfügen und dort „Drucken“ tippen. Ein Auftrag mit Merkmalen steht im Link nach dem #.',[{t:'OK'}]);}
-    catch(e){await frage('Adresse','Bitte diese Adresse in Safari öffnen:\n'+adr,[{t:'OK'}]);}
-  }
+  const r=await frage('Drucken in der App','In der Home-Bildschirm-App sperrt iOS das Drucken. Speichere den Bogen als PDF: Im Teilen-Menü „In Dateien sichern“ oder „Drucken“ wählen.',
+    [{t:'Als PDF speichern'},{t:'Abbrechen',art:'leise'}]);
+  if(r.wahl===0)pdfSpeichern();
 }
+
+/* ===== PDF ohne Bibliothek: Bogen als Bild (SVG-foreignObject → Canvas → JPEG) in eine PDF-Datei einbetten ===== */
+const MM=96/25.4,SK=2;
+const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const IM_APP=navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+function baueSeiten(){
+  const seiten=[];
+  [...$('druck').querySelectorAll('.blatt')].forEach(bl=>{
+    const quer=bl.classList.contains('quer'),bmm=quer?277:190,hmm=quer?190:277;
+    const probe=document.createElement('div');probe.style.cssText=`position:absolute;left:-9999px;top:0;width:${bmm}mm;background:#fff`;
+    const kopie=bl.cloneNode(true);Object.assign(kopie.style,{width:'auto',minHeight:'0',padding:'0',margin:'0',boxShadow:'none',borderRadius:'0'});
+    probe.appendChild(kopie);document.body.appendChild(probe);
+    const r0=kopie.getBoundingClientRect(),H=r0.height,B=probe.getBoundingClientRect().width;
+    const grenzen=[...kopie.querySelectorAll('.b-element,.b-legendeliste,.b-felder,.b-legende,tr')].map(e=>e.getBoundingClientRect().bottom-r0.top).filter(x=>x>0&&x<H).sort((a,b)=>a-b);
+    const html=new XMLSerializer().serializeToString(kopie);probe.remove();
+    const Hp=hmm*MM;let start=0;
+    while(start<H-1){let ende=Math.min(H,start+Hp);
+      if(ende<H){const g=grenzen.filter(x=>x>start+Hp*0.5&&x<=start+Hp);if(g.length)ende=g[g.length-1];}
+      seiten.push({html,B,H,von:start,bis:ende,quer,bmm});start=ende;}
+  });
+  return seiten;
+}
+function seitenBild(html,B,H){
+  const css=$('stil').textContent.replace(/:root/g,'.pdfw').replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  const wrap=`<div xmlns="http://www.w3.org/1999/xhtml" class="pdfw" style="width:${B}px;background:#fff">${'<style>'+css+'</style>'}${SVG_DEFS}${html}</div>`;
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${B*SK}" height="${Math.ceil(H)*SK}" viewBox="0 0 ${B} ${Math.ceil(H)}"><foreignObject x="0" y="0" width="${B}" height="${Math.ceil(H)}">${wrap}</foreignObject></svg>`;
+  return new Promise((ok,nein)=>{const img=new Image();img.onload=()=>ok(img);img.onerror=()=>nein(new Error('Bogen konnte nicht gezeichnet werden'));img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);});
+}
+function pdfBytes(sl){
+  const enc=t=>new TextEncoder().encode(t),teile=[],offs=[];let pos=0;
+  const add=b=>{teile.push(b);pos+=b.length;},obj=(n,inhalt)=>{offs[n]=pos;add(enc(`${n} 0 obj\n`));(Array.isArray(inhalt)?inhalt:[inhalt]).forEach(x=>add(typeof x==='string'?enc(x):x));add(enc('\nendobj\n'));};
+  add(enc('%PDF-1.4\n'));
+  const n=sl.length,kids=sl.map((_,k)=>`${3+3*k} 0 R`).join(' ');
+  obj(1,'<< /Type /Catalog /Pages 2 0 R >>');obj(2,`<< /Type /Pages /Kids [${kids}] /Count ${n} >>`);
+  sl.forEach((x,k)=>{
+    const pt=72/25.4,PW=x.quer?841.89:595.28,PH=x.quer?595.28:841.89,rand=10*pt,w=x.bmm*pt,h=w*x.hh/x.B;
+    obj(3+3*k,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW.toFixed(2)} ${PH.toFixed(2)}] /Resources << /XObject << /Im0 ${5+3*k} 0 R >> >> /Contents ${4+3*k} 0 R >>`);
+    const cs=`q ${w.toFixed(2)} 0 0 ${h.toFixed(2)} ${rand.toFixed(2)} ${(PH-rand-h).toFixed(2)} cm /Im0 Do Q`;
+    obj(4+3*k,`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`);
+    obj(5+3*k,[`<< /Type /XObject /Subtype /Image /Width ${x.pw} /Height ${x.ph} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${x.jpg.length} >>\nstream\n`,x.jpg,'\nendstream']);
+  });
+  const xr=pos,total=3+3*n;let t=`xref\n0 ${total}\n0000000000 65535 f \n`;
+  for(let i=1;i<total;i++)t+=String(offs[i]).padStart(10,'0')+' 00000 n \n';
+  add(enc(t+`trailer\n<< /Size ${total} /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF`));
+  return new Blob(teile,{type:'application/pdf'});
+}
+async function pdfErzeugen(){
+  const seiten=baueSeiten();if(!seiten.length)throw new Error('Kein Bogen');
+  const cache=new Map(),sl=[];
+  for(const sd of seiten){
+    let img=cache.get(sd.html);if(!img){img=await seitenBild(sd.html,sd.B,sd.H);cache.set(sd.html,img);}
+    const hh=sd.bis-sd.von,c=document.createElement('canvas');c.width=Math.round(sd.B*SK);c.height=Math.max(1,Math.round(hh*SK));
+    const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);
+    g.drawImage(img,0,sd.von*SK,sd.B*SK,hh*SK,0,0,c.width,c.height);
+    const b64=c.toDataURL('image/jpeg',0.92).split(',')[1],bin=atob(b64),jpg=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)jpg[i]=bin.charCodeAt(i);
+    sl.push({jpg,pw:c.width,ph:c.height,quer:sd.quer,bmm:sd.bmm,B:sd.B,hh});
+  }
+  return pdfBytes(sl);
+}
+async function pdfSpeichern(){
+  const k=$('laden'),alt=k.innerHTML;k.disabled=true;k.textContent='PDF wird erstellt …';
+  try{
+    const blob=await pdfErzeugen(),sp=(AUSWERT&&Z.ausfuellen?SPORTARTEN[AUSWERT.cfg.sport]:SPORTARTEN[Z.sport]).name,typ={einzel:'Einzelbogen',liste:'Klassenliste',partner:'Partnerbogen'}[Z.typ];
+    const name=`Beobachtungsbogen_${sp}_${typ}${Z.klasse?'_'+Z.klasse.replace(/[^\wÄÖÜäöüß-]/g,''):''}.pdf`,datei=new File([blob],name,{type:'application/pdf'});
+    if((IOS||IM_APP||/Android/.test(navigator.userAgent))&&navigator.canShare&&navigator.canShare({files:[datei]})){
+      try{await navigator.share({files:[datei],title:name});return;}catch(e){if(e&&e.name==='AbortError')return;}
+    }
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+  }catch(e){await frage('PDF nicht möglich','Das PDF konnte hier nicht erstellt werden. Bitte stattdessen „Drucken“ nutzen.',[{t:'OK'}]);}
+  finally{k.disabled=false;k.innerHTML=alt;}
+}
+$('laden').onclick=pdfSpeichern;
 $('drucken').onclick=()=>{
   /* Bogen als eigene Seite öffnen (Blob-Adresse): druckt zuverlässiger; dort gibt es zusätzlich einen Drucken-Knopf.
      iPad/iPhone (Safari): kein automatischer Druckdialog, dort Teilen-Symbol › Drucken. Rückfall: diese Seite drucken. */
@@ -986,7 +1049,7 @@ function exportHTML(){
 <body><div class="exportleiste"><p><b>${titel}</b> · Gymnasium Bruchhausen-Vilsen<br><small>iPad/iPhone: Teilen-Symbol <b>›</b> Drucken (oder „Sichern als PDF“)</small></p><button class="knopf" onclick="window.print()">Drucken / Als PDF speichern</button></div>${SVG_DEFS}<div id="druck" style="display:block">${$('druck').innerHTML}</div></body></html>`;
 }
 const DL=null; /* kein Dateispeichern über Claude: Drucken/PDF */
-$('drucken').className='knopf';$('ladeinfo').textContent='Im Druckdialog „Als PDF speichern“ wählen, um den Bogen abzulegen. Falls Farben fehlen: „Hintergrundgrafiken“ einschalten.';
+$('drucken').className='knopf zweit';
 new IntersectionObserver(([e])=>$('navTitel').classList.toggle('sichtbar',!e.isIntersecting)).observe($('hTitel'));
 
 /* Start: beim ersten Besuch ein Beispiel vorwählen */
