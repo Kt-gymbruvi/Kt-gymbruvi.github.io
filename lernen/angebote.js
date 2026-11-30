@@ -75,6 +75,14 @@ window.ANGEBOTE = [
     datum: '2026-10-01',
   },
   {
+    ordner: 'beobachtungsbogen-sport',
+    titel: 'Beobachtungsbogen-Generator Sport',
+    fach: 'sport',
+    stufen: [],
+    text: 'Aus Bewegungselementen und Merkmalen druckfertige Beobachtungsbögen (Einzel, Klassenliste, Partner) erstellen – optional mit QR-Code, damit Mitschüler per Handy beobachten.',
+    datum: '2026-11-30',
+  },
+  {
     ordner: 'taktikboard',
     titel: 'Taktikboard',
     fach: 'sport',

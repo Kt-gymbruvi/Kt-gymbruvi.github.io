@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html data-theme="light" lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beobachtungsbogen-Generator Sport</title>
+<style id="stil">
+:root{color-scheme:light;
+--navy:#0f5c47;--navy-hell:#16745a;--navy-dunkel:#0a3d30;
+--tuerkis:#ff8a14;--tuerkis-hell:#ffb067;--tuerkis-kraeftig:#0f5c47;
+--seite:#f3f6f2;--flaeche:#fff;--flaeche-2:#e8efeb;--flaeche-hoch:#fff;
+--glas:rgb(255 255 255/.78);--schwebe:rgb(15 92 71/.07);--druecken:rgb(15 92 71/.12);
+--text:#0c3d31;--text-2:#5b6f68;--haarlinie:rgb(15 92 71/.1);--linie:#d9e4de;--linie-stark:#a3b8ae;
+--verweis:#0f5c47;--akzent:#0f5c47;--akzent-schwebe:#0a4636;--akzent-text:#fff;--akzent-hell:#fff1e0;
+--gewaehlt:#0f5c47;--gewaehlt-text:#fff;--fokus:#d96d00;--fehler:#c4291f;
+--schatten:0 1px 2px rgb(15 92 71/.06),0 8px 28px rgb(15 92 71/.1);
+--schatten-hoch:0 2px 6px rgb(15 92 71/.08),0 18px 48px rgb(15 92 71/.18);
+--schatten-klein:0 1px 2px rgb(15 92 71/.06),0 2px 8px rgb(15 92 71/.05);
+--abdunkeln:rgb(5 30 24/.45);
+--lernen:#b25a00;--lernen-hell:#fff0dc;--interaktion:#6a3fb8;--interaktion-hell:#efe9fb;
+--schrift:-apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,'Segoe UI Variable Text','Segoe UI',Roboto,Arial,sans-serif;
+--radius:.75rem;--radius-gross:1.25rem;--rund:1.375rem;--tippflaeche:3rem;--breite:84rem;--rand:.5rem;
+--schnell:160ms cubic-bezier(.25,.1,.25,1);--sanft:280ms cubic-bezier(.2,.8,.2,1);
+/* Papier-Farben des Bogens (bleiben auch im dunklen Modus hell, für den Druck) */
+--b-papier:#fff;--b-text:#0c3d31;--b-text-2:#5b6f68;--b-akzent:#0f5c47;--b-orange:#ff8a14;--b-hell:#e8efeb;--b-linie:#a3b8ae;--b-linie-d:#5b6f68;--b-zart:#f3f6f2}
+@media (prefers-color-scheme:dark){:root:not([data-design='hell']){color-scheme:dark;
+--seite:#07241c;--flaeche:#0d3329;--flaeche-2:#144536;--flaeche-hoch:#1d5a47;--glas:rgb(13 51 41/.92);
+--schwebe:rgb(255 255 255/.08);--druecken:rgb(255 255 255/.14);--text:#fff;--text-2:#b6d3c7;
+--haarlinie:rgb(255 255 255/.1);--linie:#215545;--linie-stark:#3f7d68;--verweis:#ffb067;
+--akzent:#ff8a14;--akzent-schwebe:#ffb067;--akzent-text:#2b1500;--akzent-hell:#3a2410;
+--gewaehlt:#ff8a14;--gewaehlt-text:#2b1500;--fokus:#ffb067;--fehler:#ffb4ab;
+--schatten:0 1px 2px rgb(0 0 0/.3),0 8px 28px rgb(0 0 0/.35);--schatten-hoch:0 2px 6px rgb(0 0 0/.35),0 18px 48px rgb(0 0 0/.5);
+--schatten-klein:0 1px 2px rgb(0 0 0/.3),0 2px 8px rgb(0 0 0/.2);--abdunkeln:rgb(0 0 0/.6);
+--lernen:#ffc980;--lernen-hell:#4d3105;--interaktion:#cdbbff;--interaktion-hell:#36257a}}
+:root[data-design='dunkel']{color-scheme:dark;
+--seite:#07241c;--flaeche:#0d3329;--flaeche-2:#144536;--flaeche-hoch:#1d5a47;--glas:rgb(13 51 41/.92);
+--schwebe:rgb(255 255 255/.08);--druecken:rgb(255 255 255/.14);--text:#fff;--text-2:#b6d3c7;
+--haarlinie:rgb(255 255 255/.1);--linie:#215545;--linie-stark:#3f7d68;--verweis:#ffb067;
+--akzent:#ff8a14;--akzent-schwebe:#ffb067;--akzent-text:#2b1500;--akzent-hell:#3a2410;
+--gewaehlt:#ff8a14;--gewaehlt-text:#2b1500;--fokus:#ffb067;--fehler:#ffb4ab;
+--schatten:0 1px 2px rgb(0 0 0/.3),0 8px 28px rgb(0 0 0/.35);--schatten-hoch:0 2px 6px rgb(0 0 0/.35),0 18px 48px rgb(0 0 0/.5);
+--schatten-klein:0 1px 2px rgb(0 0 0/.3),0 2px 8px rgb(0 0 0/.2);--abdunkeln:rgb(0 0 0/.6);
+--lernen:#ffc980;--lernen-hell:#4d3105;--interaktion:#cdbbff;--interaktion-hell:#36257a}
+
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--seite);color:var(--text);font:1.0625rem/1.5 var(--schrift);letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:700;letter-spacing:-.02em}
+a{color:var(--verweis)}
+:focus-visible{outline:3px solid var(--fokus);outline-offset:2px}
+button,input,select,textarea{font:inherit;color:inherit}
+.inhalt{width:min(var(--breite),100% - 2rem);margin:0 auto}
+
+/* Navleiste */
+.nav{position:sticky;top:0;z-index:30;padding:var(--rand)}
+.nav-innen{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:3.25rem;padding:.25rem;border:1px solid var(--haarlinie);border-radius:999px;background:var(--glas);box-shadow:var(--schatten);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);width:min(var(--breite),100%);margin:0 auto}
+.zurueck{justify-self:start;white-space:nowrap;display:inline-flex;align-items:center;gap:.2rem;min-height:2.75rem;padding:0 1rem;border-radius:999px;color:var(--verweis);text-decoration:none;font-weight:500}
+.zurueck:hover{background:var(--schwebe)}
+.nav-titel{font-weight:600;font-size:.95rem;opacity:0;transition:opacity var(--schnell);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:50vw}
+.nav-titel.sichtbar{opacity:1}
+.rundknopf{justify-self:end;width:2.75rem;height:2.75rem;border-radius:50%;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;color:var(--text)}
+.rundknopf:hover{background:var(--schwebe)}
+.rundknopf svg,.sym svg{width:1.3rem;height:1.3rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* Kopf */
+.kopf-seite{padding:1.25rem 0 .5rem}
+.pfad{font-size:.9375rem;color:var(--text-2)}
+h1{font-size:clamp(1.9rem,4vw,2.5rem);line-height:1.1;margin:.25rem 0 .5rem}
+.unterzeile{color:var(--text-2);margin:0;max-width:52rem}
+
+.spalten{display:grid;grid-template-columns:minmax(0,27rem) minmax(0,1fr);gap:2rem;align-items:start;margin-top:1.5rem}
+@media (max-width:60rem){.spalten{grid-template-columns:minmax(0,1fr)}}
+
+.kleintitel{font-size:.8125rem;font-weight:600;text-transform:uppercase;letter-spacing:.02em;color:var(--text-2);margin:1.5rem .25rem .5rem;display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.kleintitel:first-child{margin-top:0}
+.karte{border:1px solid var(--haarlinie);border-radius:var(--radius-gross);background:var(--flaeche);box-shadow:var(--schatten-klein)}
+.liste{overflow:hidden}
+.polster{padding:1rem}
+
+/* Segment */
+.segment{display:flex;flex-wrap:wrap;gap:.25rem;padding:.25rem;background:var(--flaeche-2);border-radius:var(--rund)}
+.segment button{flex:1 1 auto;min-height:2.6rem;border:0;border-radius:1.1rem;background:transparent;font-weight:500;padding:.3rem .8rem;cursor:pointer;color:var(--text);transition:background var(--schnell)}
+.segment button:hover{background:var(--schwebe)}
+.segment button[aria-pressed=true]{background:var(--flaeche-hoch);box-shadow:var(--schatten-klein);font-weight:600}
+
+/* Elementliste */
+.eintrag{border-top:1px solid var(--haarlinie)}
+.eintrag:first-child{border-top:0}
+.zeile{display:flex;align-items:center;gap:.75rem;min-height:3.5rem;padding:.55rem .75rem .55rem 1rem}
+.zeile:hover{background:var(--schwebe)}
+.haken{appearance:none;flex:none;width:1.6rem;height:1.6rem;border-radius:.5rem;border:2px solid var(--linie-stark);background:var(--flaeche);cursor:pointer;display:grid;place-items:center;margin:0}
+.haken:checked{background:var(--gewaehlt);border-color:var(--gewaehlt)}
+.haken:checked::after{content:'';width:.45rem;height:.8rem;border:solid var(--gewaehlt-text);border-width:0 .18rem .18rem 0;transform:translateY(-.1rem) rotate(45deg)}
+.haken.klein{width:1.3rem;height:1.3rem;border-radius:.4rem}
+.haken.klein:checked::after{width:.35rem;height:.65rem}
+.mini{flex:none;width:3rem;height:3.3rem;border-radius:.6rem;background:var(--b-papier);border:1px solid var(--haarlinie);overflow:hidden}
+.mini.breit{width:5.6rem}
+.mini svg{width:100%;height:100%;display:block}
+.zeile-text{flex:1;min-width:0;cursor:pointer}
+.zeile-name{font-weight:600;line-height:1.25}
+.zeile-info{font-size:.85rem;color:var(--text-2)}
+.chip{display:inline-block;padding:.05rem .55rem;border-radius:999px;background:var(--flaeche-2);color:var(--text-2);font-size:.75rem;font-weight:500;margin-left:.35rem;vertical-align:.1em}
+.chip.taktik{background:var(--interaktion-hell);color:var(--interaktion)}
+.aufklapp{flex:none;width:2.5rem;height:2.5rem;border:0;border-radius:50%;background:transparent;color:var(--linie-stark);cursor:pointer;display:grid;place-items:center;transition:transform var(--sanft)}
+.aufklapp:hover{background:var(--schwebe);color:var(--text)}
+.aufklapp svg{width:1.2rem;height:1.2rem;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.eintrag.offen .aufklapp{transform:rotate(90deg)}
+.details{display:none;padding:.25rem 1rem 1rem 3.4rem}
+.eintrag.offen .details{display:block}
+.vorschau-streifen{display:flex;gap:.4rem;background:var(--b-papier);border-radius:var(--radius);padding:.4rem;margin-bottom:.6rem;border:1px solid var(--haarlinie)}
+.vorschau-streifen .bild{flex:1;margin:0}
+.vorschau-streifen svg{width:100%;display:block}
+.vorschau-streifen figcaption{font-size:.7rem;color:var(--b-text-2);text-align:center;line-height:1.2}
+.krit{display:flex;gap:.6rem;align-items:flex-start;padding:.35rem 0;font-size:.95rem;line-height:1.35;cursor:pointer}
+.krit .haken{margin-top:.05rem}
+.krit .weg{margin-left:auto;border:0;background:none;color:var(--text-2);cursor:pointer;border-radius:50%;width:1.8rem;height:1.8rem;flex:none}
+.krit .weg:hover{background:var(--schwebe);color:var(--fehler)}
+.eigen{display:flex;gap:.4rem;margin-top:.5rem}
+.eigen input{flex:1}
+
+/* Felder */
+.feld{display:block;margin-bottom:.75rem}
+.feld>span{display:block;font-size:.85rem;font-weight:600;color:var(--text-2);margin:0 0 .3rem .2rem}
+input[type=text],input[type=number],input[type=date],select,textarea{width:100%;min-height:2.75rem;padding:.55rem .85rem;border:0;border-radius:var(--radius);background:var(--flaeche-2);outline:none;transition:background var(--schnell),box-shadow var(--schnell)}
+input:focus,select:focus,textarea:focus{background:var(--flaeche);box-shadow:0 0 0 1px var(--haarlinie),0 0 0 4px color-mix(in srgb,var(--fokus) 35%,transparent)}
+textarea{min-height:6rem;resize:vertical}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.schalter{display:flex;align-items:center;gap:.7rem;min-height:2.6rem;cursor:pointer}
+.hinweis{font-size:.85rem;color:var(--text-2);margin:.25rem .2rem 0}
+.hinweis.warn{color:var(--lernen);background:var(--lernen-hell);padding:.5rem .75rem;border-radius:var(--radius);margin:.5rem 0 0}
+
+/* Knöpfe */
+.knopf{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:3rem;padding:.5rem 1.25rem;border-radius:999px;border:0;font-weight:600;cursor:pointer;background:var(--akzent);color:var(--akzent-text);transition:transform var(--schnell),background var(--schnell)}
+.knopf:hover{background:var(--akzent-schwebe)}
+.knopf:active{transform:scale(.96)}
+.knopf.zweit{background:var(--flaeche-2);color:var(--text)}
+.knopf.zweit:hover{background:var(--druecken)}
+.knopf.leise{background:transparent;color:var(--verweis)}
+.knopf.leise:hover{background:var(--schwebe)}
+.knopf.klein{min-height:2.25rem;padding:.25rem .9rem;font-size:.9rem}
+.knopf svg{width:1.15rem;height:1.15rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.knopf:disabled{opacity:.5;cursor:default}
+
+/* Vorschau */
+.vorschau-spalte{position:sticky;top:4.5rem}
+@media (max-width:60rem){.vorschau-spalte{position:static}}
+.werkzeug{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between;margin-bottom:.75rem}
+.rahmen{min-width:0;background:var(--flaeche-2);border-radius:var(--radius-gross);padding:1rem;overflow:hidden;max-height:calc(100vh - 10rem);overflow-y:auto}
+@media (max-width:60rem){.rahmen{max-height:none}}
+.blaetter{transform-origin:top left}
+.leer{border-radius:var(--radius-gross);background:var(--flaeche-2);color:var(--text-2);text-align:center;padding:3rem 1rem}
+.fuss{margin-top:3rem;padding:1.25rem 0 2rem;border-top:1px solid var(--linie);font-size:.95rem;color:var(--text-2)}
+
+/* ===== Der Bogen (Papier) ===== */
+.blatt{width:210mm;min-height:297mm;padding:11mm 12mm;background:var(--b-papier);color:var(--b-text);font:9.5pt/1.35 var(--schrift);letter-spacing:0;box-shadow:var(--schatten);margin:0 auto 1rem;border-radius:2px}
+.blatt.quer{width:297mm;min-height:210mm}
+.b-kopf{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2.2pt solid var(--b-akzent);padding-bottom:2.5mm;margin-bottom:3mm;gap:6mm}
+.b-schule{font-size:8pt;color:var(--b-text-2);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.b-titel{font-size:16pt;font-weight:700;letter-spacing:-.02em;margin:.5mm 0 0;color:var(--b-akzent)}
+.b-thema{font-size:10pt;color:var(--b-text-2)}
+.b-marke{width:13mm;height:13mm;border-radius:3mm;background:var(--b-orange);display:grid;place-items:center;flex:none}
+.b-marke svg{width:8mm;height:8mm;fill:none;stroke:var(--b-papier);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.b-felder{display:grid;grid-template-columns:repeat(var(--sp,4),1fr);gap:1.5mm 5mm;margin-bottom:3mm}
+.b-feld{display:flex;gap:1.5mm;align-items:flex-end;font-size:8.5pt;color:var(--b-text-2);white-space:nowrap}
+.b-feld b{font-weight:600}
+.b-feld span{flex:1;border-bottom:.6pt solid var(--b-linie);min-height:5mm;color:var(--b-text);font-weight:600;padding-left:1mm;white-space:nowrap;overflow:hidden}
+.b-legende{font-size:8pt;color:var(--b-text-2);background:var(--b-zart);border-radius:2mm;padding:1.5mm 3mm;margin-bottom:3mm}
+.b-legende b{color:var(--b-text)}
+.b-element{break-inside:avoid;page-break-inside:avoid;margin-bottom:4mm;border:.6pt solid var(--b-linie);border-radius:2.5mm;overflow:hidden}
+.b-elkopf{display:flex;justify-content:space-between;align-items:center;background:var(--b-hell);padding:1.4mm 3mm;font-weight:700;font-size:10.5pt}
+.b-elkopf small{font-weight:500;font-size:8pt;color:var(--b-text-2)}
+.b-elinhalt{display:flex;gap:3mm;padding:2mm 3mm 2.5mm}
+.b-bilder{display:flex;gap:1mm;flex:none}
+.b-bilder .bild{margin:0;width:21mm}
+.b-bilder .bild.diag{width:52mm}
+.b-bilder svg{width:100%;display:block}
+.b-bilder figcaption{font-size:6.3pt;line-height:1.15;text-align:center;color:var(--b-text-2)}
+.b-tab{border-collapse:collapse;width:100%;font-size:8.8pt}
+.b-tab th{font-size:7.5pt;font-weight:600;color:var(--b-text-2);text-align:center;padding:.8mm 1mm;border-bottom:.6pt solid var(--b-linie)}
+.b-tab th.l{text-align:left}
+.b-tab td{border-bottom:.4pt solid var(--b-linie);padding:1.2mm 1mm;vertical-align:middle}
+.b-tab tr:last-child td{border-bottom:0}
+.b-tab td.nr{width:5mm;color:var(--b-text-2);font-weight:600;text-align:right;padding-right:1.5mm}
+.b-tab td.w,.b-tab th.w{width:8.5mm;text-align:center}
+.b-tab td.bem,.b-tab th.bem{width:30mm}
+.b-tab td.bem{border-left:.4pt dotted var(--b-linie)}
+.kasten{display:inline-block;width:4mm;height:4mm;border:.8pt solid var(--b-text);border-radius:.8mm;vertical-align:middle}
+.kreis{display:inline-block;width:4.2mm;height:4.2mm;border:.8pt solid var(--b-text);border-radius:50%;vertical-align:middle}
+.b-unten{display:grid;grid-template-columns:1fr auto;gap:4mm;break-inside:avoid;page-break-inside:avoid;margin-top:2mm}
+.b-box{border:.6pt solid var(--b-linie);border-radius:2.5mm;padding:2mm 3mm;min-height:24mm;font-size:8.5pt;font-weight:600;color:var(--b-text-2)}
+.b-box.linien{background-image:repeating-linear-gradient(to bottom,transparent 0 7.4mm,var(--b-linie) 7.4mm 7.7mm);background-position:0 4mm;background-origin:content-box}
+.b-summe{min-width:42mm;text-align:center}
+.b-summe .gross{font-size:16pt;color:var(--b-text);margin-top:3mm;font-weight:700}
+.b-fuss{margin-top:3mm;font-size:7pt;color:var(--b-text-2);display:flex;justify-content:space-between}
+/* Klassenliste */
+.b-legendeliste{display:grid;grid-template-columns:repeat(auto-fill,minmax(85mm,1fr));gap:2mm 4mm;margin-bottom:3mm}
+.b-legendeliste .b-element{margin:0}
+.b-legendeliste .b-elinhalt{padding:1.5mm 2mm;gap:2mm}
+.b-legendeliste .b-bilder .bild{width:12mm}
+.b-legendeliste .b-bilder .bild.diag{width:30mm}
+.b-legendeliste ol{margin:0;padding:0;list-style:none;font-size:7.8pt;line-height:1.3}
+.b-legendeliste li{display:flex;gap:1.2mm}
+.b-legendeliste li b{color:var(--b-akzent);min-width:5mm}
+.b-matrix{border-collapse:collapse;width:100%;font-size:8.5pt;table-layout:fixed}
+.b-matrix th,.b-matrix td{border:.5pt solid var(--b-linie);text-align:center;padding:0}
+.b-matrix thead th{background:var(--b-hell);font-weight:600;font-size:7.5pt;padding:1mm .5mm;color:var(--b-text)}
+.b-matrix thead tr:first-child th{font-size:7.5pt;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.b-matrix td{height:var(--zh,7.2mm)}
+.b-matrix td.name{text-align:left;padding-left:1.5mm;font-weight:500;white-space:nowrap;overflow:hidden}
+.b-matrix .gruppe{border-left:1.4pt solid var(--b-akzent)}
+.b-matrix tbody tr:nth-child(even) td{background:var(--b-zart)}
+.seitenumbruch{break-after:page;page-break-after:always}
+
+/* Figuren */
+.fig line{stroke:var(--b-akzent);stroke-linecap:round}
+.fig.hinten{opacity:.38}
+.kopf{fill:var(--b-akzent)}
+.schl{stroke:var(--b-text);stroke-linecap:round}
+.schlkopf{fill:none;stroke:var(--b-text);stroke-width:1.2}
+.bahn{fill:none;stroke:var(--b-orange);stroke-width:1.3;stroke-dasharray:3 2}
+.spielfeld{fill:var(--b-hell);stroke:var(--b-linie-d)}
+.feldlinie{fill:none;stroke:var(--b-linie-d);stroke-width:1}
+.gestr{stroke-dasharray:4 3}
+.tor{fill:var(--b-text)}
+.d-pass{fill:none;stroke:var(--b-orange);stroke-width:1.8}
+.d-lauf{fill:none;stroke:var(--b-akzent);stroke-width:1.6;stroke-dasharray:5 3}
+.d-dribbel{fill:none;stroke:var(--b-akzent);stroke-width:1.4}
+.d-finte{fill:none;stroke:var(--b-orange);stroke-width:1.4;stroke-dasharray:2 2}
+.d-ang{fill:var(--b-akzent)}
+.d-vert{fill:var(--b-papier);stroke:var(--b-text);stroke-width:1.4}
+.d-txt{fill:var(--b-papier);font:700 9px var(--schrift)}
+.fuss-fest{fill:var(--b-akzent)}
+.fuss-geist{fill:none;stroke:var(--b-linie-d);stroke-dasharray:2 2}
+.svgtext{font:600 7px var(--schrift);fill:var(--b-text)}
+.svgtext.klein{font-size:5.5px;font-weight:400}
+.diag-legende{font-size:6.5pt;color:var(--b-text-2);display:flex;gap:3mm;justify-content:center;margin-top:.5mm}
+.diag-legende i{display:inline-block;width:5mm;height:0;border-top:1.4pt solid var(--b-orange);vertical-align:middle;margin-right:1mm}
+.diag-legende i.l{border-top:1.4pt dashed var(--b-akzent)}
+
+.beob-chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.schueler-chip{min-height:2.75rem;padding:.3rem 1rem;border-radius:999px;border:0;background:var(--flaeche-2);color:var(--text);font-weight:500;cursor:pointer;display:inline-flex;gap:.45rem;align-items:center}
+.schueler-chip:hover{background:var(--druecken)}
+.schueler-chip[aria-current=true]{background:var(--gewaehlt);color:var(--gewaehlt-text);font-weight:600}
+.schueler-chip small{opacity:.75;font-size:.8rem;font-weight:500}
+.neu-zeile{display:flex;gap:.5rem;margin-top:.75rem}.neu-zeile input{flex:1}
+.beob-kopf{display:flex;align-items:center;gap:.25rem;padding:1rem 1rem .25rem;flex-wrap:wrap}
+.beob-kopf h2{margin:0 auto 0 0;font-size:1.5rem}
+.beob-el{padding:1rem;border-top:1px solid var(--haarlinie)}
+.beob-el h3{margin:0 0 .6rem;font-size:1.05rem}
+.beob-bilder{display:flex;gap:.3rem;background:var(--b-papier);border-radius:var(--radius);padding:.35rem;margin-bottom:.4rem;border:1px solid var(--haarlinie)}
+.beob-bilder .bild{flex:1;margin:0;max-width:9rem}.beob-bilder .bild.diag{max-width:none}
+.beob-bilder svg{width:100%;display:block}.beob-bilder figcaption{font-size:.7rem;color:var(--b-text-2);text-align:center;line-height:1.2}
+.bw-zeile{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5rem 1rem;align-items:center;padding:.6rem 0;border-top:1px solid var(--haarlinie);line-height:1.35}
+.bw-zeile:first-of-type{border-top:0}
+@media (max-width:22rem){.bw-zeile{grid-template-columns:minmax(0,1fr)}}
+.wahl{display:flex;gap:.35rem;flex-wrap:wrap}
+.wahl button{min-width:2.9rem;min-height:2.9rem;padding:0 .6rem;border-radius:.9rem;border:0;background:var(--flaeche-2);color:var(--text);font-weight:700;font-size:1.05rem;cursor:pointer;transition:background var(--schnell),transform var(--schnell)}
+.wahl button:active{transform:scale(.94)}
+.wahl button[aria-pressed=true]{background:var(--gewaehlt);color:var(--gewaehlt-text)}
+.beob-unten{padding:1rem;border-top:1px solid var(--haarlinie);display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.knopfreihe{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.5rem}
+.qr{display:grid;place-items:center;background:var(--b-papier);border-radius:var(--radius);padding:.9rem;margin:.75rem 0}
+.qr img,.qr canvas{width:11rem!important;height:11rem!important}
+.linktext{font-size:.85rem;word-break:break-all;color:var(--text-2);margin:.25rem .2rem}
+.info{background:var(--flaeche-2);border-radius:var(--radius);padding:.75rem 1rem;font-size:.9rem;color:var(--text-2);margin-bottom:.75rem}
+.info b{color:var(--text)}
+.fertig{background:var(--akzent-hell);color:var(--text);border-radius:var(--radius);padding:.75rem 1rem;font-size:.95rem;margin-bottom:.75rem}
+dialog{border:0;border-radius:calc(var(--rund) + .5rem);padding:2rem;box-shadow:var(--schatten-hoch);background:var(--flaeche);color:var(--text);width:min(28rem,calc(100% - 2rem))}
+dialog::backdrop{background:var(--abdunkeln);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+dialog h2{margin:0 0 .5rem;font-size:1.3rem}dialog p{margin:0 0 1rem;color:var(--text-2)}
+#dlgKnoepfe{display:flex;flex-direction:column;gap:.5rem;margin-top:1rem}
+.kasten.an{background:var(--b-akzent);border-color:var(--b-akzent);color:var(--b-papier);font-size:3.2mm;line-height:3.7mm;text-align:center;font-weight:700}
+.kreis.an{background:var(--b-akzent);border-color:var(--b-akzent)}
+.b-box .notiz{font-weight:400;color:var(--b-text);white-space:pre-wrap;margin-top:1.5mm;line-height:1.4}
+[hidden]{display:none!important}
+#druck{display:none}
+@media print{
+  body{background:#fff}
+  body>*:not(#druck){display:none!important}
+  #druck{display:block}
+  .blatt{width:auto!important;min-height:0!important;padding:0!important;box-shadow:none!important;margin:0!important;border-radius:0}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<style id="seitenstil">@page{size:A4 portrait;margin:10mm}</style>
+<link rel="stylesheet" href="../schriften/schriften.css">
+<link rel="stylesheet" href="../lernstil.css">
+<script src="../lehrkraft.js"></script>
+</head>
+<body>
+<nav class="lernangebot-leiste" aria-label="Zurück"><style>.lernangebot-leiste{all:initial!important;display:flex!important;align-items:center!important;box-sizing:border-box!important;width:100%!important;min-height:44px!important;padding:0 8px!important;background:#eef2f7!important;border-bottom:1px solid rgba(10,45,83,.1)!important;font:500 16px/1.3 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI Variable Text","Segoe UI",Roboto,Arial,sans-serif!important;letter-spacing:-.01em!important}.lernangebot-leiste a{all:initial!important;display:inline-flex!important;align-items:center!important;gap:2px!important;box-sizing:border-box!important;min-height:36px!important;padding:0 12px 0 6px!important;border-radius:999px!important;color:#0f6f8f!important;font:inherit!important;cursor:pointer!important}.lernangebot-leiste a:hover{background:rgba(10,45,83,.07)!important}.lernangebot-leiste a:focus-visible{outline:3px solid #0f7f6c!important;outline-offset:2px!important}.lernangebot-leiste svg{display:block!important;width:20px!important;height:20px!important;flex:none!important}@media (prefers-color-scheme:dark){.lernangebot-leiste{background:#061a33!important;border-bottom-color:rgba(255,255,255,.1)!important}.lernangebot-leiste a{color:#6fd3bf!important}.lernangebot-leiste a:hover{background:rgba(255,255,255,.08)!important}.lernangebot-leiste a:focus-visible{outline-color:#6fd3bf!important}}@media print{.lernangebot-leiste{display:none!important}}</style><a href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>Lernangebote</a></nav>
+<header class="nav"><div class="nav-innen">
+  <span></span>
+  <div class="nav-titel" id="navTitel">Beobachtungsbögen Sport</div>
+  <button class="rundknopf" id="modus" aria-label="Hell/Dunkel umschalten" title="Hell/Dunkel"><svg viewBox="0 0 24 24"><path d="M12 3a6.5 6.5 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg></button>
+</div></header>
+
+<main class="inhalt" id="generator">
+  <div class="kopf-seite">
+    <div class="pfad">Sport · Werkzeuge</div>
+    <h1 id="hTitel">Beobachtungsbogen-Generator</h1>
+    <p class="unterzeile">Sportart wählen, Bewegungselemente und Merkmale anhaken, Bogenart festlegen – die Vorschau ist sofort druckfertig (A4, auch als PDF).</p>
+  </div>
+
+  <div class="spalten">
+    <section aria-label="Einstellungen">
+      <div class="kleintitel">1 · Sportart</div>
+      <div class="segment" id="sportwahl" role="group" aria-label="Sportart"></div>
+
+      <div class="kleintitel"><span>2 · Bewegungselemente</span><span><button class="knopf leise klein" id="alle">Alle</button><button class="knopf leise klein" id="keine">Keine</button></span></div>
+      <div class="karte liste" id="elementliste"></div>
+      <p class="hinweis">Tippe auf ein Element, um Bilder und einzelne Merkmale zu sehen, abzuwählen oder eigene Merkmale zu ergänzen.</p>
+
+      <div class="kleintitel">3 · Bogenart</div>
+      <div class="segment" id="typwahl" role="group" aria-label="Bogenart">
+        <button data-w="einzel">Einzelbogen</button><button data-w="liste">Klassenliste</button><button data-w="partner">Partnerbogen</button>
+      </div>
+      <p class="hinweis" id="typhinweis"></p>
+
+      <div class="kleintitel">4 · Bewertung</div>
+      <div class="segment" id="bewwahl" role="group" aria-label="Bewertung">
+        <button data-w="haken">Abhaken ✓</button><button data-w="drei">+ / o / –</button><button data-w="punkte">Punkte 2/1/0</button>
+      </div>
+      <div class="karte polster" style="margin-top:.75rem">
+        <label class="feld" id="durchgFeld"><span>Durchgänge (Versuche) zum Abhaken</span>
+          <select id="durchg"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label>
+        <label class="schalter"><input type="checkbox" class="haken klein" id="bilder"> Bewegungsbilder auf dem Bogen</label>
+        <label class="schalter"><input type="checkbox" class="haken klein" id="bemerk"> Spalte bzw. Feld für Bemerkungen</label>
+        <label class="schalter" id="summeZeile"><input type="checkbox" class="haken klein" id="summe"> Feld für Gesamteindruck / Punktsumme</label>
+      </div>
+
+      <div class="kleintitel">5 · Kopfdaten</div>
+      <div class="karte polster">
+        <label class="feld"><span>Thema / Unterrichtsvorhaben</span><input type="text" id="thema" placeholder="z. B. Technikprüfung Badminton"></label>
+        <div class="zwei">
+          <label class="feld"><span>Klasse / Kurs</span><input type="text" id="klasse" placeholder="z. B. 9b"></label>
+          <label class="feld"><span>Datum</span><input type="date" id="datum"></label>
+        </div>
+        <label class="feld"><span>Lehrkraft</span><input type="text" id="lehrkraft" placeholder="Kürzel"></label>
+        <div class="zwei" id="listenOpt">
+          <label class="feld"><span>Leere Zeilen (ohne Namen)</span><input type="number" id="zeilen" min="1" max="40"></label>
+          <label class="feld"><span>Ausrichtung</span><select id="ausr"><option value="auto">automatisch</option><option value="hoch">Hochformat</option><option value="quer">Querformat</option></select></label>
+        </div>
+        <label class="feld"><span>Namen (optional, einer pro Zeile)</span><textarea id="namen" placeholder="leer lassen = Bogen zum Ausfüllen"></textarea></label>
+        <p class="hinweis warn">Datenschutz: Namen sind personenbezogene Daten. Sie bleiben nur in diesem Fenster, werden nicht gespeichert und verschwinden beim Neuladen. Alternativ Nummern oder Kürzel verwenden.</p>
+      </div>
+
+      <div class="kleintitel">6 · Beobachten lassen (Schülerhandy)</div>
+      <div class="karte polster">
+        <p class="hinweis" style="margin:0 0 .75rem">Wer nicht aktiv mitmacht, öffnet den Auftrag auf seinem Handy, trägt die Vornamen der anderen ein und bewertet die oben gewählten Merkmale. Alles bleibt nur auf seinem Handy gespeichert, bis er dir den Ergebnis-Code gibt.</p>
+        <label class="feld" id="oeffFeld"><span>Adresse dieser Seite (nur nötig bei lokaler Datei)</span><input type="text" id="oeffLink" placeholder="https://kt-gymbruvi.github.io/lernen/beobachtungsbogen-sport/" inputmode="url" autocomplete="off"></label>
+        <p class="hinweis" id="linkHinweis"></p>
+        <div id="auftragAusgabe" hidden>
+          <div class="qr" id="qr"></div>
+          <p class="linktext" id="auftragLink"></p>
+          <div class="knopfreihe"><button class="knopf zweit klein" id="auftragKopieren">Link kopieren</button></div>
+          <textarea id="auftragErsatz" hidden readonly rows="3" style="margin-top:.5rem"></textarea>
+        </div>
+        <p class="hinweis" id="eigeneHinweis" hidden>Eigene Merkmale werden nicht mit dem Link übertragen – nur die vorgegebenen.</p>
+        <div class="knopfreihe"><button class="knopf leise klein" id="hierBeobachten">Beobachtungsmodus auf diesem Gerät öffnen</button></div>
+      </div>
+
+      <div class="kleintitel">7 · Beobachtungen auswerten</div>
+      <div class="karte polster">
+        <div id="importLeer">
+          <label class="feld"><span>Ergebnis-Code des Beobachters einfügen</span><textarea id="importCode" rows="3" placeholder="BEOB1.…"></textarea></label>
+          <div class="knopfreihe"><button class="knopf klein" id="importLos">Importieren</button><label class="knopf zweit klein" style="cursor:pointer">Datei wählen<input type="file" id="importDatei" accept=".txt,text/plain" hidden></label></div>
+          <p class="hinweis" id="importFehler" style="color:var(--fehler)" hidden></p>
+        </div>
+        <div id="importVoll" hidden>
+          <div class="fertig" id="importInfo"></div>
+          <label class="schalter"><input type="checkbox" class="haken klein" id="ausfuellen"> Bögen mit den Beobachtungen ausfüllen</label>
+          <p class="hinweis">Weitere Codes zum selben Auftrag (z. B. von einem zweiten Beobachter) werden ergänzt.</p>
+          <label class="feld" style="margin-top:.5rem"><span>Weiteren Code ergänzen</span><textarea id="importCode2" rows="2" placeholder="BEOB1.…"></textarea></label>
+          <div class="knopfreihe"><button class="knopf zweit klein" id="importLos2">Ergänzen</button><button class="knopf leise klein" id="importWeg" style="color:var(--fehler)">Import löschen</button></div>
+        </div>
+        <p class="hinweis warn">Importierte Namen und Bewertungen bleiben nur in diesem Browser auf diesem Gerät. Nach dem Ausdrucken oder Übertragen ins Notenbuch löschen.</p>
+      </div>
+    </section>
+
+    <section class="vorschau-spalte" aria-label="Vorschau">
+      <div class="werkzeug">
+        <div class="kleintitel" style="margin:0" id="seitenzahl">Vorschau</div>
+        <span style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="knopf zweit" id="drucken" title="Funktioniert, wenn die Seite in einem eigenen Browserfenster läuft"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>Drucken</button><button class="knopf" id="laden" hidden><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Bogen herunterladen</button></span>
+      </div>
+      <div class="fertig" id="fuellHinweis" hidden></div>
+      <div class="rahmen" id="rahmen"><div class="blaetter" id="blaetter"></div></div>
+      <p class="hinweis" id="ladeinfo">„Bogen herunterladen“ speichert eine druckfertige Datei. Öffnen, „Drucken“ tippen und dort „Als PDF speichern“ oder den Drucker wählen. Falls Farben fehlen: „Hintergrundgrafiken“ einschalten.</p>
+    </section>
+  </div>
+  <footer class="fuss">Gymnasium Bruchhausen-Vilsen · Fachbereich Sport · Beobachtungsbogen-Generator</footer>
+</main>
+<main class="inhalt" id="beob" hidden>
+  <div class="kopf-seite">
+    <div class="pfad">Sport · Beobachtungsauftrag</div>
+    <h1 id="beobTitel">Beobachten</h1>
+    <p class="unterzeile" id="beobInfo"></p>
+  </div>
+  <p class="hinweis warn" id="speicherWarn" hidden>Speichern ist in diesem Browser nicht möglich. Seite nicht schließen und am Ende unbedingt den Code kopieren.</p>
+  <p class="hinweis warn" id="linkFehler" hidden>Der Auftrags-Link ist unvollständig. Es wird die zuletzt gespeicherte Aufgabe gezeigt.</p>
+  <div class="info" id="beobLegende"></div>
+
+  <div class="kleintitel">Mitschüler/innen</div>
+  <div class="beob-chips" id="chips"></div>
+  <div class="neu-zeile"><input type="text" id="neuName" placeholder="Vorname" maxlength="40" autocomplete="off" enterkeyhint="done"><button class="knopf" id="neuLos">Hinzufügen</button></div>
+  <p class="hinweis">Nur Vornamen eintragen (bei gleichen Vornamen den ersten Buchstaben des Nachnamens ergänzen).</p>
+
+  <div class="karte" id="bewertung" style="margin-top:1.25rem"></div>
+
+  <div class="kleintitel">Übergabe an die Lehrkraft</div>
+  <div class="karte polster">
+    <p class="hinweis" style="margin:0 0 .5rem">Alles wird automatisch auf diesem Handy gespeichert. Zum Schluss den Code kopieren und deiner Lehrkraft schicken (z. B. per IServ-Messenger) – danach hier löschen.</p>
+    <div class="knopfreihe"><button class="knopf" id="codeKopieren">Code kopieren</button><button class="knopf zweit" id="codeDatei" hidden>Als Datei speichern</button></div>
+    <textarea id="codeErsatz" hidden readonly rows="4" style="margin-top:.75rem"></textarea>
+    <p class="hinweis" id="codeErsatzHinweis" hidden>Kopieren wurde blockiert: Text oben markieren und kopieren.</p>
+    <div class="knopfreihe" style="margin-top:1rem"><button class="knopf leise klein" id="allesWeg" style="color:var(--fehler)">Alle Beobachtungen auf diesem Handy löschen</button><button class="knopf leise klein" id="zumGenerator">Zum Bogen-Generator</button></div>
+  </div>
+  <footer class="fuss">Gymnasium Bruchhausen-Vilsen · Fachbereich Sport</footer>
+</main>
+<dialog id="dlg"><h2 id="dlgTitel"></h2><p id="dlgText"></p><input type="text" id="dlgEingabe" hidden maxlength="40"><div id="dlgKnoepfe"></div></dialog>
+<div id="druck"></div>
+
+<script>
+/* ===== Bewegungsdaten: Posen (Strichfiguren), Diagramme, Kriterien ===== */
+const SPORTARTEN = {
+fussball:{name:'Fußball', ball:'fb', elemente:[
+ {id:'fb-innen', name:'Innenseitstoß (Pass)', kat:'Technik', ph:['Ausholen','Ballkontakt','Ausschwingen'],
+  f:[{t:5,ra:[-30,20],la:[40,20],rl:[-35,-80],ll:[5,-5],b:['lf',11,-4.5]},
+     {t:10,ra:[-25,20],la:[50,20],rl:[15,-10],ll:[0,-8],b:['rf',8,-4.5]},
+     {t:5,ra:[-15,20],la:[40,20],rl:[45,-5],ll:[-5,-5],b:['lf',44,-4.5],tr:['lf',14,-7,28,-7,38,-7]}],
+  k:['Standbein steht neben dem Ball, Fußspitze zeigt in Zielrichtung','Spielbein ist nach außen gedreht, Fußgelenk ist fest','Ball wird mit der Innenseite in der Mitte getroffen','Oberkörper ist über dem Ball (Ball bleibt flach)','Spielbein schwingt in Zielrichtung durch','Pass kommt genau beim Partner an']},
+ {id:'fb-spann', name:'Spannstoß (Torschuss)', kat:'Technik', ph:['Ausholen','Ballkontakt','Ausschwingen'],
+  f:[{t:-5,ra:[-40,15],la:[60,15],rl:[-30,-100],ll:[5,-10],b:['lf',10,-4.5]},
+     {t:15,ra:[-50,15],la:[70,15],rl:[10,-12,-75],ll:[2,-12],b:['rf',7,-4]},
+     {t:5,ra:[-40,15],la:[60,15],rl:[75,-10,-60],ll:[-5,0],b:['lf',50,-22],tr:['lf',14,-6,30,-12,44,-20]}],
+  k:['Anlauf gerade oder leicht schräg auf den Ball','Standbein neben dem Ball, Knie leicht gebeugt','Fußspitze gestreckt, Fußgelenk fest','Ball wird mit dem Spann mittig getroffen','Knie ist beim Treffen über dem Ball','Spielbein schwingt kräftig durch']},
+ {id:'fb-annahme', name:'Ballannahme und -mitnahme', kat:'Technik', ph:['Ball kommt','Kontakt','Mitnahme'],
+  f:[{t:5,ra:[-20,20],la:[30,20],rl:[25,-15],ll:[-5,-5],b:['lf',42,-4.5],tr:['lf',36,-8,28,-8,20,-8]},
+     {t:10,ra:[-20,20],la:[35,20],rl:[20,-10],ll:[-5,-10],b:['rf',7,-4.5]},
+     {t:12,ra:[30,60],la:[-30,60],rl:[-5,-20],ll:[25,-30],b:['lf',14,-4.5]}],
+  k:['Läuft dem Ball entgegen, Blick auf den Ball','Annahmefuß geht dem Ball entgegen','Fuß gibt nach (Ball wird „abgefedert“)','Ball wird in die neue Laufrichtung mitgenommen','Kopf ist nach der Annahme wieder oben']},
+ {id:'fb-dribbling', name:'Dribbling', kat:'Technik', ph:['Ballkontakt','Laufschritt','Ballkontakt'],
+  f:[{t:12,ra:[-35,70],la:[35,70],rl:[30,-35],ll:[-25,-55],b:['rf',7,-4.5]},
+     {t:12,ra:[35,70],la:[-35,70],rl:[-25,-55],ll:[30,-35],b:['lf',13,-4.5]},
+     {t:12,ra:[-35,70],la:[35,70],rl:[30,-35],ll:[-25,-55],b:['rf',7,-4.5]}],
+  k:['Ball bleibt eng am Fuß','Kurze Ballkontakte mit Innen- und Außenseite','Blick wechselt zwischen Ball und Spielfeld','Körper ist zwischen Ball und Gegner','Tempo- und Richtungswechsel gelingen']},
+ {id:'fb-kopfball', name:'Kopfball', kat:'Technik', ph:['Bogenspannung','Treffen','Nachschwingen'],
+  f:[{t:-18,hd:-10,ra:[70,40],la:[100,30],rl:[10,-25],ll:[-15,-15],b:['hd',28,-6],tr:['hd',46,-12,40,-8,34,-7]},
+     {t:8,ra:[40,40],la:[70,30],rl:[5,-15],ll:[-15,-10],b:['hd',10,-2]},
+     {t:25,ra:[20,30],la:[45,30],rl:[0,-15],ll:[-20,-10],b:['hd',38,0],tr:['hd',14,-2,22,-1,32,0]}],
+  k:['Augen bleiben offen, Ball wird fixiert','Oberkörper geht zurück (Bogenspannung)','Ball wird mit der Stirn getroffen','Hals ist fest, Kinn leicht angezogen','Schwung kommt aus dem Oberkörper','Arme helfen beim Gleichgewicht']},
+ {id:'fb-einwurf', name:'Einwurf', kat:'Technik', ph:['Ausholen','Wurfbewegung','Abwurf'],
+  f:[{t:-18,hd:-10,ra:[200,70],la:[200,70],rl:[15,0],ll:[-18,0],b:['rh',-1,-3]},
+     {t:0,ra:[175,15],la:[175,15],rl:[15,0],ll:[-18,0],b:['rh',2,-4]},
+     {t:15,ra:[120,0],la:[120,0],rl:[15,-5],ll:[-22,0],b:['rh',18,-9],tr:['rh',4,-6,10,-10,14,-10]}],
+  k:['Beide Füße hinter der Linie und am Boden','Ball mit beiden Händen hinter dem Kopf','Körper macht eine Bogenspannung','Wurf beidhändig über den Kopf','Füße bleiben beim Abwurf am Boden']},
+ {id:'fb-torwart', name:'Torwart: Fangen hoher Bälle', kat:'Technik', ph:['Bereitschaft','Fangen','Sichern'],
+  f:[{t:15,ra:[60,40],la:[60,40],rl:[50,-70],ll:[30,-60],b:['hd',38,-4]},
+     {t:5,ra:[140,15],la:[140,15],rl:[25,-35],ll:[5,-25],b:['rh',3,-5]},
+     {t:10,ra:[35,115],la:[35,115],rl:[25,-35],ll:[5,-25],b:['rh',3,1]}],
+  k:['Bereitschaftsstellung: Knie gebeugt, Gewicht auf den Ballen','Hände bilden ein „W“ (Daumen hinter dem Ball)','Arme gehen dem Ball entgegen','Ball wird nachgebend gefangen','Ball wird sofort an den Körper gezogen']},
+ {id:'fb-freilaufen', name:'Freilaufen und Anbieten', kat:'Taktik', ph:['Spielsituation'],
+  d:{c:'fb',P:[[80,60,'b','A'],[160,96,'a','B'],[192,72,'v',''],[192,34,'v','']],A:[[160,96,222,54,'lauf',14],[86,58,214,52,'pass',-10]]},
+  k:['Löst sich vom Gegenspieler (in die Lücke)','Hält Blickkontakt zum Ballbesitzer','Fordert den Ball (Zuruf, Handzeichen)','Steht offen zum Spielfeld','Bietet sich rechtzeitig an']}
+]},
+basketball:{name:'Basketball', ball:'bb', elemente:[
+ {id:'bb-dribbling', name:'Dribbling', kat:'Technik', ph:['Drücken','Bodenkontakt','Aufnehmen'],
+  f:[{t:15,ra:[35,35],la:[80,10],rl:[45,-60],ll:[-10,-30],b:['rh',3,6]},
+     {t:15,ra:[45,15],la:[80,10],rl:[45,-60],ll:[-10,-30],b:['rf',13,-5],tr:['rh',5,5,7,20,10,32]},
+     {t:15,ra:[30,45],la:[80,10],rl:[45,-60],ll:[-10,-30],b:['rh',3,6]}],
+  k:['Ball wird mit den Fingerkuppen gedrückt, nicht geschlagen','Ball springt höchstens hüfthoch','Blick ist oben (nicht auf dem Ball)','Freier Arm schützt den Ball','Knie gebeugt, Körperschwerpunkt tief','Dribbelt mit links und rechts']},
+ {id:'bb-druckpass', name:'Druckpass (Brustpass)', kat:'Technik', ph:['Ball vor der Brust','Schritt & Streckung','Abklappen'],
+  f:[{t:5,ra:[25,115],la:[25,115],rl:[5,-10],ll:[-5,-10],b:['rh',4,0]},
+     {t:8,ra:[65,50],la:[65,50],rl:[30,-20],ll:[-15,-5],b:['rh',4,0]},
+     {t:10,ra:[90,-5],la:[90,-5],rl:[30,-20],ll:[-20,-5],b:['rh',24,0],tr:['rh',5,0,12,0,18,0]}],
+  k:['Ball vor der Brust, Daumen hinter dem Ball','Ellbogen nah am Körper','Schritt in Passrichtung','Arme werden vollständig gestreckt','Handgelenke klappen ab (Daumen zeigen nach unten)','Ball fliegt gerade auf Brusthöhe zum Partner']},
+ {id:'bb-bodenpass', name:'Bodenpass', kat:'Technik', ph:['Ball vor der Brust','Stoß schräg nach unten','Aufprall'],
+  f:[{t:5,ra:[25,115],la:[25,115],rl:[5,-10],ll:[-5,-10],b:['rh',4,0]},
+     {t:12,ra:[60,40],la:[60,40],rl:[30,-25],ll:[-15,-5],b:['rh',4,2]},
+     {t:15,ra:[70,-10],la:[70,-10],rl:[30,-25],ll:[-20,-5],b:['rf',30,-5],tr:['rf',10,-46,22,-28,28,-10]}],
+  k:['Ball vor der Brust, Daumen hinter dem Ball','Schritt in Passrichtung','Ball wird schräg nach unten gestoßen','Aufprall nach ca. zwei Dritteln des Weges','Ball kommt hüfthoch beim Partner an']},
+ {id:'bb-korbleger', name:'Korbleger', kat:'Technik', ph:['Ballaufnahme (langer Schritt)','Kurzer Schritt','Absprung & Ablegen'], env:[['korb',88,8]],
+  f:[{x:34,t:10,ra:[25,115],la:[25,115],rl:[45,-25],ll:[-35,-35],b:['rh',4,0]},
+     {x:42,t:5,ra:[25,115],la:[25,115],rl:[-20,-35],ll:[30,-20],b:['rh',4,0]},
+     {x:58,air:16,t:0,ra:[165,10],la:[70,50],rl:[90,-95],ll:[-5,-15],b:['rh',3,-5]}],
+  k:['Ballaufnahme mit langem Schritt (rechts bei Rechtshand)','Zweikontakt-Rhythmus: lang – kurz','Absprung vom korbfernen Bein (links bei Rechtshand)','Knie des Schwungbeins wird hochgezogen','Ball wird mit der Wurfhand hoch geführt','Ball wird ans Brett (Viereck) gelegt']},
+ {id:'bb-wurf', name:'Positionswurf (B.E.E.F.)', kat:'Technik', ph:['Wurfauslage','Streckung','Abklappen'], env:[['korb',90,4]],
+  f:[{t:5,ra:[100,80],la:[115,60],rl:[50,-70],ll:[45,-65],b:['rh',-1,-5]},
+     {t:0,ra:[150,25],la:[140,40],rl:[15,-20],ll:[10,-15],b:['rh',1,-6]},
+     {t:0,air:3,ra:[160,-40],la:[140,40],rl:[0,0],ll:[-5,0],tr:['rh',3,-6,22,-40,42,-12]}],
+  k:['Balance: Füße schulterbreit, Knie gebeugt','Eyes: Blick auf den Korbring','Elbow: Ellbogen unter dem Ball, zeigt zum Korb','Wurf aus den Beinen (Streckung von unten nach oben)','Follow-through: Handgelenk klappt ab','Hohe Flugkurve']},
+ {id:'bb-stern', name:'Sternschritt (Pivot)', kat:'Technik', ph:['Draufsicht auf die Füße'],
+  raw:'stern',
+  k:['Standbein bleibt am Boden (Drehung auf dem Ballen)','Freies Bein setzt in verschiedene Richtungen','Ball ist am Körper gesichert','Knie gebeugt, tiefe Position','Blick sucht Mitspieler']},
+ {id:'bb-verteidigung', name:'Verteidigungsstellung', kat:'Technik', ph:['Grundstellung'],
+  f:[{t:20,ra:[80,15],la:[130,15],rl:[45,-70],ll:[-20,-35]}],
+  k:['Füße mehr als schulterbreit','Knie gebeugt, Gewicht auf den Ballen','Hände aktiv (eine Hand am Ball)','Seitschritte ohne Überkreuzen der Füße','Bleibt zwischen Gegner und Korb']},
+ {id:'bb-giveandgo', name:'Give-and-Go', kat:'Taktik', ph:['Spielsituation'],
+  d:{c:'bb',P:[[130,40,'b','A'],[200,86,'a','B'],[150,50,'v',''],[214,74,'v','']],A:[[134,44,196,82,'pass',-6],[130,40,254,58,'lauf',-22],[204,82,250,62,'pass',6]]},
+  k:['Spielt den Pass und startet sofort','Schneidet am Verteidiger vorbei zum Korb','Fordert den Rückpass','Passgeber spielt den Ball rechtzeitig zurück','Abschluss mit Korbleger']}
+]},
+volleyball:{name:'Volleyball', ball:'vb', elemente:[
+ {id:'vb-pritschen', name:'Oberes Zuspiel (Pritschen)', kat:'Technik', ph:['Unter den Ball','Ballkontakt','Streckung'],
+  f:[{t:0,ra:[145,30],la:[145,30],rl:[40,-60],ll:[10,-35],b:['rh',3,-13],tr:['rh',3,-38,3,-30,3,-21]},
+     {t:0,ra:[145,30],la:[145,30],rl:[30,-45],ll:[8,-25],b:['rh',3,-6]},
+     {t:3,air:2,ra:[165,5],la:[165,5],rl:[5,-5],ll:[-5,0],b:['rh',10,-16],tr:['rh',2,-8,5,-13,8,-15]}],
+  k:['Läuft unter den Ball (Ball über der Stirn)','Hände bilden einen Korb (Daumen und Zeigefinger: Dreieck)','Ellbogen zeigen nach außen','Knie gebeugt, Schrittstellung','Streckung aus Beinen und Armen gleichzeitig','Kurzer Ballkontakt nur mit den Fingern']},
+ {id:'vb-baggern', name:'Unteres Zuspiel (Baggern)', kat:'Technik', ph:['Tiefe Position','Ballkontakt','Spiel aus den Beinen'],
+  f:[{t:30,ra:[60,0],la:[60,0],rl:[60,-85],ll:[10,-55],b:['rh',26,-16],tr:['rh',42,-34,36,-24,30,-19]},
+     {t:30,ra:[60,0],la:[60,0],rl:[60,-85],ll:[10,-55],b:['rh',-4,-5]},
+     {t:15,ra:[80,0],la:[80,0],rl:[25,-35],ll:[0,-15],b:['rh',8,-34],tr:['rh',-2,-7,2,-20,6,-29]}],
+  k:['Hände liegen ineinander, Daumen parallel','Arme gestreckt (Spielfläche)','Ballkontakt auf den Unterarmen','Knie gebeugt, tiefe Position','Spiel aus den Beinen, kein Armschwung','Spielfläche zeigt zum Ziel']},
+ {id:'vb-aufschlag-u', name:'Aufschlag von unten', kat:'Technik', ph:['Ausholen','Treffen','Nachschwingen'],
+  f:[{t:20,ra:[-60,0],la:[60,20],rl:[-15,-5],ll:[25,0],b:['lh',3,-4]},
+     {t:20,ra:[35,0],la:[30,30],rl:[-20,-10],ll:[25,-5],b:['rh',3,-3]},
+     {t:10,ra:[115,0],la:[20,30],rl:[-30,-25],ll:[20,-5],b:['rh',16,-18],tr:['rh',4,-4,10,-14,13,-17]}],
+  k:['Schrittstellung (Gegenbein vorn)','Ball liegt in der Haltehand auf Hüfthöhe','Schlagarm pendelt gestreckt von hinten','Ball wird mit dem Handballen getroffen','Gewicht verlagert sich nach vorn']},
+ {id:'vb-aufschlag-o', name:'Aufschlag von oben', kat:'Technik', ph:['Anwurf & Ausholen','Treffen','Nachschwingen'],
+  f:[{t:-5,ra:[-95,-85],la:[170,0],rl:[-15,0],ll:[20,0],b:['lh',2,-14]},
+     {t:5,ra:[165,0],la:[60,40],rl:[-15,-5],ll:[20,0],b:['rh',3,-5]},
+     {t:15,ra:[95,0],la:[20,40],rl:[-30,-15],ll:[20,-5],b:['rh',20,-14],tr:['rh',-8,-30,8,-30,17,-17]}],
+  k:['Schrittstellung (Gegenbein vorn)','Ball wird vor die Schlagschulter angeworfen','Schlagarm: Ellbogen hoch, Hand hinter dem Kopf','Treffpunkt am höchsten Punkt vor dem Körper','Hand ist fest und offen','Gewicht verlagert sich nach vorn']},
+ {id:'vb-angriff', name:'Angriffsschlag (Schmettern)', kat:'Technik', ph:['Anlauf & Armzug','Absprung & Bogenspannung','Schlag'], env:[['netz',90,-2]],
+  f:[{x:30,t:35,ra:[-75,0],la:[-75,0],rl:[45,-25],ll:[-30,-40]},
+     {x:52,air:18,t:-15,ra:[-150,-50],la:[160,0],rl:[-10,-75],ll:[-20,-65],b:['hd',14,-28]},
+     {x:60,air:20,t:15,ra:[165,0],la:[30,40],rl:[20,-50],ll:[5,-40],b:['rh',4,-3],tr:['rh',6,0,22,6,34,40]}],
+  k:['Anlauf mit 2–3 Schritten, letzter Schritt lang','Beidbeiniger Absprung mit Armschwung','Bogenspannung, Schlagarm hoch hinten','Ball wird am höchsten Punkt vor der Schlagschulter getroffen','Handgelenk klappt ab (Ball geht nach unten)','Beidbeinige Landung ohne Netzberührung']},
+ {id:'vb-block', name:'Block', kat:'Technik', ph:['Blockstellung','Absprung','Block über dem Netz'], env:[['netz',74,-2]],
+  f:[{x:55,t:5,ra:[60,100],la:[60,100],rl:[30,-45],ll:[20,-40]},
+     {x:55,air:16,t:0,ra:[175,0],la:[175,0],rl:[10,-20],ll:[0,-15]},
+     {x:57,air:18,t:12,ra:[160,0],la:[160,0],rl:[10,-20],ll:[0,-15],b:['rh',7,-2],tr:['rh',30,10,20,4,12,0]}],
+  k:['Steht nah am Netz, Hände auf Schulterhöhe','Senkrechter, beidbeiniger Absprung','Arme werden gestreckt über das Netz geschoben','Hände gespreizt und fest','Keine Netzberührung']},
+ {id:'vb-bereitschaft', name:'Bereitschaftsstellung', kat:'Technik', ph:['Grundstellung'],
+  f:[{t:25,ra:[50,40],la:[50,40],rl:[55,-80],ll:[15,-50]}],
+  k:['Leichte Schrittstellung','Knie gebeugt, Gewicht auf den Ballen','Arme vor dem Körper','Blick zum Ball','Schneller Start zum Ball']},
+ {id:'vb-spielzug', name:'Spielaufbau: Annahme – Zuspiel – Angriff', kat:'Taktik', ph:['Spielsituation'],
+  d:{c:'vb',P:[[55,84,'a','1'],[128,66,'a','2'],[96,24,'a','3'],[230,60,'v',''],[250,25,'v','']],A:[[262,88,62,90,'pass',-8],[60,78,122,66,'pass',-8],[130,60,134,28,'pass',-6],[104,24,128,24,'lauf',0],[138,26,236,100,'pass',-6]]},
+  k:['Annahme wird hoch zur Netzmitte gespielt','Zuspieler läuft zur Position','Drei Ballkontakte werden genutzt','Angreifer läuft rechtzeitig an','Absprache durch Zuruf („Ich!“)']}
+]},
+handball:{name:'Handball', ball:'hb', elemente:[
+ {id:'hb-schlagwurf', name:'Schlagwurf', kat:'Technik', ph:['Ausholen & Stemmschritt','Abwurf','Ausschwingen'],
+  f:[{t:-10,ra:[-95,-75],la:[85,10],rl:[-25,-10],ll:[25,0],b:['rh',0,-4]},
+     {t:12,ra:[150,-25],la:[30,50],rl:[-30,-25],ll:[25,-10],b:['rh',4,-3]},
+     {x:35,t:28,ra:[50,0],la:[-20,30],rl:[20,-30],ll:[15,-10],b:['hd',24,6],tr:['hd',9,0,15,2,20,5]}],
+  k:['Ball über der Schulter, Ellbogen mindestens auf Schulterhöhe','Gegenbein steht vorn (Stemmschritt)','Oberkörper dreht ein (Verwringung)','Peitschenartige Armbewegung','Handgelenk klappt beim Abwurf ab','Wurfarm schwingt nach']},
+ {id:'hb-sprungwurf', name:'Sprungwurf', kat:'Technik', ph:['Letzter Schritt','Absprung','Wurf am höchsten Punkt'],
+  f:[{x:35,t:10,ra:[25,115],la:[25,115],rl:[-30,-45],ll:[35,-20],b:['rh',4,0]},
+     {x:45,air:10,t:-5,ra:[-95,-80],la:[80,20],rl:[85,-90],ll:[-10,-5],b:['rh',0,-4]},
+     {x:52,air:20,t:10,ra:[155,-25],la:[40,50],rl:[65,-80],ll:[-5,-25],b:['rh',4,-3]}],
+  k:['Dreischrittrhythmus wird eingehalten','Absprung vom Gegenbein (links bei Rechtshand)','Knie des Schwungbeins geht hoch','Wurfarm früh hinten oben','Wurf am höchsten Punkt','Sichere Landung']},
+ {id:'hb-fangen', name:'Fangen', kat:'Technik', ph:['Hände entgegen','Ballkontakt','Nachgeben & Sichern'],
+  f:[{t:5,ra:[95,40],la:[95,40],rl:[15,-10],ll:[-10,-5],b:['hd',40,6],tr:['hd',36,10,30,10,24,10]},
+     {t:5,ra:[92,15],la:[92,15],rl:[15,-10],ll:[-10,-5],b:['rh',3,-1]},
+     {t:8,ra:[40,100],la:[40,100],rl:[20,-25],ll:[-10,-10],b:['rh',3,0]}],
+  k:['Blick auf den Ball','Hände gehen dem Ball entgegen','Hände bilden einen Trichter (Daumen hinter dem Ball)','Arme geben nach','Ball wird sofort gesichert']},
+ {id:'hb-prellen', name:'Prellen', kat:'Technik', ph:['Drücken','Bodenkontakt','Laufschritt'],
+  f:[{t:15,ra:[30,40],la:[-30,60],rl:[35,-40],ll:[-25,-55],b:['rh',3,5]},
+     {t:15,ra:[45,20],la:[30,60],rl:[-25,-55],ll:[35,-40],b:['lf',12,-4]},
+     {t:15,ra:[30,40],la:[-30,60],rl:[35,-40],ll:[-25,-55],b:['rh',3,5]}],
+  k:['Ball wird mit der Hand gedrückt, nicht geschlagen','Ball springt seitlich vor dem Körper','Blick ist oben','Prellen im Laufen ohne Tempoverlust','Regel: kein Doppeldribbel']},
+ {id:'hb-abwehr', name:'Abwehrgrundstellung', kat:'Technik', ph:['Grundstellung'],
+  f:[{t:15,ra:[140,25],la:[125,25],rl:[45,-65],ll:[-10,-35]}],
+  k:['Schrittstellung, Knie gebeugt','Arme aktiv oben','Steht zwischen Gegner und Tor','Seitschritte zum Verschieben','Tritt dem Gegner entgegen (Heraustreten)']},
+ {id:'hb-taeuschung', name:'Körpertäuschung', kat:'Taktik', ph:['Spielsituation'],
+  d:{c:'hb',P:[[140,62,'b','A'],[198,48,'v','']],A:[[146,58,172,34,'finte',0],[160,70,236,92,'dribbel',8]]},
+  k:['Täuscht eine Richtung deutlich an (Schritt, Oberkörper)','Verlagert das Gewicht','Startet explosiv in die Gegenrichtung','Schützt dabei den Ball','Schließt zielstrebig ab']},
+ {id:'hb-gegenstoss', name:'Gegenstoß', kat:'Taktik', ph:['Spielsituation'],
+  d:{c:'hb',P:[[60,60,'b','A'],[90,24,'a','B'],[90,96,'a','C'],[170,60,'v','']],A:[[90,24,226,20,'lauf',-6],[90,96,226,100,'lauf',6],[66,56,222,24,'pass',-12]]},
+  k:['Schnelles Umschalten nach Ballgewinn','Laufwege breit an den Seiten','Langer Pass nach vorn','Ballannahme im vollen Lauf','Abschluss vor dem Rückzug der Abwehr']}
+]},
+badminton:{name:'Badminton', ball:'sh', elemente:[
+ {id:'bd-clear', name:'Überkopf-Clear (Vorhand)', kat:'Technik', ph:['Ausholen (Seitstellung)','Treffpunkt','Ausschwingen'],
+  f:[{t:-10,ra:[-100,-80],rk:-5,la:[160,0],rl:[-20,-10],ll:[15,0],b:['hd',14,-30]},
+     {t:5,ra:[172,0],rk:172,la:[40,40],rl:[-12,-10],ll:[12,-5],b:['sk',3,-9]},
+     {t:15,ra:[40,0],rk:20,la:[-10,30],rl:[25,-20],ll:[-15,-10],b:['hd',30,-26],tr:['hd',8,-30,18,-40,28,-30]}],
+  k:['Universalgriff, Schläger locker gehalten','Seitstellung, Schlägerbein hinten','Nichtschlaghand zeigt zum Ball','Schläger wird hinter dem Kopf ausgeholt (Ellbogen hoch)','Treffpunkt hoch vor dem Körper mit gestrecktem Arm','Rumpf dreht ein, Schlägerbein kommt nach vorn','Ball fliegt hoch und weit ins hintere Feld']},
+ {id:'bd-smash', name:'Smash', kat:'Technik', ph:['Ausholen (Seitstellung)','Treffpunkt vor dem Körper','Ausschwingen'],
+  f:[{t:-10,ra:[-100,-80],rk:-5,la:[160,0],rl:[-20,-10],ll:[15,0],b:['hd',16,-30]},
+     {t:12,ra:[150,0],rk:145,la:[40,40],rl:[-12,-10],ll:[12,-5],b:['sk',4,-4]},
+     {t:28,ra:[15,0],rk:10,la:[-20,40],rl:[30,-25],ll:[-15,-10],b:['hd',30,34],tr:['hd',14,-12,24,6,29,28]}],
+  k:['Ausholbewegung wie beim Clear','Treffpunkt weiter vor dem Körper','Schneller Armzug, Unterarm dreht ein','Ball fliegt steil nach unten','Schnelle Rückkehr in die Grundposition']},
+ {id:'bd-drop', name:'Drop', kat:'Technik', ph:['Ausholen (wie Clear)','Treffpunkt','Abgebremstes Ausschwingen'],
+  f:[{t:-10,ra:[-100,-80],rk:-5,la:[160,0],rl:[-20,-10],ll:[15,0],b:['hd',14,-30]},
+     {t:5,ra:[165,0],rk:160,la:[40,40],rl:[-12,-10],ll:[12,-5],b:['sk',3,-7]},
+     {t:8,ra:[115,0],rk:105,la:[30,40],rl:[10,-10],ll:[5,-5],b:['sk',10,12],tr:['sk',4,-3,8,2,10,8]}],
+  k:['Ausholbewegung wie beim Clear (Täuschung)','Schlagbewegung wird kurz vor dem Treffen abgebremst','Treffpunkt hoch vor dem Körper','Ball fällt kurz hinter dem Netz','Rückkehr in die Grundposition']},
+ {id:'bd-kurz', name:'Kurzer Rückhandaufschlag', kat:'Technik', ph:['Ausgangsstellung','Schieben','Flugbahn knapp übers Netz'], env:[['netzklein',96,48]],
+  f:[{t:8,ra:[45,45],rk:5,la:[60,35],rl:[18,0],ll:[-12,0],b:['lh',4,3]},
+     {t:8,ra:[60,25],rk:30,la:[40,35],rl:[18,0],ll:[-12,0],b:['sk',4,0]},
+     {t:8,ra:[75,15],rk:60,la:[30,35],rl:[18,0],ll:[-12,0],tr:['sk',3,-2,8,-14,13,-8]}],
+  k:['Schläger vor dem Körper, Schlägerkopf zeigt nach unten','Ball wird unterhalb der Taille getroffen','Kurze Schiebebewegung, kein Ausholen','Ball fliegt knapp über die Netzkante','Ball landet kurz hinter der Aufschlaglinie']},
+ {id:'bd-lang', name:'Langer Vorhandaufschlag', kat:'Technik', ph:['Ausholen','Treffen unter Hüfthöhe','Ausschwingen'],
+  f:[{t:10,ra:[-75,10],rk:-75,la:[85,10],rl:[-15,0],ll:[22,0],b:['lh',3,5]},
+     {t:10,ra:[25,10],rk:40,la:[60,30],rl:[-20,-10],ll:[22,0],b:['sk',3,0]},
+     {t:5,ra:[175,0],rk:180,la:[30,40],rl:[-30,-30],ll:[22,-5],b:['hd',40,-30],tr:['hd',14,6,28,-26,38,-28]}],
+  k:['Schrittstellung (Gegenbein vorn)','Ball wird vor dem Körper fallen gelassen','Schwung von hinten unten','Treffpunkt unterhalb der Hüfte','Schläger schwingt über die Schulter aus','Ball fliegt hoch und weit']},
+ {id:'bd-unterhand', name:'Unterhand-Clear (am Netz)', kat:'Technik', ph:['Ausfallschritt','Treffen','Ausschwingen'],
+  f:[{t:20,ra:[50,0],rk:-10,la:[-40,20],rl:[70,-70],ll:[-45,0],b:['rh',18,4]},
+     {t:20,ra:[75,0],rk:90,la:[-40,20],rl:[70,-70],ll:[-45,0],b:['sk',3,-3]},
+     {t:10,ra:[150,0],rk:165,la:[-30,20],rl:[70,-70],ll:[-45,0],b:['hd',42,-34],tr:['hd',26,6,36,-22,40,-30]}],
+  k:['Ausfallschritt mit dem Schlägerbein','Knie über dem Fuß, Oberkörper aufrecht','Treffpunkt möglichst hoch und früh','Schlag aus dem Unterarm nach oben','Ball fliegt hoch ins hintere Feld','Schnelle Rückkehr zur Mitte']},
+ {id:'bd-beinarbeit', name:'Beinarbeit: Laufwege zur Mitte', kat:'Taktik', ph:['Spielfeld (eine Hälfte)'],
+  d:{c:'bd',P:[[75,60,'a','']],A:[[75,60,24,16,'lauf',0],[75,60,24,104,'lauf',0],[75,60,75,14,'lauf',0],[75,60,75,106,'lauf',0],[75,60,132,18,'lauf',0],[75,60,132,102,'lauf',0]]},
+  k:['Kehrt nach jedem Schlag zur Mitte zurück','Startschritt (Split-Step) beim gegnerischen Schlag','Ausfallschritt mit dem Schlägerbein','Seit- und Nachstellschritte statt Kreuzen','Erreicht die Ecken rechtzeitig']}
+]}
+};
+
+/* ===== Zeichnen: Strichfiguren und Spielfeld-Diagramme (SVG) ===== */
+const BODEN = 110, LG = {rumpf:30, kopf:9, oa:15, ua:14, os:20, us:20};
+function richt(a){const r=a*Math.PI/180;return [Math.sin(r),Math.cos(r)];}
+function weiter(p,a,l){const d=richt(a);return [p[0]+d[0]*l,p[1]+d[1]*l];}
+function r1(v){return Math.round(v*10)/10;}
+function pt(p){return r1(p[0])+','+r1(p[1]);}
+
+function gelenke(s){
+  const t=s.t||0, J={};
+  J.hp=[0,0];
+  J.nk=weiter(J.hp,180-t,LG.rumpf);
+  J.hd=weiter(J.nk,180-t-(s.hd||0),LG.kopf);
+  const arm=(a,n)=>{a=a||[0,0];J[n+'e']=weiter(J.nk,a[0],LG.oa);J[n+'h']=weiter(J[n+'e'],a[0]+(a[1]||0),LG.ua);};
+  const bein=(b,n)=>{b=b||[0,0];J[n+'k']=weiter(J.hp,b[0],LG.os);const sa=b[0]+(b[1]||0);J[n+'f']=weiter(J[n+'k'],sa,LG.us);J[n+'z']=weiter(J[n+'f'],sa+90+(b[2]||0),5);};
+  arm(s.ra,'r');arm(s.la,'l');bein(s.rl,'r');bein(s.ll,'l');
+  J.rh=J.rh;J.lh=J.lh;J.rf=J.rf;J.lf=J.lf;
+  if(s.rk!==undefined){J.ss=weiter(J.rh,s.rk,9);J.sk=weiter(J.rh,s.rk,15);}
+  const tief=Math.max(J.rf[1],J.lf[1],J.rz[1],J.lz[1]);
+  const dy=BODEN-tief-(s.air||0), dx=(s.x===undefined?45:s.x);
+  for(const k in J){J[k]=[J[k][0]+dx,J[k][1]+dy];}
+  return J;
+}
+function bezug(J,ref){return ref==='abs'?[0,0]:J[ref];}
+
+function ballSVG(art,x,y){
+  if(art==='sh'){ // Federball
+    return `<g transform="translate(${r1(x)},${r1(y)})"><path d="M-3.2,-9 L3.2,-9 L1.6,-1.5 L-1.6,-1.5 Z" fill="var(--b-papier)" stroke="var(--b-text)" stroke-width=".8"/><circle r="2.2" fill="var(--b-text)"/></g>`;
+  }
+  const r=art==='bb'||art==='vb'?5:art==='hb'?4.3:4.5;
+  let fill='var(--b-papier)',deko='';
+  if(art==='bb'){fill='var(--b-orange)';deko=`<path d="M${-r},0 H${r} M0,${-r} V${r}" stroke="var(--b-text)" stroke-width=".6"/>`;}
+  if(art==='vb'){deko=`<path d="M${-r*.9},${-r*.4} Q0,${-r*.1} ${r*.5},${-r*.85} M${-r*.3},${r*.95} Q${r*.1},0 ${r*.95},${r*.3}" fill="none" stroke="var(--b-text)" stroke-width=".6"/>`;}
+  if(art==='fb'){deko=`<circle r="${r*.38}" fill="var(--b-text)"/>`;}
+  if(art==='hb'){fill='var(--b-hell)';deko=`<path d="M${-r},0 Q0,${-r*.6} ${r},0" fill="none" stroke="var(--b-text)" stroke-width=".6"/>`;}
+  return `<g transform="translate(${r1(x)},${r1(y)})"><circle r="${r}" fill="${fill}" stroke="var(--b-text)" stroke-width=".9"/>${deko}</g>`;
+}
+
+function umgebung(env){
+  let s='';
+  (env||[]).forEach(e=>{
+    if(e[0]==='korb'){const x=e[1],y=e[2];s+=`<line x1="${x+9}" y1="${y-14}" x2="${x+9}" y2="${y+8}" stroke="var(--b-linie-d)" stroke-width="2"/><line x1="${x-6}" y1="${y}" x2="${x+9}" y2="${y}" stroke="var(--b-orange)" stroke-width="2"/><path d="M${x-5},${y} L${x-2},${y+8} L${x+5},${y+8} L${x+8},${y}" fill="none" stroke="var(--b-linie-d)" stroke-width=".6"/><line x1="${x+9}" y1="${y+8}" x2="${x+9}" y2="${BODEN}" stroke="var(--b-linie)" stroke-width="1.6"/>`;}
+    if(e[0]==='netz'||e[0]==='netzklein'){const x=e[1],y=e[2];s+=`<line x1="${x}" y1="${y}" x2="${x}" y2="${BODEN}" stroke="var(--b-linie)" stroke-width="1.4"/><rect x="${x-1.5}" y="${y}" width="3" height="${e[0]==='netz'?24:18}" fill="var(--b-hell)" stroke="var(--b-linie-d)" stroke-width=".6"/><line x1="${x-1.5}" y1="${y}" x2="${x+1.5}" y2="${y}" stroke="var(--b-text)" stroke-width="1.4"/>`;}
+  });
+  return s;
+}
+
+function figurSVG(s,ballArt,env){
+  const J=gelenke(s);
+  const L=(a,b,w,kl)=>`<line x1="${r1(a[0])}" y1="${r1(a[1])}" x2="${r1(b[0])}" y2="${r1(b[1])}" class="${kl||''}" stroke-width="${w||4.2}"/>`;
+  let o=`<line x1="2" y1="${BODEN+.6}" x2="98" y2="${BODEN+.6}" stroke="var(--b-linie)" stroke-width="1"/>`;
+  o+=umgebung(env);
+  // hinterer Arm / hinteres Bein
+  o+=`<g class="fig hinten">`+L(J.hp,J.lk)+L(J.lk,J.lf)+L(J.lf,J.lz,3)+L(J.nk,J.le)+L(J.le,J.lh)+`</g>`;
+  o+=`<g class="fig">`+L(J.hp,J.nk,5.2)+`<circle cx="${r1(J.hd[0])}" cy="${r1(J.hd[1])}" r="6.6" class="kopf"/>`+L(J.hp,J.rk)+L(J.rk,J.rf)+L(J.rf,J.rz,3)+L(J.nk,J.re)+L(J.re,J.rh)+`</g>`;
+  if(s.rk!==undefined){const a=s.rk;o+=L(J.rh,J.ss,1.6,'schl')+`<ellipse cx="${r1(J.sk[0])}" cy="${r1(J.sk[1])}" rx="3.6" ry="6.2" transform="rotate(${r1(-a)} ${r1(J.sk[0])} ${r1(J.sk[1])})" class="schlkopf"/>`;}
+  if(s.tr){const p=bezug(J,s.tr[0]);const q=(i)=>[p[0]+s.tr[i],p[1]+s.tr[i+1]];o+=`<path d="M${pt(q(1))} Q${pt(q(3))} ${pt(q(5))}" class="bahn" marker-end="url(#pfeilspitze)"/>`;}
+  if(s.b){const p=bezug(J,s.b[0]);o+=ballSVG(ballArt,p[0]+s.b[1],p[1]+s.b[2]);}
+  return o;
+}
+
+function sternSVG(){
+  const fuss=(x,y,rot,kl)=>`<ellipse cx="${x}" cy="${y}" rx="8" ry="15" transform="rotate(${rot} ${x} ${y})" class="${kl}"/>`;
+  return `<path d="M20,52 A32,32 0 0 1 78,38" class="bahn" marker-end="url(#pfeilspitze)"/>`+
+    fuss(22,62,-35,'fuss-geist')+fuss(36,22,20,'fuss-geist')+fuss(70,24,65,'fuss-geist')+
+    fuss(50,62,0,'fuss-fest')+`<circle cx="50" cy="52" r="4" fill="var(--b-orange)"/>`+
+    `<text x="50" y="94" text-anchor="middle" class="svgtext">Standbein bleibt</text><text x="50" y="104" text-anchor="middle" class="svgtext klein">Drehung auf dem Ballen (●)</text>`;
+}
+function feldSVG(c){
+  const R=`<rect x="4" y="4" width="292" height="112" rx="3" class="spielfeld"/>`;
+  let s=R;
+  if(c==='fb'){s+=`<line x1="4" y1="4" x2="4" y2="116" class="feldlinie"/><circle cx="4" cy="60" r="22" class="feldlinie"/><rect x="246" y="26" width="50" height="68" class="feldlinie"/><rect x="278" y="44" width="18" height="32" class="feldlinie"/><rect x="296" y="50" width="4" height="20" class="tor"/>`;}
+  if(c==='hb'){s+=`<path d="M296,24 A36,36 0 0 0 260,52 L260,68 A36,36 0 0 0 296,96" class="feldlinie"/><path d="M296,12 A50,50 0 0 0 246,52 L246,68 A50,50 0 0 0 296,108" class="feldlinie gestr"/><rect x="296" y="50" width="4" height="20" class="tor"/><line x1="4" y1="4" x2="4" y2="116" class="feldlinie"/>`;}
+  if(c==='bb'){s+=`<rect x="236" y="42" width="60" height="36" class="feldlinie"/><path d="M296,12 L274,12 A50,50 0 0 0 274,108 L296,108" class="feldlinie"/><line x1="290" y1="50" x2="290" y2="70" stroke="var(--b-text)" stroke-width="2"/><circle cx="284" cy="60" r="4" fill="none" stroke="var(--b-orange)" stroke-width="2"/>`;}
+  if(c==='vb'){s+=`<line x1="150" y1="0" x2="150" y2="120" stroke="var(--b-text)" stroke-width="2.4"/><line x1="112" y1="4" x2="112" y2="116" class="feldlinie"/><line x1="188" y1="4" x2="188" y2="116" class="feldlinie"/>`;}
+  if(c==='bd'){s+=`<line x1="150" y1="0" x2="150" y2="120" stroke="var(--b-text)" stroke-width="2.4"/><line x1="128" y1="4" x2="128" y2="116" class="feldlinie"/><line x1="12" y1="4" x2="12" y2="116" class="feldlinie"/><line x1="4" y1="60" x2="128" y2="60" class="feldlinie"/><line x1="4" y1="12" x2="146" y2="12" class="feldlinie"/><line x1="4" y1="108" x2="146" y2="108" class="feldlinie"/><rect x="154" y="4" width="142" height="112" fill="var(--b-papier)" opacity=".55"/>`;}
+  return s;
+}
+function diagrammSVG(d){
+  let s=feldSVG(d.c);
+  (d.A||[]).forEach(a=>{
+    const [x1,y1,x2,y2,typ,k]=a;const mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1;
+    const cx=mx-dy/L*(k||0)*2,cy=my+dx/L*(k||0)*2;
+    let kl=typ==='pass'?'d-pass':typ==='dribbel'?'d-dribbel':typ==='finte'?'d-finte':'d-lauf';
+    if(typ==='dribbel'){ // Wellenlinie
+      let p=`M${x1},${y1}`;const n=10;
+      for(let i=1;i<=n;i++){const t=i/n;const bx=(1-t)*(1-t)*x1+2*(1-t)*t*cx+t*t*x2,by=(1-t)*(1-t)*y1+2*(1-t)*t*cy+t*t*y2;const off=(i%2?3:-3)*(i<n?1:0);p+=` L${r1(bx-dy/L*off)},${r1(by+dx/L*off)}`;}
+      s+=`<path d="${p}" class="${kl}" marker-end="url(#pfeilspitze-d)"/>`;
+    } else s+=`<path d="M${x1},${y1} Q${r1(cx)},${r1(cy)} ${x2},${y2}" class="${kl}" marker-end="url(#${typ==='pass'?'pfeilspitze-p':'pfeilspitze-d'})"/>`;
+  });
+  (d.P||[]).forEach(p=>{
+    const [x,y,t,l]=p;
+    if(t==='v') s+=`<path d="M${x},${y-7} L${x+7},${y+6} L${x-7},${y+6} Z" class="d-vert"/>`;
+    else s+=`<circle cx="${x}" cy="${y}" r="7.5" class="d-ang"/>`+(l?`<text x="${x}" y="${y+3.3}" text-anchor="middle" class="d-txt">${l}</text>`:'');
+    if(t==='b') s+=`<circle cx="${x+8}" cy="${y-7}" r="3.4" fill="var(--b-orange)" stroke="var(--b-text)" stroke-width=".7"/>`;
+  });
+  return s;
+}
+const SVG_DEFS=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="pfeilspitze" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--b-orange)"/></marker>
+<marker id="pfeilspitze-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--b-orange)"/></marker>
+<marker id="pfeilspitze-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--b-akzent)"/></marker>
+</defs></svg>`;
+
+/* Bildstreifen eines Elements */
+function streifen(sport,el,klein){
+  const art=SPORTARTEN[sport].ball;
+  if(el.d){return `<figure class="bild diag"><svg viewBox="0 0 300 120" role="img" aria-label="${el.name}">${diagrammSVG(el.d)}</svg></figure>`;}
+  if(el.raw==='stern'){return `<figure class="bild"><svg viewBox="0 -18 100 133" role="img" aria-label="${el.name}">${sternSVG()}</svg>${klein?'':`<figcaption>${el.ph[0]}</figcaption>`}</figure>`;}
+  return el.f.map((f,i)=>`<figure class="bild"><svg viewBox="0 -18 100 133" role="img" aria-label="${el.name}: ${el.ph[i]||''}">${figurSVG(f,art,el.env)}</svg>${klein?'':`<figcaption><b>${el.f.length>1?(i+1)+' ':''}</b>${el.ph[i]||''}</figcaption>`}</figure>`).join('');
+}
+
+</script>
+<script>
+document.body.insertAdjacentHTML('afterbegin',SVG_DEFS);
+const $=id=>document.getElementById(id);
+const SPEICHER='beobachtungsbogen-v1';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- Zustand ---------- */
+let Z={sport:'badminton',wahl:{},eigene:{},offen:{},typ:'einzel',bew:'haken',durchg:1,bilder:true,bemerk:true,summe:true,thema:'',klasse:'',datum:'',lehrkraft:'',zeilen:25,ausr:'auto',ausfuellen:true,oeffLink:''};
+try{const g=JSON.parse(localStorage.getItem(SPEICHER)||'null');if(g)Z=Object.assign(Z,g);}catch(e){}
+if(!SPORTARTEN[Z.sport])Z.sport='badminton';
+function sichern(){try{const k=Object.assign({},Z);delete k.offen;localStorage.setItem(SPEICHER,JSON.stringify(k));}catch(e){}}
+function wahlVon(sport){if(!Z.wahl[sport])Z.wahl[sport]={};return Z.wahl[sport];}
+function eigeneVon(id){return Z.eigene[id]||(Z.eigene[id]=[]);}
+
+/* Ausgewählte Elemente mit ihren Merkmalen */
+function auswahlAus(cfg){
+  const sp=SPORTARTEN[cfg.sport];if(!sp)return [];const out=[];
+  sp.elemente.forEach(el=>{
+    const s=(cfg.wahl||{})[el.id];if(!s||!s.length)return;const krit=[];
+    el.k.forEach((t,i)=>{if(s.includes('k'+i))krit.push({t,key:el.id+'|k'+i});});
+    ((cfg.eigene||{})[el.id]||[]).forEach((t,i)=>{if(s.includes('e'+i))krit.push({t,key:el.id+'|e'+i});});
+    if(krit.length)out.push({el,krit});
+  });
+  return out;
+}
+function cfgVonZ(){
+  const w=wahlVon(Z.sport),wahl={},eigene={};
+  for(const id in w){if(w[id]&&w[id].length){wahl[id]=w[id].slice();if(Z.eigene[id]&&Z.eigene[id].length)eigene[id]=Z.eigene[id].slice();}}
+  return {sport:Z.sport,wahl,eigene,bew:Z.bew,durchg:Z.durchg|0||1};
+}
+function auswahl(){return auswahlAus(cfgVonZ());}
+
+/* ---------- Oberfläche ---------- */
+const PFEIL='<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
+function baueSportwahl(){
+  $('sportwahl').innerHTML=Object.entries(SPORTARTEN).map(([k,s])=>`<button data-w="${k}" aria-pressed="${k===Z.sport}">${s.name}</button>`).join('');
+}
+function baueListe(){
+  const sp=SPORTARTEN[Z.sport],w=wahlVon(Z.sport);
+  $('elementliste').innerHTML=sp.elemente.map(el=>{
+    const s=w[el.id]||[],eig=eigeneVon(el.id),gesamt=el.k.length+eig.length;
+    const mini=el.d?`<div class="mini breit"><svg viewBox="0 0 300 120">${diagrammSVG(el.d)}</svg></div>`:
+      el.raw?`<div class="mini"><svg viewBox="0 -18 100 133">${sternSVG()}</svg></div>`:
+      `<div class="mini"><svg viewBox="0 -18 100 133">${figurSVG(el.f[Math.min(1,el.f.length-1)],sp.ball,el.env)}</svg></div>`;
+    const kr=el.k.map((t,i)=>`<label class="krit"><input type="checkbox" class="haken klein" data-el="${el.id}" data-k="k${i}" ${s.includes('k'+i)?'checked':''}><span>${esc(t)}</span></label>`).join('')+
+      eig.map((t,i)=>`<label class="krit"><input type="checkbox" class="haken klein" data-el="${el.id}" data-k="e${i}" ${s.includes('e'+i)?'checked':''}><span>${esc(t)}</span><button class="weg" data-weg="${el.id}" data-i="${i}" aria-label="Eigenes Merkmal löschen">✕</button></label>`).join('');
+    return `<div class="eintrag ${Z.offen[el.id]?'offen':''}" data-id="${el.id}">
+      <div class="zeile">
+        <input type="checkbox" class="haken" data-elwahl="${el.id}" ${s.length?'checked':''} aria-label="${esc(el.name)} auswählen">
+        ${mini}
+        <div class="zeile-text" data-toggle="${el.id}"><div class="zeile-name">${esc(el.name)}${el.kat==='Taktik'?'<span class="chip taktik">Taktik</span>':''}</div>
+        <div class="zeile-info">${s.length?s.length+' von '+gesamt+' Merkmalen':gesamt+' Merkmale'}</div></div>
+        <button class="aufklapp" data-toggle="${el.id}" aria-label="Details zu ${esc(el.name)}" aria-expanded="${!!Z.offen[el.id]}">${PFEIL}</button>
+      </div>
+      <div class="details">${Z.offen[el.id]?`<div class="vorschau-streifen">${streifen(Z.sport,el)}</div>`:''}${kr}
+        <div class="eigen"><input type="text" placeholder="Eigenes Merkmal ergänzen …" data-neu="${el.id}"><button class="knopf zweit klein" data-plus="${el.id}">Hinzufügen</button></div>
+      </div></div>`;
+  }).join('');
+}
+function setzeSegment(id,wert){$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===wert));}
+function feldWerte(){
+  ['thema','klasse','datum','lehrkraft','zeilen','ausr'].forEach(k=>{$(k).value=Z[k]||'';});
+  $('durchg').value=Z.durchg;['bilder','bemerk','summe'].forEach(k=>$(k).checked=!!Z[k]);
+  setzeSegment('typwahl',Z.typ);setzeSegment('bewwahl',Z.bew);
+  aktualisiereSichtbarkeit();
+}
+function aktualisiereSichtbarkeit(){
+  $('durchgFeld').style.display=(Z.bew==='haken'&&Z.typ!=='liste')?'':'none';
+  $('listenOpt').style.display=Z.typ==='liste'?'':'none';
+  $('summeZeile').style.display=Z.typ==='liste'?'none':'';
+  $('typhinweis').textContent={einzel:'Ein Blatt pro Schüler/in mit allen Merkmalen und Bewegungsbildern – für die Lehrkraft.',liste:'Eine Tabelle für die ganze Lerngruppe: Zeilen = Schüler/innen, Spalten = nummerierte Merkmale.',partner:'Für Schüler/innen: beobachten sich gegenseitig, kreuzen pro Versuch an und geben einen Tipp.'}[Z.typ];
+}
+
+/* ---------- Bogen erzeugen ---------- */
+const SYM_SPORT='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6c3.5 3.5 3.5 9.3 0 12.8M18.4 5.6c-3.5 3.5-3.5 9.3 0 12.8"/></svg>';
+function spalten(){
+  const p=Z.typ==='partner';
+  if(Z.bew==='drei')return p?['klappt','fast','noch nicht']:['+','o','–'];
+  if(Z.bew==='punkte')return ['2','1','0'];
+  const n=Z.durchg|0||1;if(n===1)return [p?'klappt':'✓'];
+  return Array.from({length:n},(_,i)=>(p?'Versuch ':'V')+(i+1));
+}
+function feldtyp(){return Z.bew==='drei'?'kreis':'kasten';}
+function legende(){
+  const p=Z.typ==='partner';
+  if(Z.bew==='drei')return p?'<b>So kreuzt du an:</b> „klappt“ = sicher gezeigt · „fast“ = manchmal · „noch nicht“ = noch nicht gezeigt':'<b>Bewertung:</b> + Merkmal sicher gezeigt · o teilweise / nicht konstant · – noch nicht gezeigt';
+  if(Z.bew==='punkte')return '<b>Bewertung:</b> 2 Punkte = sicher gezeigt · 1 Punkt = teilweise · 0 Punkte = noch nicht gezeigt';
+  const n=Z.durchg|0||1;
+  return p?(n>1?`<b>So kreuzt du an:</b> Beobachte ${n} Versuche. Hake ab, wenn das Merkmal klappt.`:'<b>So kreuzt du an:</b> Hake ab, wenn das Merkmal klappt.'):(n>1?`<b>Bewertung:</b> ✓ = Merkmal im jeweiligen Durchgang gezeigt (${n} Durchgänge)`:'<b>Bewertung:</b> ✓ = Merkmal gezeigt');
+}
+function datumText(){if(!Z.datum)return '';const [j,m,t]=Z.datum.split('-');return `${t}.${m}.${j}`;}
+function namensliste(){return ($('namen').value||'').split('\n').map(s=>s.trim()).filter(Boolean).slice(0,60);}
+function kopf(titel,felder,sp){
+  return `<div class="b-kopf"><div><div class="b-schule">Gymnasium Bruchhausen-Vilsen · Sport</div>
+    <div class="b-titel">${titel}</div>${Z.thema?`<div class="b-thema">${esc(Z.thema)}</div>`:''}</div><div class="b-marke">${SYM_SPORT}</div></div>
+    <div class="b-felder" style="--sp:${sp||4}">${felder.map(f=>`<div class="b-feld"><b>${f[0]}:</b><span>${esc(f[1]||'')}</span></div>`).join('')}</div>`;
+}
+function bilderHTML(el,klein){
+  if(!Z.bilder)return '';
+  let h=`<div class="b-bilder">${streifen(Z.sport,el,klein)}</div>`;
+  if(el.d&&!klein)h=`<div><div class="b-bilder">${streifen(Z.sport,el)}</div><div class="diag-legende"><span><i></i>Pass</span><span><i class="l"></i>Laufweg</span><span>● Angriff ▵ Abwehr</span></div></div>`;
+  return h;
+}
+let FUELL=null,AUSWERT=null;
+const WERTE={drei:['+','o','-'],punkte:['2','1','0']};
+function zelle(ci,key,name){
+  const ft=feldtyp();let an=false;const e=FUELL&&FUELL[name];
+  if(e){const v=(e.w||{})[key]||'';an=Z.bew==='haken'?v[ci]==='1':v===WERTE[Z.bew][ci];}
+  return `<span class="${ft}${an?' an':''}">${an&&ft==='kasten'?'✓':''}</span>`;
+}
+function zellText(key,name){
+  const e=FUELL&&FUELL[name];if(!e)return '';const v=(e.w||{})[key]||'';if(!v)return '';
+  if(Z.bew==='haken'){const c=[...v].filter(x=>x==='1').length,d=Z.durchg|0||1;return d===1?(c?'✓':''):(c?c+'/'+d:'');}
+  return v==='-'?'–':v;
+}
+function punktsumme(aw,name){const e=FUELL&&FUELL[name];if(!e)return null;let s=0;aw.forEach(a=>a.krit.forEach(k=>{s+=+((e.w||{})[k.key]||0)||0;}));return s;}
+function notizVon(name){const e=FUELL&&FUELL[name];return e&&e.t?e.t:'';}
+function elementBlock(a,start,name){
+  const sp=spalten(),ft=feldtyp(),p=Z.typ==='partner';
+  const rows=a.krit.map((k,i)=>`<tr><td class="nr">${start+i}</td><td>${esc(k.t)}</td>${sp.map((_,ci)=>`<td class="w">${zelle(ci,k.key,name)}</td>`).join('')}${Z.bemerk&&!p?'<td class="bem"></td>':''}</tr>`).join('');
+  const kopfz=`<tr><th class="l" colspan="2">${p?'Achte auf …':'Merkmal'}</th>${sp.map(s=>`<th class="w"${p?' style="width:12mm"':''}>${s}</th>`).join('')}${Z.bemerk&&!p?'<th class="bem">Bemerkung</th>':''}</tr>`;
+  return `<div class="b-element"><div class="b-elkopf"><span>${esc(a.el.name)}</span><small>${a.el.kat}</small></div>
+    <div class="b-elinhalt">${bilderHTML(a.el)}<table class="b-tab">${kopfz}${rows}</table></div></div>`;
+}
+function einzelBlatt(name,aw){
+  const p=Z.typ==='partner',sport=SPORTARTEN[Z.sport].name;
+  const felder=p?[['Übende/r',name],['Beobachter/in',''],['Klasse',Z.klasse],['Datum',datumText()]]:[['Name',name],['Klasse/Kurs',Z.klasse],['Datum',datumText()],['Lehrkraft',Z.lehrkraft]];
+  let h=kopf((p?'Partnerbogen ':'Beobachtungsbogen ')+sport,felder);
+  h+=`<div class="b-legende">${legende()}</div>`;
+  let n=1;aw.forEach(a=>{h+=elementBlock(a,n,name);n+=a.krit.length;});
+  const anzahl=n-1;
+  if(p){
+    const nzp=notizVon(name);h+=`<div class="b-unten" style="grid-template-columns:1fr 1fr"><div class="b-box linien">Das klappt schon gut:</div><div class="b-box ${nzp?'':'linien'}">Mein Tipp für dich:${nzp?`<div class="notiz">${esc(nzp)}</div>`:''}</div></div>`;
+  } else if(Z.bemerk||Z.summe){
+    const ps=punktsumme(aw,name),nz=notizVon(name);
+    const sum=Z.summe?(Z.bew==='punkte'?`<div class="b-box b-summe">Punktsumme<div class="gross">${ps===null?'____':ps} / ${anzahl*2}</div></div>`:`<div class="b-box b-summe">Gesamteindruck<div class="gross">&nbsp;</div></div>`):'';
+    h+=`<div class="b-unten" style="${Z.bemerk?'':'grid-template-columns:auto'}">${Z.bemerk?`<div class="b-box ${nz?'':'linien'}">Bemerkungen / Förderhinweise:${nz?`<div class="notiz">${esc(nz)}</div>`:''}</div>`:''}${sum}</div>`;
+  }
+  h+=`<div class="b-fuss"><span>Gymnasium Bruchhausen-Vilsen</span><span>${sport} · ${anzahl} Merkmale</span></div>`;
+  return `<div class="blatt">${h}</div>`;
+}
+function listenBlatt(aw,quer,namen){
+  const sport=SPORTARTEN[Z.sport].name;
+  let h=kopf('Beobachtungsliste '+sport,[['Klasse/Kurs',Z.klasse],['Datum',datumText()],['Lehrkraft',Z.lehrkraft]],3);
+  let leg='',n=1;
+  aw.forEach(a=>{
+    leg+=`<div class="b-element"><div class="b-elkopf"><span>${esc(a.el.name)}</span><small>Nr. ${n}–${n+a.krit.length-1}</small></div><div class="b-elinhalt">${bilderHTML(a.el,true)}<ol>${a.krit.map((k,i)=>`<li><b>${n+i}</b><span>${esc(k.t)}</span></li>`).join('')}</ol></div></div>`;
+    n+=a.krit.length;
+  });
+  h+=`<div class="b-legende">${legende().replace('✓ = Merkmal gezeigt','✓ = Merkmal gezeigt (in die Zelle eintragen)')}</div><div class="b-legendeliste">${leg}</div>`;
+  const zeilen=namen.length?namen:Array.from({length:Math.max(1,Math.min(40,Z.zeilen|0||25))},()=>'');
+  const nameBreite=quer?'40mm':'34mm';
+  let head1=`<tr><th rowspan="2" style="width:7mm">Nr.</th><th rowspan="2" style="width:${nameBreite}">Name</th>`,head2='<tr>';
+  n=1;aw.forEach(a=>{head1+=`<th colspan="${a.krit.length}" class="gruppe" title="${esc(a.el.name)}">${esc(a.el.name)}</th>`;a.krit.forEach((t,i)=>{head2+=`<th class="${i===0?'gruppe':''}">${n++}</th>`;});});
+  if(Z.bemerk){head1+=`<th rowspan="2" class="gruppe" style="width:${quer?'38mm':'24mm'}">Bemerkung</th>`;}
+  head1+='</tr>';head2+='</tr>';
+  const body=zeilen.map((nm,zi)=>{let r=`<tr><td>${zi+1}</td><td class="name">${esc(nm)}</td>`;aw.forEach(a=>a.krit.forEach((k,i)=>{r+=`<td class="${i===0?'gruppe':''}">${zellText(k.key,nm)}</td>`;}));if(Z.bemerk)r+=`<td class="gruppe" style="font-size:6.5pt;text-align:left;padding:0 1mm;line-height:1.15;overflow:hidden">${esc(notizVon(nm).slice(0,90))}</td>`;return r+'</tr>';}).join('');
+  h+=`<table class="b-matrix"><thead>${head1}${head2}</thead><tbody>${body}</tbody></table>`;
+  h+=`<div class="b-fuss"><span>Gymnasium Bruchhausen-Vilsen</span><span>${sport} · ${n-1} Merkmale</span></div>`;
+  return `<div class="blatt ${quer?'quer':''}">${h}</div>`;
+}
+function erzeuge(){
+  let ctx=null;
+  if(AUSWERT&&Z.ausfuellen){ctx={sport:Z.sport,bew:Z.bew,durchg:Z.durchg};Z.sport=AUSWERT.cfg.sport;Z.bew=AUSWERT.cfg.bew;Z.durchg=AUSWERT.cfg.durchg;FUELL={};AUSWERT.s.forEach(x=>{FUELL[x[0]]={w:x[1],t:x[2]};});}
+  try{erzeugeInnen(ctx?auswahlAus(AUSWERT.cfg):auswahl(),ctx?AUSWERT.s.map(x=>x[0]):namensliste());}
+  finally{if(ctx){Object.assign(Z,ctx);FUELL=null;}}
+  const fh=$('fuellHinweis');
+  if(AUSWERT&&Z.ausfuellen){fh.hidden=false;fh.innerHTML=`<b>Ausgefüllt</b> mit den Beobachtungen (${esc(SPORTARTEN[AUSWERT.cfg.sport].name)}, ${AUSWERT.s.length} Schüler/innen). Sportart, Merkmale und Bewertung kommen aus dem Auftrag.`;}else fh.hidden=true;
+}
+function erzeugeInnen(aw,namen){
+  const anzahl=aw.reduce((s,a)=>s+a.krit.length,0);
+  let html='',quer=false,seiten=0;
+  if(!aw.length){
+    $('blaetter').innerHTML='<div class="leer">Noch keine Bewegungselemente gewählt.<br>Hake links mindestens ein Element an.</div>';
+    $('druck').innerHTML='';$('drucken').disabled=true;$('laden').disabled=true;$('seitenzahl').textContent='Vorschau';$('blaetter').style.transform='';$('blaetter').style.height='';return;
+  }
+  $('drucken').disabled=false;$('laden').disabled=false;
+  if(Z.typ==='liste'){
+    quer=Z.ausr==='quer'||(Z.ausr==='auto'&&anzahl>12);
+    html=listenBlatt(aw,quer,namen);seiten=1;
+  } else {
+    const liste=namen.length?namen:[''];
+    html=liste.map(nm=>einzelBlatt(nm,aw)).join('');seiten=liste.length;
+  }
+  $('seitenstil').textContent=`@page{size:A4 ${quer?'landscape':'portrait'};margin:10mm}`;
+  $('blaetter').innerHTML=html;
+  $('druck').innerHTML=html.replace(/<div class="blatt/g,'<div class="seitenumbruch"></div><div class="blatt').replace('<div class="seitenumbruch"></div>','');
+  $('seitenzahl').textContent=`Vorschau · ${seiten} ${seiten===1?'Bogen':'Bögen'} · ${anzahl} Merkmale`;
+  skaliere();
+}
+function skaliere(){
+  const r=$('rahmen'),b=$('blaetter'),blatt=b.querySelector('.blatt');if($('generator').hidden)return;
+  b.style.transform='';b.style.height='';b.style.width='';
+  if(!blatt)return;
+  const verf=r.clientWidth-32,breite=blatt.offsetWidth;
+  const f=Math.min(1,verf/breite);
+  b.style.width=breite+'px';
+  b.style.transform=`scale(${f})`;
+  b.style.height=(b.scrollHeight*f)+'px';
+}
+let skalTimer;addEventListener('resize',()=>{clearTimeout(skalTimer);skalTimer=setTimeout(skaliere,120);});
+
+/* ---------- Ereignisse ---------- */
+function alles(){sichern();erzeuge();renderAuftrag();}
+$('sportwahl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;Z.sport=b.dataset.w;baueSportwahl();baueListe();alles();});
+$('typwahl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;Z.typ=b.dataset.w;setzeSegment('typwahl',Z.typ);aktualisiereSichtbarkeit();alles();});
+$('bewwahl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;Z.bew=b.dataset.w;setzeSegment('bewwahl',Z.bew);aktualisiereSichtbarkeit();alles();});
+function alleKeys(el){return el.k.map((_,i)=>'k'+i).concat(eigeneVon(el.id).map((_,i)=>'e'+i));}
+$('elementliste').addEventListener('change',e=>{
+  const t=e.target,w=wahlVon(Z.sport);
+  if(t.dataset.elwahl){const el=SPORTARTEN[Z.sport].elemente.find(x=>x.id===t.dataset.elwahl);if(t.checked)w[el.id]=alleKeys(el);else delete w[el.id];baueListe();alles();}
+  else if(t.dataset.k){const id=t.dataset.el;let s=w[id]||[];if(t.checked){if(!s.includes(t.dataset.k))s.push(t.dataset.k);}else s=s.filter(x=>x!==t.dataset.k);if(s.length)w[id]=s;else delete w[id];
+    const eintrag=t.closest('.eintrag');eintrag.querySelector('[data-elwahl]').checked=s.length>0;
+    const el=SPORTARTEN[Z.sport].elemente.find(x=>x.id===id),g=el.k.length+eigeneVon(id).length;
+    eintrag.querySelector('.zeile-info').textContent=s.length?s.length+' von '+g+' Merkmalen':g+' Merkmale';alles();}
+});
+function neuesMerkmal(id){
+  const inp=document.querySelector(`[data-neu="${id}"]`),txt=(inp.value||'').trim();if(!txt)return;
+  const eig=eigeneVon(id);eig.push(txt);const w=wahlVon(Z.sport);w[id]=(w[id]||[]).concat('e'+(eig.length-1));Z.offen[id]=true;baueListe();alles();
+  const neu=document.querySelector(`[data-neu="${id}"]`);if(neu)neu.focus();
+}
+$('elementliste').addEventListener('click',e=>{
+  const tg=e.target.closest('[data-toggle]');
+  if(tg){const id=tg.dataset.toggle;Z.offen[id]=!Z.offen[id];baueListe();return;}
+  const plus=e.target.closest('[data-plus]');if(plus){neuesMerkmal(plus.dataset.plus);return;}
+  const weg=e.target.closest('[data-weg]');
+  if(weg){e.preventDefault();const id=weg.dataset.weg,i=+weg.dataset.i,eig=eigeneVon(id);eig.splice(i,1);
+    const w=wahlVon(Z.sport);if(w[id]){w[id]=w[id].filter(k=>k!=='e'+i).map(k=>{if(k[0]==='e'&&+k.slice(1)>i)return 'e'+(+k.slice(1)-1);return k;});if(!w[id].length)delete w[id];}
+    baueListe();alles();}
+});
+$('elementliste').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.neu){e.preventDefault();neuesMerkmal(e.target.dataset.neu);}});
+$('alle').onclick=()=>{const w=wahlVon(Z.sport);SPORTARTEN[Z.sport].elemente.forEach(el=>w[el.id]=alleKeys(el));baueListe();alles();};
+$('keine').onclick=()=>{Z.wahl[Z.sport]={};baueListe();alles();};
+['thema','klasse','datum','lehrkraft','zeilen','ausr','durchg'].forEach(k=>$(k).addEventListener('input',()=>{Z[k]=k==='durchg'||k==='zeilen'?(+$(k).value||''):$(k).value;alles();}));
+['bilder','bemerk','summe'].forEach(k=>$(k).addEventListener('change',()=>{Z[k]=$(k).checked;alles();}));
+let namenTimer;$('namen').addEventListener('input',()=>{clearTimeout(namenTimer);namenTimer=setTimeout(erzeuge,250);});
+$('drucken').onclick=()=>{try{window.print();}catch(e){}};
+function exportHTML(){
+  const titel=`Beobachtungsbogen ${(AUSWERT&&Z.ausfuellen?SPORTARTEN[AUSWERT.cfg.sport]:SPORTARTEN[Z.sport]).name}`;
+  return `<!DOCTYPE html><html lang="de" data-design="hell"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${titel}</title><style>${$('stil').textContent}
+.exportleiste{position:sticky;top:0;z-index:5;display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:.75rem 1rem;background:var(--glas);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-bottom:1px solid var(--haarlinie)}
+.exportleiste p{margin:0;font-size:.9rem;color:var(--text-2)}#druck{padding:1rem;overflow-x:auto}
+@media print{.exportleiste{display:none!important}#druck{padding:0}}</style><style>${$('seitenstil').textContent}</style></head>
+<body><div class="exportleiste"><p><b>${titel}</b> · Gymnasium Bruchhausen-Vilsen</p><button class="knopf" onclick="window.print()">Drucken / Als PDF speichern</button></div>${SVG_DEFS}<div id="druck" style="display:block">${$('druck').innerHTML}</div></body></html>`;
+}
+const DL=null; /* kein Dateispeichern über Claude: Drucken/PDF */
+$('drucken').className='knopf';$('ladeinfo').textContent='Im Druckdialog „Als PDF speichern“ wählen, um den Bogen abzulegen. Falls Farben fehlen: „Hintergrundgrafiken“ einschalten.';
+$('modus').onclick=()=>{const r=document.documentElement,dunkel=r.dataset.design?r.dataset.design==='dunkel':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.design=dunkel?'hell':'dunkel';};
+new IntersectionObserver(([e])=>$('navTitel').classList.toggle('sichtbar',!e.isIntersecting)).observe($('hTitel'));
+
+/* Start: beim ersten Besuch ein Beispiel vorwählen */
+if(!Object.keys(Z.wahl).length){const w=wahlVon('badminton');['bd-clear','bd-drop'].forEach(id=>{const el=SPORTARTEN.badminton.elemente.find(x=>x.id===id);w[id]=alleKeys(el);});}
+/* ===== Hilfen ===== */
+function kodiere(str){const b=new TextEncoder().encode(str);let s='';b.forEach(x=>s+=String.fromCharCode(x));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+function dekodiere(c){c=c.replace(/-/g,'+').replace(/_/g,'/');while(c.length%4)c+='=';const s=atob(c);return new TextDecoder().decode(Uint8Array.from(s,ch=>ch.charCodeAt(0)));}
+function gleich(a,b){return JSON.stringify(a)===JSON.stringify(b);}
+async function kopiere(text,knopf,ersatz,ersatzHinweis){
+  try{await navigator.clipboard.writeText(text);const a=knopf.innerHTML;knopf.textContent='Kopiert ✓';setTimeout(()=>{knopf.innerHTML=a;},1800);if(ersatz)ersatz.hidden=true;if(ersatzHinweis)ersatzHinweis.hidden=true;}
+  catch(e){if(ersatz){ersatz.hidden=false;ersatz.value=text;ersatz.focus();ersatz.select();}if(ersatzHinweis)ersatzHinweis.hidden=false;}
+}
+function frage(titel,text,knoepfe,eingabe){
+  return new Promise(res=>{
+    const d=$('dlg'),inp=$('dlgEingabe');let fertig=false;const ende=r=>{if(fertig)return;fertig=true;res(r);};
+    $('dlgTitel').textContent=titel;$('dlgText').textContent=text;
+    inp.hidden=eingabe===undefined;inp.value=eingabe||'';
+    $('dlgKnoepfe').innerHTML=knoepfe.map((k,i)=>`<button class="knopf ${k.art||''}" data-i="${i}">${esc(k.t)}</button>`).join('');
+    $('dlgKnoepfe').onclick=e=>{const b=e.target.closest('button');if(!b)return;ende({wahl:+b.dataset.i,wert:inp.value});d.close();};
+    d.onclose=()=>ende({wahl:-1,wert:''});
+    d.showModal();if(!inp.hidden){inp.focus();inp.select();}
+  });
+}
+
+/* ===== Auftrag als Link (#beob-…) ===== */
+function auftragHash(cfg){
+  const sp=SPORTARTEN[cfg.sport],tok=[];
+  sp.elemente.forEach((el,i)=>{
+    const s=cfg.wahl[el.id];if(!s||!s.length)return;let m=0;
+    el.k.forEach((_,j)=>{if(s.includes('k'+j))m|=1<<j;});
+    if(!m)return;tok.push('e'+i+(m===(1<<el.k.length)-1?'':'m'+m.toString(16)));
+  });
+  return tok.length?`beob-${cfg.sport}-${cfg.bew[0]}${cfg.durchg}-${tok.join('-')}`:'';
+}
+function hashLesen(h){
+  const m=/^beob-([a-z]+)-([hdp])([1-4])-(e\d+(?:m[0-9a-f]+)?(?:-e\d+(?:m[0-9a-f]+)?)*)$/.exec(h);
+  if(!m||!SPORTARTEN[m[1]])return null;
+  const sp=SPORTARTEN[m[1]],wahl={};
+  m[4].split('-').forEach(t=>{const x=/^e(\d+)(?:m([0-9a-f]+))?$/.exec(t);if(!x)return;const el=sp.elemente[+x[1]];if(!el)return;
+    const mask=x[2]?parseInt(x[2],16):(1<<el.k.length)-1;const keys=el.k.map((_,j)=>'k'+j).filter((_,j)=>mask&(1<<j));if(keys.length)wahl[el.id]=keys;});
+  if(!Object.keys(wahl).length)return null;
+  return {sport:m[1],wahl,eigene:{},bew:{h:'haken',d:'drei',p:'punkte'}[m[2]],durchg:+m[3]};
+}
+let qrLib=null;
+function ladeQR(){if(window.QRCode)return Promise.resolve();if(qrLib)return qrLib;
+  qrLib=new Promise((res,rej)=>{const s=document.createElement('script');s.src='../../js/qrcode.min.js';s.onload=res;s.onerror=()=>{qrLib=null;rej();};document.head.appendChild(s);});return qrLib;}
+let letzterQR='';
+async function zeigeQR(text){
+  if(text===letzterQR)return;letzterQR=text;const el=$('qr');el.innerHTML='';
+  try{await ladeQR();if(text!==letzterQR)return;el.innerHTML='';const cs=getComputedStyle(document.documentElement);
+    await new Promise((ok,nein)=>QRCode.toString(text,{type:'svg',margin:1,errorCorrectionLevel:'M',color:{dark:cs.getPropertyValue('--b-text').trim()||'#000',light:cs.getPropertyValue('--b-papier').trim()||'#fff'}},(e,svg)=>{if(e)return nein(e);if(text!==letzterQR)return ok();el.innerHTML=svg;const v=el.querySelector('svg');if(v){v.setAttribute('width','176');v.setAttribute('height','176');}ok();}));}
+  catch(e){el.innerHTML='<p class="hinweis">QR-Code konnte nicht geladen werden – Link kopieren und z. B. per IServ teilen.</p>';letzterQR='';}
+}
+function oeffentlicherLink(){if(/^https?:$/.test(location.protocol))return location.origin+location.pathname;const l=(Z.oeffLink||'').trim().split('#')[0];return /^https?:\/\/\S+$/.test(l)?l:'';}
+function renderAuftrag(){
+  const cfg=cfgVonZ(),h=auftragHash(cfg),basis=oeffentlicherLink();
+  $('eigeneHinweis').hidden=!Object.keys(cfg.eigene).length;
+  $('hierBeobachten').disabled=!h;
+  if(!h||!basis){$('auftragAusgabe').hidden=true;
+    $('linkHinweis').textContent=!h?'Wähle oben zuerst Bewegungselemente aus.':((Z.oeffLink||'').trim()?'Die Adresse muss mit https:// beginnen.':'Adresse dieser Seite eintragen, dann entsteht ein QR-Code mit dem Auftrag (Sportart, Merkmale, Bewertung).');
+    return;}
+  const voll=basis+'#'+h;
+  $('linkHinweis').textContent='Schüler scannt den QR-Code mit der Handykamera – der Auftrag öffnet sich direkt.';
+  $('auftragAusgabe').hidden=false;$('auftragLink').textContent=voll;zeigeQR(voll);
+}
+
+/* ===== Beobachtungsmodus (Schülerhandy) ===== */
+const BKEY='beob-sitzung-v1';let S=null;
+function sLaden(){try{S=JSON.parse(localStorage.getItem(BKEY)||'null');}catch(e){S=null;}if(S&&(!S.cfg||!SPORTARTEN[S.cfg.sport]||!Array.isArray(S.schueler)))S=null;}
+function sSichern(){let ok=true;try{localStorage.setItem(BKEY,JSON.stringify(S));}catch(e){ok=false;}$('speicherWarn').hidden=ok;}
+function hatDaten(){return !!(S&&S.schueler&&S.schueler.length);}
+function neueSitzung(cfg){S={cfg,schueler:[],aktiv:0};sSichern();}
+function ergebnisCode(){return 'BEOB1.'+kodiere(JSON.stringify({v:1,cfg:S.cfg,s:S.schueler.map(x=>[x.n,x.w||{},x.t||'']),z:Date.now()}));}
+function beobLegende(cfg){
+  const d=cfg.durchg|0||1;
+  if(cfg.bew==='drei')return '<b>So bewertest du:</b> + klappt sicher · o klappt teilweise · – klappt noch nicht. Nochmal tippen löscht die Auswahl.';
+  if(cfg.bew==='punkte')return '<b>So bewertest du:</b> 2 = klappt sicher · 1 = teilweise · 0 = noch nicht. Nochmal tippen löscht die Auswahl.';
+  return d>1?`<b>So bewertest du:</b> Beobachte ${d} Versuche. Tippe die Nummer des Versuchs an, wenn das Merkmal geklappt hat.`:'<b>So bewertest du:</b> Tippe ✓ an, wenn das Merkmal klappt.';
+}
+function fortschritt(s,aw){
+  const alle=aw.reduce((n,a)=>n+a.krit.length,0);let b=0;
+  aw.forEach(a=>a.krit.forEach(k=>{const v=(s.w||{})[k.key];if(v&&(S.cfg.bew!=='haken'||v.includes('1')))b++;}));
+  return S.cfg.bew==='haken'?`✓ ${b}/${alle}`:`${b}/${alle}`;
+}
+function wahlKnoepfe(key,v){
+  const cfg=S.cfg,d=cfg.durchg|0||1;
+  if(cfg.bew==='haken')return Array.from({length:d},(_,i)=>{const an=(v||'')[i]==='1';return `<button data-ci="${i}" aria-pressed="${an}" aria-label="${d>1?'Versuch '+(i+1):'klappt'}">${d>1?(i+1):'✓'}</button>`;}).join('');
+  return WERTE[cfg.bew].map((w,i)=>`<button data-ci="${i}" aria-pressed="${v===w}" aria-label="${w}">${w==='-'?'–':w}</button>`).join('');
+}
+function renderChips(){
+  const aw=auswahlAus(S.cfg);
+  $('chips').innerHTML=S.schueler.length?S.schueler.map((s,i)=>`<button class="schueler-chip" data-i="${i}" aria-current="${i===S.aktiv}">${esc(s.n)} <small>${fortschritt(s,aw)}</small></button>`).join(''):'<p class="hinweis" style="margin:0">Noch niemand eingetragen. Trage unten den ersten Vornamen ein.</p>';
+}
+function renderBewertung(){
+  const box=$('bewertung');
+  if(!hatDaten()){box.hidden=true;return;}
+  box.hidden=false;
+  if(S.aktiv>=S.schueler.length)S.aktiv=S.schueler.length-1;
+  const s=S.schueler[S.aktiv],aw=auswahlAus(S.cfg);
+  let h=`<div class="beob-kopf"><h2>${esc(s.n)}</h2><button class="knopf leise klein" data-aktion="umbenennen">Umbenennen</button><button class="knopf leise klein" data-aktion="entfernen" style="color:var(--fehler)">Entfernen</button></div>`;
+  aw.forEach(a=>{
+    h+=`<section class="beob-el"><h3>${esc(a.el.name)}</h3><div class="beob-bilder">${streifen(S.cfg.sport,a.el)}</div>`;
+    a.krit.forEach(k=>{h+=`<div class="bw-zeile"><span>${esc(k.t)}</span><div class="wahl" data-key="${esc(k.key)}">${wahlKnoepfe(k.key,(s.w||{})[k.key])}</div></div>`;});
+    h+='</section>';
+  });
+  h+=`<div class="beob-el"><label class="feld" style="margin:0"><span>Notiz / Tipp für ${esc(s.n)}</span><textarea id="notiz" rows="3" placeholder="z. B. Ellbogen höher nehmen">${esc(s.t||'')}</textarea></label></div>`;
+  h+=`<div class="beob-unten"><button class="knopf zweit" data-aktion="zurueck" ${S.aktiv===0?'disabled':''}>‹ Vorherige/r</button><button class="knopf" data-aktion="weiter">${S.aktiv<S.schueler.length-1?'Nächste/r ›':'+ Nächste Person'}</button></div>`;
+  box.innerHTML=h;
+}
+function renderBeob(){
+  const cfg=S.cfg,sp=SPORTARTEN[cfg.sport],aw=auswahlAus(cfg);
+  $('beobTitel').textContent='Beobachten: '+sp.name;
+  $('navTitel').textContent='Beobachten: '+sp.name;
+  $('beobInfo').textContent=aw.map(a=>a.el.name).join(' · ');
+  $('beobLegende').innerHTML=beobLegende(cfg);
+  $('codeDatei').hidden=!DL;
+  renderChips();renderBewertung();
+}
+function personWaehlen(i){S.aktiv=i;sSichern();renderChips();renderBewertung();$('chips').scrollIntoView({block:'start',behavior:'smooth'});}
+function personNeu(){
+  const inp=$('neuName'),name=(inp.value||'').trim().replace(/\s+/g,' ').slice(0,40);if(!name){inp.focus();return;}
+  const da=S.schueler.findIndex(x=>x.n.toLowerCase()===name.toLowerCase());
+  if(da>=0){inp.value='';personWaehlen(da);return;}
+  S.schueler.push({n:name,w:{},t:''});S.aktiv=S.schueler.length-1;inp.value='';sSichern();renderChips();renderBewertung();
+}
+async function konflikt(neu){
+  const alt=SPORTARTEN[S.cfg.sport].name,n=S.schueler.length;
+  const r=await frage('Andere Aufgabe gespeichert',`Auf diesem Handy sind noch Beobachtungen zu ${alt} (${n} ${n===1?'Person':'Personen'}). Gib zuerst den Code an deine Lehrkraft, bevor du neu startest.`,
+    [{t:'Code kopieren'},{t:'Alte Beobachtungen behalten',art:'zweit'},{t:'Löschen und neue Aufgabe starten',art:'leise'}]);
+  if(r.wahl===0){await kopiere(ergebnisCode(),$('codeKopieren'),$('codeErsatz'),$('codeErsatzHinweis'));renderBeob();$('codeErsatz').scrollIntoView({block:'center'});}
+  else if(r.wahl===2){neueSitzung(neu);renderBeob();}
+}
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  if(h.startsWith('beob')){
+    sLaden();const neu=h==='beobachten'?null:hashLesen(h);
+    $('linkFehler').hidden=!(h!=='beobachten'&&!neu);
+    let streit=false;
+    if(neu){if(hatDaten()&&!gleich(S.cfg,neu))streit=true;else if(!S||!gleich(S.cfg,neu))neueSitzung(neu);}
+    else if(!S)neueSitzung(cfgVonZ());
+    $('generator').hidden=true;$('beob').hidden=false;document.body.dataset.modus='beob';
+    sSichern();renderBeob();if(streit)konflikt(neu);
+  } else {
+    $('beob').hidden=true;$('generator').hidden=false;document.body.dataset.modus='';
+    $('navTitel').textContent='Beobachtungsbögen Sport';skaliere();
+  }
+}
+addEventListener('hashchange',route);
+
+$('neuLos').onclick=personNeu;
+$('neuName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();personNeu();}});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)personWaehlen(+b.dataset.i);});
+$('bewertung').addEventListener('click',async e=>{
+  const s=S.schueler[S.aktiv];
+  const kn=e.target.closest('.wahl button');
+  if(kn){
+    const grp=kn.closest('.wahl'),key=grp.dataset.key,ci=+kn.dataset.ci,cfg=S.cfg;s.w=s.w||{};let v=s.w[key]||'';
+    if(cfg.bew==='haken'){const d=cfg.durchg|0||1;const arr=v.padEnd(d,'0').slice(0,d).split('');arr[ci]=arr[ci]==='1'?'0':'1';v=arr.join('');}
+    else{const w=WERTE[cfg.bew][ci];v=v===w?'':w;}
+    if(v&&!(cfg.bew==='haken'&&!v.includes('1')))s.w[key]=v;else delete s.w[key];
+    sSichern();grp.innerHTML=wahlKnoepfe(key,s.w[key]);renderChips();return;
+  }
+  const ak=e.target.closest('[data-aktion]');if(!ak)return;
+  const a=ak.dataset.aktion;
+  if(a==='zurueck'&&S.aktiv>0)personWaehlen(S.aktiv-1);
+  if(a==='weiter'){if(S.aktiv<S.schueler.length-1)personWaehlen(S.aktiv+1);else{$('neuName').focus();$('neuName').scrollIntoView({block:'center',behavior:'smooth'});}}
+  if(a==='umbenennen'){const r=await frage('Umbenennen','Neuer Vorname:',[{t:'Speichern'},{t:'Abbrechen',art:'zweit'}],s.n);
+    const n=(r.wert||'').trim().slice(0,40);if(r.wahl===0&&n){s.n=n;sSichern();renderChips();renderBewertung();}}
+  if(a==='entfernen'){const r=await frage(`${s.n} entfernen?`,'Alle Bewertungen dieser Person auf diesem Handy werden gelöscht.',[{t:'Entfernen'},{t:'Abbrechen',art:'zweit'}]);
+    if(r.wahl===0){S.schueler.splice(S.aktiv,1);S.aktiv=Math.max(0,S.aktiv-1);sSichern();renderChips();renderBewertung();}}
+});
+$('bewertung').addEventListener('input',e=>{if(e.target.id==='notiz'){S.schueler[S.aktiv].t=e.target.value.slice(0,1000);sSichern();}});
+$('codeKopieren').onclick=()=>{if(!hatDaten()){frage('Noch nichts beobachtet','Trage zuerst Mitschüler/innen ein und bewerte sie.',[{t:'OK'}]);return;}kopiere(ergebnisCode(),$('codeKopieren'),$('codeErsatz'),$('codeErsatzHinweis'));};
+$('codeDatei').onclick=async()=>{
+  if(!DL||!hatDaten())return;const sp=SPORTARTEN[S.cfg.sport].name,dat=new Date().toISOString().slice(0,10);
+  const text=`Beobachtungen ${sp} – ${dat} (${S.schueler.length} Personen)\nDiesen Code im Beobachtungsbogen-Generator unter „Beobachtungen auswerten“ einfügen:\n\n${ergebnisCode()}\n`;
+  try{await DL.save({filename:`Beobachtungen_${sp}_${dat}.txt`,data:text});const a=$('codeDatei').innerHTML;$('codeDatei').textContent='Gespeichert ✓';setTimeout(()=>{$('codeDatei').innerHTML=a;},2000);}
+  catch(e){if(e&&e.code!=='declined')$('codeDatei').hidden=true;}
+};
+$('allesWeg').onclick=async()=>{const r=await frage('Alles löschen?','Hast du den Code schon deiner Lehrkraft gegeben? Gelöschte Beobachtungen lassen sich nicht wiederherstellen.',[{t:'Ja, alles löschen'},{t:'Abbrechen',art:'zweit'}]);
+  if(r.wahl===0){S.schueler=[];S.aktiv=0;sSichern();$('codeErsatz').hidden=true;renderBeob();}};
+$('zumGenerator').onclick=()=>{location.hash='';route();};
+
+/* ===== Auftrag-Panel (Lehrkraft) ===== */
+$('oeffLink').addEventListener('input',()=>{Z.oeffLink=$('oeffLink').value.trim();sichern();renderAuftrag();});
+$('auftragKopieren').onclick=()=>kopiere($('auftragLink').textContent,$('auftragKopieren'),$('auftragErsatz'));
+$('hierBeobachten').onclick=()=>{const h=auftragHash(cfgVonZ());if(h){location.hash=h;route();}};
+
+/* ===== Import (Lehrkraft) ===== */
+const IKEY='beob-import-v1';
+try{AUSWERT=JSON.parse(localStorage.getItem(IKEY)||'null');if(AUSWERT&&(!AUSWERT.cfg||!SPORTARTEN[AUSWERT.cfg.sport]))AUSWERT=null;}catch(e){AUSWERT=null;}
+function iSichern(){try{if(AUSWERT)localStorage.setItem(IKEY,JSON.stringify(AUSWERT));else localStorage.removeItem(IKEY);}catch(e){}}
+function pruefe(d){
+  if(!d||!d.cfg||!SPORTARTEN[d.cfg.sport]||!Array.isArray(d.s))throw new Error('Der Code ist unvollständig.');
+  const sp=SPORTARTEN[d.cfg.sport],bew=['haken','drei','punkte'].includes(d.cfg.bew)?d.cfg.bew:'haken',durchg=Math.min(4,Math.max(1,d.cfg.durchg|0||1));
+  const wahl={},eigene={};
+  for(const id in d.cfg.wahl||{}){if(sp.elemente.some(e=>e.id===id)&&Array.isArray(d.cfg.wahl[id]))wahl[id]=d.cfg.wahl[id].filter(k=>/^[ke]\d{1,2}$/.test(k));}
+  for(const id in d.cfg.eigene||{}){if(Array.isArray(d.cfg.eigene[id]))eigene[id]=d.cfg.eigene[id].map(x=>String(x).slice(0,200)).slice(0,20);}
+  const namen=new Set(),s=[];
+  d.s.forEach(x=>{if(!Array.isArray(x)||!x[0])return;let n=String(x[0]).trim().slice(0,40),z=2;while(namen.has(n.toLowerCase()))n=String(x[0]).slice(0,36)+' ('+(z++)+')';namen.add(n.toLowerCase());
+    const w={};for(const k in (x[1]||{})){const v=String(x[1][k]);if(/^[\w-]+\|[ke]\d{1,2}$/.test(k)&&/^([01]{1,4}|[+o2-])$/.test(v))w[k]=v;}s.push([n,w,String(x[2]||'').slice(0,1000)]);});
+  return {cfg:{sport:d.cfg.sport,wahl,eigene,bew,durchg},s:s.slice(0,80),z:+d.z||Date.now()};
+}
+function codeLesen(text){const m=String(text).match(/BEOB1\.([A-Za-z0-9_-]+)/);if(!m)throw new Error('Kein Beobachtungscode gefunden. Er beginnt mit „BEOB1.“');let d;try{d=JSON.parse(dekodiere(m[1]));}catch(e){throw new Error('Der Code ist beschädigt oder unvollständig kopiert.');}return pruefe(d);}
+async function importiere(text,fehlerEl){
+  fehlerEl.hidden=true;let neu;
+  try{neu=codeLesen(text);}catch(e){fehlerEl.textContent=e.message;fehlerEl.hidden=false;return false;}
+  if(AUSWERT&&gleich(AUSWERT.cfg,neu.cfg)){
+    neu.s.forEach(x=>{const i=AUSWERT.s.findIndex(y=>y[0].toLowerCase()===x[0].toLowerCase());if(i>=0)AUSWERT.s[i]=x;else AUSWERT.s.push(x);});
+  } else if(AUSWERT){
+    const r=await frage('Anderer Auftrag','Der neue Code gehört zu einem anderen Auftrag. Den bisherigen Import ersetzen?',[{t:'Ersetzen'},{t:'Abbrechen',art:'zweit'}]);
+    if(r.wahl!==0)return false;AUSWERT=neu;
+  } else AUSWERT=neu;
+  iSichern();renderImport();erzeuge();return true;
+}
+function renderImport(){
+  $('importLeer').hidden=!!AUSWERT;$('importVoll').hidden=!AUSWERT;
+  if(AUSWERT){const sp=SPORTARTEN[AUSWERT.cfg.sport].name,dat=new Date(AUSWERT.z).toLocaleDateString('de-DE');
+    $('importInfo').innerHTML=`<b>${esc(sp)}</b> · ${AUSWERT.s.length} Schüler/innen · ${esc(dat)}<br><span style="color:var(--text-2)">${AUSWERT.s.map(x=>esc(x[0])).join(', ')}</span>`;
+    $('ausfuellen').checked=!!Z.ausfuellen;}
+}
+$('importLos').onclick=async()=>{if(await importiere($('importCode').value,$('importFehler')))$('importCode').value='';};
+$('importLos2').onclick=async()=>{const f=$('importFehler');if(await importiere($('importCode2').value,f))$('importCode2').value='';else if(!f.hidden){$('importLeer').hidden=false;}};
+$('importDatei').onchange=async e=>{const f=e.target.files[0];if(!f)return;const t=await f.text();await importiere(t,$('importFehler'));e.target.value='';};
+$('ausfuellen').onchange=()=>{Z.ausfuellen=$('ausfuellen').checked;sichern();erzeuge();};
+$('importWeg').onclick=async()=>{const r=await frage('Import löschen?','Die importierten Namen und Bewertungen werden aus diesem Browser entfernt.',[{t:'Löschen'},{t:'Abbrechen',art:'zweit'}]);
+  if(r.wahl===0){AUSWERT=null;iSichern();renderImport();erzeuge();}};
+
+/* ===== Start ===== */
+$('oeffLink').value=Z.oeffLink||'';
+baueSportwahl();baueListe();feldWerte();renderImport();erzeuge();renderAuftrag();route();
+
+if(/^https?:$/.test(location.protocol))$('oeffFeld').hidden=true;
+</script>
+</body>
+</html>
