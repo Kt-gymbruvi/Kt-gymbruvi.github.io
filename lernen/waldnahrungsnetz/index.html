@@ -67,8 +67,7 @@ h1{font-size:clamp(1.9rem,4vw,2.5rem);line-height:1.1;margin:.2rem 0 .5rem;text-
 .segment button{min-height:2.5rem;padding:.4rem 1.1rem;border:0;border-radius:999px;background:transparent;color:var(--text);font:inherit;font-weight:500;cursor:pointer}
 .segment button[aria-selected=true]{background:var(--flaeche-hoch);box-shadow:var(--schatten-klein);font-weight:600}
 .karte{border:1px solid var(--haarlinie);border-radius:var(--radius-gross);background:var(--flaeche);box-shadow:var(--schatten-klein)}
-.raster{display:grid;grid-template-columns:minmax(0,1fr) 20rem;gap:1.25rem;align-items:start}
-@media(max-width:60rem){.raster{grid-template-columns:minmax(0,1fr)}}
+.raster{display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem;align-items:start}
 .netzkarte{padding:.75rem}
 .werkzeug{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;padding:.25rem .25rem .75rem}
 .knopf{display:inline-flex;align-items:center;gap:.4rem;min-height:3rem;padding:.5rem 1.25rem;border-radius:999px;border:0;font:inherit;font-weight:600;cursor:pointer;background:var(--akzent);color:var(--akzent-text);transition:transform var(--schnell)}
@@ -77,8 +76,8 @@ h1{font-size:clamp(1.9rem,4vw,2.5rem);line-height:1.1;margin:.2rem 0 .5rem;text-
 .knopf.klein{min-height:2.25rem;padding:.3rem 1rem;font-size:.95rem}
 .knopf[aria-pressed=true]{background:var(--gewaehlt);color:var(--gewaehlt-text)}
 .hinweis{font-size:.9rem;color:var(--text-2)}
-.scroll{overflow-x:auto;border-radius:var(--radius)}
-#netz{display:block;width:100%;min-width:760px;height:auto}
+.scroll{border-radius:var(--radius)}
+#netz{display:block;width:100%;height:auto}
 .kante{fill:none;stroke:var(--linie-stark);stroke-width:1.6;transition:opacity var(--schnell),stroke var(--schnell)}
 .kante.an{stroke:var(--akzent);stroke-width:2.6}
 .kante.aus{opacity:.12}
@@ -94,8 +93,7 @@ h1{font-size:clamp(1.9rem,4vw,2.5rem);line-height:1.1;margin:.2rem 0 .5rem;text-
 .legende{display:flex;flex-wrap:wrap;gap:.5rem;padding:.75rem .25rem 0}
 .chip{display:inline-flex;align-items:center;gap:.4rem;padding:.25rem .75rem;border-radius:999px;background:var(--flaeche-2);color:var(--text-2);font-size:.8125rem;font-weight:500}
 .punkt{width:.65rem;height:.65rem;border-radius:50%}
-.seite-karte{padding:1.25rem;position:sticky;top:5rem}
-@media(max-width:60rem){.seite-karte{position:static}}
+.seite-karte{padding:1.25rem}
 .kleintitel{font-size:.8125rem;font-weight:600;text-transform:uppercase;letter-spacing:.02em;color:var(--text-2);margin:0 0 .4rem}
 .seite-karte h2{font-size:1.35rem;margin-bottom:.25rem}
 .seite-karte p{margin:.4rem 0}
