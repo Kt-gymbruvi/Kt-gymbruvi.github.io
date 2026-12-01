@@ -67,6 +67,15 @@ window.ANGEBOTE = [
     datum: '2026-11-29',
   },
   {
+    ordner: 'biotische-umweltfaktoren',
+    titel: 'Biotische Umweltfaktoren',
+    fach: 'bio',
+    stufen: ['sek2'],
+    thema: 'oeko',
+    text: 'Nische, Konkurrenz, Räuber und Beute, Parasitismus und Symbiose: pro Kapitel ein Modell zum Drehen (Toleranzkurve, Gause, Ökogramm, Lotka-Volterra, Entwicklungszyklen), dazu Begriffe und Quiz.',
+    datum: '2026-12-01',
+  },
+  {
     ordner: 'raeuber-beute',
     titel: 'Räuber-Beute-Modell',
     fach: 'bio',

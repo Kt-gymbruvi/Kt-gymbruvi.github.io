@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Biotische Umweltfaktoren</title>
+<script>
+(function(){const r=document.documentElement;function set(){const t=r.dataset.theme;if(r.dataset.wahl)return;r.dataset.design=t==='dark'?'dunkel':t==='light'?'hell':(matchMedia('(prefers-color-scheme: dark)').matches?'dunkel':'hell')}set();new MutationObserver(set).observe(r,{attributes:true,attributeFilter:['data-theme']});})();
+</script>
+<style>
+/* VOICE: ruhig und sachlich wie ein Apple-Werkzeug – Lernseite für Jahrgang 13
+   IDEA: ein Ökologie-Labor: jedes Kapitel ist ein Modell, an dem man selbst dreht
+   PICTURE: pro Kapitel ein großes, bedienbares Diagramm (Toleranzkurve, Ökogramm, Lotka-Volterra, Entwicklungszyklus)
+   COLOUR and TYPE: Lehrraum-Tokens (Dunkelgrün #0f5c47, Orange als Fokus), Systemschrift
+   LAYOUT: Glas-Navleiste, Kapitel-Segmente, Karten mit Haarlinie, unter 600px einspaltig */
+:root{color-scheme:light;
+--navy:#0f5c47;--navy-hell:#16745a;--navy-dunkel:#0a3d30;
+--tuerkis:#ff8a14;--tuerkis-hell:#ffb067;--tuerkis-kraeftig:#0f5c47;
+--seite:#f3f6f2;--flaeche:#fff;--flaeche-2:#e8efeb;--flaeche-hoch:#fff;
+--glas:rgb(255 255 255/.78);--schwebe:rgb(15 92 71/.07);--druecken:rgb(15 92 71/.12);
+--text:#0c3d31;--text-2:#5b6f68;--haarlinie:rgb(15 92 71/.1);--linie:#d9e4de;--linie-stark:#a3b8ae;
+--verweis:#0f5c47;--akzent:#0f5c47;--akzent-schwebe:#0a4636;--akzent-text:#fff;--akzent-hell:#fff1e0;
+--gewaehlt:#0f5c47;--gewaehlt-text:#fff;--fokus:#d96d00;--fehler:#c4291f;
+--schatten:0 1px 2px rgb(15 92 71/.06),0 8px 28px rgb(15 92 71/.1);
+--schatten-hoch:0 2px 6px rgb(15 92 71/.08),0 18px 48px rgb(15 92 71/.18);
+--schatten-klein:0 1px 2px rgb(15 92 71/.06),0 2px 8px rgb(15 92 71/.05);
+--abdunkeln:rgb(5 30 24/.45);--kopf:#0f5c47;--kopf-text:#fff;--kopf-text-2:#b6d3c7;
+--tafel:#0f5c47;--tafel-hell:#e3f1ec;--unterrichten:#1d4fc4;--unterrichten-hell:#e6eefc;
+--interaktion:#6a3fb8;--interaktion-hell:#efe9fb;--lernen:#b25a00;--lernen-hell:#fff0dc;
+--bibliothek:#2d6a2f;--bibliothek-hell:#e6f4e3;
+--signal-rot:#ff3b30;--signal-gelb:#ffcc00;--signal-gruen:#34c759;
+--schrift:-apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,'Segoe UI Variable Text','Segoe UI',Roboto,Arial,sans-serif;
+--radius:.75rem;--radius-gross:1.25rem;--rund:1.375rem;--tippflaeche:3rem;--breite:76rem;--rand:.5rem;
+--schnell:160ms cubic-bezier(.25,.1,.25,1);--sanft:280ms cubic-bezier(.2,.8,.2,1)}
+:root[data-design=dunkel]{color-scheme:dark;
+--seite:#07241c;--flaeche:#0d3329;--flaeche-2:#144536;--flaeche-hoch:#1d5a47;--glas:rgb(13 51 41/.92);
+--schwebe:rgb(255 255 255/.08);--druecken:rgb(255 255 255/.14);--text:#fff;--text-2:#b6d3c7;
+--haarlinie:rgb(255 255 255/.1);--linie:#215545;--linie-stark:#3f7d68;--verweis:#ffb067;
+--akzent:#ff8a14;--akzent-schwebe:#ffb067;--akzent-text:#2b1500;--akzent-hell:#3a2410;
+--gewaehlt:#ff8a14;--gewaehlt-text:#2b1500;--fokus:#ffb067;--fehler:#ffb4ab;--kopf:#05281f;
+--schatten:0 1px 2px rgb(0 0 0/.3),0 8px 28px rgb(0 0 0/.35);--schatten-hoch:0 2px 6px rgb(0 0 0/.35),0 18px 48px rgb(0 0 0/.5);
+--schatten-klein:0 1px 2px rgb(0 0 0/.3),0 2px 8px rgb(0 0 0/.2);--abdunkeln:rgb(0 0 0/.6);
+--tafel:#ffb067;--tafel-hell:#3a2410;--unterrichten:#a9c5ff;--unterrichten-hell:#17357a;
+--interaktion:#cdbbff;--interaktion-hell:#36257a;--lernen:#ffc980;--lernen-hell:#4d3105;
+--bibliothek:#a6dba2;--bibliothek-hell:#1c4320}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:5rem}
+body{margin:0;min-height:100vh;background:var(--seite);color:var(--text);font:1.0625rem/1.5 var(--schrift);letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-weight:700;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.5rem,3vw,1.9rem);line-height:1.15}
+h3{font-size:1.125rem;line-height:1.25}
+p{margin:.5rem 0}
+a{color:var(--verweis)}
+:focus-visible{outline:3px solid var(--fokus);outline-offset:2px}
+.wrap{width:min(var(--breite),100% - 2rem);margin-inline:auto}
+/* Navleiste */
+.nav{position:sticky;top:0;z-index:30;padding:var(--rand)}
+.nav-in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:3.25rem;padding:.25rem;border:1px solid var(--haarlinie);border-radius:999px;background:var(--glas);box-shadow:var(--schatten);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);width:min(var(--breite),100%);margin-inline:auto}
+.zur{justify-self:start;display:inline-flex;align-items:center;min-height:2.75rem;padding:0 1rem;border-radius:999px;color:var(--verweis);text-decoration:none;font-weight:600}
+.zur:hover,.rund:hover{background:var(--schwebe)}
+.ntitel{font-weight:600;font-size:.95rem;opacity:0;transition:opacity var(--schnell);white-space:nowrap}
+.ntitel.an{opacity:1}
+.zur{white-space:nowrap}
+@media(max-width:480px){.ntitel{font-size:.85rem;overflow:hidden;text-overflow:ellipsis;max-width:11rem}}
+.seg.klein{max-width:100%}
+.rund{justify-self:end;width:2.75rem;height:2.75rem;border-radius:50%;border:0;background:transparent;color:var(--text);display:grid;place-items:center;cursor:pointer}
+/* Kopf */
+.kopf{padding:1.5rem 0 1rem}
+.pfad{font-size:.9375rem;color:var(--text-2)}
+.kopf h1{font-size:clamp(1.9rem,4vw,2.5rem);line-height:1.1;margin:.25rem 0 .5rem}
+.lead{color:var(--text-2);max-width:46rem;margin:0}
+/* Segmente */
+.seg{display:flex;gap:.25rem;padding:.25rem;background:var(--flaeche-2);border-radius:999px;overflow-x:auto;scrollbar-width:none;margin:1rem 0 1.5rem}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:none;min-height:2.75rem;padding:0 1rem;border:0;border-radius:999px;background:transparent;color:var(--text);font:inherit;font-size:.95rem;font-weight:500;cursor:pointer;white-space:nowrap}
+.seg button[aria-selected=true]{background:var(--flaeche-hoch);box-shadow:var(--schatten-klein);font-weight:600}
+.seg.klein{display:inline-flex;margin:0}
+.seg.klein button{min-height:2.5rem;font-size:.9rem;padding:0 .9rem}
+/* Karten */
+.karte{border:1px solid var(--haarlinie);border-radius:var(--radius-gross);background:var(--flaeche);box-shadow:var(--schatten-klein);padding:1.25rem}
+.karte+.karte,.block+.block{margin-top:1rem}
+.block{margin-top:2rem}
+.klt{font-size:.8125rem;font-weight:600;text-transform:uppercase;letter-spacing:.02em;color:var(--text-2);margin:0 0 .5rem}
+.raster{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr))}
+.zwei{display:grid;gap:1rem;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start}
+@media(max-width:860px){.zwei{grid-template-columns:minmax(0,1fr)}}
+.def{border:1px solid var(--haarlinie);border-radius:var(--radius-gross);background:var(--flaeche);padding:1rem 1.1rem;box-shadow:var(--schatten-klein)}
+.def b{display:block;margin-bottom:.25rem}
+.def p{margin:0;color:var(--text-2);font-size:.975rem}
+.sym{width:2.5rem;height:2.5rem;border-radius:.7rem;display:grid;place-items:center;background:var(--fh,var(--akzent-hell));color:var(--fa,var(--akzent));flex:none;font-weight:700}
+.zeile{display:flex;gap:.75rem;align-items:flex-start}
+.merk{border-radius:var(--radius-gross);background:var(--tafel-hell);padding:1rem 1.2rem;border:1px solid var(--haarlinie)}
+.merk b{color:var(--tafel)}
+.chip{display:inline-flex;align-items:center;min-height:1.75rem;padding:0 .7rem;border-radius:999px;background:var(--flaeche-2);color:var(--text-2);font-size:.8125rem;font-weight:500}
+/* Knöpfe */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:3rem;padding:.5rem 1.25rem;border:0;border-radius:999px;background:var(--akzent);color:var(--akzent-text);font:inherit;font-weight:600;cursor:pointer;transition:transform var(--schnell)}
+.btn:active{transform:scale(.96)}.btn:disabled{opacity:.5;cursor:default}
+.btn.zweit{background:var(--flaeche-2);color:var(--text)}
+.btn.leise{background:transparent;color:var(--verweis)}
+.btn.klein{min-height:2.25rem;padding:.25rem .9rem;font-size:.9rem}
+.knopfe{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+/* Regler */
+.regler{display:grid;gap:.25rem .75rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,14rem),1fr));margin-top:1rem}
+.regler label{display:grid;grid-template-columns:1fr auto;font-size:.9rem;color:var(--text-2);align-items:center}
+.regler output{font-weight:600;color:var(--text);font-variant-numeric:tabular-nums}
+input[type=range]{grid-column:1/-1;width:100%;height:2.75rem;accent-color:var(--akzent);margin:0}
+.check{display:flex;align-items:center;gap:.6rem;min-height:2.75rem;font-size:.95rem;cursor:pointer}
+.check input{width:1.3rem;height:1.3rem;accent-color:var(--akzent)}
+input[type=search]{width:100%;min-height:3rem;border:0;border-radius:999px;background:var(--flaeche-2);color:var(--text);font:inherit;font-size:1rem;padding:0 1.2rem}
+input[type=search]:focus{outline:none;background:var(--flaeche);box-shadow:0 0 0 1px var(--haarlinie),0 0 0 4px color-mix(in srgb,var(--fokus) 35%,transparent)}
+/* Diagramme */
+.fig{position:relative;min-height:320px}
+.fig.hoch{min-height:360px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:var(--schrift)}
+.gl{stroke:var(--linie);stroke-width:1}
+.ax{stroke:var(--linie-stark);stroke-width:1.5}
+.tk{fill:var(--text-2);font-size:12px}
+.al{fill:var(--text-2);font-size:12px;font-weight:600}
+.lab{font-size:12.5px;font-weight:600}
+.leg{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.875rem;color:var(--text-2);margin:.5rem 0 0}
+.leg span{display:inline-flex;align-items:center;gap:.4rem}
+.leg i{width:1.3rem;height:.25rem;border-radius:2px;background:var(--f)}
+.leg i.gs{background:none;border-top:3px dashed var(--f);height:0}
+.leg i.fl{height:.8rem;border-radius:3px;opacity:.55}
+.cap{font-size:.875rem;color:var(--text-2);margin:0 0 .25rem}
+.kopfzeile{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:space-between;align-items:center;margin-bottom:.75rem}
+.wert{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.5rem;margin-top:.75rem}
+.wert div{background:var(--flaeche-2);border-radius:var(--radius);padding:.6rem .8rem}
+.wert small{display:block;color:var(--text-2);font-size:.8125rem}
+.wert strong{font-size:1.25rem;font-variant-numeric:tabular-nums}
+/* Matrix */
+.matrix{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:.4rem;max-width:26rem}
+.matrix .h{display:grid;place-items:center;font-size:.8125rem;color:var(--text-2);font-weight:600;min-height:2rem}
+.matrix button{min-height:3.5rem;border:1px solid var(--haarlinie);border-radius:var(--radius);background:var(--flaeche-2);color:var(--text);font:inherit;font-weight:700;font-size:1rem;cursor:pointer}
+.matrix button[aria-pressed=true]{background:var(--gewaehlt);color:var(--gewaehlt-text)}
+/* Zyklus */
+.zyk circle.k{fill:var(--flaeche-2);stroke:var(--linie-stark);stroke-width:1.5;cursor:pointer;transition:fill var(--schnell)}
+.zyk g.an circle.k{fill:var(--gewaehlt);stroke:var(--gewaehlt)}
+.zyk g.an text.n{fill:var(--gewaehlt-text)}
+.zyk text.n{font-weight:700;font-size:15px;fill:var(--text);pointer-events:none}
+.zyk text.s{font-size:11.5px;fill:var(--text-2);font-weight:600;pointer-events:none}
+.zyk .pf{fill:none;stroke:var(--linie-stark);stroke-width:1.6}
+/* Liste / Quiz */
+.liste{border:1px solid var(--haarlinie);border-radius:var(--radius-gross);background:var(--flaeche);overflow:hidden;box-shadow:var(--schatten-klein)}
+.liste>div{padding:.75rem 1rem;border-top:1px solid var(--haarlinie)}
+.liste>div:first-child{border-top:0}
+.liste b{display:block}
+.liste p{margin:.15rem 0 0;color:var(--text-2);font-size:.95rem}
+.leer{border-radius:var(--radius-gross);background:var(--flaeche-2);color:var(--text-2);text-align:center;padding:3rem 1rem}
+.frage+.frage{margin-top:1rem}
+.opts{display:grid;gap:.4rem;margin-top:.6rem}
+.opts button{text-align:left;min-height:3rem;padding:.5rem 1rem;border:1px solid var(--haarlinie);border-radius:var(--radius);background:var(--flaeche-2);color:var(--text);font:inherit;font-size:.975rem;cursor:pointer}
+.opts button.ok{background:var(--bibliothek-hell);border-color:var(--bibliothek);font-weight:600}
+.opts button.no{background:var(--lernen-hell);border-color:var(--lernen)}
+.fb{margin-top:.5rem;font-size:.95rem;color:var(--text-2)}
+.tab{display:none}.tab.an{display:block}
+.beisp{display:flex;flex-wrap:wrap;gap:.4rem;margin:.25rem 0 1rem}
+.beisp button{min-height:2.5rem;padding:0 1rem;border:0;border-radius:999px;background:var(--flaeche-2);color:var(--text);font:inherit;font-size:.92rem;font-weight:500;cursor:pointer}
+.beisp button[aria-pressed=true]{background:var(--gewaehlt);color:var(--gewaehlt-text);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;padding:.55rem .6rem;border-top:1px solid var(--haarlinie);vertical-align:top}
+th{font-size:.8125rem;color:var(--text-2);font-weight:600;border-top:0}
+.fuss{margin-top:3rem;padding:1.25rem 0 2rem;border-top:1px solid var(--linie);font-size:.95rem;color:var(--text-2)}
+@media(max-width:600px){.karte{padding:1rem}.fig{min-height:280px}.fig.hoch{min-height:320px}table{font-size:.875rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="nav-in">
+<a class="zur" href="../">‹ Lernangebote</a>
+<span class="ntitel" id="ntitel">Biotische Umweltfaktoren</span>
+<button class="rund" id="modus" aria-label="Hell oder dunkel umschalten"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div></nav>
+
+<main class="wrap">
+<header class="kopf">
+<div class="pfad">Biologie · Jahrgang 13 · Ökologie</div>
+<h1 id="h1">Biotische Umweltfaktoren</h1>
+<p class="lead">Wie Lebewesen einander beeinflussen: Nische, Konkurrenz, Räuber und Beute, Parasitismus und Symbiose. Jedes Kapitel hat ein Modell, an dem du selbst drehen kannst.</p>
+<div class="seg" role="tablist" id="tabs">
+<button role="tab" data-t="ueberblick">Überblick</button>
+<button role="tab" data-t="nische">Ökologische Nische</button>
+<button role="tab" data-t="konkurrenz">Konkurrenz</button>
+<button role="tab" data-t="raeuber-beute">Räuber–Beute</button>
+<button role="tab" data-t="parasitismus">Parasitismus</button>
+<button role="tab" data-t="symbiose">Symbiose</button>
+<button role="tab" data-t="begriffe">Begriffe &amp; Quiz</button>
+</div>
+</header>
+
+<!-- ÜBERBLICK -->
+<section class="tab" id="ueberblick">
+<div class="zwei">
+<div class="karte">
+<h2>Wer profitiert, wer verliert?</h2>
+<p>Biotische Umweltfaktoren gehen von anderen Lebewesen aus – von Artgenossen oder von anderen Arten. Ordne die Beziehung danach, wie sie sich auf Art A und Art B auswirkt: <b>+</b> Vorteil, <b>0</b> keine Wirkung, <b>−</b> Nachteil. Tippe ein Feld an.</p>
+<div class="matrix" id="matrix" style="margin-top:1rem"></div>
+</div>
+<div class="karte" id="mdetail" aria-live="polite"></div>
+</div>
+<div class="block">
+<p class="klt">Abiotisch und biotisch</p>
+<div class="raster">
+<div class="def"><b>Abiotische Faktoren</b><p>Unbelebte Umwelt: Temperatur, Licht, Wasser, pH-Wert, Salzgehalt, Wind, Boden.</p></div>
+<div class="def"><b>Biotische Faktoren</b><p>Belebte Umwelt: Konkurrenz, Fressfeinde, Beute, Parasiten, Symbiosepartner, Artgenossen.</p></div>
+<div class="def"><b>Intraspezifisch</b><p>Beziehung zwischen Individuen <i>derselben</i> Art (z. B. Revierkämpfe, Partnerwahl, Konkurrenz um Nahrung).</p></div>
+<div class="def"><b>Interspezifisch</b><p>Beziehung zwischen Individuen <i>verschiedener</i> Arten (z. B. Räuber–Beute, Parasitismus, Symbiose).</p></div>
+</div>
+</div>
+</section>
+
+<!-- NISCHE -->
+<section class="tab" id="nische">
+<div class="merk"><b>Ökologische Nische:</b> die Gesamtheit aller biotischen und abiotischen Umweltbeziehungen, die eine Art zum Überleben und zur Fortpflanzung braucht. Die Nische ist kein Ort, sondern eher der „Beruf“ einer Art: <i>wie</i> sie ihre Umwelt nutzt. Der Ort, an dem sie lebt, heißt <b>Habitat</b>.</div>
+<div class="karte block">
+<div class="kopfzeile"><h3>Toleranzkurve: Fundamentale und realisierte Nische</h3>
+<div class="seg klein" id="nsTyp"><button aria-selected="true" data-v="eury">euryök</button><button data-v="steno">stenök</button></div></div>
+<p class="cap">Aktivität bzw. Vitalität (%) einer Art in Abhängigkeit von der Temperatur (Modell)</p>
+<div class="fig"><svg id="nsFig" role="img" aria-label="Toleranzkurve"></svg></div>
+<div class="leg"><span><i class="gs" style="--f:var(--text-2)"></i>fundamentale Nische (ohne Konkurrenz)</span><span><i class="fl" style="--f:var(--akzent)"></i>realisierte Nische (mit Konkurrenz)</span><span><i class="gs" style="--f:var(--lernen)"></i>Konkurrent</span></div>
+<div class="regler"><label>Stärke der Konkurrenz <output id="nsKo">0 %</output><input type="range" id="nsK" min="0" max="100" value="0"></label></div>
+<p id="nsTxt" class="fb"></p>
+</div>
+<div class="block">
+<p class="klt">Fachbegriffe</p>
+<div class="raster">
+<div class="def"><b>Toleranzbereich</b><p>Bereich eines Umweltfaktors zwischen Minimum und Maximum, in dem eine Art überleben kann.</p></div>
+<div class="def"><b>Optimum</b><p>Bereich, in dem die Art am besten gedeiht (höchste Vitalität, Fortpflanzung).</p></div>
+<div class="def"><b>Pessimum</b><p>Randbereiche des Toleranzbereichs: Überleben möglich, aber kaum Wachstum und Fortpflanzung.</p></div>
+<div class="def"><b>Euryök / stenök</b><p>Euryöke Arten haben einen weiten, stenöke Arten einen engen Toleranzbereich. Stenöke Arten eignen sich als <b>Zeigerarten</b>.</p></div>
+<div class="def"><b>Physiologische Potenz</b><p>Reaktionsbreite einer Art <i>ohne</i> Konkurrenz (im Labor, in Reinkultur) – entspricht der fundamentalen Nische.</p></div>
+<div class="def"><b>Ökologische Potenz</b><p>Reaktionsbreite <i>unter Konkurrenz</i> am natürlichen Standort – entspricht der realisierten Nische. Sie ist meist kleiner und kann verschoben sein.</p></div>
+<div class="def"><b>Fundamentale Nische</b><p>Alle Bedingungen, unter denen eine Art theoretisch existieren könnte.</p></div>
+<div class="def"><b>Realisierte Nische</b><p>Der Teil der fundamentalen Nische, den die Art unter Konkurrenz, Fressfeinden und Parasiten tatsächlich nutzt.</p></div>
+<div class="def"><b>Nische als Hyperraum</b><p>Jeder Umweltfaktor ist eine Achse. Die Nische ist der Raum aus vielen Achsen (nach Hutchinson: n-dimensional).</p></div>
+<div class="def"><b>Einnischung</b><p>Evolutive Entwicklung unterschiedlicher Nischen, z. B. bei der adaptiven Radiation der Darwinfinken (verschiedene Schnabelformen).</p></div>
+<div class="def"><b>Stellenäquivalenz</b><p>Nicht verwandte Arten in verschiedenen Regionen besetzen ähnliche Nischen, z. B. Kolibris (Amerika) und Nektarvögel (Afrika).</p></div>
+</div>
+</div>
+</section>
+
+<!-- KONKURRENZ -->
+<section class="tab" id="konkurrenz">
+<div class="raster">
+<div class="def zeile"><div class="sym" style="--fa:var(--unterrichten);--fh:var(--unterrichten-hell)">A</div><div><b>Intraspezifische Konkurrenz</b><p>Zwischen Artgenossen. Sie ist oft am stärksten, weil Artgenossen dieselbe Nische haben. Sie wirkt dichteabhängig und begrenzt die Populationsgröße (Kapazität K). Folgen: Revierbildung, Rangordnung, Abwanderung, Selbstausdünnung bei Pflanzen.</p></div></div>
+<div class="def zeile"><div class="sym" style="--fa:var(--lernen);--fh:var(--lernen-hell)">B</div><div><b>Interspezifische Konkurrenz</b><p>Zwischen verschiedenen Arten, die dieselbe begrenzte Ressource nutzen (Nahrung, Licht, Wasser, Nistplätze). Je stärker sich die Nischen überlappen, desto stärker die Konkurrenz.</p></div></div>
+</div>
+
+<div class="karte block">
+<div class="kopfzeile"><h3>Tiere: Gauses Pantoffeltierchen-Versuch</h3>
+<div class="seg klein" id="gaS"><button aria-selected="true" data-v="0">Reinkulturen</button><button data-v="1">aurelia + caudatum</button><button data-v="2">caudatum + bursaria</button></div></div>
+<p class="cap">Individuen je 0,5 ml über die Zeit (Tage), Modellrechnung nach Gause (1934)</p>
+<div class="fig"><svg id="gaFig" role="img" aria-label="Populationsentwicklung von Pantoffeltierchen"></svg></div>
+<div class="leg" id="gaLeg"></div>
+<p class="fb" id="gaTxt"></p>
+</div>
+
+<div class="zwei block">
+<div class="merk"><b>Konkurrenzausschlussprinzip:</b> Zwei Arten mit (nahezu) gleicher ökologischer Nische können nicht dauerhaft im selben Lebensraum koexistieren. Die konkurrenzstärkere Art verdrängt die andere. Kurz: <i>„Eine Nische – eine Art.“</i></div>
+<div class="merk"><b>Konkurrenzvermeidung:</b> Arten koexistieren, wenn sich ihre Nischen in mindestens einem Faktor unterscheiden. Im Laufe der Evolution führt Konkurrenz so zur <b>Einnischung</b> (Konkurrenzvermeidung statt -kampf).</div>
+</div>
+
+<div class="block">
+<p class="klt">Wie Tiere Konkurrenz vermeiden – Beispiele</p>
+<div class="raster">
+<div class="def"><b>Nahrung</b><p>Watvögel stochern mit unterschiedlich langen Schnäbeln in verschiedenen Tiefen des Watts. Kormoran und Krähenscharbe fischen im selben Gebiet, fressen aber verschiedene Beute.</p></div>
+<div class="def"><b>Raum</b><p>Meisenarten suchen in verschiedenen Bereichen eines Baumes nach Nahrung (Krone, Äste, Stamm). <i>P. bursaria</i> lebt am Boden des Kulturgefäßes, <i>P. caudatum</i> im freien Wasser.</p></div>
+<div class="def"><b>Zeit</b><p>Greifvögel jagen tagsüber, Eulen nachts – oft dieselben Kleinsäuger. Auch unterschiedliche Brutzeiten verringern Konkurrenz.</p></div>
+<div class="def"><b>Merkmalsverschiebung</b><p>Wo zwei ähnliche Arten gemeinsam vorkommen, unterscheiden sie sich stärker (z. B. Schnabelgröße bei Darwinfinken) als dort, wo jede allein lebt.</p></div>
+</div>
+</div>
+
+<div class="karte block">
+<div class="kopfzeile"><h3>Pflanzen: Hohenheimer Grundwasserversuch</h3>
+<div class="seg klein" id="hhS"><button aria-selected="true" data-v="0">Reinkultur</button><button data-v="1">Mischkultur</button></div></div>
+<p class="cap">Ertrag (relativ, %) dreier Wiesengräser bei unterschiedlichem Grundwasserstand (schematisch nach Ellenberg)</p>
+<div class="fig"><svg id="hhFig" role="img" aria-label="Hohenheimer Grundwasserversuch"></svg></div>
+<div class="leg"><span><i style="--f:var(--bibliothek)"></i>Glatthafer</span><span><i style="--f:var(--unterrichten)"></i>Wiesenfuchsschwanz</span><span><i style="--f:var(--lernen)"></i>Aufrechte Trespe</span></div>
+<p class="fb" id="hhTxt"></p>
+</div>
+
+<div class="karte block">
+<div class="kopfzeile"><h3>Pflanzen: Ökogramm mitteleuropäischer Waldbäume</h3>
+<div class="seg klein" id="ogS"><button aria-selected="true" data-v="0">Physiologisch (ohne Konkurrenz)</button><button data-v="1">Ökologisch (mit Konkurrenz)</button></div></div>
+<p class="cap">Vorkommen in Abhängigkeit von Bodenfeuchte und Bodenreaktion (schematisch nach Ellenberg)</p>
+<div class="fig hoch"><svg id="ogFig" viewBox="0 0 420 330" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Ökogramm"></svg></div>
+<div class="leg"><span><i class="fl" style="--f:var(--bibliothek)"></i>Rotbuche</span><span><i class="fl" style="--f:var(--lernen)"></i>Waldkiefer</span><span><i class="fl" style="--f:var(--interaktion)"></i>Stieleiche</span><span><i class="fl" style="--f:var(--unterrichten)"></i>Schwarzerle</span></div>
+<p class="fb" id="ogTxt"></p>
+</div>
+<div class="block">
+<p class="klt">Was das Ökogramm zeigt</p>
+<div class="raster">
+<div class="def"><b>Physiologisches Optimum</b><p>Ohne Konkurrenz wachsen fast alle Baumarten am besten auf mittelfeuchten, schwach sauren bis neutralen Böden – ihre Bereiche überlappen stark.</p></div>
+<div class="def"><b>Ökologisches Optimum</b><p>Unter Konkurrenz setzt sich die konkurrenzstarke Rotbuche im mittleren Bereich durch. Die anderen Arten werden in Randbereiche abgedrängt.</p></div>
+<div class="def"><b>Die Kiefer als Beispiel</b><p>Die Waldkiefer hat eine sehr weite physiologische Potenz, ist aber lichtbedürftig und konkurrenzschwach. Natürlich wächst sie nur dort, wo die Buche versagt: auf trockenen Sand- und Kalkböden und im Moor.</p></div>
+</div>
+</div>
+</section>
+
+<!-- RÄUBER-BEUTE -->
+<section class="tab" id="raeuber-beute">
+<div class="karte">
+<div class="kopfzeile"><h3>Lotka-Volterra-Simulator</h3>
+<div class="knopfe"><label class="check"><input type="checkbox" id="lvDez">Dezimierung bei t = 50 (beide −70 %)</label><button class="btn zweit klein" id="lvReset">Zurücksetzen</button></div></div>
+<div class="zwei">
+<div><p class="cap">Populationsgröße über die Zeit</p><div class="fig"><svg id="lvT" role="img" aria-label="Zeitverlauf Räuber und Beute"></svg></div></div>
+<div><p class="cap">Phasendiagramm: Räuber gegen Beute</p><div class="fig"><svg id="lvP" role="img" aria-label="Phasendiagramm"></svg></div></div>
+</div>
+<div class="leg"><span><i style="--f:var(--bibliothek)"></i>Beute (N)</span><span><i style="--f:var(--lernen)"></i>Räuber (P)</span><span><i class="gs" style="--f:var(--text-2)"></i>Gleichgewicht</span></div>
+<div class="regler" id="lvR"></div>
+<div class="wert" id="lvW"></div>
+<details style="margin-top:1rem"><summary style="cursor:pointer;min-height:2.75rem;display:flex;align-items:center;font-weight:600">Modellgleichungen anzeigen</summary>
+<p>Beute: dN/dt = a·N − b·N·P &nbsp;&nbsp;|&nbsp;&nbsp; Räuber: dP/dt = e·N·P − d·P</p>
+<p class="fb">Ohne Räuber wächst die Beute exponentiell (a), ohne Beute sterben die Räuber exponentiell aus (d). Begegnungen (N·P) kosten Beute und bringen Räuber-Nachwuchs. Gleichgewicht: N* = d/e, P* = a/b.</p></details>
+</div>
+
+<div class="block">
+<p class="klt">Die drei Lotka-Volterra-Regeln</p>
+<div class="raster">
+<div class="def zeile"><div class="sym">1</div><div><b>Periodische Schwankungen</b><p>Die Größen von Räuber- und Beutepopulation schwanken periodisch. Die Maxima der Räuber folgen denen der Beute phasenverschoben.</p></div></div>
+<div class="def zeile"><div class="sym">2</div><div><b>Konstanz der Mittelwerte</b><p>Über lange Zeit bleiben die Mittelwerte beider Populationen konstant – unabhängig von den Startwerten.</p></div></div>
+<div class="def zeile"><div class="sym">3</div><div><b>Störung der Mittelwerte</b><p>Werden beide Populationen gleich stark dezimiert (z. B. durch ein Insektizid), erholt sich die Beute schneller; die Räuber nehmen zunächst weiter ab.</p></div></div>
+</div>
+</div>
+<div class="zwei block">
+<div class="karte"><h3>Regelkreis mit negativer Rückkopplung</h3>
+<p>Viele Beutetiere → Räuber finden viel Nahrung → mehr Räuber → mehr Beute wird gefressen → weniger Beute → Räuber hungern → weniger Räuber → Beute erholt sich …</p>
+<p class="fb">Räuber und Beute regulieren sich gegenseitig. Solche Faktoren heißen <b>dichteabhängig</b>, weil ihre Wirkung mit der Populationsdichte zunimmt. Wetter oder Naturkatastrophen wirken dagegen <b>dichteunabhängig</b>.</p></div>
+<div class="karte"><h3>Grenzen des Modells</h3>
+<p>Das klassische Beispiel – Schneeschuhhase und Luchs nach Fellzahlen der Hudson’s Bay Company – passt nur scheinbar: Die Hasenzyklen hängen auch von der Pflanzennahrung, von Krankheiten und weiteren Räubern ab.</p>
+<p class="fb">Das Modell nimmt an: nur eine Räuber- und eine Beuteart, unbegrenzte Nahrung für die Beute, keine Altersstruktur, keine Zu- oder Abwanderung. In der Realität regelt meist die Beute die Räuber stärker als umgekehrt.</p></div>
+</div>
+</section>
+
+<!-- PARASITISMUS -->
+<section class="tab" id="parasitismus">
+<div class="merk"><b>Parasitismus:</b> Ein Lebewesen (Parasit) lebt auf Kosten eines anderen (Wirt), indem es ihm Nährstoffe entzieht, ihn aber meist nicht tötet. Beziehung: <b>+ / −</b>.</div>
+<div class="karte block">
+<div class="kopfzeile"><h3>Entwicklungszyklus mit Wirtswechsel</h3>
+<div class="seg klein" id="pzS"><button aria-selected="true" data-v="0">Kleiner Leberegel</button><button data-v="1">Fuchsbandwurm</button></div></div>
+<div class="zwei">
+<div class="fig hoch"><svg id="pzFig" class="zyk" viewBox="0 0 360 360" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Entwicklungszyklus"></svg></div>
+<div>
+<div id="pzInfo" aria-live="polite"></div>
+<div class="knopfe" style="margin-top:1rem"><button class="btn zweit" id="pzZ">‹ Zurück</button><button class="btn" id="pzW">Weiter ›</button></div>
+</div>
+</div>
+</div>
+<div class="block">
+<p class="klt">Fachbegriffe</p>
+<div class="raster">
+<div class="def"><b>Endwirt (Hauptwirt)</b><p>Wirt, in dem der Parasit geschlechtsreif wird und sich geschlechtlich fortpflanzt.</p></div>
+<div class="def"><b>Zwischenwirt</b><p>Wirt, in dem Larvenstadien leben und sich oft ungeschlechtlich vermehren.</p></div>
+<div class="def"><b>Fehlwirt</b><p>Wirt, in dem der Parasit seinen Zyklus nicht abschließen kann (Sackgasse), z. B. der Mensch beim Fuchsbandwurm.</p></div>
+<div class="def"><b>Wirtswechsel</b><p>Der Parasit durchläuft nacheinander verschiedene Wirtsarten.</p></div>
+<div class="def"><b>Ekto- / Endoparasit</b><p>Ektoparasiten leben außen am Wirt (Zecke, Floh, Laus), Endoparasiten im Inneren (Bandwurm, Leberegel, Plasmodium).</p></div>
+<div class="def"><b>Voll- / Halbparasit</b><p>Pflanzen: Die Kleeseide hat kein Chlorophyll und entzieht dem Wirt Nährstoffe (Vollparasit). Die Mistel betreibt Fotosynthese und entzieht nur Wasser und Mineralsalze (Halbparasit).</p></div>
+<div class="def"><b>Obligat / fakultativ</b><p>Obligate Parasiten sind zwingend auf einen Wirt angewiesen, fakultative können auch frei leben.</p></div>
+<div class="def"><b>Parasitoid</b><p>Sonderfall: Die Larve tötet ihren Wirt am Ende ihrer Entwicklung, z. B. Schlupfwespen in Raupen.</p></div>
+</div>
+</div>
+<div class="zwei block">
+<div class="karte"><h3>Angepasstheiten von Parasiten</h3>
+<p>Haftorgane (Saugnäpfe, Haken) · sehr hohe Nachkommenzahl, da nur wenige Larven einen Wirt finden · ungeschlechtliche Vermehrung in Zwischenwirten · zurückgebildete Sinnes-, Bewegungs- oder Verdauungsorgane (Bandwürmer nehmen Nährstoffe über die Körperoberfläche auf) · Zwittrigkeit · Schutz vor der Immunabwehr des Wirtes · Manipulation des Wirtsverhaltens.</p></div>
+<div class="karte"><h3>Koevolution</h3>
+<p>Wirt und Parasit üben wechselseitig Selektionsdruck aus: Der Wirt entwickelt Abwehrmechanismen, der Parasit Gegenstrategien. Ein Parasit, der seinen Wirt schnell tötet, verliert seine Lebensgrundlage. Daher sind lange bestehende Wirt-Parasit-Beziehungen oft weniger schädlich.</p></div>
+</div>
+</section>
+
+<!-- SYMBIOSE -->
+<section class="tab" id="symbiose">
+<div class="merk"><b>Symbiose (Mutualismus):</b> Zusammenleben artverschiedener Organismen zum gegenseitigen Nutzen. Beziehung: <b>+ / +</b>.</div>
+<div class="karte block">
+<h3>Beispiele: Wer gibt was?</h3>
+<div class="beisp" id="syB"></div>
+<div id="syD" aria-live="polite"></div>
+</div>
+<div class="block">
+<p class="klt">Formen und Abgrenzung</p>
+<div class="raster">
+<div class="def"><b>Allianz (Protokooperation)</b><p>Lockere Beziehung zu beiderseitigem Nutzen, beide Partner können aber auch allein leben (z. B. Madenhacker und Nashorn).</p></div>
+<div class="def"><b>Mutualismus</b><p>Regelmäßige, enge Beziehung mit Nutzen für beide; häufig synonym zu Symbiose verwendet.</p></div>
+<div class="def"><b>Eusymbiose (obligat)</b><p>Die Partner sind so voneinander abhängig, dass sie allein nicht überleben können (z. B. Flechten, Termiten und ihre Darm-Einzeller).</p></div>
+<div class="def"><b>Ekto- / Endosymbiose</b><p>Der Partner lebt außen am bzw. im Körper oder sogar in den Zellen des anderen (z. B. Zooxanthellen in Korallen).</p></div>
+<div class="def"><b>Kommensalismus</b><p>Abgrenzung: Einer profitiert, der andere hat weder Vor- noch Nachteil (+ / 0), z. B. Aasfresser an Beuteresten.</p></div>
+<div class="def"><b>Endosymbiontentheorie</b><p>Mitochondrien und Chloroplasten stammen von Bakterien ab, die als Endosymbionten in eine Vorläuferzelle aufgenommen wurden.</p></div>
+</div>
+</div>
+</section>
+
+<!-- BEGRIFFE & QUIZ -->
+<section class="tab" id="begriffe">
+<div class="zwei">
+<div>
+<div class="kopfzeile"><h2>Begriffe</h2><span class="chip" id="glZ"></span></div>
+<input type="search" id="glS" placeholder="Begriff suchen …" aria-label="Begriff suchen">
+<div class="liste" id="glL" style="margin-top:1rem"></div>
+</div>
+<div>
+<div class="kopfzeile"><h2>Quiz</h2><span class="chip" id="qzP">0 von 0</span></div>
+<div id="qz"></div>
+<div class="knopfe" style="margin-top:1rem"><button class="btn zweit" id="qzR">Quiz neu starten</button></div>
+</div>
+</div>
+</section>
+
+<footer class="fuss">Gymnasium Bruchhausen-Vilsen · Biologie, Jahrgang 13 · Ökologie: biotische Umweltfaktoren<br>Diagramme sind vereinfachte Modelle bzw. schematische Darstellungen nach Gause, Ellenberg und Lotka/Volterra.</footer>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const R=document.documentElement;
+
+/* Modus */
+$('#modus').addEventListener('click',()=>{R.dataset.wahl='1';R.dataset.design=R.dataset.design==='dunkel'?'hell':'dunkel';});
+new IntersectionObserver(e=>$('#ntitel').classList.toggle('an',!e[0].isIntersecting)).observe($('#h1'));
+
+/* Tabs mit Hash */
+const ids=$$('#tabs button').map(b=>b.dataset.t);
+function zeige(id){if(!ids.includes(id))id='ueberblick';$$('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===id));$$('.tab').forEach(s=>s.classList.toggle('an',s.id===id));}
+$$('#tabs button').forEach(b=>b.addEventListener('click',()=>{if(location.hash!=='#'+b.dataset.t)location.hash=b.dataset.t;else zeige(b.dataset.t);b.scrollIntoView({block:'nearest',inline:'nearest'});}));
+addEventListener('hashchange',()=>zeige(location.hash.slice(1)));
+zeige(location.hash.slice(1));
+
+/* Segment-Helfer */
+function seg(sel,fn){const el=$(sel);el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));fn(b.dataset.v);});return()=>el.querySelector('[aria-selected=true]').dataset.v;}
+
+/* Diagramm-Helfer */
+function ticks(a,b,n){const st=Math.pow(10,Math.floor(Math.log10((b-a)/n)));const s=[1,2,2.5,5,10].map(k=>k*st).find(k=>(b-a)/k<=n)||st*10;const o=[];for(let v=Math.ceil(a/s)*s;v<=b+1e-9;v+=s)o.push(+v.toFixed(6));return o;}
+const fmt=v=>Number.isInteger(v)?String(v):v.toFixed(1).replace('.',',');
+function plot(s,o){const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;const sm=W<520;const m={l:sm?38:48,r:14,t:16,b:40};const iw=W-m.l-m.r,ih=H-m.t-m.b;
+const X=x=>m.l+(x-o.x0)/(o.x1-o.x0)*iw,Y=y=>m.t+ih-(y-o.y0)/(o.y1-o.y0)*ih;let g='';
+(o.yt||ticks(o.y0,o.y1,sm?3:5)).forEach(v=>{g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" class="gl"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end" class="tk">${fmt(v)}</text>`});
+(o.xt||ticks(o.x0,o.x1,sm?4:7)).forEach(v=>{g+=`<text x="${X(v)}" y="${H-m.b+17}" text-anchor="middle" class="tk">${fmt(v)}</text>`});
+if(o.under)g+=o.under(X,Y,W,H,m);
+o.series.forEach(se=>{if(!se.pts.length)return;const d=se.pts.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(Math.max(o.y0,Math.min(o.y1,p[1]))).toFixed(1)).join('');
+if(se.fill)g+=`<path d="${d}L${X(se.pts.at(-1)[0])} ${Y(o.y0)}L${X(se.pts[0][0])} ${Y(o.y0)}Z" style="fill:${se.col}" opacity="${se.fill}"/>`;
+g+=`<path d="${d}" fill="none" style="stroke:${se.col}" stroke-width="${se.w||2.5}" ${se.dash?'stroke-dasharray="6 5"':''} stroke-linecap="round" stroke-linejoin="round" opacity="${se.op||1}"/>`});
+if(o.over)g+=o.over(X,Y,W,H,m);
+g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(o.y0)}" y2="${Y(o.y0)}" class="ax"/><text x="${W-m.r}" y="${H-5}" text-anchor="end" class="al">${o.xl}</text>`;
+s.innerHTML=g;}
+const watch=(el,fn)=>{const ro=new ResizeObserver(fn);ro.observe(el);return ro;};
+const gauss=(x,mu,sd,h)=>h*Math.exp(-((x-mu)**2)/(2*sd*sd));
+
+/* ===== Überblick: Matrix ===== */
+const BEZ={'++':['Symbiose / Mutualismus','Beide Partner haben einen Vorteil.','Flechte (Pilz + Alge), Knöllchenbakterien + Hülsenfrüchtler, Blüte + Bestäuber','symbiose'],
+'+-':['Parasitismus und Räuber–Beute','Einer profitiert, der andere wird geschädigt. Der Räuber tötet seine Beute, der Parasit nutzt seinen Wirt meist dauerhaft, ohne ihn zu töten.','Luchs frisst Schneeschuhhase; Leberegel im Schaf; Zecke am Reh','raeuber-beute'],
+'--':['Konkurrenz','Beide nutzen dieselbe begrenzte Ressource und behindern sich gegenseitig.','Rotbuche und Kiefer um Licht; Pantoffeltierchen um Bakteriennahrung','konkurrenz'],
+'+0':['Kommensalismus („Mitessertum“)','Einer profitiert, der andere bleibt unbeeinflusst.','Geier an Löwen-Beuteresten; Seepocken auf Walhaut','symbiose'],
+'-0':['Amensalismus','Einer wird geschädigt, der andere bleibt unbeeinflusst – oft als Nebenwirkung.','Schimmelpilz Penicillium hemmt Bakterien durch Antibiotika; Huftier zertritt Pflanzen','konkurrenz'],
+'00':['Neutralismus','Keine erkennbare Wirkung aufeinander – kommt streng genommen selten vor.','Specht und Regenwurm im selben Wald','ueberblick']};
+const zeichen=['+','0','−'],sk=['+','0','-'];let mWahl='++';
+function matrix(){let h='<div class="h"></div>'+zeichen.map(z=>`<div class="h">B ${z}</div>`).join('');
+sk.forEach((a,i)=>{h+=`<div class="h">A ${zeichen[i]}</div>`;sk.forEach((b,j)=>{const k=[a,b].sort((x,y)=>sk.indexOf(x)-sk.indexOf(y)).join('');h+=`<button data-k="${k}" aria-pressed="${k===mWahl}" aria-label="A ${zeichen[i]}, B ${zeichen[j]}">${zeichen[i]} / ${zeichen[j]}</button>`;});});
+$('#matrix').innerHTML=h;const d=BEZ[mWahl];
+$('#mdetail').innerHTML=`<p class="klt">Beziehung ${mWahl.replace('-','−').split('').join(' / ')}</p><h2>${d[0]}</h2><p>${d[1]}</p><p class="fb"><b>Beispiele:</b> ${d[2]}</p>${d[3]!=='ueberblick'?`<a class="btn leise" href="#${d[3]}" style="padding-left:0">Zum Kapitel ›</a>`:''}`;}
+$('#matrix').addEventListener('click',e=>{const b=e.target.closest('button');if(b){mWahl=b.dataset.k;matrix();}});matrix();
+
+/* ===== Nische ===== */
+const nsTyp=seg('#nsTyp',()=>nische());
+function nische(){const k=$('#nsK').value/100;$('#nsKo').textContent=Math.round(k*100)+' %';const sd=nsTyp()==='eury'?6:3,c=22,cut=c+2.5-4*k*(sd/6);
+const sig=x=>1/(1+Math.exp(-x));const xs=[];for(let x=0;x<=40;x+=.25)xs.push(x);
+const f=x=>gauss(x,c,sd,100),r=x=>f(x)*(1-k*.95*sig((x-cut)/1.2));const lo=c-2.8*sd,hi=c+2.8*sd;
+let rl=null,rh=null;xs.forEach(x=>{if(r(x)>2){if(rl===null)rl=x;rh=x;}});
+plot($('#nsFig'),{x0:0,x1:40,y0:0,y1:125,yt:[0,25,50,75,100],xl:'Temperatur (°C)',series:[
+{pts:xs.map(x=>[x,r(x)]),col:'var(--akzent)',fill:.2},
+{pts:xs.map(x=>[x,f(x)]),col:'var(--text-2)',dash:1,w:2},
+...(k>0?[{pts:xs.map(x=>[x,gauss(x,c+9,6,100*k)]),col:'var(--lernen)',dash:1,w:2,op:.9}]:[])],
+over:(X,Y,W)=>{const sm=W<520;return `<line x1="${X(lo)}" x2="${X(lo)}" y1="${Y(0)}" y2="${Y(112)}" class="gl" stroke-dasharray="3 4"/><line x1="${X(hi)}" x2="${X(hi)}" y1="${Y(0)}" y2="${Y(112)}" class="gl" stroke-dasharray="3 4"/>
+<text x="${X(lo)+5}" y="${Y(114)}" class="lab" style="fill:var(--text-2)">Minimum</text><text x="${X(hi)-5}" y="${Y(114)}" text-anchor="end" class="lab" style="fill:var(--text-2)">Maximum</text>
+<text x="${X(c)}" y="${Y(102)}" text-anchor="middle" class="lab" style="fill:var(--text)">Optimum</text>`+(sm?'':`<text x="${X(lo)+5}" y="${Y(8)}" class="tk">Pessimum</text><text x="${X(hi)-5}" y="${Y(8)}" text-anchor="end" class="tk">Pessimum</text>`)}});
+$('#nsTxt').innerHTML=k===0?`Ohne Konkurrenz entspricht die realisierte der fundamentalen Nische: Toleranzbereich etwa ${fmt(Math.round(lo))} bis ${fmt(Math.round(hi))} °C (${nsTyp()==='eury'?'euryök – weiter Bereich':'stenök – enger Bereich'}).`
+:`Ein Konkurrent mit wärmerem Optimum drängt die Art zurück: Die realisierte Nische reicht nur noch etwa von ${fmt(Math.round(rl))} bis ${fmt(Math.round(rh))} °C. Die fundamentale Nische bleibt gleich – die Art <i>könnte</i> wärmere Bereiche nutzen.`;}
+$('#nsK').addEventListener('input',nische);watch($('#nsFig'),nische);
+
+/* ===== Gause ===== */
+const SP={au:{n:'P. aurelia',r:1.0,K:200,col:'var(--unterrichten)'},ca:{n:'P. caudatum',r:.75,K:140,col:'var(--lernen)'},bu:{n:'P. bursaria',r:.6,K:110,col:'var(--bibliothek)'}};
+function konk(a,b,aab,aba){let A=2,B=2;const oa=[],ob=[],dt=.05;for(let i=0;i<=480;i++){if(i%4===0){oa.push([i*dt,A]);ob.push([i*dt,B]);}
+const dA=a.r*A*(a.K-A-aab*B)/a.K,dB=b.r*B*(b.K-B-aba*A)/b.K;A=Math.max(0,A+dt*dA);B=Math.max(0,B+dt*dB);}return[oa,ob];}
+const gaV=seg('#gaS',()=>gause());
+const GT=['Getrennt in Reinkultur wachsen alle drei Arten logistisch bis zu ihrer Kapazitätsgrenze K. Die Wachstumsbremse ist die <b>intraspezifische Konkurrenz</b>.',
+'<i>P. aurelia</i> und <i>P. caudatum</i> fressen dieselben Bakterien im freien Wasser – gleiche Nische. <i>P. aurelia</i> vermehrt sich schneller und verdrängt <i>P. caudatum</i> vollständig: <b>Konkurrenzausschluss</b>.',
+'<i>P. bursaria</i> lebt am Gefäßboden und nutzt mithilfe symbiotischer Grünalgen eine andere Nahrungsquelle. Beide Arten <b>koexistieren</b> – mit geringerer Dichte als allein: <b>Konkurrenzvermeidung</b> durch unterschiedliche Nischen.'];
+function gause(){const v=+gaV();let s=[],leg=[];
+if(v===0){['au','ca','bu'].forEach(k=>{const p=konk(SP[k],SP.au,0,0)[0];s.push({pts:p,col:SP[k].col});leg.push(`<span><i style="--f:${SP[k].col}"></i>${SP[k].n}</span>`);});}
+else{const[a,b]=v===1?['au','ca']:['ca','bu'];const[al,be]=v===1?[.5,1.4]:[.35,.35];const[pa,pb]=konk(SP[a],SP[b],al,be);
+[a,b].forEach(k=>s.push({pts:konk(SP[k],SP[k],0,0)[0],col:SP[k].col,dash:1,w:1.6,op:.55}));s.push({pts:pa,col:SP[a].col},{pts:pb,col:SP[b].col});
+leg=[a,b].map(k=>`<span><i style="--f:${SP[k].col}"></i>${SP[k].n} gemeinsam</span>`);leg.push(`<span><i class="gs" style="--f:var(--text-2)"></i>jeweils allein</span>`);}
+plot($('#gaFig'),{x0:0,x1:24,y0:0,y1:220,xl:'Zeit (Tage)',series:s});$('#gaLeg').innerHTML=leg.join('');$('#gaTxt').innerHTML=GT[v];}
+watch($('#gaFig'),gause);
+
+/* ===== Hohenheim ===== */
+const hhV=seg('#hhS',()=>hohen());
+const HH=[['Glatthafer','var(--bibliothek)',[55,32,100],[62,26,95]],['Wiesenfuchsschwanz','var(--unterrichten)',[50,32,90],[10,20,60]],['Aufrechte Trespe','var(--lernen)',[60,38,75],[140,24,45]]];
+function hohen(){const v=+hhV(),xs=[];for(let x=0;x<=150;x+=1)xs.push(x);
+plot($('#hhFig'),{x0:0,x1:150,y0:0,y1:110,yt:[0,25,50,75,100],xl:'Grundwasser unter Flur (cm): nass → trocken',series:HH.map(h=>({pts:xs.map(x=>[x,gauss(x,...h[2+v])]),col:h[1],fill:.08}))});
+$('#hhTxt').innerHTML=v===0?'In Reinkultur haben alle drei Gräser ihr <b>physiologisches Optimum</b> bei mittlerem Grundwasserstand. Ihre physiologischen Potenzen überlappen stark.'
+:'In Mischkultur behauptet der konkurrenzstarke Glatthafer den mittleren Bereich. Der Wiesenfuchsschwanz wird auf nasse, die Trespe auf trockene Standorte abgedrängt: Ihr <b>ökologisches Optimum</b> weicht vom physiologischen ab.';}
+watch($('#hhFig'),hohen);
+
+/* ===== Ökogramm ===== */
+const OG=[
+{n:'Waldkiefer',c:'var(--lernen)',p:{e:[[200,150,185,135]],l:[[88,62]]},o:{e:[[78,42,58,32],[370,42,42,30],[72,262,52,26]],l:[[78,42],[370,42],[72,262]]}},
+{n:'Stieleiche',c:'var(--interaktion)',p:{e:[[210,160,150,115]],l:[[318,222]]},o:{e:[[150,222,95,24],[335,214,68,22]],l:[[150,222]]}},
+{n:'Schwarzerle',c:'var(--unterrichten)',p:{e:[[200,190,125,90]],l:[[200,262]]},o:{e:[[232,272,130,16]],l:[[232,272]]}},
+{n:'Rotbuche',c:'var(--bibliothek)',p:{e:[[210,140,115,85]],l:[[210,140]]},o:{e:[[225,135,125,78]],l:[[225,135]]}}];
+const ogV=seg('#ogS',()=>oeko());
+function oeko(){const v=+ogV()?'o':'p';let g=`<defs><clipPath id="ogC"><rect x="40" y="10" width="370" height="280" rx="8"/></clipPath></defs><rect x="40" y="10" width="370" height="280" rx="8" style="fill:var(--flaeche-2)"/><g clip-path="url(#ogC)">`;
+OG.forEach(a=>a[v].e.forEach(e=>{g+=`<ellipse cx="${e[0]}" cy="${e[1]}" rx="${e[2]}" ry="${e[3]}" style="fill:${a.c};stroke:${a.c}" fill-opacity=".22" stroke-width="2"/>`}));g+='</g>';
+OG.forEach(a=>a[v].l.forEach(l=>{const t=v==='o'&&a.n==='Waldkiefer'?'Kiefer':a.n;g+=`<text x="${l[0]}" y="${l[1]+4}" text-anchor="middle" class="lab" style="fill:var(--text);paint-order:stroke;stroke:var(--flaeche-2);stroke-width:4px">${t}</text>`}));
+g+=`<text x="40" y="312" class="al">sauer</text><text x="225" y="312" text-anchor="middle" class="al">Bodenreaktion</text><text x="410" y="312" text-anchor="end" class="al">basisch</text>
+<text transform="translate(24 290) rotate(-90)" class="al">nass</text><text transform="translate(24 150) rotate(-90)" text-anchor="middle" class="al">Wasser</text><text transform="translate(24 10) rotate(-90)" text-anchor="end" class="al">trocken</text>`;
+$('#ogFig').innerHTML=g;
+$('#ogTxt').innerHTML=v==='p'?'Ohne Konkurrenz (z. B. in Baumschulen) gedeihen alle vier Arten auf fast allen Standorten, am besten im mittleren Bereich.':'Am natürlichen Standort beherrscht die Rotbuche die mittleren Standorte. Die Kiefer weicht auf sehr trockene und sehr nasse, saure Böden aus, die Schwarzerle auf nasse (Bruchwald), die Stieleiche auf wechselfeuchte Böden.';}
+oeko();
+
+/* ===== Lotka-Volterra ===== */
+const LV0={a:.6,b:.02,e:.01,d:.4,N0:60,P0:20};let lv={...LV0};
+const LVR=[['a','Vermehrungsrate Beute (a)',.2,1.2,.05],['b','Fressrate (b)',.005,.05,.001],['e','Umsatz Beute → Räuber (e)',.002,.02,.001],['d','Sterberate Räuber (d)',.1,1,.05],['N0','Startwert Beute',10,150,5],['P0','Startwert Räuber',5,80,1]];
+const fz=(v,s)=>s<.01?v.toFixed(3).replace('.',','):s<1?v.toFixed(2).replace('.',','):String(v);
+function lvRegler(){$('#lvR').innerHTML=LVR.map(r=>`<label>${r[1]} <output id="o_${r[0]}">${fz(lv[r[0]],r[4])}</output><input type="range" data-k="${r[0]}" min="${r[2]}" max="${r[3]}" step="${r[4]}" value="${lv[r[0]]}"></label>`).join('');}
+lvRegler();
+$('#lvR').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;lv[k]=+e.target.value;$('#o_'+k).textContent=fz(lv[k],LVR.find(r=>r[0]===k)[4]);lvDraw();});
+$('#lvReset').addEventListener('click',()=>{lv={...LV0};$('#lvDez').checked=false;lvRegler();lvDraw();});
+$('#lvDez').addEventListener('change',()=>lvDraw());
+function lvRun(){const{a,b,e,d,N0,P0}=lv,dez=$('#lvDez').checked,dt=.02,n=5000;let N=N0,P=P0;const o=[];const f=(N,P)=>[a*N-b*N*P,e*N*P-d*P];
+for(let i=0;i<=n;i++){if(dez&&i===2500){o.push([i*dt,N,P]);N*=.3;P*=.3;}if(i%5===0)o.push([i*dt,N,P]);
+const k1=f(N,P),k2=f(N+dt/2*k1[0],P+dt/2*k1[1]),k3=f(N+dt/2*k2[0],P+dt/2*k2[1]),k4=f(N+dt*k3[0],P+dt*k3[1]);
+N=Math.max(0,N+dt/6*(k1[0]+2*k2[0]+2*k3[0]+k4[0]));P=Math.max(0,P+dt/6*(k1[1]+2*k2[1]+2*k3[1]+k4[1]));}return o;}
+function lvDraw(){const o=lvRun(),{a,b,e,d}=lv,Ns=d/e,Ps=a/b;const top=Math.min(1000,Math.max(...o.map(p=>Math.max(p[1],p[2])))*1.08);
+plot($('#lvT'),{x0:0,x1:100,y0:0,y1:top,xl:'Zeit',series:[{pts:o.map(p=>[p[0],p[1]]),col:'var(--bibliothek)'},{pts:o.map(p=>[p[0],p[2]]),col:'var(--lernen)'}],
+under:(X,Y)=>(Ns<top?`<line x1="${X(0)}" x2="${X(100)}" y1="${Y(Ns)}" y2="${Y(Ns)}" style="stroke:var(--bibliothek)" stroke-dasharray="4 5" opacity=".7"/>`:'')+(Ps<top?`<line x1="${X(0)}" x2="${X(100)}" y1="${Y(Ps)}" y2="${Y(Ps)}" style="stroke:var(--lernen)" stroke-dasharray="4 5" opacity=".7"/>`:'')+($('#lvDez').checked?`<line x1="${X(50)}" x2="${X(50)}" y1="${Y(0)}" y2="${Y(top)}" class="gl" stroke-dasharray="2 4"/>`:'')});
+const nm=Math.min(1000,Math.max(...o.map(p=>p[1]))*1.08),pm=Math.min(1000,Math.max(...o.map(p=>p[2]))*1.1);
+plot($('#lvP'),{x0:0,x1:nm,y0:0,y1:pm,xl:'Beute (N)',series:[{pts:o.map(p=>[p[1],p[2]]),col:'var(--akzent)',w:2}],
+over:(X,Y)=>Ns<nm&&Ps<pm?`<circle cx="${X(Ns)}" cy="${Y(Ps)}" r="5" style="fill:var(--flaeche);stroke:var(--text)" stroke-width="2"/>`:''});
+/* Mittelwerte über ganze Perioden */
+const up=[];for(let i=1;i<o.length;i++)if(o[i-1][1]<Ns&&o[i][1]>=Ns)up.push(i);
+let mN='–',mP='–';if(up.length>1){const s=o.slice(up[0],up.at(-1));mN=(s.reduce((t,p)=>t+p[1],0)/s.length).toFixed(1).replace('.',',');mP=(s.reduce((t,p)=>t+p[2],0)/s.length).toFixed(1).replace('.',',');}
+$('#lvW').innerHTML=`<div><small>Mittelwert Beute</small><strong>${mN}</strong></div><div><small>Gleichgewicht N* = d/e</small><strong>${fmt(+Ns.toFixed(1))}</strong></div><div><small>Mittelwert Räuber</small><strong>${mP}</strong></div><div><small>Gleichgewicht P* = a/b</small><strong>${fmt(+Ps.toFixed(1))}</strong></div>`;}
+watch($('#lvT'),lvDraw);watch($('#lvP'),lvDraw);
+
+/* ===== Parasitismus-Zyklen ===== */
+const PZ=[
+{t:'Kleiner Leberegel (Dicrocoelium dendriticum)',st:[
+['Schaf','Endwirt','Die erwachsenen, zwittrigen Egel (ca. 1 cm) leben in den Gallengängen der Leber von Schafen oder Rindern. Hier pflanzen sie sich geschlechtlich fort.'],
+['Eier','im Kot','Die Eier gelangen mit dem Kot nach außen. Sie enthalten schon eine Wimpernlarve (Miracidium), die erst im nächsten Wirt schlüpft.'],
+['Schnecke','1. Zwischenwirt','Landschnecken fressen die Eier. In der Schnecke vermehren sich die Larven ungeschlechtlich über Sporocysten zu Tausenden Schwanzlarven (Cercarien).'],
+['Schleimballen','Übertragung','Die Schnecke scheidet die Cercarien in Schleimballen aus, die an Pflanzen kleben bleiben.'],
+['Ameise','2. Zwischenwirt','Ameisen fressen die Schleimballen. Die meisten Larven kapseln sich im Hinterleib ein (Metacercarien). Ein oder zwei wandern ins Unterschlundganglion („Hirnwurm“).'],
+['Verhalten','Manipulation','Wird es kühl (abends, morgens), verbeißt sich die befallene Ameise an der Spitze von Grashalmen und verharrt dort starr. Tagsüber verhält sie sich normal und überlebt so die Hitze.'],
+['Gefressen','zurück zum Endwirt','Grasende Schafe fressen die Ameisen mit. Die Larven werden im Darm frei und wandern über den Gallengang in die Leber. Der Kreis schließt sich.']]},
+{t:'Kleiner Fuchsbandwurm (Echinococcus multilocularis)',st:[
+['Fuchs','Endwirt','Der nur wenige Millimeter große Bandwurm lebt im Dünndarm des Fuchses (auch von Hund oder Katze) und schadet ihm kaum.'],
+['Eier','im Kot','Mit dem Kot gelangen Eier ins Freie. Sie sind sehr widerstandsfähig und bleiben monatelang infektiös.'],
+['Maus','Zwischenwirt','Feld- und Wühlmäuse nehmen die Eier mit der Nahrung auf. Die Larve durchdringt die Darmwand und gelangt über das Blut in die Leber.'],
+['Finne','Larvenstadium','In der Leber wächst die Finne tumorartig und bildet viele Kopfanlagen (ungeschlechtliche Vermehrung). Die geschwächte Maus wird leichter erbeutet.'],
+['Gefressen','zurück zum Endwirt','Frisst ein Fuchs die befallene Maus, entwickeln sich aus den Kopfanlagen im Darm neue Bandwürmer.']],
+fehl:'<b>Mensch als Fehlwirt:</b> Nimmt ein Mensch Eier auf, kann sich in seiner Leber eine Finne entwickeln (alveoläre Echinokokkose, eine schwere Erkrankung). Für den Parasiten ist das eine Sackgasse: Der Kreislauf geht nicht weiter.'}];
+let pzA=0,pzI=0;const pzV=seg('#pzS',v=>{pzA=+v;pzI=0;pzDraw();});
+function pzDraw(){const z=PZ[pzA],n=z.st.length,cx=180,cy=176,r=122;const pos=z.st.map((_,i)=>{const w=-Math.PI/2+i*2*Math.PI/n;return[cx+r*Math.cos(w),cy+r*Math.sin(w)];});
+let g=`<defs><marker id="pfs" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--linie-stark)"/></marker></defs>`;
+const rad=27;pos.forEach((p,i)=>{const q=pos[(i+1)%n];const w1=Math.atan2(q[1]-p[1],q[0]-p[0]);const a=[p[0]+Math.cos(w1)*(rad+4),p[1]+Math.sin(w1)*(rad+4)],b=[q[0]-Math.cos(w1)*(rad+6),q[1]-Math.sin(w1)*(rad+6)];
+const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,qx=mx+(mx-cx)*.25,qy=my+(my-cy)*.25;
+g+=`<path class="pf" d="M${a[0].toFixed(1)} ${a[1].toFixed(1)}Q${qx.toFixed(1)} ${qy.toFixed(1)} ${b[0].toFixed(1)} ${b[1].toFixed(1)}" marker-end="url(#pfs)"/>`;});
+pos.forEach((p,i)=>{const unten=p[1]>cy+20;g+=`<g data-i="${i}" class="${i===pzI?'an':''}" style="cursor:pointer"><circle class="k" cx="${p[0]}" cy="${p[1]}" r="${rad}"/><text class="n" x="${p[0]}" y="${p[1]+5}" text-anchor="middle">${i+1}</text><text class="s" x="${p[0]}" y="${unten?p[1]+rad+15:p[1]-rad-7}" text-anchor="middle">${z.st[i][0]}</text></g>`;});
+const s=z.st[pzI];g+=`<text x="${cx}" y="${cy-4}" text-anchor="middle" class="lab" style="fill:var(--text-2)">Schritt ${pzI+1} von ${n}</text><text x="${cx}" y="${cy+16}" text-anchor="middle" class="lab" style="fill:var(--akzent);font-size:15px">${s[1]}</text>`;
+$('#pzFig').innerHTML=g;
+$('#pzInfo').innerHTML=`<p class="klt">${z.t}</p><h3>${pzI+1}. ${s[0]} <span class="chip" style="vertical-align:middle;margin-left:.3rem">${s[1]}</span></h3><p>${s[2]}</p>${z.fehl&&pzI===n-1?`<div class="merk" style="margin-top:.75rem;background:var(--lernen-hell)">${z.fehl}</div>`:''}`;
+$('#pzZ').disabled=pzI===0;$('#pzW').textContent=pzI===n-1?'Von vorn ›':'Weiter ›';}
+$('#pzFig').addEventListener('click',e=>{const g=e.target.closest('g[data-i]');if(g){pzI=+g.dataset.i;pzDraw();}});
+$('#pzW').addEventListener('click',()=>{pzI=(pzI+1)%PZ[pzA].st.length;pzDraw();});
+$('#pzZ').addEventListener('click',()=>{if(pzI>0){pzI--;pzDraw();}});
+pzDraw();
+
+/* ===== Symbiose ===== */
+const SY=[['Flechte','Pilz','Alge oder Cyanobakterium','Wasser, Mineralsalze, Schutz vor Austrocknung und UV-Strahlung','Fotosyntheseprodukte (Zucker)','Eusymbiose: Flechten besiedeln so extreme Standorte wie Felsen, die keiner der Partner allein besiedeln könnte.'],
+['Mykorrhiza','Pilz','Baum (z. B. Kiefer, Buche)','Zucker aus der Fotosynthese','Wasser und Mineralsalze (v. a. Phosphat); das Pilzgeflecht vergrößert die Aufnahmefläche der Wurzeln enorm','Die meisten Landpflanzen leben mit Mykorrhizapilzen zusammen.'],
+['Knöllchenbakterien','Rhizobium-Bakterien','Hülsenfrüchtler (Klee, Lupine, Erbse)','Zucker und Lebensraum in den Wurzelknöllchen','Stickstoffverbindungen aus fixiertem Luftstickstoff (N₂ → NH₄⁺)','Hülsenfrüchtler gedeihen deshalb auf stickstoffarmen Böden und werden als Gründüngung genutzt.'],
+['Koralle','Korallenpolyp','Zooxanthellen (einzellige Algen)','Fotosyntheseprodukte als Hauptnahrung','CO₂, Stickstoff- und Phosphorverbindungen, geschützter Platz im Licht','Endosymbiose. Bei zu warmem Wasser stoßen die Korallen die Algen ab: Korallenbleiche.'],
+['Clownfisch','Clownfisch','Seeanemone','Schutz vor Fressfeinden zwischen den Nesselfäden (Schleimschicht schützt ihn)','Vertreibt Fressfeinde der Anemone, Nahrungsreste und Nährstoffe aus dem Kot','Ektosymbiose; der Clownfisch kann ohne Anemone kaum überleben, die Anemone schon.'],
+['Putzerfisch','Putzerlippfisch','größere Fische','Nahrung (Parasiten, Hautreste)','Befreiung von Parasiten','An „Putzerstationen“ fressen die Kunden ihre Putzer nicht. Ein Beispiel für eine Allianz.'],
+['Bestäubung','Blütenpflanze','Bestäuber (Biene, Hummel)','Bestäubung, d. h. Übertragung des Pollens','Nektar und Pollen als Nahrung','Viele Blüten und Bestäuber haben sich in Koevolution aneinander angepasst.'],
+['Pansen','Wiederkäuer (Rind)','Bakterien und Einzeller im Pansen','Abbau von Cellulose, die das Rind selbst nicht verdauen kann','Gleichbleibende Temperatur, ständiger Nahrungsnachschub','Die Mikroorganismen werden später selbst verdaut und liefern so Eiweiß.']];
+let syI=0;function sym(){$('#syB').innerHTML=SY.map((s,i)=>`<button aria-pressed="${i===syI}" data-i="${i}">${s[0]}</button>`).join('');const s=SY[syI];
+$('#syD').innerHTML=`<table><thead><tr><th>Partner</th><th>erhält</th></tr></thead><tbody><tr><td><b>${s[1]}</b></td><td>${s[3]}</td></tr><tr><td><b>${s[2]}</b></td><td>${s[4]}</td></tr></tbody></table><p class="fb">${s[5]}</p>`;}
+$('#syB').addEventListener('click',e=>{const b=e.target.closest('button');if(b){syI=+b.dataset.i;sym();}});sym();
+
+/* ===== Glossar ===== */
+const GL=[['Abiotischer Faktor','Umweltfaktor der unbelebten Natur, z. B. Temperatur, Licht, Wasser, pH-Wert.'],['Biotischer Faktor','Umweltfaktor, der von Lebewesen ausgeht, z. B. Konkurrenz, Fressfeinde, Parasiten.'],['Intraspezifisch','Innerhalb einer Art.'],['Interspezifisch','Zwischen verschiedenen Arten.'],['Habitat','Lebensraum, also der Ort, an dem eine Art vorkommt.'],['Ökologische Nische','Gesamtheit der biotischen und abiotischen Umweltbeziehungen einer Art – ihr „Beruf“, nicht ihr Ort.'],['Fundamentale Nische','Nische ohne Konkurrenz: alle Bedingungen, unter denen die Art existieren könnte.'],['Realisierte Nische','Tatsächlich genutzter Teil der fundamentalen Nische unter Konkurrenz.'],['Toleranzbereich','Bereich eines Umweltfaktors zwischen Minimum und Maximum, in dem eine Art überlebt.'],['Optimum','Bereich höchster Vitalität innerhalb des Toleranzbereichs.'],['Pessimum','Randbereich des Toleranzbereichs mit stark eingeschränkter Vitalität.'],['Euryök / stenök','Mit weitem bzw. engem Toleranzbereich.'],['Zeigerart','Stenöke Art, deren Vorkommen auf bestimmte Standortbedingungen hinweist.'],['Physiologische Potenz','Reaktionsbreite einer Art ohne Konkurrenz; physiologisches Optimum.'],['Ökologische Potenz','Reaktionsbreite unter Konkurrenz am Naturstandort; ökologisches Optimum.'],['Ökogramm','Diagramm mit zwei Umweltfaktoren als Achsen (z. B. Feuchte und pH), das das Vorkommen von Arten zeigt.'],['Konkurrenzausschlussprinzip','Arten mit gleicher Nische können nicht dauerhaft koexistieren; die konkurrenzstärkere verdrängt die andere.'],['Konkurrenzvermeidung','Koexistenz durch Unterschiede in Nahrung, Raum oder Zeit.'],['Einnischung','Evolutive Aufteilung von Ressourcen, sodass sich Nischen weniger überlappen.'],['Kapazität (K)','Maximale Populationsgröße, die ein Lebensraum dauerhaft tragen kann.'],['Dichteabhängiger Faktor','Faktor, dessen Wirkung mit der Populationsdichte zunimmt (Konkurrenz, Räuber, Parasiten, Krankheiten).'],['Dichteunabhängiger Faktor','Faktor, der unabhängig von der Dichte wirkt (Frost, Überschwemmung).'],['Lotka-Volterra-Regeln','Drei Modellregeln zu Räuber-Beute-Beziehungen: periodische Schwankungen, Konstanz der Mittelwerte, schnellere Erholung der Beute nach Dezimierung.'],['Parasitismus','Beziehung, bei der der Parasit auf Kosten des Wirtes lebt (+/−).'],['Endwirt','Wirt, in dem der Parasit geschlechtsreif wird.'],['Zwischenwirt','Wirt für Larvenstadien, oft mit ungeschlechtlicher Vermehrung.'],['Fehlwirt','Wirt, in dem der Parasit seinen Entwicklungszyklus nicht abschließen kann.'],['Ekto- / Endoparasit','Parasit außen am bzw. im Inneren des Wirtes.'],['Symbiose','Zusammenleben verschiedener Arten zum gegenseitigen Nutzen (+/+).'],['Allianz','Lockere Symbiose, beide Partner können auch allein leben.'],['Eusymbiose','Enge Symbiose, die Partner sind ohne einander nicht lebensfähig.'],['Kommensalismus','Einer profitiert, der andere bleibt unbeeinflusst (+/0).'],['Koevolution','Wechselseitige evolutive Anpassung zweier Arten aneinander.']];
+function glos(){const q=$('#glS').value.trim().toLowerCase();const t=GL.filter(g=>(g[0]+' '+g[1]).toLowerCase().includes(q));
+$('#glZ').textContent=t.length+' Begriffe';$('#glL').innerHTML=t.length?t.map(g=>`<div><b>${g[0]}</b><p>${g[1]}</p></div>`).join(''):'';$('#glL').style.display=t.length?'':'none';
+document.getElementById('glLeer')?.remove();if(!t.length)$('#glL').insertAdjacentHTML('afterend','<div class="leer" id="glLeer" style="margin-top:1rem">Kein Begriff gefunden.</div>');}
+$('#glS').addEventListener('input',glos);glos();
+
+/* ===== Quiz ===== */
+const QZ=[['Was beschreibt die ökologische Nische am besten?',['Den Ort, an dem eine Art lebt','Die Gesamtheit der Umweltbeziehungen einer Art','Die Nahrung einer Art','Das Revier eines Tieres'],1,'Die Nische ist der „Beruf“ einer Art, der Ort heißt Habitat.'],
+['Zwei Pantoffeltierchen-Arten fressen dieselben Bakterien im selben Gefäß. Was passiert langfristig?',['Beide koexistieren','Beide sterben aus','Die konkurrenzstärkere Art verdrängt die andere','Sie bilden eine Symbiose'],2,'Das ist das Konkurrenzausschlussprinzip (Gause).'],
+['Warum wächst die Waldkiefer in Mitteleuropa natürlicherweise vor allem im Moor und auf trockenem Sand?',['Dort liegt ihr physiologisches Optimum','Sie wird von der konkurrenzstärkeren Rotbuche verdrängt','Sie braucht saure Böden zwingend','Sie ist stenök'],1,'Physiologisch wächst die Kiefer im mittleren Bereich gut. Ihr ökologisches Optimum liegt wegen der Konkurrenz in den Randbereichen.'],
+['Greifvögel jagen tagsüber, Eulen nachts. Das ist ein Beispiel für …',['Konkurrenzausschluss','zeitliche Konkurrenzvermeidung','Parasitismus','intraspezifische Konkurrenz'],1,'Unterschiedliche Aktivitätszeiten verringern die Nischenüberlappung.'],
+['Welche Aussage entspricht der 3. Lotka-Volterra-Regel?',['Die Räuber erholen sich nach einer Dezimierung schneller','Die Beute erholt sich nach gleich starker Dezimierung schneller','Die Mittelwerte bleiben immer gleich','Die Räuberkurve läuft der Beutekurve voraus'],1,'Weniger Räuber bedeuten weniger Fraßdruck, die Beute wächst sofort wieder. Die Räuber finden zunächst wenig Nahrung.'],
+['Im Räuber-Beute-Modell erreichen die Räuber ihr Maximum …',['gleichzeitig mit der Beute','vor der Beute','nach der Beute (phasenverschoben)','nie'],2,'Die Räuber brauchen erst viel Beute, um sich zu vermehren.'],
+['In welchem Wirt wird ein Parasit geschlechtsreif?',['Zwischenwirt','Fehlwirt','Endwirt','Transportwirt'],2,'Im Endwirt (Hauptwirt) findet die geschlechtliche Fortpflanzung statt.'],
+['Welche Rolle spielt die Ameise beim Kleinen Leberegel?',['Endwirt','1. Zwischenwirt','2. Zwischenwirt','Fehlwirt'],2,'Schnecke = 1. Zwischenwirt, Ameise = 2. Zwischenwirt, Schaf = Endwirt.'],
+['Die Mistel betreibt Fotosynthese, entzieht dem Baum aber Wasser und Mineralsalze. Sie ist ein …',['Vollparasit','Halbparasit','Symbiont','Kommensale'],1,'Halbparasiten (Halbschmarotzer) haben eigenes Chlorophyll.'],
+['Bei den Knöllchenbakterien erhält die Erbse von den Bakterien …',['Zucker','Stickstoffverbindungen','Wasser','Schutz vor Fressfeinden'],1,'Die Bakterien fixieren Luftstickstoff; die Pflanze liefert Zucker.']];
+let qa={};function quiz(){$('#qz').innerHTML=QZ.map((q,i)=>`<div class="karte frage"><b>${i+1}. ${q[0]}</b><div class="opts">${q[1].map((o,j)=>{let c='';if(i in qa){if(j===q[2])c='ok';else if(j===qa[i])c='no';}return `<button data-q="${i}" data-o="${j}" class="${c}" ${i in qa?'disabled':''}>${o}</button>`}).join('')}</div>${i in qa?`<p class="fb">${qa[i]===q[2]?'<b>Richtig.</b> ':'<b>Nicht ganz.</b> '}${q[3]}</p>`:''}</div>`).join('');
+const r=Object.keys(qa).filter(i=>qa[i]===QZ[i][2]).length;$('#qzP').textContent=`${r} von ${Object.keys(qa).length} richtig`;}
+$('#qz').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;const i=+b.dataset.q;if(i in qa)return;qa[i]=+b.dataset.o;quiz();});
+$('#qzR').addEventListener('click',()=>{qa={};quiz();});quiz();
+}
+</script>
+</body>
+</html>
