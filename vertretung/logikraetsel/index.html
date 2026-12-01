@@ -15,7 +15,7 @@
       }
       .spiel {
         display: grid;
-        grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+        grid-template-columns: minmax(0, 21rem) minmax(0, 1fr);
         gap: 1.25rem;
         align-items: start;
       }
@@ -27,7 +27,9 @@
         font-size: 1rem;
       }
       #einleitung {
-        margin: 0 0 0.75rem;
+        margin: 0 0 0.5rem;
+        font-size: 0.82rem;
+        line-height: 1.3;
         color: var(--text-2);
       }
       #hinweise {
@@ -37,30 +39,30 @@
         counter-reset: h;
         display: flex;
         flex-direction: column;
-        gap: 0.35rem;
+        gap: 0.2rem;
       }
       #hinweise li {
         counter-increment: h;
       }
       #hinweise button {
         display: flex;
-        gap: 0.6rem;
+        gap: 0.4rem;
         width: 100%;
-        padding: 0.5rem 0.7rem;
+        padding: 0.28rem 0.5rem;
         border: 0;
         border-radius: var(--radius);
         background: var(--flaeche-2);
         color: var(--text);
         font: inherit;
-        font-size: 0.97rem;
-        line-height: 1.4;
+        font-size: 0.8rem;
+        line-height: 1.25;
         text-align: left;
         cursor: pointer;
       }
       #hinweise button::before {
         content: counter(h) '.';
         flex: none;
-        min-width: 1.6rem;
+        min-width: 1.3rem;
         color: var(--text-2);
         font-variant-numeric: tabular-nums;
       }
@@ -205,6 +207,31 @@
       }
       .wert.vergeben .setzen {
         color: var(--text-2);
+      }
+      /* Breit: Hinweise bleiben neben der Übersicht sichtbar (eigene Rollleiste, falls nötig) */
+      @media (min-width: 52.01rem) {
+        .spiel > .werkzeug-karte:first-child {
+          position: sticky;
+          top: 0.5rem;
+          max-height: calc(100dvh - 1rem);
+          overflow-y: auto;
+          padding: 0.6rem;
+        }
+        #hinweise {
+          gap: 0.15rem;
+        }
+        #hinweise button {
+          padding: 0.18rem 0.4rem;
+          font-size: 0.75rem;
+          line-height: 1.2;
+        }
+        .spiel > .werkzeug-karte:first-child .karte-titel {
+          margin-bottom: 0.3rem;
+        }
+        .spiel > .werkzeug-karte:first-child .hinweis {
+          margin-top: 0.4rem !important;
+          font-size: 0.72rem;
+        }
       }
       @media (max-width: 52rem) {
         .spiel {
