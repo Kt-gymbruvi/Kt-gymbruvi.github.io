@@ -31,16 +31,17 @@
   }
   // ---------- Shuttle-Run 20 m (nach Léger, Mercier, Gadoury & Lambert 1988, J Sports Sci 6:93–101) ----------
   // Stufe k läuft mit 8 + 0,5·k km/h (Stufe 1 = 8,5 km/h) und dauert etwa eine Minute; nach jeder Bahn ertönt ein
-  // Signal. Bahnen je Stufe = gerundet 60 s ÷ Zeit für 20 m. Das ergibt 7 und 8 Bahnen für Stufe 1 und 2 wie in Légers
-  // Tabelle; die weiteren Stufen sind nach dieser Regel berechnet (bei einer anderen Tonaufnahme können sie abweichen).
+  // Signal. Bahnen je Stufe nach dem Standardprotokoll wie im Leichtathletik-Rechner der Lehrkraft
+  // (L1: 7, L2–3: 8, L4–5: 9, L6–7: 10, L8–10: 11, L11–12: 12 …); bei einer anderen Tonaufnahme können sie abweichen.
   const BAHN_M = 20
+  const BAHNEN_JE_STUFE = [0, 7, 8, 8, 9, 9, 10, 10, 11, 11, 11, 12, 12, 13, 13, 13, 14, 14, 15, 15, 16, 16]
   const SIGNALE = (() => {
     const liste = []
     let t = 0
     for (let stufe = 1; stufe <= 21; stufe++) {
       const kmh = 8 + 0.5 * stufe
       const dauer = (BAHN_M * 3600) / kmh // ms für eine Bahn
-      const bahnen = Math.round(60000 / dauer)
+      const bahnen = BAHNEN_JE_STUFE[stufe]
       for (let bahn = 1; bahn <= bahnen; bahn++) {
         t += dauer
         liste.push({ t: Math.round(t), stufe, bahn, bahnen, kmh, dauer })
