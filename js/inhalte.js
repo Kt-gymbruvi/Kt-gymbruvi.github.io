@@ -171,7 +171,7 @@ window.WERKZEUGE = [
     bild: 'gemeinsam/stoppuhr-logo.svg',
     titel: 'Stoppuhr für Läufe',
     kurz: 'Stoppuhr',
-    text: 'Runden und Zeiten für bis zu 40 Läuferinnen und Läufer – antippen zählt eine Runde. Mit Cooper-Test, fürs iPad.',
+    text: 'Runden und Zeiten für bis zu 40 Läuferinnen und Läufer – antippen zählt eine Runde. Mit Cooper-Test und Shuttle-Run, fürs iPad.',
     adresse: 'werkzeuge/stoppuhr/',
   },
   {

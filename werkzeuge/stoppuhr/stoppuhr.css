@@ -160,6 +160,7 @@ body.ist-messen .werkzeug-kopf {
   line-height: 1.05;
 }
 .hauptzeit {
+  line-height: 1;
   font-size: clamp(2.2rem, 5.2vw, 3.6rem);
   font-weight: 300;
   font-variant-numeric: tabular-nums;
@@ -190,6 +191,43 @@ body.ist-messen .werkzeug-kopf {
   50% {
     transform: scale(1.05);
   }
+}
+.shuttle-stand {
+  margin-top: 0.3rem;
+  font-size: 1.05rem;
+  font-weight: var(--gewicht-betont);
+  font-variant-numeric: tabular-nums;
+}
+.shuttle-stand:empty {
+  display: none;
+}
+.bahn-balken {
+  height: 6px;
+  margin: 0.3rem auto 0.1rem;
+  width: min(22rem, 100%);
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--flaeche-2);
+}
+.bahn-balken[hidden] {
+  display: none;
+}
+.bahn-balken span {
+  display: block;
+  height: 100%;
+  background: var(--tuerkis);
+}
+.shuttle-hinweis {
+  margin: 1rem 0 0;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius);
+  background: var(--flaeche-2);
+  line-height: 1.5;
+}
+/* Shuttle-Run: wer noch läuft, zeigt nur ein ruhiges „läuft“ */
+.kachel.shuttle:not(.ziel) .zahl small {
+  margin: 0;
+  font-size: 0.5em;
 }
 #zu-ergebnissen.wichtig {
   background: var(--akzent);

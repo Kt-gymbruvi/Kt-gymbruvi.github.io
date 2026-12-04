@@ -29,13 +29,50 @@
     const t = h ? `${h}:${String(m % 60).padStart(2, '0')}:${ss}` : `${m}:${ss}`
     return zehntel ? `${t},${z % 10}` : t
   }
+  // ---------- Shuttle-Run 20 m (nach Léger, Mercier, Gadoury & Lambert 1988, J Sports Sci 6:93–101) ----------
+  // Stufe k läuft mit 8 + 0,5·k km/h (Stufe 1 = 8,5 km/h) und dauert etwa eine Minute; nach jeder Bahn ertönt ein
+  // Signal. Bahnen je Stufe = gerundet 60 s ÷ Zeit für 20 m. Das ergibt 7 und 8 Bahnen für Stufe 1 und 2 wie in Légers
+  // Tabelle; die weiteren Stufen sind nach dieser Regel berechnet (bei einer anderen Tonaufnahme können sie abweichen).
+  const BAHN_M = 20
+  const SIGNALE = (() => {
+    const liste = []
+    let t = 0
+    for (let stufe = 1; stufe <= 21; stufe++) {
+      const kmh = 8 + 0.5 * stufe
+      const dauer = (BAHN_M * 3600) / kmh // ms für eine Bahn
+      const bahnen = Math.round(60000 / dauer)
+      for (let bahn = 1; bahn <= bahnen; bahn++) {
+        t += dauer
+        liste.push({ t: Math.round(t), stufe, bahn, bahnen, kmh, dauer })
+      }
+    }
+    return liste
+  })()
+  /** geschaffte Bahnen bis ms nach dem Start */
+  const bahnenBis = (ms) => {
+    let n = 0
+    while (n < SIGNALE.length && SIGNALE[n].t <= ms) n++
+    return n
+  }
+  /** Stufe und Bahn der zuletzt geschafften Bahn (0 Bahnen: Stufe 0) */
+  const standNach = (bahnen) => (bahnen ? SIGNALE[Math.min(bahnen, SIGNALE.length) - 1] : { stufe: 0, bahn: 0 })
+  /** VO2max-Schätzung nach Léger u. a. (1988): X = Geschwindigkeit der zuletzt angesagten Stufe, A = Alter (ab 18: 18) */
+  function vo2max(bahnen, alter) {
+    if (!alter || alter < 6) return null
+    const angesagt = SIGNALE[Math.min(bahnen, SIGNALE.length - 1)].stufe
+    const x = 8 + 0.5 * angesagt
+    const a = Math.min(18, alter)
+    return 31.025 + 3.238 * x - 3.248 * a + 0.1536 * a * x
+  }
+  const komma = (n, stellen = 1) => n.toLocaleString('de-DE', { minimumFractionDigits: stellen, maximumFractionDigits: stellen })
+
   const zahl = (wert, min, max, vorgabe) => {
     const n = Number(String(wert).replace(',', '.'))
     return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : vorgabe
   }
 
   // ---------- Einstellungen (localStorage, ohne Namen) ----------
-  const VORGABE = { quelle: 'nummern', anzahl: 20, zielRunden: 0, zeitlimit: 0, laenge: 0, sperre: 5, ton: true, klasseId: '' }
+  const VORGABE = { quelle: 'nummern', anzahl: 20, art: 'lauf', zielRunden: 0, zeitlimit: 0, laenge: 0, sperre: 5, ton: true, alter: 0, klasseId: '' }
   let einst = { ...VORGABE }
   try {
     const roh = JSON.parse(localStorage.getItem(SPEICHER_EINST) || 'null')
@@ -43,6 +80,8 @@
       einst = {
         quelle: ['nummern', 'klasse', 'namen'].includes(roh.quelle) ? roh.quelle : VORGABE.quelle,
         anzahl: zahl(roh.anzahl, 1, MAX, VORGABE.anzahl),
+        art: roh.art === 'shuttle' ? 'shuttle' : 'lauf',
+        alter: zahl(roh.alter, 0, 99, 0),
         zielRunden: zahl(roh.zielRunden, 0, 99, 0),
         zeitlimit: zahl(roh.zeitlimit, 0, 180, 0),
         laenge: zahl(roh.laenge, 0, 10000, 0),
@@ -151,19 +190,23 @@
       klasseId: quelle === 'klasse' ? t.klasseId || einst.klasseId : '',
       ids: t.ids || null,
       namen: quelle === 'namen' ? t.namen : null,
-      zielRunden: einst.zielRunden,
-      zeitlimit: Math.round(einst.zeitlimit * 60000),
-      laenge: einst.laenge,
+      art: einst.art,
+      alter: einst.art === 'shuttle' ? einst.alter : 0,
+      zielRunden: einst.art === 'shuttle' ? 0 : einst.zielRunden,
+      zeitlimit: einst.art === 'shuttle' ? 0 : Math.round(einst.zeitlimit * 60000),
+      laenge: einst.art === 'shuttle' ? BAHN_M : einst.laenge,
       sperre: einst.sperre * 1000,
       ton: einst.ton,
       start: null,
       ende: null,
       endeGrund: null,
-      laeufer: t.namen.map(() => ({ runden: [], ziel: null, raus: false, rest: 0 })),
+      laeufer: t.namen.map(() => ({ runden: [], ziel: null, raus: false, rest: 0, bahnen: 0 })),
       verlauf: [],
     }
     namen = t.namen
+    naechstesSignal = 0
   }
+  const istShuttle = () => !!lauf && lauf.art === 'shuttle'
 
   // ---------- Ton (Web Audio, ohne Datei) ----------
   let audio = null
@@ -190,6 +233,37 @@
     o.stop(jetzt + dauer + 0.02)
   }
   const klick = () => lauf && lauf.ton && piep(1400, 0.05, 0.12)
+
+  // Signale des Shuttle-Runs: kurz vorher genau auf der Audio-Uhr einplanen (unabhängig vom Bildtakt)
+  let naechstesSignal = 0
+  function signaleEinplanen() {
+    if (!istShuttle() || !laeuft()) return
+    const ms = Date.now() - lauf.start
+    if (naechstesSignal < bahnenBis(ms) - 1) naechstesSignal = bahnenBis(ms) // nach Neuladen: Vergangenes nicht nachholen
+    while (naechstesSignal < SIGNALE.length && SIGNALE[naechstesSignal].t - ms < 250) {
+      const s = SIGNALE[naechstesSignal]
+      const spaeter = Math.max(0, (s.t - ms) / 1000)
+      const neueStufe = s.bahn === s.bahnen && naechstesSignal + 1 < SIGNALE.length
+      if (audio && audio.state === 'running') {
+        if (neueStufe) [0, 0.18, 0.36].forEach((v) => piep(1175, 0.12, 0.5, spaeter + v))
+        else piep(988, 0.22, 0.5, spaeter)
+      }
+      if (neueStufe) setTimeout(() => stufeAnsagen(s.stufe + 1), spaeter * 1000 + 600)
+      naechstesSignal++
+    }
+    if (naechstesSignal >= SIGNALE.length && ms >= SIGNALE[SIGNALE.length - 1].t) beenden(lauf.start + SIGNALE[SIGNALE.length - 1].t, 'zeit')
+  }
+  function stufeAnsagen(stufe) {
+    if (!laeuft() || !('speechSynthesis' in window)) return
+    try {
+      const u = new SpeechSynthesisUtterance('Stufe ' + stufe)
+      u.lang = 'de-DE'
+      u.rate = 1.05
+      speechSynthesis.speak(u)
+    } catch {
+      /* ohne Ansage */
+    }
+  }
   const gong = () => [880, 660, 880].forEach((f, i) => piep(f, 0.4, 0.4, i * 0.45))
 
   // ---------- Bildschirm anlassen ----------
@@ -232,6 +306,8 @@
     $('laenge').value = einst.laenge || ''
     $('sperre').value = einst.sperre
     $('ton').checked = einst.ton
+    $('alter').value = einst.alter || ''
+    document.querySelectorAll('[data-art]').forEach((b) => (b.hidden = b.dataset.art !== einst.art))
     vorlageMarkieren()
     klassenwahlZeichnen()
     zahlZeigen()
@@ -281,14 +357,18 @@
   }
 
   const VORLAGEN = {
-    cooper: { zielRunden: 0, zeitlimit: 12, laenge: 400 },
-    800: { zielRunden: 2, zeitlimit: 0, laenge: 400 },
-    offen: { zielRunden: 0, zeitlimit: 0, laenge: 0 },
+    cooper: { art: 'lauf', zielRunden: 0, zeitlimit: 12, laenge: 400 },
+    800: { art: 'lauf', zielRunden: 2, zeitlimit: 0, laenge: 400 },
+    offen: { art: 'lauf', zielRunden: 0, zeitlimit: 0, laenge: 0 },
+    shuttle: { art: 'shuttle' },
   }
   function vorlageMarkieren() {
     document.querySelectorAll('[data-vorlage]').forEach((k) => {
       const v = VORLAGEN[k.dataset.vorlage]
-      const passt = v.zielRunden === einst.zielRunden && v.zeitlimit === einst.zeitlimit && v.laenge === einst.laenge
+      const passt =
+        v.art === 'shuttle'
+          ? einst.art === 'shuttle'
+          : einst.art === 'lauf' && v.zielRunden === einst.zielRunden && v.zeitlimit === einst.zeitlimit && v.laenge === einst.laenge
       k.setAttribute('aria-pressed', String(passt))
     })
   }
@@ -326,6 +406,7 @@
   const feldAendern = (id, schluessel, min, max) =>
     $(id).addEventListener('change', (e) => {
       einst[schluessel] = zahl(e.target.value || 0, min, max, einst[schluessel])
+      if (schluessel !== 'sperre' && schluessel !== 'alter') einst.art = 'lauf' // eigene Werte = normaler Lauf
       einstSpeichern()
       vorlageMarkieren()
     })
@@ -333,6 +414,7 @@
   feldAendern('zeitlimit', 'zeitlimit', 0, 180)
   feldAendern('laenge', 'laenge', 0, 10000)
   feldAendern('sperre', 'sperre', 0, 60)
+  feldAendern('alter', 'alter', 0, 99)
   $('ton').addEventListener('change', (e) => {
     einst.ton = e.target.checked
     einstSpeichern()
@@ -341,7 +423,7 @@
   $('zur-uhr').addEventListener('click', () => {
     const t = teilnehmende()
     if (!t || !t.namen.length) return
-    if (einst.zielRunden && einst.zeitlimit) melden('Mit Zeitlimit und Ziel: Wer das Ziel erreicht, ist fertig; die Uhr stoppt nach dem Limit.')
+    if (einst.art === 'lauf' && einst.zielRunden && einst.zeitlimit) melden('Mit Zeitlimit und Ziel: Wer das Ziel erreicht, ist fertig; die Uhr stoppt nach dem Limit.')
     neuerLauf(t)
     zeigePhase('messen')
   })
@@ -421,6 +503,7 @@
   }
 
   function kachelZeichnen(i) {
+    if (istShuttle()) return shuttleKachel(i)
     const l = lauf.laeufer[i]
     const { k, zahlFeld, unten, platz, balken } = kacheln[i]
     const n = l.runden.length
@@ -446,6 +529,52 @@
     ]
     k.setAttribute('aria-label', beschreibung.filter(Boolean).join(', '))
   }
+  /** Shuttle-Run: wer noch läuft, steht ruhig; wer ausgeschieden ist, zeigt Stufe und Bahn */
+  function shuttleKachel(i) {
+    const l = lauf.laeufer[i]
+    const { k, zahlFeld, unten, platz, balken } = kacheln[i]
+    const draussen = l.ziel != null
+    const st = standNach(l.bahnen)
+    zahlFeld.textContent = ''
+    if (draussen) {
+      zahlFeld.append(String(st.stufe), el('small', null, ' / ' + st.bahn))
+      unten.textContent = `${l.bahnen} ${l.bahnen === 1 ? 'Bahn' : 'Bahnen'} · ${l.bahnen * BAHN_M} m`
+    } else {
+      zahlFeld.append(el('small', null, lauf.start == null ? 'bereit' : 'läuft'))
+      unten.textContent = lauf.start == null ? '' : 'antippen = ausgeschieden'
+    }
+    platz.hidden = true
+    balken.style.width = '0'
+    k.classList.toggle('ziel', draussen)
+    k.classList.remove('raus', 'letzte')
+    k.classList.add('shuttle')
+    const name = lauf.quelle === 'nummern' ? 'Nummer ' + namen[i] : namen[i]
+    k.setAttribute('aria-label', draussen ? `${name}, ausgeschieden in Stufe ${st.stufe}, Bahn ${st.bahn}` : `${name}, läuft`)
+  }
+
+  /** Shuttle-Run: Person scheidet aus – gezählt werden die bis zum Tipp geschafften Bahnen */
+  function ausscheiden(i, t) {
+    if (!laeuft()) {
+      animieren(i, 'wackeln')
+      melden(lauf.ende ? 'Der Test ist beendet.' : 'Erst „Start“ drücken.')
+      return
+    }
+    const l = lauf.laeufer[i]
+    if (l.ziel != null) {
+      animieren(i, 'wackeln')
+      melden('Schon ausgeschieden. Lange drücken: korrigieren.')
+      return
+    }
+    merken(i)
+    l.ziel = t
+    l.bahnen = bahnenBis(t)
+    klick()
+    animieren(i, 'blitz')
+    kachelZeichnen(i)
+    laufSpeichern()
+    if (alleFertig()) beenden(Date.now(), 'alle')
+  }
+
   // alle Plätze können sich ändern (Rückgängig, Ziel)
   const alleZeichnen = () => lauf.laeufer.forEach((_, i) => kachelZeichnen(i))
 
@@ -469,6 +598,7 @@
   /** Runde zählen (t = ms seit Start, vom Fingerauflegen) */
   function runde(i, t, ohneSperre) {
     if (!lauf || phase !== 'messen') return
+    if (istShuttle()) return ausscheiden(i, t)
     if (!laeuft()) {
       animieren(i, 'wackeln')
       melden(lauf.ende ? 'Der Lauf ist beendet.' : 'Erst „Start“ drücken.')
@@ -502,7 +632,9 @@
     lauf.start = Date.now()
     lauf.ende = null
     lauf.endeGrund = null
+    naechstesSignal = 0
     piep(1046, 0.25, 0.35)
+    if (istShuttle()) stufeAnsagen(1)
     wachHalten(true)
     leisteZeichnen()
     alleZeichnen()
@@ -513,9 +645,22 @@
     if (!laeuft()) return
     lauf.ende = zeitpunkt
     lauf.endeGrund = grund
+    // Shuttle-Run: wer beim Ende noch läuft, bekommt alle bis dahin geschafften Bahnen
+    if (istShuttle())
+      lauf.laeufer.forEach((l) => {
+        if (l.ziel == null) {
+          l.ziel = zeitpunkt - lauf.start
+          l.bahnen = bahnenBis(l.ziel)
+          l.bisEnde = true
+        }
+      })
     wachHalten(false)
     if (grund !== 'hand') gong()
-    melden(grund === 'zeit' ? 'Zeit ist um.' : grund === 'alle' ? 'Alle sind im Ziel.' : 'Lauf beendet.')
+    melden(
+      istShuttle()
+        ? grund === 'alle' ? 'Alle sind ausgeschieden.' : grund === 'zeit' ? 'Letzte Stufe geschafft.' : 'Test beendet.'
+        : grund === 'zeit' ? 'Zeit ist um.' : grund === 'alle' ? 'Alle sind im Ziel.' : 'Lauf beendet.',
+    )
     leisteZeichnen()
     alleZeichnen()
     laufSpeichern()
@@ -567,9 +712,10 @@
     $('zu-ergebnissen').classList.toggle('wichtig', lauf.ende != null)
     $('rueckgaengig').disabled = !lauf.verlauf.length
     const teile = [
+      istShuttle() ? 'Shuttle-Run 20 m' : '',
       `${lauf.laeufer.length} ${lauf.laeufer.length === 1 ? 'Person' : 'Personen'}`,
       lauf.zielRunden ? `Ziel nach ${lauf.zielRunden} ${lauf.zielRunden === 1 ? 'Runde' : 'Runden'}` : '',
-      lauf.laenge ? `${lauf.laenge} m je Runde` : '',
+      lauf.laenge && !istShuttle() ? `${lauf.laenge} m je Runde` : '',
       lauf.zeitlimit ? `Limit ${zeit(lauf.zeitlimit, false)}` : '',
     ]
     infoBasis = teile.filter(Boolean).join(' · ')
@@ -588,11 +734,22 @@
       if (lauf.start != null) info += ` · ${imZiel} im Ziel`
     }
     if (lauf.zeitlimit && laeuft()) info += ` · noch ${zeit(Math.max(0, lauf.zeitlimit - ms), false)}`
+    if (istShuttle() && lauf.start != null) {
+      const n = Math.min(bahnenBis(ms), SIGNALE.length - 1)
+      const s = SIGNALE[n]
+      const draussen = lauf.laeufer.filter((l) => l.ziel != null).length
+      $('shuttle-stand').textContent = lauf.ende != null ? '' : `Stufe ${s.stufe} · Bahn ${s.bahn}/${s.bahnen}`
+      info += ` · ${komma(s.kmh)} km/h · ${draussen} ausgeschieden`
+      const vorher = n ? SIGNALE[n - 1].t : 0
+      $('bahn-balken').firstElementChild.style.width = lauf.ende != null ? '0' : Math.min(100, (100 * (ms - vorher)) / (s.t - vorher)) + '%'
+    } else $('shuttle-stand').textContent = ''
+    $('bahn-balken').hidden = !istShuttle() || lauf.start == null || lauf.ende != null
     if (lauf.ende != null) info += ' · beendet'
     $('lauf-info').textContent = info
   }
 
   function takt() {
+    if (lauf && laeuft()) signaleEinplanen() // auch auf der Ergebnisseite weiter Signale
     if (phase === 'messen' && lauf) {
       pruefeZeitlimit()
       uhrZeichnen()
@@ -690,6 +847,9 @@
     const l = lauf.laeufer[i]
     const n = l.runden.length
     $('menue-name').textContent = anzeigeName(i)
+    if (istShuttle()) return shuttleMenue(i)
+    $('menue-ziel').textContent = 'Jetzt ins Ziel'
+    $('menue-plus').textContent = 'Runde nachtragen (jetzt)'
     $('menue-info').textContent =
       `${n} ${n === 1 ? 'Runde' : 'Runden'}` + (l.ziel != null ? ` · im Ziel nach ${zeit(l.ziel)}` : '') + (l.raus ? ' · aufgegeben' : '')
     const aktiv = laeuft() && l.ziel == null && !l.raus
@@ -701,6 +861,39 @@
     $('menue-raus').textContent = l.raus ? 'Wieder im Lauf' : 'Aufgegeben'
     $('menue').showModal()
   }
+  function shuttleMenue(i) {
+    const l = lauf.laeufer[i]
+    const draussen = l.ziel != null
+    const st = standNach(l.bahnen)
+    $('menue-info').textContent = draussen ? `Ausgeschieden: Stufe ${st.stufe}, Bahn ${st.bahn} (${l.bahnen} Bahnen)` : 'Läuft noch'
+    $('menue-ziel').hidden = draussen || !laeuft()
+    $('menue-ziel').textContent = 'Ausgeschieden'
+    $('menue-plus').hidden = !draussen || l.bahnen >= bahnenBis(vergangen())
+    $('menue-plus').textContent = '+1 Bahn'
+    $('menue-streichen').hidden = !draussen || !l.bahnen
+    $('menue-streichen').textContent = '−1 Bahn'
+    $('menue-raus').hidden = !draussen || !laeuft()
+    $('menue-raus').textContent = 'Läuft doch weiter'
+    $('menue').showModal()
+  }
+  /** Korrekturen beim Shuttle-Run: true = erledigt */
+  function shuttleKorrektur(art, i) {
+    if (!istShuttle()) return false
+    const l = lauf.laeufer[i]
+    if (art === 'ziel') ausscheiden(i, vergangen())
+    else {
+      merken(i)
+      if (art === 'plus') l.bahnen = Math.min(l.bahnen + 1, bahnenBis(vergangen()))
+      if (art === 'minus') l.bahnen = Math.max(0, l.bahnen - 1)
+      if (art === 'zurueck') {
+        l.ziel = null
+        l.bahnen = 0
+      }
+      kachelZeichnen(i)
+      laufSpeichern()
+    }
+    return true
+  }
   const menueZu = () => $('menue').close()
   $('menue-schliessen').addEventListener('click', menueZu)
   $('menue').addEventListener('click', (e) => {
@@ -711,6 +904,7 @@
   $('menue-ziel').addEventListener('click', () => {
     const i = menueI
     menueZu()
+    if (shuttleKorrektur('ziel', i)) return
     if (!laeuft()) return
     const l = lauf.laeufer[i]
     merken(i)
@@ -725,11 +919,13 @@
   $('menue-plus').addEventListener('click', () => {
     const i = menueI
     menueZu()
+    if (shuttleKorrektur('plus', i)) return
     if (laeuft()) runde(i, Date.now() - lauf.start, true)
   })
   $('menue-streichen').addEventListener('click', () => {
     const i = menueI
     menueZu()
+    if (shuttleKorrektur('minus', i)) return
     const l = lauf.laeufer[i]
     if (!l.runden.length) return
     merken(i)
@@ -747,6 +943,7 @@
   $('menue-raus').addEventListener('click', () => {
     const i = menueI
     menueZu()
+    if (shuttleKorrektur('zurueck', i)) return
     const l = lauf.laeufer[i]
     merken(i)
     l.raus = !l.raus
@@ -763,6 +960,11 @@
 
   /** Rangfolge: im Ziel nach Zeit; sonst (oder mit Zeitlimit) nach Strecke bzw. Runden, bei Gleichstand wer früher dort war */
   function rangliste() {
+    if (istShuttle()) {
+      const zeilen = lauf.laeufer.map((l, i) => ({ i, l }))
+      zeilen.sort((a, b) => b.l.bahnen - a.l.bahnen || a.i - b.i)
+      return zeilen.map((z) => ({ ...z, platz: 1 + zeilen.filter((y) => y.l.bahnen > z.l.bahnen).length })) // gleiche Bahnen = gleicher Platz
+    }
     const zeilen = lauf.laeufer.map((l, i) => ({ i, l, letzte: l.runden.length ? l.runden[l.runden.length - 1] : Infinity }))
     const weite = (z) => (lauf.zeitlimit && lauf.laenge ? strecke(z.l) : z.l.runden.length)
     zeilen.sort((a, b) => {
@@ -779,7 +981,21 @@
     return zeilen.map((z) => ({ ...z, platz: z.l.raus ? null : ++platz }))
   }
 
+  function shuttleDaten() {
+    const mitVo2 = !!lauf.alter
+    const kopf = ['Platz', 'Name', 'Stufe', 'Bahn', 'Bahnen', 'Strecke (m)', 'Zeit']
+    if (mitVo2) kopf.push('VO2max geschätzt (ml/kg/min)')
+    const zeilen = rangliste().map((z) => {
+      const st = standNach(z.l.bahnen)
+      const reihe = [z.platz, anzeigeName(z.i), st.stufe, st.bahn, z.l.bahnen, z.l.bahnen * BAHN_M, z.l.ziel != null ? zeit(z.l.ziel) : '–']
+      if (mitVo2) reihe.push(komma(vo2max(z.l.bahnen, lauf.alter)))
+      return reihe
+    })
+    return { kopf, zeilen }
+  }
+
   function ergebnisDaten() {
+    if (istShuttle()) return shuttleDaten()
     const mitStrecke = !!lauf.laenge
     const mitRest = mitStrecke && !!lauf.zeitlimit
     const maxRunden = Math.max(0, ...lauf.laeufer.map((l) => l.runden.length))
@@ -807,6 +1023,30 @@
   function ergebnisZeichnen() {
     const tab = $('ergebnis-tabelle')
     tab.textContent = ''
+    if (istShuttle()) {
+      const { kopf, zeilen } = shuttleDaten()
+      const tr = el('tr')
+      kopf.forEach((t, k) => tr.append(el('th', k === 1 ? '' : 'zahl', t.replace(' geschätzt (ml/kg/min)', ' (geschätzt)'))))
+      const thead = el('thead')
+      thead.append(tr)
+      const tbody = el('tbody')
+      zeilen.forEach((r) => {
+        const z = el('tr')
+        r.forEach((w, k) => z.append(el('td', k === 1 ? 'name' : 'zahl', k === 0 ? w + '.' : k === 5 ? w + ' m' : String(w))))
+        tbody.append(z)
+      })
+      tab.append(thead, tbody)
+    } else normaleTabelle(tab)
+    const datum = lauf.start ? new Date(lauf.start) : new Date()
+    $('ergebnis-info').textContent =
+      `${datum.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}, ${datum.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })} Uhr · ` +
+      infoBasis +
+      (lauf.start != null ? ` · Dauer ${zeit(vergangen())}` : ' · noch nicht gestartet') +
+      (laeuft() ? ' · läuft noch' : '') +
+      (istShuttle() && lauf.alter ? ` · VO2max geschätzt nach Léger u. a. (1988) für ${lauf.alter} Jahre` : '')
+  }
+
+  function normaleTabelle(tab) {
     const mitStrecke = !!lauf.laenge
     const mitRest = mitStrecke && !!lauf.zeitlimit
     const kopf = el('tr')
@@ -850,12 +1090,6 @@
       tbody.append(tr)
     })
     tab.append(thead, tbody)
-    const datum = lauf.start ? new Date(lauf.start) : new Date()
-    $('ergebnis-info').textContent =
-      `${datum.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}, ${datum.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })} Uhr · ` +
-      infoBasis +
-      (lauf.start != null ? ` · Dauer ${zeit(vergangen())}` : ' · noch nicht gestartet') +
-      (laeuft() ? ' · läuft noch' : '')
   }
 
   const zelle = (w, trenner) => {
@@ -961,6 +1195,12 @@
         namen = lauf.ids.map((id, i) => anzeige.get(id) || 'Person ' + (i + 1))
       } else namen = lauf.laeufer.map((_, i) => String(i + 1))
       if (laeuft()) wachHalten(true)
+      if (laeuft() && istShuttle()) {
+        naechstesSignal = bahnenBis(Date.now() - lauf.start)
+        // Ton braucht nach dem Neuladen eine Berührung
+        document.addEventListener('pointerdown', tonVorbereiten, { once: true })
+        setTimeout(() => melden('Für die Signale einmal auf den Bildschirm tippen.'), 2400)
+      }
       zeigePhase(alt.phase)
       if (laeuft()) melden('Der Lauf läuft weiter.')
     } else zeigePhase('einrichten')

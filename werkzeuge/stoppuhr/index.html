@@ -63,8 +63,9 @@
           <button type="button" class="knopf zweit klein" data-vorlage="cooper">Cooper-Test (12 min)</button>
           <button type="button" class="knopf zweit klein" data-vorlage="800">800 m (2 × 400 m)</button>
           <button type="button" class="knopf zweit klein" data-vorlage="offen">Nur Runden zählen</button>
+          <button type="button" class="knopf zweit klein" data-vorlage="shuttle">Shuttle-Run (20 m)</button>
         </div>
-        <div class="felder">
+        <div class="felder" data-art="lauf">
           <label class="feld">Ziel nach Runden
             <input id="ziel-runden" type="number" min="0" max="99" inputmode="numeric" />
             <small>0 = kein festes Ziel</small>
@@ -77,6 +78,20 @@
             <input id="laenge" type="number" min="0" max="10000" inputmode="numeric" />
             <small>optional, für die Strecke</small>
           </label>
+        </div>
+        <div data-art="shuttle" hidden>
+          <p class="shuttle-hinweis">
+            Hin und her über <b>20 m</b>. Die Stoppuhr gibt die Signale selbst: Start mit 8,5 km/h, jede Minute
+            0,5 km/h schneller (nach Léger u. a. 1988). Ein Ton = Linie erreichen, drei Töne und Ansage = neue Stufe.
+            <b>Tippe ein Kind an, sobald es ausscheidet</b> – gezählt werden die bis dahin geschafften Bahnen.
+            Lautsprecher laut stellen oder eine Box verbinden.
+          </p>
+          <div class="felder">
+            <label class="feld">Alter in Jahren
+              <input id="alter" type="number" min="0" max="99" inputmode="numeric" />
+              <small>optional, für die geschätzte VO₂max (Formel nach Léger, ab 18 gilt 18)</small>
+            </label>
+          </div>
         </div>
         <details class="mehr">
           <summary>Weitere Einstellungen</summary>
@@ -107,7 +122,9 @@
         </div>
         <div class="uhr-mitte">
           <div id="hauptzeit" class="hauptzeit" role="timer" aria-live="off">0:00,0</div>
+          <div id="shuttle-stand" class="shuttle-stand"></div>
           <div id="lauf-info" class="lauf-info"></div>
+          <div id="bahn-balken" class="bahn-balken" hidden><span></span></div>
         </div>
         <div class="leiste-rechts">
           <button id="rueckgaengig" class="knopf zweit" type="button" disabled>Rückgängig</button>
