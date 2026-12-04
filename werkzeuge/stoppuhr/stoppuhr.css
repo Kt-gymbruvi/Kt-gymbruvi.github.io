@@ -565,3 +565,32 @@ body.ist-messen .werkzeug-kopf {
     background: transparent;
   }
 }
+
+/* Notenpunkte (Shuttle-Run, nur angemeldet) */
+.wertung {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+  font-size: 0.9375rem;
+  font-weight: var(--gewicht-betont);
+}
+.wertung[hidden] {
+  display: none;
+}
+.wertung select {
+  min-height: 2.5rem;
+  padding: 0.3rem 0.8rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--flaeche-2);
+  color: var(--text);
+  font: inherit;
+  font-weight: 400;
+}
+@media print {
+  .wertung {
+    display: none !important;
+  }
+}

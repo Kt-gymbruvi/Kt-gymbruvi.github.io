@@ -142,6 +142,19 @@
         <div>
           <h2>Ergebnisse</h2>
           <p id="ergebnis-info" class="hinweis"></p>
+          <label id="wertung-feld" class="wertung" hidden>Notenpunkte
+            <select id="wertung">
+              <option value="">keine</option>
+              <option value="LK">Original-Tabelle (Leistungskurs)</option>
+              <option value="5">Klasse 5 (hochgerechnet)</option>
+              <option value="6">Klasse 6 (hochgerechnet)</option>
+              <option value="7">Klasse 7 (hochgerechnet)</option>
+              <option value="8">Klasse 8 (hochgerechnet)</option>
+              <option value="9">Klasse 9 (hochgerechnet)</option>
+              <option value="10">Klasse 10 (hochgerechnet)</option>
+              <option value="11">Klasse 11 (hochgerechnet)</option>
+            </select>
+          </label>
         </div>
         <div class="knopf-reihe">
           <button id="zur-uhr-zurueck" class="knopf zweit" type="button">‹ Zur Stoppuhr</button>
@@ -175,6 +188,7 @@
     <script src="../../gemeinsam/sitzung.js"></script>
     <script src="../../gemeinsam/klassen.js"></script>
     <script src="../werkzeug.js"></script>
+    <script src="wertung.js"></script>
     <script src="stoppuhr.js"></script>
   </body>
 </html>

@@ -34,7 +34,8 @@
   // Signal. Bahnen je Stufe nach dem Standardprotokoll wie im Leichtathletik-Rechner der Lehrkraft
   // (L1: 7, L2–3: 8, L4–5: 9, L6–7: 10, L8–10: 11, L11–12: 12 …); bei einer anderen Tonaufnahme können sie abweichen.
   const BAHN_M = 20
-  const BAHNEN_JE_STUFE = [0, 7, 8, 8, 9, 9, 10, 10, 11, 11, 11, 12, 12, 13, 13, 13, 14, 14, 15, 15, 16, 16]
+  const WERTUNG = window.ShuttleWertung // wertung.js: Bahnen je Stufe und Notenpunkte
+  const BAHNEN_JE_STUFE = WERTUNG.BAHNEN_JE_STUFE
   const SIGNALE = (() => {
     const liste = []
     let t = 0
@@ -123,10 +124,12 @@
     return ergebnis
   }
 
+  let lehrkraft = false // angemeldet: Klassen und Notenpunkte (Shuttle-Run) sichtbar
   async function klassenLaden() {
     const S = window.LehrraumSitzung
     const sitzung = S && S.lesen()
-    if (!sitzung || !(S.gueltig(sitzung) || sitzung.refresh_token) || !window.LehrraumKlassen) return
+    lehrkraft = !!(sitzung && (S.gueltig(sitzung) || sitzung.refresh_token))
+    if (!lehrkraft || !window.LehrraumKlassen) return
     try {
       klassen = (await window.LehrraumKlassen.laden({ mitNamen: true })).filter((k) => k.schueler && k.schueler.length)
     } catch {
@@ -712,6 +715,12 @@
     $('zum-einrichten').disabled = laeuft()
     $('zu-ergebnissen').classList.toggle('wichtig', lauf.ende != null)
     $('rueckgaengig').disabled = !lauf.verlauf.length
+    infoBasis = laufBeschreibung()
+    uhrZeichnen()
+  }
+  let infoBasis = ''
+  /** Kurzbeschreibung des Laufs (Uhr und Ergebnisse; auch nach dem Neuladen direkt in den Ergebnissen) */
+  function laufBeschreibung() {
     const teile = [
       istShuttle() ? 'Shuttle-Run 20 m' : '',
       `${lauf.laeufer.length} ${lauf.laeufer.length === 1 ? 'Person' : 'Personen'}`,
@@ -719,10 +728,8 @@
       lauf.laenge && !istShuttle() ? `${lauf.laenge} m je Runde` : '',
       lauf.zeitlimit ? `Limit ${zeit(lauf.zeitlimit, false)}` : '',
     ]
-    infoBasis = teile.filter(Boolean).join(' · ')
-    uhrZeichnen()
+    return teile.filter(Boolean).join(' · ')
   }
-  let infoBasis = ''
 
   function uhrZeichnen() {
     if (!lauf) return
@@ -982,14 +989,27 @@
     return zeilen.map((z) => ({ ...z, platz: z.l.raus ? null : ++platz }))
   }
 
+  /** Notenpunkte-Tabelle für den Shuttle-Run: 'LK', '5'…'11' oder '' (keine). Nur angemeldet.
+      Ohne eigene Wahl: Jahrgang der gewählten Klasse, falls 5–11. */
+  function wertungStufe() {
+    if (!lehrkraft) return ''
+    if (typeof lauf.wertung === 'string') return lauf.wertung
+    const k = klassen.find((x) => x.id === lauf.klasseId)
+    const n = k ? parseInt(k.jahrgang, 10) : NaN
+    return n >= 5 && n <= 11 ? String(n) : ''
+  }
+
   function shuttleDaten() {
     const mitVo2 = !!lauf.alter
+    const stufe = wertungStufe()
     const kopf = ['Platz', 'Name', 'Stufe', 'Bahn', 'Bahnen', 'Strecke (m)', 'Zeit']
     if (mitVo2) kopf.push('VO2max geschätzt (ml/kg/min)')
+    if (stufe) kopf.push('NP (m)', 'NP (w)')
     const zeilen = rangliste().map((z) => {
       const st = standNach(z.l.bahnen)
       const reihe = [z.platz, anzeigeName(z.i), st.stufe, st.bahn, z.l.bahnen, z.l.bahnen * BAHN_M, z.l.ziel != null ? zeit(z.l.ziel) : '–']
       if (mitVo2) reihe.push(komma(vo2max(z.l.bahnen, lauf.alter)))
+      if (stufe) reihe.push(WERTUNG.notenpunkte(z.l.bahnen, 'm', stufe), WERTUNG.notenpunkte(z.l.bahnen, 'w', stufe))
       return reihe
     })
     return { kopf, zeilen }
@@ -1024,6 +1044,9 @@
   function ergebnisZeichnen() {
     const tab = $('ergebnis-tabelle')
     tab.textContent = ''
+    const stufe = istShuttle() ? wertungStufe() : ''
+    $('wertung-feld').hidden = !(istShuttle() && lehrkraft)
+    $('wertung').value = stufe
     if (istShuttle()) {
       const { kopf, zeilen } = shuttleDaten()
       const tr = el('tr')
@@ -1041,11 +1064,20 @@
     const datum = lauf.start ? new Date(lauf.start) : new Date()
     $('ergebnis-info').textContent =
       `${datum.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}, ${datum.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })} Uhr · ` +
-      infoBasis +
+      laufBeschreibung() +
       (lauf.start != null ? ` · Dauer ${zeit(vergangen())}` : ' · noch nicht gestartet') +
       (laeuft() ? ' · läuft noch' : '') +
-      (istShuttle() && lauf.alter ? ` · VO2max geschätzt nach Léger u. a. (1988) für ${lauf.alter} Jahre` : '')
+      (istShuttle() && lauf.alter ? ` · VO2max geschätzt nach Léger u. a. (1988) für ${lauf.alter} Jahre` : '') +
+      (stufe
+        ? ` · Notenpunkte: Vorschlag Version A, nicht amtlich, ${stufe === 'LK' ? 'Original-Tabelle' : 'für Klasse ' + stufe + ' hochgerechnet'}`
+        : '')
   }
+  $('wertung').addEventListener('change', (e) => {
+    if (!lauf) return
+    lauf.wertung = e.target.value
+    laufSpeichern()
+    ergebnisZeichnen()
+  })
 
   function normaleTabelle(tab) {
     const mitStrecke = !!lauf.laenge
