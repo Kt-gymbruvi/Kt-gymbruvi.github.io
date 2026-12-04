@@ -3,8 +3,9 @@
    `basis` ist das Notenbuch-Passwort als nicht exportierbarer PBKDF2-Schlüssel; das Passwort selbst wird nie gespeichert.
    Daraus leiten Tafel und „Meine Klassen“ ihre Schlüssel ab – einmal je Gerät eingegeben, öffnen sie ohne Rückfrage.
    Das Notenbuch fragt dagegen bei jedem Öffnen nach dem Passwort (es legt den Bund nur an).
-   Hier wird das Passwort nur geprüft (an den verschlüsselten Tresoren, die Startseite liest nichts davon im Klartext
-   weiter) und der Bund angelegt bzw. beim Abmelden gelöscht. Gleiches Format in ../Lehrraum (schluesselbund.ts) und
+   Hier wird das Passwort geprüft (an den verschlüsselten Tresoren) und der Bund angelegt bzw. beim Abmelden gelöscht.
+   Einzige Ausnahme beim Lesen: Aus dem Auszug „namen“ nimmt die Startseite den Stundenplan (gemeinsam/stundenplan.js);
+   die Namen darin werden verworfen. Gleiches Format in ../Lehrraum (schluesselbund.ts) und
    ../Notenbuch (index.html). */
 ;(function () {
   'use strict'
@@ -96,5 +97,27 @@
     return 'keins'
   }
 
-  window.LehrraumSchluessel = { laden, loeschen, entsperre }
+  /**
+   * Entschlüsselt eine Zeile aus lr_tresore mit dem Bund dieses Geräts; null ohne Bund oder bei falschem Schlüssel.
+   * Nur für den Auszug „namen“ des Notenbuchs, aus dem die Startseite allein den Stundenplan nimmt.
+   */
+  async function entschluessle(zeile) {
+    const bund = await laden()
+    if (!bund || !zeile) return null
+    try {
+      const key = await crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt: unb64(zeile.salt), iterations: RUNDEN, hash: 'SHA-256' },
+        bund.basis,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['decrypt'],
+      )
+      const klar = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(zeile.iv) }, key, unb64(zeile.daten))
+      return JSON.parse(new TextDecoder().decode(klar))
+    } catch {
+      return null
+    }
+  }
+
+  window.LehrraumSchluessel = { laden, loeschen, entsperre, entschluessle }
 })()

@@ -1,7 +1,7 @@
 /* Lehrraum – liest die Klassen der Lehrkraft aus dem Speicher dieses Geräts (IndexedDB „lehrraum“, Lager „klassen“).
    Angelegt und geändert werden sie in der Lehrraum-App (/Lehrraum/#/klassen); hier wird nur gelesen.
    Hier wird nichts gesendet (den verschlüsselten Abgleich zwischen Geräten macht die Lehrraum-App). Standardmäßig werden
-   nur Kennung, Bezeichnung, Fach und Jahrgang gelesen. Nur mit `laden({ mitNamen: true })` kommen auch die Namen der
+   nur Kennung, Bezeichnung, Fach, Jahrgang und die Kennung der Notenbuch-Lerngruppe gelesen. Nur mit `laden({ mitNamen: true })` kommen auch die Namen der
    Klasse (`schueler`) mit – das nutzen nur „Gruppen & Zufall“ und die Stoppuhr für Läufe, für angemeldete Lehrkräfte; die Namen bleiben im
    Speicher der Seite, werden nie gesendet und nie in localStorage abgelegt. Auf einem Gerät ohne Klassen ist die Liste leer. */
 ;(function () {
@@ -50,6 +50,8 @@
               .filter((k) => k && k.schema === 'lehrraum/klasse' && istKennung(k.id) && text(k.bezeichnung, 30) && k.archiviert !== true)
               .map((k) => {
                 const eintrag = { id: k.id, bezeichnung: text(k.bezeichnung, 30), fach: text(k.fach, 40), jahrgang: text(k.jahrgang, 10) }
+                // Kennung der Lerngruppe im Notenbuch (für den Stundenplan auf der Startseite)
+                if (k.herkunft && typeof k.herkunft.notenbuch === 'string') eintrag.notenbuch = k.herkunft.notenbuch.slice(0, 64)
                 if (mitNamen) eintrag.schueler = lesbareNamen(k.schueler)
                 return eintrag
               })

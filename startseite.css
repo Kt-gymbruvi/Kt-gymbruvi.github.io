@@ -1042,3 +1042,28 @@ a.kachel:active {
     display: none;
   }
 }
+
+/* Laufende Stunde laut Stundenplan im Notenbuch (gemeinsam/stundenplan.js): Klasse dunkelgrün hinterlegt */
+.klassen-karte.jetzt {
+  background: var(--navy);
+  color: var(--kopf-text);
+}
+.klassen-karte.jetzt:hover,
+.klassen-karte.jetzt:focus-visible {
+  background: var(--navy-hell);
+}
+.klassen-karte.jetzt .klassen-fach,
+.klassen-karte.jetzt .klassen-pfeil {
+  color: color-mix(in srgb, var(--kopf-text) 85%, transparent);
+}
+/* dunkel: heller Grün und oranger Rand, damit die Karte sich von den grünen Flächen abhebt */
+:root[data-design='dunkel'] .klassen-karte.jetzt {
+  background: var(--navy-hell);
+  box-shadow: inset 0 0 0 2px var(--tuerkis);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-design='hell']) .klassen-karte.jetzt {
+    background: var(--navy-hell);
+    box-shadow: inset 0 0 0 2px var(--tuerkis);
+  }
+}

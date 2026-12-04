@@ -95,7 +95,7 @@
     )
   }
 
-  /** Verschlüsselte Zeile eines Tresors der Lehrkraft (lr_tresore) oder null – nur, um das Notenbuch-Passwort zu prüfen.
+  /** Verschlüsselte Zeile eines Tresors der Lehrkraft (lr_tresore) oder null – um das Notenbuch-Passwort zu prüfen und (Art „namen“) den Stundenplan zu lesen.
    *  Die Startseite entschlüsselt damit nichts weiter (siehe gemeinsam/schluesselbund.js). */
   async function tresor(art, token) {
     const zeilen = await antwort(

@@ -287,6 +287,27 @@
 
   // ---------- Meine Klassen (nur Lehrkraft; die Klassen liegen auf diesem Gerät) ----------
   let klassenLauf = 0
+  // Stundenplan aus dem Notenbuch (gemeinsam/stundenplan.js): die laufende Klasse wird dunkelgrün hinterlegt.
+  // Nur im Speicher der Seite; geladen einmal je Anmeldung (bzw. nachdem das Notenbuch-Passwort eingegeben wurde).
+  let stundenplan = null
+  let stundenplanLaden = null
+  function ladeStundenplan() {
+    const SP = window.LehrraumStundenplan
+    const S = window.LehrraumSitzung
+    const sitzung = S && S.lesen()
+    if (!SP || !window.LernDB || !sitzung || !S.gueltig(sitzung)) return Promise.resolve(null)
+    return SP.laden((art) => window.LernDB.tresor(art, sitzung.access_token))
+  }
+  function markiereLaufende() {
+    const id = lehrkraft && window.LehrraumStundenplan ? window.LehrraumStundenplan.laufende(stundenplan) : null
+    document.querySelectorAll('.klassen-karte').forEach((a) => {
+      const jetzt = !!id && a.dataset.notenbuch === id
+      a.classList.toggle('jetzt', jetzt)
+      if (jetzt) a.setAttribute('aria-current', 'true')
+      else a.removeAttribute('aria-current')
+    })
+  }
+  setInterval(markiereLaufende, 30000)
   async function zeichneKlassen() {
     const bereich = document.querySelector('.klassen')
     const liste = $('klassen')
@@ -295,7 +316,11 @@
     const neuKnopf = $('klassen-neu')
     neuKnopf.href = KLASSEN.neu
     if (!neuKnopf.firstChild) neuKnopf.append(zeichen('plus'))
-    if (!lehrkraft) return
+    if (!lehrkraft) {
+      stundenplan = null
+      stundenplanLaden = null
+      return
+    }
     const lauf = ++klassenLauf
     const klassen = await window.LehrraumKlassen.laden()
     if (lauf !== klassenLauf) return // inzwischen wurde neu gezeichnet
@@ -307,12 +332,21 @@
       const a = verweis('klassen-karte', KLASSEN.tafel + k.id)
       a.setAttribute('aria-label', 'Zur Tafel von ' + name)
       a.title = 'Tafel für ' + name + ' starten'
+      if (k.notenbuch) a.dataset.notenbuch = k.notenbuch
       a.append(el('span', 'klassen-name', k.bezeichnung), el('span', 'klassen-fach', k.fach || 'ohne Fach'), zeichen('pfeil', 'klassen-pfeil'))
       li.append(a)
       liste.append(li)
     })
     // Noch keine Klasse: Hinweis statt leerer Karte (das + steht oben neben der Überschrift)
     if (!klassen.length) liste.append(el('li', 'klassen-leer', 'Noch keine Klassen – mit + eine anlegen.'))
+    markiereLaufende()
+    if (!stundenplanLaden) {
+      stundenplanLaden = ladeStundenplan().then((plan) => {
+        if (lehrkraft) stundenplan = plan
+        if (!plan) stundenplanLaden = null // später noch einmal versuchen (z. B. nach der Passworteingabe)
+        markiereLaufende()
+      })
+    }
   }
 
   // ---------- Werkzeuge und Links: je Bereich ein Dock (Logo + kurze Beschriftung) ----------
@@ -640,6 +674,8 @@
       if (erg === 'falsch') return zeige('Das Passwort passt nicht zum Notenbuch.')
       feld.value = ''
       passwortDialog.close()
+      stundenplanLaden = null // jetzt gibt es den Schlüsselbund: Stundenplan laden
+      void zeichneKlassen()
     } catch {
       zeige('Keine Verbindung zum Server.')
     } finally {
