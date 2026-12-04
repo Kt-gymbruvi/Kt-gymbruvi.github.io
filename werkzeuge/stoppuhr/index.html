@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>Stoppuhr für Läufe</title>
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <script src="../../gemeinsam/design.js"></script>
+    <link rel="stylesheet" href="../../gemeinsam/tokens.css" />
+    <link rel="stylesheet" href="../../gemeinsam/grundlage.css" />
+    <link rel="stylesheet" href="../werkzeug.css" />
+    <link rel="stylesheet" href="stoppuhr.css" />
+  </head>
+  <body>
+    <header class="werkzeug-kopf">
+      <a href="../../">Startseite</a>
+      <h1>Stoppuhr für Läufe</h1>
+    </header>
+
+    <!-- ===== 1. Einrichten ===== -->
+    <main id="einrichten" class="werkzeug-inhalt einrichten">
+      <section class="werkzeug-karte">
+        <h2>Wer läuft?</h2>
+        <div class="segmente quelle" role="group" aria-label="Wer läuft?">
+          <button type="button" data-quelle="klasse" id="quelle-klasse" hidden>Klasse</button>
+          <button type="button" data-quelle="nummern">Nummern</button>
+          <button type="button" data-quelle="namen">Namen eintippen</button>
+        </div>
+
+        <div data-fuer="klasse" hidden>
+          <label class="feld">Klasse
+            <select id="klasse"><option value="">Klasse wählen …</option></select>
+          </label>
+          <p id="klassen-hinweis" class="hinweis" hidden></p>
+          <div id="fehlen" hidden>
+            <p class="feld-titel">Heute nicht da <small>(antippen)</small></p>
+            <div id="fehlen-liste" class="namen-chips"></div>
+          </div>
+        </div>
+
+        <div data-fuer="nummern">
+          <p class="feld-titel">Anzahl</p>
+          <div class="zaehler" role="group" aria-label="Anzahl der Läuferinnen und Läufer">
+            <button type="button" class="knopf zweit rund" data-schritt="-1" aria-label="Eine weniger">−</button>
+            <output id="anzahl" aria-live="polite">20</output>
+            <button type="button" class="knopf zweit rund" data-schritt="1" aria-label="Eine mehr">+</button>
+          </div>
+        </div>
+
+        <div data-fuer="namen" hidden>
+          <label class="feld">Ein Name pro Zeile
+            <textarea id="namen" rows="6" placeholder="Anna&#10;Ben&#10;Can …" autocomplete="off" spellcheck="false"></textarea>
+            <small>Die Namen bleiben nur in diesem Tab und verschwinden, wenn du ihn schließt.</small>
+          </label>
+        </div>
+        <p id="laeufer-zahl" class="laeufer-zahl"></p>
+      </section>
+
+      <section class="werkzeug-karte">
+        <h2>Lauf</h2>
+        <div class="vorlagen knopf-reihe" role="group" aria-label="Vorlagen">
+          <button type="button" class="knopf zweit klein" data-vorlage="cooper">Cooper-Test (12 min)</button>
+          <button type="button" class="knopf zweit klein" data-vorlage="800">800 m (2 × 400 m)</button>
+          <button type="button" class="knopf zweit klein" data-vorlage="offen">Nur Runden zählen</button>
+        </div>
+        <div class="felder">
+          <label class="feld">Ziel nach Runden
+            <input id="ziel-runden" type="number" min="0" max="99" inputmode="numeric" />
+            <small>0 = kein festes Ziel</small>
+          </label>
+          <label class="feld">Zeitlimit in Minuten
+            <input id="zeitlimit" type="number" min="0" max="180" step="0.5" inputmode="decimal" />
+            <small>0 = ohne; danach stoppt die Uhr</small>
+          </label>
+          <label class="feld">Rundenlänge in Metern
+            <input id="laenge" type="number" min="0" max="10000" inputmode="numeric" />
+            <small>optional, für die Strecke</small>
+          </label>
+        </div>
+        <details class="mehr">
+          <summary>Weitere Einstellungen</summary>
+          <div class="felder">
+            <label class="feld">Doppeltipp-Schutz in Sekunden
+              <input id="sperre" type="number" min="0" max="60" step="1" inputmode="numeric" />
+              <small>Innerhalb dieser Zeit zählt ein zweiter Tipp nicht.</small>
+            </label>
+            <label class="schalter"><input id="ton" type="checkbox" /> Leiser Klick bei jeder Runde</label>
+          </div>
+        </details>
+      </section>
+
+      <div class="knopf-reihe weiter">
+        <button id="zur-uhr" class="knopf gross" type="button">Zur Stoppuhr</button>
+      </div>
+      <p class="hinweis">
+        So geht’s: <b>Start</b> drücken, dann bei jedem Durchlauf die Kachel antippen. Lange drücken öffnet
+        Korrekturen (Runde streichen, ins Ziel, aufgegeben). Alles bleibt auf diesem Gerät.
+      </p>
+    </main>
+
+    <!-- ===== 2. Messen (ganze Seite) ===== -->
+    <section id="messen" class="messen" hidden aria-label="Stoppuhr">
+      <div class="uhr-leiste">
+        <div class="leiste-links">
+          <button id="zum-einrichten" class="knopf leise" type="button">‹ Einrichten</button>
+        </div>
+        <div class="uhr-mitte">
+          <div id="hauptzeit" class="hauptzeit" role="timer" aria-live="off">0:00,0</div>
+          <div id="lauf-info" class="lauf-info"></div>
+        </div>
+        <div class="leiste-rechts">
+          <button id="rueckgaengig" class="knopf zweit" type="button" disabled>Rückgängig</button>
+          <button id="vollbild" class="knopf zweit" type="button">Vollbild</button>
+          <button id="zu-ergebnissen" class="knopf zweit" type="button">Ergebnisse</button>
+          <button id="start" class="knopf start" type="button">Start</button>
+        </div>
+      </div>
+      <div id="feld" class="feld-laeufer" role="group" aria-label="Läuferinnen und Läufer – antippen zählt eine Runde"></div>
+    </section>
+
+    <!-- ===== 3. Ergebnisse ===== -->
+    <main id="ergebnis" class="werkzeug-inhalt ergebnis" hidden>
+      <div class="ergebnis-kopf">
+        <div>
+          <h2>Ergebnisse</h2>
+          <p id="ergebnis-info" class="hinweis"></p>
+        </div>
+        <div class="knopf-reihe">
+          <button id="zur-uhr-zurueck" class="knopf zweit" type="button">‹ Zur Stoppuhr</button>
+          <button id="kopieren" class="knopf zweit" type="button">Kopieren</button>
+          <button id="csv" class="knopf zweit" type="button">Als Tabelle (CSV)</button>
+          <button id="drucken" class="knopf zweit" type="button">Drucken</button>
+          <button id="neuer-lauf" class="knopf" type="button">Neuer Lauf</button>
+        </div>
+      </div>
+      <div class="tabelle-huelle">
+        <table id="ergebnis-tabelle" class="ergebnis-tabelle"></table>
+      </div>
+      <p class="hinweis">Kopieren legt die Tabelle in die Zwischenablage (zum Einfügen in Tabellenkalkulation oder Notenbuch).</p>
+    </main>
+
+    <dialog id="menue" class="schmal">
+      <h2 id="menue-name"></h2>
+      <p id="menue-info" class="hinweis"></p>
+      <div class="menue-knoepfe">
+        <button id="menue-ziel" class="knopf" type="button">Jetzt ins Ziel</button>
+        <button id="menue-streichen" class="knopf zweit" type="button">Letzte Runde streichen</button>
+        <button id="menue-plus" class="knopf zweit" type="button">Runde nachtragen (jetzt)</button>
+        <button id="menue-raus" class="knopf zweit" type="button">Aufgegeben</button>
+        <button id="menue-schliessen" class="knopf leise" type="button">Schließen</button>
+      </div>
+    </dialog>
+
+    <div id="meldung" class="meldung" role="status" aria-live="polite"></div>
+
+    <script src="../../gemeinsam/symbole.js"></script>
+    <script src="../../gemeinsam/sitzung.js"></script>
+    <script src="../../gemeinsam/klassen.js"></script>
+    <script src="../werkzeug.js"></script>
+    <script src="stoppuhr.js"></script>
+  </body>
+</html>

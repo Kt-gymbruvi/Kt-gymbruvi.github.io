@@ -27,6 +27,7 @@ werkzeuge/
   gruppen/index.html
   lautstaerke/index.html
   qr-code/index.html
+  stoppuhr/            Stoppuhr für Läufe (index.html, stoppuhr.js, stoppuhr.css)
   pruefen.mjs           Prüfskript (siehe unten)
 ```
 

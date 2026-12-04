@@ -1,0 +1,529 @@
+/* Stoppuhr für Läufe – fürs iPad gebaut (quer und hoch). Farben nur aus gemeinsam/tokens.css. */
+
+body {
+  touch-action: manipulation; /* kein Zoomen durch Doppeltippen */
+}
+
+/* ---------- 1. Einrichten ---------- */
+.einrichten {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: min(46rem, 100% - 2rem);
+}
+.einrichten h2 {
+  margin: 0 0 0.9rem;
+  font-size: 1.25rem;
+}
+.einrichten .werkzeug-karte > div + div,
+.einrichten .werkzeug-karte [data-fuer] {
+  margin-top: 1rem;
+}
+.quelle {
+  display: flex;
+  width: 100%;
+}
+.feld-titel {
+  margin: 0 0 0.4rem;
+  font-size: 0.9375rem;
+  font-weight: var(--gewicht-betont);
+}
+.feld-titel small {
+  color: var(--text-2);
+  font-weight: 400;
+}
+.zaehler {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+}
+.knopf.rund {
+  width: var(--tippflaeche);
+  padding: 0;
+  font-size: 1.5rem;
+}
+#anzahl {
+  min-width: 3ch;
+  font-size: 2rem;
+  font-weight: var(--gewicht-betont);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.namen-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.namen-chips button {
+  min-height: 2.5rem;
+  padding: 0.25rem 0.9rem;
+  border: 1px solid var(--haarlinie);
+  border-radius: 999px;
+  background: var(--flaeche-2);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+.namen-chips button[aria-pressed='true'] {
+  background: transparent;
+  color: var(--text-2);
+  text-decoration: line-through;
+}
+.laeufer-zahl {
+  margin: 1rem 0 0;
+  color: var(--text-2);
+}
+.felder {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.vorlagen .knopf[aria-pressed='true'] {
+  background: var(--gewaehlt);
+  color: var(--gewaehlt-text);
+}
+.mehr {
+  margin-top: 1.25rem;
+}
+.mehr summary {
+  min-height: var(--tippflaeche);
+  display: flex;
+  align-items: center;
+  color: var(--verweis);
+  font-weight: 500;
+  cursor: pointer;
+}
+.schalter {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  align-self: end;
+  min-height: var(--tippflaeche);
+  font-weight: var(--gewicht-betont);
+  cursor: pointer;
+}
+.schalter input {
+  width: 1.4rem;
+  height: 1.4rem;
+  accent-color: var(--akzent);
+}
+.weiter {
+  justify-content: center;
+}
+
+/* ---------- 2. Messen: ganze Seite ---------- */
+body.ist-messen {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+body.ist-messen .werkzeug-kopf {
+  display: none;
+}
+.messen {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  height: 100dvh;
+  padding: max(0.5rem, env(safe-area-inset-top)) max(0.6rem, env(safe-area-inset-right)) max(0.6rem, env(safe-area-inset-bottom))
+    max(0.6rem, env(safe-area-inset-left));
+}
+.messen[hidden] {
+  display: none;
+}
+.uhr-leiste {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--haarlinie);
+  border-radius: var(--rund);
+  background: var(--glas);
+  box-shadow: var(--schatten-klein);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+}
+.leiste-links,
+.leiste-rechts {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+}
+.leiste-rechts {
+  justify-content: flex-end;
+}
+.uhr-mitte {
+  text-align: center;
+  line-height: 1.05;
+}
+.hauptzeit {
+  font-size: clamp(2.2rem, 5.2vw, 3.6rem);
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.hauptzeit.vorbei {
+  color: var(--text-2);
+}
+.lauf-info {
+  color: var(--text-2);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.knopf.start {
+  min-width: 7.5rem;
+  min-height: 3.25rem;
+  font-size: 1.125rem;
+}
+.knopf.start.stopp {
+  background: var(--fehler);
+  color: var(--flaeche); /* hell: weiß auf Rot, dunkel: Dunkelgrün auf Hellrot */
+}
+.knopf.start.sicher {
+  animation: pochen 0.8s ease-in-out infinite;
+}
+@keyframes pochen {
+  50% {
+    transform: scale(1.05);
+  }
+}
+#zu-ergebnissen.wichtig {
+  background: var(--akzent);
+  color: var(--akzent-text);
+}
+
+/* Kachelfeld: Spalten und Reihen setzt stoppuhr.js passend zur Fläche */
+.feld-laeufer {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+.feld-laeufer.scrollt {
+  grid-auto-rows: 5.25rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.kachel {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--haarlinie);
+  border-radius: var(--radius-gross);
+  background: var(--flaeche);
+  box-shadow: var(--schatten-klein);
+  color: var(--text);
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--schnell), transform 90ms ease-out;
+}
+.kachel:active {
+  transform: scale(0.97);
+}
+.kachel:focus-visible {
+  outline: 3px solid var(--fokus);
+  outline-offset: 2px;
+}
+/* Innenfläche als Größen-Container: Schrift wächst mit der Kachel */
+.kachel .innen {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: 0.55rem 0.75rem 0.75rem;
+  container-type: size;
+}
+.kachel .name {
+  overflow: hidden;
+  padding-right: 2.2em; /* Platz für die Platzierung oben rechts */
+  font-size: max(0.8rem, min(15cqh, 10cqi));
+  font-weight: var(--gewicht-betont);
+  line-height: 1.15;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.kachel .zahl {
+  align-self: center;
+  font-size: max(1.4rem, min(46cqh, 34cqi));
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.kachel .zahl small {
+  margin-left: 0.08em;
+  color: var(--text-2);
+  font-size: 0.42em;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.kachel .unten {
+  overflow: hidden;
+  color: var(--text-2);
+  font-size: max(0.7rem, min(12cqh, 8.5cqi));
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.kachel .platz {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.6rem;
+  padding: 0.1em 0.5em;
+  border-radius: 999px;
+  background: var(--akzent-text);
+  color: var(--akzent);
+  font-size: 0.9rem;
+  font-weight: var(--gewicht-titel);
+}
+.kachel .balken {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 5px;
+  background: var(--flaeche-2);
+}
+.kachel .balken span {
+  display: block;
+  height: 100%;
+  background: var(--tuerkis);
+  transition: width var(--sanft);
+}
+/* letzte Runde: orangefarbener Rahmen */
+.kachel.letzte {
+  border-color: var(--tuerkis);
+  box-shadow: inset 0 0 0 2px var(--tuerkis), var(--schatten-klein);
+}
+/* im Ziel: grün gefüllt */
+.kachel.ziel {
+  border-color: var(--akzent);
+  background: var(--akzent);
+  color: var(--akzent-text);
+}
+.kachel.ziel .zahl small,
+.kachel.ziel .unten {
+  color: var(--akzent-text);
+  opacity: 0.9;
+}
+.kachel.ziel .unten {
+  font-size: max(0.8rem, min(15cqh, 10cqi));
+  font-weight: var(--gewicht-betont);
+  opacity: 1;
+}
+.kachel.ziel .balken {
+  display: none;
+}
+.kachel.raus {
+  opacity: 0.45;
+}
+/* gezählt: kurz aufleuchten */
+.kachel.blitz {
+  animation: blitz 0.6s ease-out;
+}
+@keyframes blitz {
+  0% {
+    background: var(--tuerkis-hell);
+  }
+}
+.kachel.ziel.blitz {
+  animation: none;
+}
+/* nicht gezählt (Doppeltipp, vor dem Start, schon im Ziel) */
+.kachel.wackeln {
+  animation: wackeln 0.35s ease-in-out;
+}
+@keyframes wackeln {
+  25% {
+    translate: -4px 0;
+  }
+  75% {
+    translate: 4px 0;
+  }
+}
+
+.meldung {
+  position: fixed;
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  left: 50%;
+  z-index: 50;
+  max-width: calc(100% - 2rem);
+  padding: 0.7rem 1.2rem;
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--seite);
+  box-shadow: var(--schatten-hoch);
+  font-weight: 500;
+  opacity: 0;
+  pointer-events: none;
+  translate: -50% 0.5rem;
+  transition: opacity var(--schnell), translate var(--schnell);
+}
+.meldung.zeigen {
+  opacity: 1;
+  translate: -50% 0;
+}
+
+/* Korrekturen (lange drücken) */
+#menue {
+  text-align: center;
+}
+#menue h2 {
+  margin-bottom: 0.25rem;
+}
+.menue-knoepfe {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.menue-knoepfe [hidden] {
+  display: none;
+}
+
+/* iPad hoch und kleiner: Leiste zweizeilig, Beschriftungen knapper */
+@media (max-width: 62rem) {
+  .uhr-leiste {
+    grid-template-columns: 1fr auto;
+    grid-template-areas: 'links rechts' 'mitte mitte';
+    row-gap: 0.1rem;
+  }
+  .leiste-links {
+    grid-area: links;
+  }
+  .leiste-rechts {
+    grid-area: rechts;
+  }
+  .uhr-mitte {
+    grid-area: mitte;
+  }
+}
+@media (max-width: 40rem) {
+  /* Handy: oben Einrichten und Uhr, darunter die Knöpfe über die ganze Breite */
+  .uhr-leiste {
+    grid-template-columns: auto 1fr;
+    grid-template-areas: 'links mitte' 'rechts rechts';
+    row-gap: 0.35rem;
+  }
+  .uhr-mitte {
+    text-align: right;
+  }
+  .hauptzeit {
+    font-size: 2rem;
+  }
+  .lauf-info {
+    white-space: normal;
+    font-size: 0.75rem;
+  }
+  #vollbild {
+    display: none;
+  }
+  .leiste-rechts .knopf {
+    flex: 1;
+    min-width: 0;
+    padding-inline: 0.5rem;
+    font-size: 0.9375rem;
+  }
+  #zum-einrichten {
+    padding-inline: 0.5rem;
+  }
+}
+
+/* ---------- 3. Ergebnisse ---------- */
+.ergebnis {
+  width: min(76rem, 100% - 2rem);
+}
+.ergebnis-kopf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.ergebnis-kopf h2 {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+.ergebnis-kopf .hinweis {
+  margin: 0.25rem 0 0;
+}
+.tabelle-huelle {
+  overflow-x: auto;
+  border: 1px solid var(--haarlinie);
+  border-radius: var(--radius-gross);
+  background: var(--flaeche);
+  box-shadow: var(--schatten-klein);
+}
+.ergebnis-tabelle {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.ergebnis-tabelle th,
+.ergebnis-tabelle td {
+  padding: 0.65rem 0.8rem;
+  border-bottom: 1px solid var(--haarlinie);
+  text-align: left;
+  vertical-align: top;
+}
+.ergebnis-tabelle th {
+  color: var(--text-2);
+  font-size: 0.8125rem;
+  font-weight: var(--gewicht-betont);
+  white-space: nowrap;
+}
+.ergebnis-tabelle tr:last-child td {
+  border-bottom: 0;
+}
+.ergebnis-tabelle td.zahl,
+.ergebnis-tabelle th.zahl {
+  text-align: right;
+  white-space: nowrap;
+}
+.ergebnis-tabelle td.name {
+  font-weight: var(--gewicht-betont);
+}
+.ergebnis-tabelle td.runden-zeiten {
+  min-width: 14rem;
+  color: var(--text-2);
+  font-size: 0.875rem;
+}
+.ergebnis-tabelle tr.raus td {
+  color: var(--text-2);
+}
+.ergebnis-tabelle input {
+  width: 5.5rem;
+  min-height: 2.5rem;
+  padding: 0.25rem 0.6rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--flaeche-2);
+  color: var(--text);
+  font: inherit;
+  text-align: right;
+}
+
+@media print {
+  .werkzeug-kopf,
+  .ergebnis-kopf .knopf-reihe,
+  .ergebnis > .hinweis,
+  .meldung {
+    display: none !important;
+  }
+  .tabelle-huelle {
+    border: 0;
+    box-shadow: none;
+  }
+  .ergebnis-tabelle input {
+    background: transparent;
+  }
+}

@@ -2,7 +2,7 @@
    Angelegt und geändert werden sie in der Lehrraum-App (/Lehrraum/#/klassen); hier wird nur gelesen.
    Hier wird nichts gesendet (den verschlüsselten Abgleich zwischen Geräten macht die Lehrraum-App). Standardmäßig werden
    nur Kennung, Bezeichnung, Fach und Jahrgang gelesen. Nur mit `laden({ mitNamen: true })` kommen auch die Namen der
-   Klasse (`schueler`) mit – das nutzt allein „Gruppen & Zufall“ für angemeldete Lehrkräfte; die Namen bleiben im
+   Klasse (`schueler`) mit – das nutzen nur „Gruppen & Zufall“ und die Stoppuhr für Läufe, für angemeldete Lehrkräfte; die Namen bleiben im
    Speicher der Seite, werden nie gesendet und nie in localStorage abgelegt. Auf einem Gerät ohne Klassen ist die Liste leer. */
 ;(function () {
   'use strict'
