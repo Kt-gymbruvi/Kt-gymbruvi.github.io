@@ -302,7 +302,7 @@ th{font-size:.8125rem;color:var(--text-2);font-weight:600;border-top:0}
 <section class="tab" id="raeuber-beute">
 <div class="karte">
 <div class="kopfzeile"><h3>Lotka-Volterra-Simulator</h3>
-<div class="knopfe"><label class="check"><input type="checkbox" id="lvDez">Dezimierung bei t = 50 (beide −70 %)</label><button class="btn zweit klein" id="lvReset">Zurücksetzen</button></div></div>
+<div class="knopfe"><button class="btn klein" id="lvPlay" aria-label="Abspielen" aria-pressed="false">▶ Abspielen</button><label class="check"><input type="checkbox" id="lvDez">Dezimierung bei t = 50 (beide −70 %)</label><button class="btn zweit klein" id="lvReset">Zurücksetzen</button></div></div>
 <div class="zwei">
 <div><p class="cap">Populationsgröße über die Zeit</p><div class="fig"><svg id="lvT" role="img" aria-label="Zeitverlauf Räuber und Beute"></svg></div></div>
 <div><p class="cap">Phasendiagramm: Räuber gegen Beute</p><div class="fig"><svg id="lvP" role="img" aria-label="Phasendiagramm"></svg></div></div>
@@ -523,18 +523,23 @@ const fz=(v,s)=>s<.01?v.toFixed(3).replace('.',','):s<1?v.toFixed(2).replace('.'
 function lvRegler(){$('#lvR').innerHTML=LVR.map(r=>`<label>${r[1]} <output id="o_${r[0]}">${fz(lv[r[0]],r[4])}</output><input type="range" data-k="${r[0]}" min="${r[2]}" max="${r[3]}" step="${r[4]}" value="${lv[r[0]]}"></label>`).join('');}
 lvRegler();
 $('#lvR').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;lv[k]=+e.target.value;$('#o_'+k).textContent=fz(lv[k],LVR.find(r=>r[0]===k)[4]);lvDraw();});
-$('#lvReset').addEventListener('click',()=>{lv={...LV0};$('#lvDez').checked=false;lvRegler();lvDraw();});
+$('#lvReset').addEventListener('click',()=>{lvStop();lvTc=100;lv={...LV0};$('#lvDez').checked=false;lvRegler();lvDraw();});
+let lvTc=100,lvRaf=null,lvLast=0;
+function lvKnopf(an){const b=$('#lvPlay');b.setAttribute('aria-pressed',an);b.setAttribute('aria-label',an?'Pause':'Abspielen');b.textContent=an?'⏸ Pause':'▶ Abspielen';}
+function lvStop(){if(lvRaf)cancelAnimationFrame(lvRaf);lvRaf=null;lvKnopf(false);}
+function lvSchritt(t){const dt=Math.min(.1,(t-lvLast)/1000);lvLast=t;lvTc=Math.min(100,lvTc+dt*12);lvDraw();if(lvTc>=100)lvStop();else lvRaf=requestAnimationFrame(lvSchritt);}
+$('#lvPlay').addEventListener('click',()=>{if(lvRaf){lvStop();return;}if(lvTc>=100)lvTc=0;lvKnopf(true);lvLast=performance.now();lvRaf=requestAnimationFrame(lvSchritt);});
 $('#lvDez').addEventListener('change',()=>lvDraw());
 function lvRun(){const{a,b,e,d,N0,P0}=lv,dez=$('#lvDez').checked,dt=.02,n=5000;let N=N0,P=P0;const o=[];const f=(N,P)=>[a*N-b*N*P,e*N*P-d*P];
 for(let i=0;i<=n;i++){if(dez&&i===2500){o.push([i*dt,N,P]);N*=.3;P*=.3;}if(i%5===0)o.push([i*dt,N,P]);
 const k1=f(N,P),k2=f(N+dt/2*k1[0],P+dt/2*k1[1]),k3=f(N+dt/2*k2[0],P+dt/2*k2[1]),k4=f(N+dt*k3[0],P+dt*k3[1]);
 N=Math.max(0,N+dt/6*(k1[0]+2*k2[0]+2*k3[0]+k4[0]));P=Math.max(0,P+dt/6*(k1[1]+2*k2[1]+2*k3[1]+k4[1]));}return o;}
-function lvDraw(){const o=lvRun(),{a,b,e,d}=lv,Ns=d/e,Ps=a/b;const top=Math.min(1000,Math.max(...o.map(p=>Math.max(p[1],p[2])))*1.08);
-plot($('#lvT'),{x0:0,x1:100,y0:0,y1:top,xl:'Zeit',series:[{pts:o.map(p=>[p[0],p[1]]),col:'var(--bibliothek)'},{pts:o.map(p=>[p[0],p[2]]),col:'var(--lernen)'}],
+function lvDraw(){const o=lvRun(),{a,b,e,d}=lv,Ns=d/e,Ps=a/b,oz=lvTc>=100?o:o.filter(p=>p[0]<=lvTc);const top=Math.min(1000,Math.max(...o.map(p=>Math.max(p[1],p[2])))*1.08);
+plot($('#lvT'),{x0:0,x1:100,y0:0,y1:top,xl:'Zeit',series:[{pts:oz.map(p=>[p[0],p[1]]),col:'var(--bibliothek)'},{pts:oz.map(p=>[p[0],p[2]]),col:'var(--lernen)'}],
 under:(X,Y)=>(Ns<top?`<line x1="${X(0)}" x2="${X(100)}" y1="${Y(Ns)}" y2="${Y(Ns)}" style="stroke:var(--bibliothek)" stroke-dasharray="4 5" opacity=".7"/>`:'')+(Ps<top?`<line x1="${X(0)}" x2="${X(100)}" y1="${Y(Ps)}" y2="${Y(Ps)}" style="stroke:var(--lernen)" stroke-dasharray="4 5" opacity=".7"/>`:'')+($('#lvDez').checked?`<line x1="${X(50)}" x2="${X(50)}" y1="${Y(0)}" y2="${Y(top)}" class="gl" stroke-dasharray="2 4"/>`:'')});
 const nm=Math.min(1000,Math.max(...o.map(p=>p[1]))*1.08),pm=Math.min(1000,Math.max(...o.map(p=>p[2]))*1.1);
-plot($('#lvP'),{x0:0,x1:nm,y0:0,y1:pm,xl:'Beute (N)',series:[{pts:o.map(p=>[p[1],p[2]]),col:'var(--akzent)',w:2}],
-over:(X,Y)=>Ns<nm&&Ps<pm?`<circle cx="${X(Ns)}" cy="${Y(Ps)}" r="5" style="fill:var(--flaeche);stroke:var(--text)" stroke-width="2"/>`:''});
+plot($('#lvP'),{x0:0,x1:nm,y0:0,y1:pm,xl:'Beute (N)',series:[{pts:oz.map(p=>[p[1],p[2]]),col:'var(--akzent)',w:2}],
+over:(X,Y)=>(Ns<nm&&Ps<pm?`<circle cx="${X(Ns)}" cy="${Y(Ps)}" r="5" style="fill:var(--flaeche);stroke:var(--text)" stroke-width="2"/>`:'')+(lvTc<100&&oz.length?`<circle cx="${X(oz.at(-1)[1])}" cy="${Y(oz.at(-1)[2])}" r="6" style="fill:var(--akzent);stroke:var(--flaeche)" stroke-width="2"/>`:'')});
 /* Mittelwerte über ganze Perioden */
 const up=[];for(let i=1;i<o.length;i++)if(o[i-1][1]<Ns&&o[i][1]>=Ns)up.push(i);
 let mN='–',mP='–';if(up.length>1){const s=o.slice(up[0],up.at(-1));mN=(s.reduce((t,p)=>t+p[1],0)/s.length).toFixed(1).replace('.',',');mP=(s.reduce((t,p)=>t+p[2],0)/s.length).toFixed(1).replace('.',',');}
