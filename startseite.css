@@ -748,7 +748,8 @@ a.kachel:active {
   border-radius: var(--rund);
   background: var(--flaeche);
   box-shadow: var(--schatten-hoch);
-  transform: translateX(-50%);
+  /* --versatz: von app.js gesetzt, damit die Auswahl am Rand nicht aus dem Bild ragt */
+  transform: translateX(calc(-50% + var(--versatz, 0px)));
 }
 .dock-auswahl[hidden] {
   display: none;

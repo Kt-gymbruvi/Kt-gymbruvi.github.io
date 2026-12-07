@@ -401,6 +401,15 @@
           schliesseAuswahl()
           auswahl.hidden = war
           punkt.setAttribute('aria-expanded', String(!war))
+          if (!war) {
+            // am Bildschirmrand (z. B. letztes Symbol im Dock) nach innen schieben
+            auswahl.style.removeProperty('--versatz')
+            const r = auswahl.getBoundingClientRect()
+            const rand = 8
+            const rechts = document.documentElement.clientWidth - rand
+            const versatz = r.right > rechts ? rechts - r.right : r.left < rand ? rand - r.left : 0
+            if (versatz) auswahl.style.setProperty('--versatz', Math.round(versatz) + 'px')
+          }
         })
       } else {
         punkt.addEventListener('click', (e) => {

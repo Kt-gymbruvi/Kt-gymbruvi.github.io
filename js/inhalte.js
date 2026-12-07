@@ -246,10 +246,14 @@ window.WERKZEUGE = [
     bereich: 'Links',
     symbol: 'ball',
     bild: 'gemeinsam/sport-logo.svg',
-    titel: 'Sportunterricht.eu',
+    titel: 'Sportunterricht',
     kurz: 'Sport­unterricht',
     text: 'Ideen, Spiele und Materialien für den Sportunterricht.',
-    adresse: 'https://sportunterricht.eu/',
+    adresse: 'https://sportunterricht.eu/', // für die Suche; die Kachel zeigt die Ziele
+    ziele: [
+      { titel: 'sportunterricht.eu', text: 'Ideen, Spiele und Materialien für den Sportunterricht', adresse: 'https://sportunterricht.eu/' },
+      { titel: 'sportunterricht.de', text: 'Unterrichtsmaterialien, Spiele und Übungen für den Schulsport', adresse: 'http://www.sportunterricht.de/' },
+    ],
   },
 ]
 
