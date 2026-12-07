@@ -1,0 +1,103 @@
+<!doctype html>
+<html data-theme="light" lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Escape Room: Indirect Speech</title>
+<style>
+:root{color-scheme:light;--b:#176FC0;--l:#E5EBF8;--m:#7FAFDC;--t:#14283d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;font:17px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--t);background:#fff}
+.wave{position:fixed;left:0;right:0;bottom:0;height:140px;z-index:-1;pointer-events:none}
+header{background:var(--b);color:#fff;display:flex;gap:12px;align-items:center;padding:10px 16px;flex-wrap:wrap}
+.logo{border:2px dashed #fff;min-width:110px;min-height:44px;display:grid;place-items:center;font-size:16px;padding:0 8px}
+header h1{font-size:1.2rem;margin:0;flex:1}
+main{max-width:860px;margin:0 auto;padding:16px}
+button,input[type=text],textarea{font:inherit;min-height:44px;border-radius:10px}
+button{background:var(--b);color:#fff;border:2px solid var(--b);padding:8px 16px;cursor:pointer}
+button.sec{background:#fff;color:var(--b)}
+header button{background:#fff;color:var(--b);border-color:#fff}
+input[type=text],textarea{border:2px solid var(--b);padding:8px;width:100%;max-width:420px;color:var(--t);background:#fff}
+textarea{max-width:100%;min-height:80px}
+:focus-visible{outline:3px solid #0b3d6e;outline-offset:2px}
+.card{background:var(--l);border-left:8px solid var(--b);border-radius:12px;padding:12px 16px;margin:14px 0}
+.b{display:inline-block;background:#fff;border:2px solid var(--b);border-radius:20px;padding:0 10px;font-size:16px;font-weight:600;margin-left:6px}
+.q{font-weight:600;margin:.3em 0}.tip{background:#fff;border:2px dashed var(--m);border-radius:8px;padding:6px 10px;margin:6px 0}
+.ok{color:#0b5a2a;font-weight:700}.no{color:#8a1c1c;font-weight:700}.dg{font-size:1.4rem;background:#fff;border:2px solid var(--b);padding:0 10px;border-radius:8px}
+.opt{display:flex;gap:10px;align-items:center;min-height:44px;background:#fff;border-radius:8px;padding:4px 10px;margin:6px 0}
+.opt input{width:24px;height:24px}
+.lock{background:#fff;border:3px solid var(--b);border-radius:14px;padding:12px 16px;margin:18px 0}
+.bar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-weight:600}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--m);padding:6px;text-align:left;vertical-align:top}
+.tw{overflow-x:auto}
+</style><link rel="stylesheet" href="../schriften/schriften.css">
+<link rel="stylesheet" href="../lernstil.css">
+<script src="../lehrkraft.js"></script>
+</head><body>
+<nav class="lernangebot-leiste" aria-label="Zurück"><style>.lernangebot-leiste{all:initial!important;display:flex!important;align-items:center!important;box-sizing:border-box!important;width:100%!important;min-height:44px!important;padding:0 8px!important;background:#eef2f7!important;border-bottom:1px solid rgba(10,45,83,.1)!important;font:500 16px/1.3 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI Variable Text","Segoe UI",Roboto,Arial,sans-serif!important;letter-spacing:-.01em!important}.lernangebot-leiste a{all:initial!important;display:inline-flex!important;align-items:center!important;gap:2px!important;box-sizing:border-box!important;min-height:36px!important;padding:0 12px 0 6px!important;border-radius:999px!important;color:#0f6f8f!important;font:inherit!important;cursor:pointer!important}.lernangebot-leiste a:hover{background:rgba(10,45,83,.07)!important}.lernangebot-leiste a:focus-visible{outline:3px solid #0f7f6c!important;outline-offset:2px!important}.lernangebot-leiste svg{display:block!important;width:20px!important;height:20px!important;flex:none!important}@media (prefers-color-scheme:dark){.lernangebot-leiste{background:#061a33!important;border-bottom-color:rgba(255,255,255,.1)!important}.lernangebot-leiste a{color:#6fd3bf!important}.lernangebot-leiste a:hover{background:rgba(255,255,255,.08)!important}.lernangebot-leiste a:focus-visible{outline-color:#6fd3bf!important}}@media print{.lernangebot-leiste{display:none!important}}</style><a href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>Lernangebote</a></nav>
+<svg class="wave" viewBox="0 0 800 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 Q200 0 400 60 T800 60 V140 H0Z" fill="#E5EBF8"/><path d="M0 90 Q200 40 400 90 T800 90 V140 H0Z" fill="#7FAFDC" opacity=".35"/></svg>
+<header><h1>Escape Room: Indirect Speech</h1><button id="tb" aria-expanded="false" data-a="tch" data-lehrkraft>Lehrkraft-Ansicht</button></header>
+<main id="app" aria-live="polite"></main>
+<main id="tp" hidden data-lehrkraft></main>
+<script>
+const R=[
+{n:"Raum 1: Die Bibliothek",afb:"AFB I",story:"Die Bibliothekarin hat dich eingeschlossen. Berichte, was die Leute gesagt haben, dann öffnet sich das Zahlenschloss.",rule:"Einleitung in der Vergangenheit (said) → Zeiten rutschen einen Schritt zurück: am/is → was · Simple Present → Simple Past · will → would. Pronomen passen sich an.",code:"417",kind:"Zahlenschloss (3 Ziffern)",t:[
+{q:"“I am tired,” Tom said.",s:"Tom said that he ___ tired.",a:["was"],d:"4",bank:"was · is · were · had been",h:["In welcher Zeit steht „said“? Was bedeutet das für „am“?","Gegenwart wird zur Vergangenheit.","Simple Present von „be“ → Simple Past von „be“. Passt „he“ zu was oder were?"],n:"Standard: was."},
+{q:"“We live in Bremen,” they said.",s:"They said that they ___ in Bremen.",a:["lived"],d:"1",bank:"live · lived · had lived · would live",h:["Welche Zeitform hat „live“ im Direktzitat?","Simple Present rutscht einen Schritt zurück.","Hänge -ed an das Verb."],n:"Simple Present → Simple Past."},
+{q:"“I will call my aunt,” Mia said.",s:"Mia said that she ___ call her aunt.",a:["would"],d:"7",bank:"will · would · had · could",h:["Welches Hilfsverb steht im Zitat?","will hat eine Vergangenheitsform für den Berichtssatz.","Sie beginnt mit w und hat fünf Buchstaben."],n:"will → would."}]},
+{n:"Raum 2: Das Labor",afb:"AFB II",story:"Im Labor sind Fragen und Befehle durcheinander geraten. Bringe sie in die indirekte Rede.",rule:"Ja/Nein-Fragen: asked + if/whether + Aussagesatz-Wortstellung (kein do/does). Aufforderung: told + Person + to-Infinitiv (Verneinung: not to). tomorrow → the next/following day.",code:"836",kind:"Zahlenschloss (3 Ziffern)",t:[
+{q:"“Do you like pizza?” Anna asked Ben.",s:"Anna asked Ben ___ he liked pizza.",a:["if","whether"],d:"8",bank:"if · that · do · what",h:["Gibt es ein Fragewort im Zitat?","Ja/Nein-Frage → Nebensatz mit einem Einleitewort für „ob“.","Zwei Wörter sind möglich: i… oder w…"],n:"if oder whether."},
+{q:"“Don’t be late,” Mum told me.",s:"Mum told me ___ late.",a:["not to be"],d:"3",bank:"not to be · don’t be · to not be · not be",h:["Ist es eine Frage oder ein Befehl?","Befehl: told + Person + to-Infinitiv.","Die Verneinung steht vor „to“: ___ to be."],n:"Schulform: not to be (to not be wird nicht akzeptiert)."},
+{q:"“I’m going to Hamburg tomorrow,” Jan said.",s:"Jan said that he was going to Hamburg ___.",a:["the next day","the following day"],d:"6",bank:"tomorrow · the next day · yesterday · the day before",h:["Verändert sich der Zeitpunkt, wenn man später berichtet?","tomorrow gehört zur Sprechsituation von damals.","Es sind drei Wörter, die mit „the“ beginnen."],n:"Beide Varianten richtig."}]},
+{n:"Raum 3: Der Tresor",afb:"AFB III",story:"Hier sind Fehler eingebaut. Prüfe genau und begründe. Das Wortschloss besteht aus drei Buchstaben.",rule:"Past Perfect bleibt Past Perfect. Verschiedene Direktzitate können zum gleichen Berichtssatz führen. Hier gilt die Schulregel; im Alltag bleibt die Zeit oft stehen, wenn die Aussage noch gilt.",code:"OUT",kind:"Wortschloss (3 Buchstaben, Englisch)",t:[
+{q:"Zitat: “I will come tomorrow,” Sam said. Ein Mitschüler schreibt: „Sam said that he will come tomorrow.“",p:"Welche Korrektur setzt alle nötigen Änderungen der Schulregel um (Zeitform und Zeitangabe)?",o:["Sam said that he would come tomorrow.","Sam said that he would come the next day.","Sam said that he will come the next day."],c:1,d:"O",h:["Es sind zwei Stellen falsch, nicht nur eine.","Prüfe das Verb und die Zeitangabe getrennt.","Nur eine Option ändert beides."],n:"B. A ist im Alltag möglich (gleicher Tag), erfüllt die Schulregel aber nicht vollständig."},
+{q:"Berichtssatz: Anna said that she had lost her key.",p:"Welches Direktzitat kann NICHT dahinterstehen?",o:["“I lost my key.”","“I have lost my key.”","“I lose my key.”"],c:2,d:"U",h:["Past Perfect entsteht aus welchen Zeiten im Direktzitat?","Simple Past und Present Perfect werden beide zu Past Perfect.","Welches Zitat steht in der falschen Zeit?"],n:"C. A und B sind beide möglich."},
+{q:"Beurteile Aussagen über Rückverschiebung.",p:"Welche Aussage stimmt?",o:["Past Perfect bleibt im Berichtssatz Past Perfect.","Must wird immer zu „had to“.","Rückverschiebung ist auch bei „Tom says that …“ nötig."],c:0,d:"T",h:["Prüfe Wörter wie „immer“ und „nötig“ kritisch.","Wie weit könnte man Past Perfect noch zurückschieben?","Bei Einleitung in der Gegenwart ändert sich nichts."],n:"A. B: must kann bleiben. C falsch."}]},
+{n:"Raum 4: Die Zeitmaschine",afb:"AFB I–III",story:"Letzter Raum: Die Zeitmaschine springt zwischen den Zeiten. Wiederhole alle Zeitformen und berichte richtig, dann öffnet sich das Schloss mit fünf Ziffern.",rule:"Present Perfect und Simple Past → Past Perfect · Present Progressive → Past Progressive · Fragen: Aussagesatz-Wortstellung, Pronomen anpassen · must kann bleiben oder wird zu had to.",code:"52947",kind:"Zahlenschloss (5 Ziffern)",t:[
+{afb:"AFB I",q:"“I have never been to London,” Eva said.",s:"Eva said that she ___ never been to London.",a:["had"],d:"5",bank:"has · had · was · would",h:["Welche Zeitform steckt in „have been“?","Present Perfect wird im Bericht zu einer Zeit, die noch weiter zurückliegt.","Past Perfect = had + 3. Form. Welches Hilfsverb fehlt?"],n:"Present Perfect → Past Perfect."},
+{afb:"AFB I",q:"“We are playing football,” the boys said.",s:"The boys said that they ___ playing football.",a:["were"],d:"2",bank:"are · were · had · was",h:["Welche Zeitform steht im Zitat (am/are/is + -ing)?","Present Progressive → Past Progressive.","Passt zu „they“: was oder were?"],n:"Present Progressive → Past Progressive."},
+{afb:"AFB II",q:"“Where did you buy that jacket?” Lena asked me.",s:"Lena asked me where I ___ that jacket.",a:["had bought"],d:"9",bank:"bought · had bought · did buy · would buy",h:["Welche Zeitform hat „did buy“ im Zitat?","Simple Past wird bei Rückverschiebung zu Past Perfect.","Past Perfect von buy: had + ___ (3. Form)."],n:"Frage mit Fragewort: Aussagesatz-Wortstellung, Simple Past → had bought."},
+{afb:"AFB II",q:"“You must finish the project,” the teacher said.",s:"The teacher said that we ___ finish the project.",a:["had to","must"],d:"4",bank:"must · had to · would · should",h:["Welches Modalverb steht im Zitat?","Dieses Modalverb hat zwei übliche Möglichkeiten im Bericht.","Eine bleibt gleich, die andere hat zwei Wörter und endet auf „to“."],n:"must oder had to, beide akzeptiert."},
+{afb:"AFB III",q:"Zitat: “I am cooking,” Omar said. Ein Mitschüler schreibt: Omar said that he had been cooking.",p:"Welcher Kommentar zur Korrektur stimmt?",o:["Richtig: Es wird immer Past Perfect Progressive.","Falsch: Present Progressive wird zu Past Progressive (was cooking).","Falsch: Die Zeitform bleibt immer am cooking."],c:1,d:"7",h:["Prüfe das Wort „immer“ in den Aussagen.","Welche Zeitform steht im Zitat, und was ist der einfache Rückschritt dazu?","Past Perfect Progressive wäre für „I was cooking“ typisch."],n:"B. Present Progressive → Past Progressive."}]}];
+const $=s=>document.querySelector(s),N=v=>(v||"").toLowerCase().replace(/[.!?,]+$/,"").replace(/\s+/g," ").trim();
+const S={scr:"start",lvl:"",r:0,ok:{},hn:{},pen:0,t0:0,v:{},fb:{},lk:{},f:"",tch:false};
+const fmt=s=>{s=Math.floor(s);return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
+const el=()=>S.t0?(Date.now()-S.t0)/1000+S.pen:0;
+const hn=()=>Object.values(S.hn).reduce((a,b)=>a+b,0);
+function card(r,i){const id=r+"-"+i,t=R[r].t[i],h=S.hn[id]||0,done=S.ok[id];
+let x=`<section class="card" aria-labelledby="h${id}"><h3 id="h${id}" style="margin:0">Aufgabe ${i+1}<span class="b">${t.afb||R[r].afb}</span></h3><p class="q">${t.q}</p>`;
+if(t.o){x+=`<fieldset style="border:0;padding:0"><legend>${t.p}</legend>`+t.o.map((o,k)=>`<label class="opt"><input type="radio" name="r${id}" data-id="${id}" value="${k}" ${S.v[id]==k?"checked":""} ${done?"disabled":""}> <span><b>${"ABC"[k]}</b> ${o}</span></label>`).join("")+`</fieldset>`}
+else{x+=`<p>${t.s}</p>${S.lvl==="A"?`<p><b>Wortspeicher:</b> ${t.bank}</p>`:""}<label for="i${id}">Deine Lösung für die Lücke:</label><br><input type="text" id="i${id}" data-id="${id}" autocomplete="off" autocapitalize="off" spellcheck="false" value="${(S.v[id]||"").replace(/"/g,"&quot;")}" ${done?"disabled":""}>`}
+if(done)x+=`<p class="ok">✔ Richtig! Code-Teil: <span class="dg">${t.d}</span></p>`;
+else{x+=`<p><button data-a="chk" data-id="${id}" id="c${id}">Prüfen</button> `+(h<3?`<button class="sec" data-a="hint" data-id="${id}">Tipp-Karte ${h+1} öffnen (+30 s)</button>`:"")+`</p>`;
+if(S.fb[id])x+=`<p class="no" role="status">${S.fb[id]}</p>`}
+for(let k=0;k<h;k++)x+=`<div class="tip"><b>Tipp ${k+1}:</b> ${t.h[k]}</div>`;
+return x+"</section>"}
+function render(){let x="";
+if(S.scr==="start")x=`<h2>Willkommen!</h2><p>Du löst vier Räume mit Rätseln zur indirekten Rede. Du brauchst nur dein Wissen, keine KI und kein Konto. Es werden keine Daten gespeichert. Tipp-Karten kosten je 30 Sekunden Zeitaufschlag, sie sind nie gesperrt.</p><p><b>Wähle deine Stufe (gleiche Aufgaben):</b></p><p><button data-a="go" data-l="A">Stufe A: mit Regelkasten und Wortspeicher</button></p><p><button data-a="go" data-l="B">Stufe B: ohne Hilfen vorab</button></p>`;
+else if(S.scr==="room"){const r=S.r,o=R[r],all=o.t.every((_,i)=>S.ok[r+"-"+i]);
+x=`<div class="bar"><span>${o.n} (${r+1}/${R.length})</span><span>Stufe ${S.lvl}</span><span>Zeit: <b id="tm">${fmt(el())}</b></span></div><h2>${o.n}</h2><p>${o.story}</p>`+(S.lvl==="A"?`<div class="tip"><b>Regelkasten:</b> ${o.rule}</div>`:"")+o.t.map((_,i)=>card(r,i)).join("")+
+`<section class="lock" aria-labelledby="lh"><h3 id="lh" style="margin:0">🔒 ${o.kind}</h3>`+(S.lk[r]?`<p class="ok">🔓 Geöffnet!</p><button data-a="next" id="nx">${r<R.length-1?"Zum nächsten Raum":"Zur Auswertung"}</button>`:`<p>Setze die Code-Teile in der Reihenfolge der Aufgaben zusammen${all?"":" (zuerst alle Aufgaben lösen)"}.</p><label for="lk">Code:</label><br><input type="text" id="lk" maxlength="${o.code.length}" autocomplete="off" value="${S.v.lk||""}"> <button data-a="lock">Schloss öffnen</button>`+(S.fb.lk?`<p class="no" role="status">${S.fb.lk}</p>`:""))+`</section>`}
+else x=`<h2>🎉 Geschafft!</h2><p>Zeit inkl. Zuschlag: <b>${fmt(el())}</b> · Tipp-Karten genutzt: <b>${hn()}</b></p><h3>Abschlussreflexion (bleibt nur auf deinem Bildschirm)</h3><p><label for="f1">1. Welche Regel der indirekten Rede kannst du jetzt sicher erklären?</label><br><textarea id="f1"></textarea></p><p><label for="f2">2. Welcher Fehler ist dir oder anderen passiert? Wie vermeidest du ihn?</label><br><textarea id="f2"></textarea></p><p><label for="f3">3. Wann bleibt die Zeitform im Alltag trotzdem unverändert?</label><br><textarea id="f3"></textarea></p><button data-a="re">Neu starten</button>`;
+$("#app").innerHTML=x;if(S.f){const e=document.getElementById(S.f);e&&e.focus();S.f=""}}
+function teach(){let x=`<h2>Lehrkraft-Ansicht</h2><p>Lösungen und Erwartungshorizont. Annahme: Bewertet wird nach der Schulregel der Rückverschiebung.</p><div class="tw"><table><tr><th>Raum / Aufgabe</th><th>AFB</th><th>Lösung</th><th>Code</th><th>Hinweis</th></tr>`;
+R.forEach((o,r)=>o.t.forEach((t,i)=>{x+=`<tr><td>${r+1}.${i+1}</td><td>${t.afb||o.afb}</td><td>${t.o?"ABC"[t.c]+": "+t.o[t.c]:t.a.join(" / ")}</td><td>${t.d}</td><td>${t.n}</td></tr>`}));$("#tp").innerHTML=x+"</table></div><p>Schlösser: Raum 1 = 417, Raum 2 = 836, Raum 3 = OUT, Raum 4 = 52947.</p>"}
+document.addEventListener("input",e=>{const t=e.target;if(t.id==="lk")S.v.lk=t.value;else if(t.dataset&&t.dataset.id)S.v[t.dataset.id]=t.value});
+document.addEventListener("change",e=>{if(e.target.type==="radio")S.v[e.target.dataset.id]=e.target.value});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.type==="text"){const b=e.target.id==="lk"?document.querySelector('[data-a=lock]'):document.getElementById("c"+e.target.dataset.id);b&&b.click()}});
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const a=b.dataset.a,id=b.dataset.id;
+if(a==="tch"){if(!window.LehrkraftAngemeldet)return;S.tch=!S.tch;$("#tp").hidden=!S.tch;b.setAttribute("aria-expanded",S.tch);if(S.tch)teach();return}
+if(a==="go"){S.lvl=b.dataset.l;S.scr="room";S.t0=Date.now();S.f="h0-0"}
+if(a==="hint"){const[r,i]=id.split("-");S.hn[id]=Math.min(3,(S.hn[id]||0)+1);S.pen+=30;S.f=b.id||""}
+if(a==="chk"){const[r,i]=id.split("-"),t=R[r].t[i];let ok=false;
+if(t.o){if(S.v[id]==null){S.fb[id]="Bitte wähle zuerst eine Antwort.";S.f="c"+id;render();return}ok=+S.v[id]===t.c}
+else{if(!N(S.v[id])){S.fb[id]="Bitte gib zuerst etwas ein.";S.f="c"+id;render();return}ok=t.a.map(N).includes(N(S.v[id]))}
+if(ok){S.ok[id]=1;delete S.fb[id];S.f="h"+id}else{S.fb[id]="✘ Noch nicht richtig. Lies die Aufgabe noch einmal genau und nutze bei Bedarf eine Tipp-Karte.";S.f="c"+id}}
+if(a==="lock"){const r=S.r,all=R[r].t.every((_,i)=>S.ok[r+"-"+i]);
+if(!all)S.fb.lk="✘ Das Schloss bleibt zu. Löse zuerst alle Aufgaben.";
+else if((S.v.lk||"").trim().toUpperCase()===R[r].code){S.lk[r]=1;delete S.fb.lk;S.f="nx"}
+else S.fb.lk="✘ Das Schloss bleibt zu. Prüfe die Reihenfolge der Code-Teile.";if(!S.lk[r])S.f="lk"}
+if(a==="next"){if(S.r<R.length-1){S.r++;S.v.lk="";delete S.fb.lk;S.f="h"+S.r+"-0"}else S.scr="end"}
+if(a==="re"){Object.assign(S,{scr:"start",lvl:"",r:0,ok:{},hn:{},pen:0,t0:0,v:{},fb:{},lk:{},f:""})}
+render()});
+setInterval(()=>{const t=$("#tm");if(t&&S.scr==="room")t.textContent=fmt(el())},1000);
+render();
+</script></body></html>

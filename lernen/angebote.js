@@ -18,6 +18,7 @@ window.FAECHER = [
   // symbol: Name aus gemeinsam/symbole.js, farbe: Bereichsfarbe aus gemeinsam/tokens.css
   { id: 'bio', name: 'Biologie', symbol: 'blatt', farbe: 'bibliothek' },
   { id: 'sport', name: 'Sport', symbol: 'laufen', farbe: 'unterrichten' },
+  { id: 'sonstige', name: 'Sonstige Fächer', symbol: 'interaktion', farbe: 'interaktion' },
 ]
 
 window.STUFEN = [
@@ -41,6 +42,14 @@ window.THEMEN = [
 ]
 
 window.ANGEBOTE = [
+  {
+    ordner: 'indirect-speech',
+    titel: 'Escape Room: Indirect Speech',
+    fach: 'sonstige',
+    stufen: ['8', '9'],
+    text: 'Englisch: In vier Räumen Aussagen, Fragen und Aufforderungen in die indirekte Rede setzen (Rückverschiebung, Pronomen, Zeitangaben) und so die Schlösser öffnen. Zwei Stufen, Tipp-Karten.',
+    datum: '2026-12-07',
+  },
   {
     ordner: 'skelett',
     titel: 'Das Skelett des Menschen',
