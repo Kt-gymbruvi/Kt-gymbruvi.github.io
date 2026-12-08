@@ -266,7 +266,7 @@ window.ANGEBOTE = [
     ordner: 'zellzyklus',
     titel: 'Zellzyklus, Mitose und Meiose',
     fach: 'bio',
-    stufen: ['10'],
+    stufen: ['10', 'sek2'],
     text: 'Chromosomen Schritt für Schritt als Animation: Zellzyklus, Mitose und Meiose mit Crossing-over und Kontrollpunkten – wahlweise für Klasse 9 oder die Oberstufe.',
     datum: '2026-10-07',
   },
