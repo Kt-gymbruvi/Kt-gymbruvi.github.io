@@ -2,6 +2,11 @@
 
 Neue Entscheidungen oben anfügen: Datum, Entscheidung, Grund, verworfene Alternativen.
 
+## 2026-12-08 – Kein Nachbau von „Can't Stop“, stattdessen eigenes Spiel „Gipfelsturm“
+- **Wunsch der Lehrkraft:** „Can't Stop“ (Sid Sackson) mit dessen Regeln, Name egal. Claude baut veröffentlichte Spiele bestimmter Autoren nicht mit ihren Regeln nach, auch nicht umbenannt; traditionelle Spiele ohne Autor (Schach, Mühle, Crokinole) und eigene Spiele derselben Gattung schon. Die Lehrkraft hat dem eigenen Spiel zugestimmt.
+- Hinweis: Einige ältere Spiele der Vertretung (u. a. Inselhandel, Farbenjagd, Kachelland, Schienennetz) sind bekannten Spielen sehr nah; nach diesem Maßstab ging das zu weit. Geändert wird daran nur auf Wunsch der Lehrkraft.
+- **Gipfelsturm** unterscheidet sich bewusst: drei Würfel, Augenzahl = Route (keine Paarsummen), Pasch/Drilling als Sprünge, Lager fangen Abstürze auf, Sturm sperrt Routen, Gipfel bleiben für andere offen (halbe Punkte), Sieg über Punkte statt Anzahl Gipfel.
+
 ## 2026-12-08 – Crokinole: digital an einem Gerät, ohne Online-Spiel
 - **Wunsch der Lehrkraft:** Crokinole zu den Spielen der Vertretung ergänzen. Umgesetzt als digitales Schnippspiel (`vertretung/crokinole/`), Name „Crokinole“ beibehalten (traditionelles Spiel, kein geschützter Markenname, wie Schach oder Mühle).
 - **An einem Gerät** (zu zweit, zu viert in Teams, gegen Rechner). Verworfen fürs Erste: Online im Spielraum – die Physik müsste auf einem Gerät laufen und an die Handys übertragen werden (wie bei Flip 7), deutlich mehr Aufwand.

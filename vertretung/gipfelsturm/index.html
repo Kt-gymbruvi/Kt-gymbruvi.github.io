@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gipfelsturm</title>
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <script src="../../gemeinsam/design.js"></script>
+    <link rel="stylesheet" href="../../gemeinsam/tokens.css" />
+    <link rel="stylesheet" href="../../gemeinsam/grundlage.css" />
+    <link rel="stylesheet" href="../../werkzeuge/werkzeug.css" />
+    <link rel="stylesheet" href="../../spielen/spiel.css" />
+    <style>
+      .brett-flaeche { padding: 0.5rem; }
+      #berge { display: block; width: 100%; max-height: calc(100dvh - 12rem); }
+      .berg { fill: var(--flaeche-2); stroke: var(--linie-stark); stroke-width: 2; }
+      .berg.sturm { fill: color-mix(in srgb, var(--text-2) 30%, var(--flaeche-2)); }
+      .schnee { fill: var(--flaeche); stroke: var(--linie-stark); stroke-width: 1.5; }
+      .stufe { stroke: var(--text-2); stroke-width: 2; stroke-linecap: round; opacity: 0.55; }
+      .lager { fill: var(--tuerkis); stroke: var(--text); stroke-width: 1; }
+      .zahl-feld { fill: var(--flaeche); stroke: var(--linie-stark); stroke-width: 2; }
+      .zahl-feld.aktiv { stroke: var(--fokus); stroke-width: 4; }
+      .zahl { fill: var(--text); font-size: 20px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+      .routenname { fill: var(--text-2); font-size: 12px; text-anchor: middle; }
+      .punkte-schild { fill: var(--text); font-size: 13px; font-weight: 700; text-anchor: middle; }
+      .sturm-wolke { fill: var(--text-2); opacity: 0.85; }
+      .sturm-text { fill: var(--flaeche); font-size: 13px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+      .marke { stroke: var(--text); stroke-width: 1.5; }
+      .kletterer { fill: var(--flaeche); stroke-width: 4; }
+      .meldung { min-height: 2.8rem; margin: 0 0 0.75rem; font-size: 1.05rem; font-weight: var(--gewicht-betont); }
+      .meldung.gut { color: var(--bibliothek); }
+      .meldung.schlecht { color: var(--fehler); }
+      .wuerfelreihe { display: flex; gap: 0.6rem; justify-content: center; margin: 0.25rem 0 0.75rem; }
+      .wuerfel {
+        display: grid;
+        grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+        width: 3.4rem;
+        height: 3.4rem;
+        padding: 0.4rem;
+        border: 3px solid var(--linie-stark);
+        border-radius: 0.8rem;
+        background: var(--flaeche);
+      }
+      .wuerfel i { width: 0.62rem; height: 0.62rem; margin: auto; border-radius: 50%; background: var(--text); }
+      .wuerfel.passt { border-color: var(--fokus); }
+      .wuerfel.nicht { opacity: 0.45; }
+      .wuerfel.leer { opacity: 0.35; }
+      .wuerfel.rollt { animation: rollen 0.12s linear infinite; }
+      @keyframes rollen { 50% { transform: rotate(8deg) scale(0.95); } }
+      .knoepfe { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+      .knoepfe .knopf { flex: 1 1 8rem; }
+      .risiko { margin: 0.5rem 0 0; color: var(--text-2); font-size: 0.9rem; text-align: center; }
+      .tabelle { display: grid; gap: 0.35rem; margin: 0; padding: 0; list-style: none; }
+      .tabelle li {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.35rem 0.7rem;
+        border: 2px solid transparent;
+        border-radius: var(--radius);
+        background: var(--flaeche-2);
+      }
+      .tabelle li.dran { border-color: var(--fokus); }
+      .tabelle .pkt { font-size: 1.2rem; font-weight: var(--gewicht-titel); font-variant-numeric: tabular-nums; }
+      .tabelle .klein { display: block; color: var(--text-2); font-size: 0.8rem; }
+      .punkt { display: inline-block; width: 1rem; height: 1rem; border-radius: 50%; vertical-align: middle; }
+      .info { margin: 0.6rem 0 0; color: var(--text-2); font-size: 0.9rem; }
+      .optionen { display: grid; gap: 0.9rem; margin: 0.75rem 0 1rem; }
+      .optionen h3 { margin: 0 0 0.3rem; font-size: 0.85rem; color: var(--text-2); font-weight: 600; }
+      .optionen .segmente { display: flex; width: 100%; }
+      .optionen .segmente button { flex: 1 1 0; min-width: 0; padding: 0.35rem 0.5rem; white-space: normal; }
+      .optionen label { display: flex; align-items: center; gap: 0.5rem; font-size: 0.95rem; }
+      .platzzeile { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); align-items: center; gap: 0.5rem; margin: 0.3rem 0; }
+      details.regelbox summary { cursor: pointer; font-weight: var(--gewicht-betont); }
+      details.regelbox .regeln { margin-top: 0.5rem; }
+      @media (max-width: 52rem) {
+        #berge { max-height: none; }
+        .platzzeile { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="werkzeug-kopf">
+      <a href="../">Vertretung</a>
+      <h1>Gipfelsturm</h1>
+    </header>
+    <main class="werkzeug-inhalt">
+      <div class="spielkopf">
+        <img src="../../gemeinsam/gipfelsturm-logo.svg" alt="" width="56" height="56" />
+        <div>
+          <p class="spielkopf-titel">Gipfelsturm</p>
+          <p class="spielkopf-text">Würfeln und klettern – noch ein Wurf oder lieber sichern, bevor du abstürzt?</p>
+        </div>
+      </div>
+      <div class="buehne" id="buehne"></div>
+    </main>
+
+    <script src="../../gemeinsam/symbole.js"></script>
+    <script src="../../werkzeuge/werkzeug.js"></script>
+    <script src="kern.js"></script>
+    <script>
+      ;(function () {
+        'use strict'
+        const G = window.Gipfelsturm
+        const R = G.ROUTEN
+        const $ = (id) => document.getElementById(id)
+        const el = (name, klasse, text) => {
+          const e = document.createElement(name)
+          if (klasse) e.className = klasse
+          if (text != null) e.textContent = text
+          return e
+        }
+        const SVG = 'http://www.w3.org/2000/svg'
+        const sv = (name, attr, klasse) => {
+          const e = document.createElementNS(SVG, name)
+          for (const k in attr || {}) e.setAttribute(k, attr[k])
+          if (klasse) e.setAttribute('class', klasse)
+          return e
+        }
+        const pause = (ms) => new Promise((r) => setTimeout(r, ms))
+        const FARBEN = [
+          ['Grün', 'var(--navy)'],
+          ['Orange', 'var(--tuerkis)'],
+          ['Blau', 'var(--unterrichten)'],
+          ['Lila', 'var(--interaktion)'],
+          ['Rot', 'var(--signal-rot)'],
+          ['Grau', 'var(--text-2)'],
+        ]
+        const PIPS = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] }
+
+        // Einstellungen nur im Speicher dieser Seite
+        const einst = { anzahl: 2, art: ['mensch', 'rechner', 'rechner', 'rechner', 'rechner', 'rechner'], stufe: 2, ziel: 12, risiko: true }
+        let gen = 0
+        let s = null // Spielstand aus kern.js
+        let ui = null
+        let besetzt = false // läuft gerade eine Animation / ein Rechnerzug?
+
+        // ---------- Menü ----------
+        function segment(titel, werte, aktuell, bei) {
+          const box = el('div')
+          if (titel) box.append(el('h3', null, titel))
+          const seg = el('div', 'segmente voll')
+          seg.setAttribute('role', 'group')
+          if (titel) seg.setAttribute('aria-label', titel)
+          for (const [w, t] of werte) {
+            const b = el('button', null, t)
+            b.type = 'button'
+            b.setAttribute('aria-pressed', String(aktuell === w))
+            b.addEventListener('click', () => {
+              ;[...seg.children].forEach((x) => x.setAttribute('aria-pressed', String(x === b)))
+              bei(w)
+            })
+            seg.append(b)
+          }
+          box.append(seg)
+          return box
+        }
+
+        function regelBox(offen) {
+          const d = el('details', 'regelbox')
+          d.open = !!offen
+          d.append(el('summary', null, 'So geht’s'))
+          const ul = el('ul', 'regeln')
+          ;[
+            'Sechs Routen, jede gehört zu einer Augenzahl. Lange Routen bringen mehr Punkte.',
+            'Würfle mit drei Würfeln. Jeder Würfel mit der Zahl einer deiner Routen bringt 1 Schritt, zwei gleiche 3 Schritte, drei gleiche 5.',
+            'Pro Zug kletterst du auf höchstens zwei Routen. Mit jedem Wurf darf eine neue dazukommen.',
+            'Passt kein Würfel, stürzt du ab: zurück auf den Stand vom Zugbeginn – oder nur bis zum Lager (Zelt), wenn du es in diesem Zug erreicht hast.',
+            'Nach jedem Wurf: weiterwürfeln oder sichern. Gesichert ist gesichert.',
+            'In jeder Runde tobt auf einer Route ein Sturm – dort kann niemand klettern.',
+            'Wer zuerst auf einem Gipfel steht, bekommt die vollen Punkte, alle Späteren die Hälfte. Wer zuerst die Zielpunkte hat, gewinnt.',
+          ].forEach((t) => ul.append(el('li', null, t)))
+          d.append(ul)
+          return d
+        }
+
+        function menue() {
+          gen++
+          s = null
+          const b = $('buehne')
+          b.textContent = ''
+          const k = el('section', 'werkzeug-karte')
+          k.style.maxWidth = '40rem'
+          k.style.margin = '0 auto'
+          k.append(el('h2', null, 'Neues Spiel'))
+          const o = el('div', 'optionen')
+          const plaetze = el('div')
+          const stufeBox = el('div')
+          const zeichnePlaetze = () => {
+            plaetze.textContent = ''
+            plaetze.append(el('h3', null, 'Wer spielt?'))
+            for (let i = 0; i < einst.anzahl; i++) {
+              const z = el('div', 'platzzeile')
+              const name = el('span')
+              const p = el('span', 'punkt')
+              p.style.background = FARBEN[i][1]
+              name.append(p, ' ' + FARBEN[i][0])
+              z.append(name, segment(null, [['mensch', 'Mensch'], ['rechner', 'Rechner']], einst.art[i], (w) => {
+                einst.art[i] = w
+                stufeBox.hidden = !einst.art.slice(0, einst.anzahl).includes('rechner')
+              }))
+              plaetze.append(z)
+            }
+            stufeBox.hidden = !einst.art.slice(0, einst.anzahl).includes('rechner')
+          }
+          const risiko = el('label')
+          const c = el('input')
+          c.type = 'checkbox'
+          c.checked = einst.risiko
+          c.addEventListener('change', () => (einst.risiko = c.checked))
+          risiko.append(c, 'Absturzrisiko anzeigen (Wahrscheinlichkeit für den nächsten Wurf)')
+          o.append(
+            segment('Personen', [2, 3, 4, 5, 6].map((n) => [n, String(n)]), einst.anzahl, (w) => {
+              einst.anzahl = w
+              zeichnePlaetze()
+            }),
+            plaetze,
+            stufeBox,
+            segment('Ziel', [[12, '12 Punkte (kurz)'], [18, '18 Punkte (lang)']], einst.ziel, (w) => (einst.ziel = w)),
+            risiko,
+          )
+          stufeBox.append(segment('Stärke des Rechners', [[1, 'Leicht'], [2, 'Mittel'], [3, 'Schwer']], einst.stufe, (w) => (einst.stufe = w)))
+          zeichnePlaetze()
+          const los = el('button', 'knopf gross', 'Spiel starten')
+          los.type = 'button'
+          los.addEventListener('click', starten)
+          const reihe = el('div', 'knoepfe')
+          reihe.append(los)
+          k.append(o, reihe, regelBox(true))
+          b.append(k)
+        }
+
+        // ---------- Spiel ----------
+        function starten() {
+          gen++
+          besetzt = false
+          const spieler = []
+          for (let i = 0; i < einst.anzahl; i++) spieler.push({ name: FARBEN[i][0], farbe: FARBEN[i][1], mensch: einst.art[i] === 'mensch', stufe: einst.stufe })
+          s = G.neuesSpiel(spieler, einst.ziel)
+          s.dran = Math.floor(Math.random() * spieler.length) // Startspieler auslosen
+          s.zug.tmp = s.spieler[s.dran].pos.slice()
+          aufbauen()
+          zugStart(true)
+        }
+
+        function aufbauen() {
+          const b = $('buehne')
+          b.textContent = ''
+          const wrap = el('div', 'spiel')
+          const links = el('div', 'brett-flaeche')
+          const svg = sv('svg', { id: 'berge', viewBox: '0 0 600 430', role: 'img', 'aria-label': 'Sechs Bergrouten' })
+          links.append(svg)
+          const seite = el('div', 'seite')
+          const karte = el('section', 'werkzeug-karte')
+          const meldung = el('p', 'meldung')
+          meldung.setAttribute('role', 'status')
+          meldung.setAttribute('aria-live', 'polite')
+          const wuerfel = el('div', 'wuerfelreihe')
+          wuerfel.setAttribute('aria-hidden', 'true')
+          const aktion = el('div', 'knoepfe')
+          const risiko = el('p', 'risiko')
+          const tabelle = el('ul', 'tabelle')
+          const info = el('p', 'info')
+          karte.append(meldung, wuerfel, aktion, risiko)
+          const karte2 = el('section', 'werkzeug-karte')
+          karte2.append(tabelle, info)
+          const karte3 = el('section', 'werkzeug-karte')
+          const neu = el('button', 'knopf zweit', 'Neues Spiel')
+          neu.type = 'button'
+          neu.style.width = '100%'
+          neu.addEventListener('click', () => {
+            if (s.sieger >= 0 || confirm('Laufendes Spiel beenden?')) menue()
+          })
+          karte3.append(neu, regelBox(false))
+          seite.append(karte, karte2, karte3)
+          wrap.append(links, seite)
+          b.append(wrap)
+          ui = { svg, meldung, wuerfel, aktion, risiko, tabelle, info }
+          zeigeWuerfel(null)
+        }
+
+        function melde(text, art) {
+          ui.meldung.textContent = text
+          ui.meldung.className = 'meldung' + (art ? ' ' + art : '')
+        }
+
+        // ---------- Zeichnen ----------
+        const X = (k) => 50 + k * 100
+        const FUSS = 370
+        const hoehe = (k) => 90 + R[k].laenge * 28 // Höhe des Bergs
+        const stufeY = (k, i) => FUSS - (i / (R[k].laenge + 0.6)) * hoehe(k)
+
+        function zeichne() {
+          const svg = ui.svg
+          svg.textContent = ''
+          const z = s.zug
+          for (let k = 0; k < R.length; k++) {
+            const x = X(k)
+            const spitze = FUSS - hoehe(k)
+            const g = sv('g')
+            g.append(sv('polygon', { points: `${x - 49},${FUSS} ${x},${spitze} ${x + 49},${FUSS}` }, 'berg' + (k === s.sturm ? ' sturm' : '')))
+            g.append(sv('polygon', { points: `${x - 13},${spitze + 26} ${x},${spitze} ${x + 13},${spitze + 26} ${x + 4},${spitze + 21} ${x - 5},${spitze + 27}` }, 'schnee'))
+            for (let i = 1; i <= R[k].laenge; i++) {
+              const y = stufeY(k, i)
+              g.append(sv('line', { x1: x - 24, y1: y, x2: x + 24, y2: y }, 'stufe'))
+            }
+            // Lager (Zelt)
+            const ly = stufeY(k, R[k].lager)
+            g.append(sv('polygon', { points: `${x + 26},${ly + 1} ${x + 34},${ly - 13} ${x + 42},${ly + 1}` }, 'lager'))
+            // Gipfelfahne des Ersten
+            if (s.gipfel[k].length) {
+              const f = s.spieler[s.gipfel[k][0]].farbe
+              g.append(sv('line', { x1: x, y1: spitze, x2: x, y2: spitze - 26, stroke: 'currentColor' }, 'stufe'))
+              const fahne = sv('polygon', { points: `${x},${spitze - 26} ${x + 20},${spitze - 20} ${x},${spitze - 14}` })
+              fahne.style.fill = f
+              g.append(fahne)
+            }
+            // Punkte über dem Gipfel
+            const pt = sv('text', { x: x, y: spitze - (s.gipfel[k].length ? 34 : 10) }, 'punkte-schild')
+            pt.textContent = R[k].punkte + ' P'
+            g.append(pt)
+            // Marken: gesicherte Stände
+            const n = s.spieler.length
+            s.spieler.forEach((p, i) => {
+              const pos = p.pos[k]
+              if (!pos) return
+              const m = sv('circle', { cx: x + (i - (n - 1) / 2) * 8.5, cy: stufeY(k, pos), r: 5 }, 'marke')
+              m.style.fill = p.farbe
+              g.append(m)
+            })
+            // Kletterer des laufenden Zugs
+            if (z && z.aktiv.includes(k)) {
+              const c = sv('circle', { cx: x, cy: z.tmp[k] ? stufeY(k, z.tmp[k]) : FUSS + 2, r: 12 }, 'kletterer')
+              c.style.stroke = s.spieler[s.dran].farbe
+              g.append(c)
+            }
+            // Zahl und Name
+            const aktiv = z && z.aktiv.includes(k)
+            g.append(sv('rect', { x: x - 18, y: FUSS + 10, width: 36, height: 30, rx: 8 }, 'zahl-feld' + (aktiv ? ' aktiv' : '')))
+            const t = sv('text', { x: x, y: FUSS + 25 }, 'zahl')
+            t.textContent = String(k + 1)
+            g.append(t)
+            const nm = sv('text', { x: x, y: FUSS + 55 }, 'routenname')
+            nm.textContent = R[k].name
+            g.append(nm)
+            if (k === s.sturm) {
+              const wy = spitze + 60
+              g.append(sv('ellipse', { cx: x, cy: wy, rx: 40, ry: 17 }, 'sturm-wolke'))
+              g.append(sv('circle', { cx: x - 22, cy: wy - 8, r: 14 }, 'sturm-wolke'))
+              g.append(sv('circle', { cx: x + 14, cy: wy - 12, r: 17 }, 'sturm-wolke'))
+              const st = sv('text', { x: x, y: wy + 2 }, 'sturm-text')
+              st.textContent = 'Sturm'
+              g.append(st)
+            }
+            const titel = sv('title')
+            titel.textContent = `${k + 1}: ${R[k].name}, ${R[k].laenge} Schritte, Lager bei ${R[k].lager}, ${R[k].punkte} Punkte` + (k === s.sturm ? ', Sturm' : '')
+            g.append(titel)
+            svg.append(g)
+          }
+          tabelle()
+        }
+
+        function tabelle() {
+          ui.tabelle.textContent = ''
+          s.spieler.forEach((p, i) => {
+            const li = el('li', i === s.dran && s.sieger < 0 ? 'dran' : '')
+            const punkt = el('span', 'punkt')
+            punkt.style.background = p.farbe
+            const mitte = el('span')
+            const gipfel = s.gipfel.filter((g) => g.includes(i)).length
+            mitte.append(el('b', null, p.name + (p.mensch ? '' : ' (Rechner)')), el('span', 'klein', gipfel === 1 ? '1 Gipfel' : gipfel + ' Gipfel'))
+            li.append(punkt, mitte, el('span', 'pkt', String(p.punkte)))
+            ui.tabelle.append(li)
+          })
+          ui.info.textContent = 'Runde ' + s.runde + ' · Ziel ' + s.ziel + ' Punkte' + (s.sturm >= 0 ? ' · Sturm auf Route ' + (s.sturm + 1) + ' (' + R[s.sturm].name + ')' : '')
+        }
+
+        function zeigeWuerfel(wurf, rollt) {
+          ui.wuerfel.textContent = ''
+          for (let i = 0; i < 3; i++) {
+            const w = el('div', 'wuerfel')
+            const zahl = wurf ? wurf[i] : 0
+            if (!zahl) w.classList.add('leer')
+            else if (!rollt && s && s.zug) w.classList.add(s.zug.aktiv.includes(zahl - 1) && zahl - 1 !== s.sturm ? 'passt' : 'nicht')
+            if (rollt) w.classList.add('rollt')
+            for (let p = 0; p < 9; p++) w.append(zahl && PIPS[zahl].includes(p) ? el('i') : el('span'))
+            ui.wuerfel.append(w)
+          }
+          if (wurf && !rollt) ui.wuerfel.setAttribute('aria-label', 'Wurf: ' + wurf.join(', '))
+        }
+
+        function zeigeRisiko() {
+          if (!einst.risiko || !s.zug.wuerfe || s.sieger >= 0) {
+            ui.risiko.textContent = einst.risiko && !s.zug.wuerfe ? 'Absturzrisiko beim ersten Wurf: 0 %' : ''
+            return
+          }
+          ui.risiko.textContent = 'Absturzrisiko beim nächsten Wurf: ' + Math.round(G.absturzRisiko(s) * 100) + ' %'
+        }
+
+        function knoepfe(liste) {
+          ui.aktion.textContent = ''
+          for (const [text, art, bei] of liste) {
+            const b = el('button', 'knopf' + (art ? ' ' + art : ''), text)
+            b.type = 'button'
+            b.addEventListener('click', bei)
+            ui.aktion.append(b)
+          }
+          const erster = ui.aktion.querySelector('button')
+          if (erster && s.spieler[s.dran].mensch) erster.focus({ preventScroll: true })
+        }
+
+        // ---------- Ablauf ----------
+        function zugStart(erster) {
+          const p = s.spieler[s.dran]
+          zeichne()
+          zeigeWuerfel(null)
+          zeigeRisiko()
+          if (p.mensch) {
+            melde((erster ? p.name + ' beginnt (ausgelost). ' : p.name + ' ist dran. ') + 'Würfle!')
+            knoepfe([['Würfeln', '', () => wurf()]])
+          } else {
+            melde(p.name + ' (Rechner) ist dran …')
+            knoepfe([])
+            rechnerZug()
+          }
+        }
+
+        async function wurf() {
+          if (besetzt) return
+          besetzt = true
+          const g = gen
+          knoepfe([])
+          // kurz rollen lassen
+          const t0 = performance.now()
+          while (performance.now() - t0 < 450) {
+            zeigeWuerfel([1, 2, 3].map(() => 1 + Math.floor(Math.random() * 6)), true)
+            await pause(70)
+            if (g !== gen) return
+          }
+          const r = G.wuerfeln(s)
+          besetzt = false
+          zeigeWuerfel(r.wurf)
+          const p = s.spieler[s.dran]
+          if (r.absturz) {
+            zeichne()
+            melde(p.name + ' stürzt ab! Kein Würfel passt.', 'schlecht')
+            ui.risiko.textContent = ''
+            await pause(p.mensch ? 2000 : 1600)
+            if (g !== gen) return
+            G.weiter(s)
+            zugStart()
+            return r
+          }
+          if (r.neu.length) {
+            zeichne()
+            if (p.mensch) {
+              melde('Welche Route nimmst du dazu?')
+              knoepfe(r.neu.map((k) => [k + 1 + ': ' + R[k].name, 'zweit', () => {
+                G.waehle(s, k)
+                nachWurf()
+              }]))
+              return r
+            }
+            G.waehle(s, G.rechnerWahl(s, r.neu))
+          }
+          nachWurf()
+          return r
+        }
+
+        function nachWurf() {
+          const p = s.spieler[s.dran]
+          zeichne()
+          zeigeWuerfel(s.zug.wurf)
+          zeigeRisiko()
+          const oben = s.zug.aktiv.filter((k) => s.zug.tmp[k] >= R[k].laenge && p.pos[k] < R[k].laenge)
+          const text = oben.length ? 'Gipfel ' + oben.map((k) => R[k].name).join(' und ') + ' erreicht – sichern nicht vergessen!' : 'Weiter oder sichern?'
+          if (p.mensch) {
+            melde(text, oben.length ? 'gut' : '')
+            knoepfe([['Weiter würfeln', '', () => wurf()], ['Sichern', 'zweit', () => sichern()]])
+          } else melde(oben.length ? p.name + ': Gipfel erreicht!' : p.name + ' überlegt …', oben.length ? 'gut' : '')
+        }
+
+        async function sichern() {
+          const g = gen
+          const p = s.spieler[s.dran]
+          const oben = G.sichern(s)
+          knoepfe([])
+          zeichne()
+          ui.risiko.textContent = ''
+          if (s.sieger >= 0) return sieg()
+          const t = oben.map((o) => o.k + 1 + ' ' + R[o.k].name + (o.erster ? ' als Erste/r' : '') + ' (+' + o.punkte + ')').join(', ')
+          melde(p.name + ' sichert.' + (t ? ' Gipfel: ' + t + '.' : ''), 'gut')
+          await pause(oben.length ? 1800 : 1100)
+          if (g !== gen) return
+          G.weiter(s)
+          zugStart()
+        }
+
+        async function rechnerZug() {
+          const g = gen
+          await pause(700)
+          while (g === gen) {
+            const r = await wurf()
+            if (g !== gen || !r || r.absturz) return
+            await pause(900)
+            if (g !== gen) return
+            if (!G.rechnerWeiter(s, s.spieler[s.dran].stufe)) {
+              sichern()
+              return
+            }
+            melde(s.spieler[s.dran].name + ' würfelt weiter …')
+            await pause(500)
+          }
+        }
+
+        function sieg() {
+          const p = s.spieler[s.sieger]
+          tabelle()
+          melde(p.name + ' gewinnt mit ' + p.punkte + ' Punkten!', 'gut')
+          knoepfe([['Nochmal', '', starten], ['Andere Einstellungen', 'zweit', menue]])
+        }
+
+        menue()
+      })()
+    </script>
+  </body>
+</html>

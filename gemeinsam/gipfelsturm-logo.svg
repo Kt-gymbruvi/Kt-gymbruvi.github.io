@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Gipfelsturm">
+  <defs><clipPath id="c"><rect width="512" height="512" rx="112"/></clipPath></defs>
+  <rect x="2" y="2" width="508" height="508" rx="110" fill="#ffffff" stroke="#d9e2ec" stroke-width="4"/>
+  <g clip-path="url(#c)">
+    <path d="M40 430L178 214L246 300L318 132L472 430Z" fill="#0f5c47"/>
+    <path d="M318 132L282 208L304 196L322 222L340 194L356 206Z" fill="#ffffff"/>
+    <path d="M178 214L158 246L174 240L186 256L198 240Z" fill="#ffffff" opacity="0.85"/>
+    <path d="M318 132V64" stroke="#0a3d30" stroke-width="8" stroke-linecap="round"/>
+    <path d="M318 64L374 82L318 100Z" fill="#ff8a14"/>
+    <rect x="92" y="322" width="112" height="112" rx="24" fill="#ffffff" stroke="#0a3d30" stroke-width="8" transform="rotate(-12 148 378)"/>
+    <g fill="#0a3d30" transform="rotate(-12 148 378)">
+      <circle cx="122" cy="348" r="11"/><circle cx="148" cy="378" r="11"/><circle cx="174" cy="408" r="11"/>
+    </g>
+    <path d="M262 382L292 346L322 382Z" fill="#ff8a14"/>
+  </g>
+</svg>

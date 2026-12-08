@@ -114,6 +114,14 @@ window.VERTRETUNG = [
     marken: ['2 oder 4 Personen', 'gegen Rechner', 'an einem Gerät'],
   },
   {
+    titel: 'Gipfelsturm',
+    text: 'Würfeln und klettern: Noch ein Wurf oder lieber sichern? Wer zu gierig ist, stürzt ab – wer zuerst oben ist, bekommt die meisten Punkte.',
+    adresse: 'vertretung/gipfelsturm/',
+    gruppe: 'spiele',
+    logo: 'gipfelsturm',
+    marken: ['2 bis 6 Personen', 'gegen Rechner', 'an einem Gerät'],
+  },
+  {
     titel: 'Würfelglück',
     text: 'Fünf Würfel, drei Würfe, dreizehn Felder: Pasch, Full House, Straße oder Fünfling.',
     adresse: 'spielen/wuerfelglueck/',
