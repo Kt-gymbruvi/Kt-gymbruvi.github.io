@@ -3,7 +3,7 @@
 Stand: 21.11.2026 · live unter https://kt-gymbruvi.github.io/ (`main` = `origin/main`). Zweig `sofort-paket` (Fehler aus dem Audit vom 21.11.2026) wartet auf Zustimmung. Die neue Startseite „Lehrraum“ ist damit die Startseite der Plattform; der Zweig `lehrraum-phase-1` ist in `main` aufgegangen.
 Plan und Hintergrund: `docs/PROJECT_AUDIT.md`, `FEATURE_INVENTORY.md`, `ARCHITECTURE.md`, `IMPLEMENTATION_ROADMAP.md`.
 
-## Crokinole in der Vertretung (08.12.2026, Zweig `ccr-412d76f5-neuqk5`, nicht veröffentlicht)
+## Crokinole in der Vertretung (veröffentlicht am 08.12.2026, Zweig `ccr-412d76f5-neuqk5`)
 - Neues Spiel `vertretung/crokinole/` (Gruppe „Spiele“, Eintrag in `vertretung/angebote.js`, Logo `gemeinsam/crokinole-logo.svg`, `LOGOS.crokinole` in `symbole.js`): `kern.js` (Brett in echten Maßen, Schnipp-Physik mit Reibung, Stößen und acht Stiften, Regeln, Wertung, Rechnerspieler; auch in Node nutzbar) + `index.html` (Zeichnung auf Canvas, Farben nur aus `tokens.css`).
 - Zu zweit oder zu viert (2 Teams, Gegenüber spielen zusammen), jeder Platz Mensch oder Rechner (leicht/mittel/schwer), alle an einem Gerät. Spielende nach 4 oder 8 Runden (bei Gleichstand Entscheidungsrunde) oder bei 100 Punkten. Das Brett dreht sich zur Person am Zug (bei nur einem Menschen bleibt es bei ihr).
 - Regeln: Pflichttreffer, wenn gegnerische Scheiben liegen (sonst kommen die geschossene und die dabei bewegten eigenen vom Brett); auf leerem Brett muss der 15er-Ring erreicht werden; Scheiben auf/außerhalb der Schusslinie raus; Loch = 20 sofort; Linie berührt = kleinerer Ring; nur der Vorsprung einer Runde zählt.
