@@ -1,6 +1,6 @@
 # Konzept: Lernwelten – Unterrichtsreihen als erkundbare Abenteuer
 
-Stand: 08.12.2026 · Entwurf zur Besprechung, noch nichts gebaut
+Stand: 08.12.2026 · Pilot gebaut auf dem Zweig `lernwelten-pilot` (Abschnitt 12), nicht veröffentlicht
 Bezug: `IMPLEMENTATION_ROADMAP.md` (Phase 9 „verzweigte Lernpfade“), `LERNWERKSTATT-PROMPT.md` (Module als JSON + fester Spieler)
 
 ## 1. Die Idee in einem Absatz
@@ -320,3 +320,31 @@ Hausaufgabe oder als Grundlage einer Klausuraufgabe mit anderen Daten.
   gekennzeichnet; Größenordnungen vor dem Bau gegen Literatur prüfen.
 - Eingebettete Lernangebote: `wasserpest-labor`, `raeuber-beute`, `mystery-fischsterben` (unverändert).
 - Lehrkraft-Ansicht: Lösungen, Rechenwege, Zeitplan, typische Fehler, Erwartungshorizont für das Gutachten.
+
+## 12. Stand des Pilots (08.12.2026, Zweig `lernwelten-pilot`)
+
+Gebaut und im Browser durchgespielt (alle 11 Orte über die Oberfläche gelöst, hell/dunkel, Handy 375 px, Desktop):
+
+- **Spieler** `lernen/welt/spieler.js` + `welt.css`: Karte (SVG, auf dem Handy als Liste), Rucksack, Sperren mit
+  Hinweis „gibt es: …“, Fortschritt im `localStorage`, Fortschrittscode (`SPUR-…`), Forschertagebuch mit
+  Druckansicht, Lehrkraft-Leiste (nur angemeldet: Lösungen zeigen, alle Orte öffnen), Förderort-Hinweis nach zwei
+  Fehlversuchen.
+- **Aufgabentypen:** `text`, `auswahl` (eine oder mehrere richtig, Erklärung je Antwort), `zahl` (Toleranz,
+  typische Fehler mit eigener Rückmeldung), `code`, `reihenfolge`, `zuordnung`, `streit` (Argumente können eine
+  Fähigkeit verlangen), `labor` (Lernangebot eingebettet, Leiste darin ausgeblendet), `tagebuch` (Kriterien zur
+  Selbstprüfung, frühere Notiz anzeigen). Inhaltsbausteine: Absatz, Figur, Merke, Formel, Liste, Tabelle, Diagramm.
+- **Prüfskript** `node lernen/welt/pruefen-welt.mjs [ordner]`: Erreichbarkeit aller Orte, genau ein Finale, jede
+  Fähigkeit vergeben und gebraucht, Aufgaben vollständig, eingebettete Angebote vorhanden.
+- **Pilotwelt** `lernen/spur-des-kohlenstoffs/` mit Eintrag in `lernen/angebote.js`.
+
+Abweichungen vom Entwurf oben:
+- Ortsnamen: „Atem des Waldes“ heißt **Messturm**, das Finale findet im **Gemeinderat** statt (nicht im Forsthaus).
+- Waldboden: Streubeutel-Versuch mit drei Fragen, deren Ziffern das Codeschloss öffnen (statt „Bild untersuchen“).
+  Der Aufgabentyp „Untersuchen“ (Bild mit antippbaren Stellen) ist noch nicht gebaut.
+- Lösungen stehen im Klartext in `welt.js` (nicht als Prüfsumme). Bei Zahlen und Zuordnungen braucht die
+  Rückmeldung den Wert; der Schutz wäre ohnehin nur Sichtschutz.
+- Abzeichen der Nebenaufträge erscheinen im Gutachten, geben aber keinen Hinweis-Joker (Tipps sind ohnehin frei).
+- Ein Streitgespräch beginnt nach dem Neuladen von vorn (nur ganze Schritte werden gespeichert).
+
+Offen: Fachliche Durchsicht der Texte und Modellwerte durch die Lehrkraft; Erprobung auf iPad und am Beamer;
+Fortschritt auf Schülergeräten im Schul-WLAN; Live-Übersicht für die Lehrkraft (Schritt 4); Name der Reihe.
