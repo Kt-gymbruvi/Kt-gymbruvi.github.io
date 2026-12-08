@@ -172,8 +172,8 @@ h2 {
 html .lernangebot-leiste {
   background: rgb(255 255 255 / 0.78) !important;
   border-bottom: 1px solid var(--ls-haarlinie) !important;
-  -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
-  backdrop-filter: blur(24px) saturate(180%) !important;
+  -webkit-backdrop-filter: var(--glas-filter, blur(24px) saturate(180%)) !important;
+  backdrop-filter: var(--glas-filter, blur(24px) saturate(180%)) !important;
   position: sticky !important;
   top: 0 !important;
   z-index: 50 !important;

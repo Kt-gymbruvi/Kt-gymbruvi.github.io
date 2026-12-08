@@ -38,6 +38,12 @@
 
   window.LehrraumDesign = {
     aktuell,
-    umschalten: () => setze(aktuell() === 'dunkel' ? 'hell' : 'dunkel'),
+    umschalten() {
+      const neu = aktuell() === 'dunkel' ? 'hell' : 'dunkel'
+      // Weich überblenden statt schlagartig umschalten (blendet am Beamer sonst den Raum); nicht bei „Bewegung reduzieren“
+      const ruhig = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      if (document.startViewTransition && !ruhig) document.startViewTransition(() => setze(neu))
+      else setze(neu)
+    },
   }
 })()

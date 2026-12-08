@@ -31,6 +31,7 @@
   --flaeche-2: #e8efeb; /* Eingabefelder, ruhige Knöpfe */
   --flaeche-hoch: #ffffff; /* gewähltes Segment, über --flaeche-2 */
   --glas: rgb(255 255 255 / 0.78); /* schwebende Leisten, mit Unschärfe dahinter */
+  --glas-filter: blur(24px) saturate(180%); /* Unschärfe hinter Glas (aus bei „Transparenz reduzieren“) */
   --schwebe: rgb(15 92 71 / 0.07); /* Fläche unter der Maus */
   --druecken: rgb(15 92 71 / 0.12); /* Fläche beim Drücken */
   --text: #0c3d31;
@@ -180,6 +181,23 @@
   --lernen-hell: #4d3105;
   --bibliothek: #a6dba2;
   --bibliothek-hell: #1c4320;
+}
+
+/* Einstellungen des Geräts für Barrierefreiheit (Apple: „Transparenz reduzieren“, „Kontrast erhöhen“).
+   !important, weil sie in hell und dunkel gelten und die Modus-Blöcke oben übertreffen müssen. */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glas: var(--flaeche) !important; /* Glas wird zur festen Fläche */
+    --glas-filter: none !important;
+  }
+}
+@media (prefers-contrast: more) {
+  :root {
+    --glas: var(--flaeche) !important;
+    --glas-filter: none !important;
+    --haarlinie: var(--linie-stark) !important; /* deutliche Ränder um Karten und Leisten */
+    --text-2: var(--text) !important; /* kein blasser Nebentext */
+  }
 }
 
 /* Farben der Gruppenspiele (spielen/gruppe.js und die Spiele dort) – in beiden Modi gleich, wie die Signalfarben.

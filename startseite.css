@@ -26,8 +26,8 @@ body[data-rolle='lehrkraft'] .nur-gast {
   border-radius: 999px;
   background: var(--glas);
   box-shadow: var(--schatten);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: var(--glas-filter);
+  backdrop-filter: var(--glas-filter);
 }
 .ohne-leiste .marke img {
   width: 2.25rem;
@@ -86,7 +86,7 @@ body[data-rolle='lehrkraft'] .oben {
   padding: 1.4rem 1.5rem;
   border-radius: 1.5rem;
   border: 1px solid var(--haarlinie);
-  background: var(--kopf);
+  background: var(--navy); /* in beiden Modi Dunkelgrün: das Erkennungszeichen der Startseite */
   color: var(--kopf-text);
   box-shadow: var(--schatten-hoch);
 }
@@ -633,8 +633,8 @@ a.kachel:active {
   border-radius: 1.875rem;
   background: var(--glas);
   box-shadow: var(--schatten-hoch);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: var(--glas-filter);
+  backdrop-filter: var(--glas-filter);
 }
 .dock-eintrag {
   position: relative;

@@ -2,6 +2,14 @@
 
 Neue Entscheidungen oben anfügen: Datum, Entscheidung, Grund, verworfene Alternativen.
 
+## 2026-12-08 – Feinschliff nach den Apple-Skills (apple-design, apple-motion)
+- **Grüne Karte in beiden Modi Dunkelgrün** (`var(--navy)` statt `--kopf`): Im dunklen Modus war sie fast so dunkel wie die Seite und verlor ihr Erkennungszeichen.
+- **Hell/dunkel blendet über** (View Transitions in `gemeinsam/design.js`, Standard-Überblendung des Browsers): Der schlagartige Wechsel blendet am Beamer den Raum. Nicht bei „Bewegung reduzieren“; Browser ohne die Funktion schalten wie bisher.
+- **Fenster erscheinen weich** (Einblenden + Vergrößern von 96 %, auf demselben Weg zurück; `@starting-style` in `grundlage.css`). Verworfen fürs Erste: Fenster vom auslösenden Knopf aus wachsen lassen (braucht Skript je Fenster).
+- **Neues Token `--glas-filter`** in `tokens.css`; bei „Transparenz reduzieren“ und „Kontrast erhöhen“ wird Glas zur festen Fläche, bei „Kontrast erhöhen“ zusätzlich kräftige Ränder und kein blasser Nebentext. Tafel und Notenbuch (eigene Kopien der Tokens) ziehen bei Gelegenheit nach.
+- **Impressum als Textlink im Fuß** statt Schild-Symbol im Kopf: Das Symbol war ohne Beschriftung nicht verständlich.
+- Bewusst beibehalten, obwohl Apple es anders empfiehlt: eigener Umschalter hell/dunkel (für den Beamer nötig), Glas-Docks und QR-Symbole auf den Kacheln.
+
 ## 2026-12-08 – Evidenzlabor Klima: echte Studien, ausgedachte Modelldaten nur beschriftet
 - **Fall Nordsee** (Plankton → Sandaal → Seevögel) als Kern, weil es dort Langzeitstudien auf allen Ebenen gibt, die sich teils widersprechen – gut für evidenzbasiertes Diskutieren. Vergleichsfall an Land (CO₂ und Blattqualität, Trauerschnäpper).
 - **Keine erfundenen Messwerte:** Zahlen nur, wenn sie in den Zusammenfassungen der Studien stehen. Die Zeitreihen der Station „Störfaktor“ sind ausgedacht und auf der Seite als Modelldaten gekennzeichnet; sie zeigen nur das Prinzip der Trendbereinigung.

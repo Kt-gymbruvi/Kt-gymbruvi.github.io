@@ -407,8 +407,8 @@ a {
   border-radius: 999px;
   background: var(--glas);
   box-shadow: var(--schatten);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: var(--glas-filter);
+  backdrop-filter: var(--glas-filter);
 }
 .kopfleiste .marke {
   margin: 0;
@@ -526,6 +526,42 @@ dialog::backdrop {
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
+/* Fenster „materialisieren“: blenden mit leichter Vergrößerung ein und auf demselben Weg aus.
+   Browser ohne @starting-style zeigen sie einfach sofort, wie bisher. */
+dialog,
+dialog::backdrop {
+  opacity: 0;
+  transition:
+    opacity 200ms ease,
+    transform var(--sanft),
+    overlay 200ms allow-discrete,
+    display 200ms allow-discrete;
+}
+dialog {
+  transform: scale(0.96);
+}
+dialog[open],
+dialog[open]::backdrop {
+  opacity: 1;
+}
+dialog[open] {
+  transform: none;
+}
+@starting-style {
+  dialog[open],
+  dialog[open]::backdrop {
+    opacity: 0;
+  }
+  dialog[open] {
+    transform: scale(0.96);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  dialog::backdrop {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
 dialog h2 {
   margin: 0 0 1rem;
   font-size: clamp(1.5rem, 4vw, 2.5rem);
@@ -608,8 +644,8 @@ dialog.schmal h2 {
   border-radius: var(--rund);
   background: var(--glas);
   box-shadow: var(--schatten);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: var(--glas-filter);
+  backdrop-filter: var(--glas-filter);
 }
 
 /* Karte: weiße Fläche mit Haarlinie und weichem Schatten; als Link hebt sie sich unter der Maus leicht */
@@ -766,9 +802,13 @@ a.liste-eintrag::after {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  dialog::backdrop {
     transition: none !important;
     animation: none !important;
+  }
+  dialog {
+    transform: none;
   }
   .knopf:active:not(:disabled),
   .qr-knopf:active,
