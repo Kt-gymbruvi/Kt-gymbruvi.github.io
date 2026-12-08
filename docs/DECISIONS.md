@@ -2,6 +2,11 @@
 
 Neue Entscheidungen oben anfügen: Datum, Entscheidung, Grund, verworfene Alternativen.
 
+## 2026-12-08 – Crokinole: digital an einem Gerät, ohne Online-Spiel
+- **Wunsch der Lehrkraft:** Crokinole zu den Spielen der Vertretung ergänzen. Umgesetzt als digitales Schnippspiel (`vertretung/crokinole/`), Name „Crokinole“ beibehalten (traditionelles Spiel, kein geschützter Markenname, wie Schach oder Mühle).
+- **An einem Gerät** (zu zweit, zu viert in Teams, gegen Rechner). Verworfen fürs Erste: Online im Spielraum – die Physik müsste auf einem Gerät laufen und an die Handys übertragen werden (wie bei Flip 7), deutlich mehr Aufwand.
+- **Physik vereinfacht:** gleiten mit fester Bremsung, Stöße mit Rückprall, keine Drehung der Scheiben. Loch nur für langsame Scheiben nah der Mitte, damit 20er selten bleiben (erste Fassung: Rechner „schwer“ traf jedes Mal).
+
 ## 2026-12-08 – Lernwelten: Grundsätze für den Pilot
 - Konzept in `docs/KONZEPT-LERNWELTEN.md`: Unterrichtsreihen als erkundbare Welten mit Orten, Fähigkeiten und Sperren; eine Welt ist ein Lernangebot (Daten in `welt.js`, ein gemeinsamer Spieler).
 - **Fortschritt im `localStorage` des Schülergeräts** (besuchte Orte, Fähigkeiten, Tagebuch), ohne Namen, nie an einen Server; dazu ein Fortschrittscode für den Gerätewechsel. Grund: Reihen laufen über mehrere Stunden. Verworfen: nur Fortschrittscode (Codes gehen verloren), Speicherung auf dem Server (Schülerdaten).

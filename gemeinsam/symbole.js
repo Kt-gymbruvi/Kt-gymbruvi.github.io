@@ -71,7 +71,7 @@
     viergewinnt: 'vier-gewinnt', muehle: 'muehle', schach: 'schach', spielraum: 'spielraum',
     chaosflitzer: 'chaos-flitzer', murdoku: 'murdoku', flip7: 'flip-7', schiffe: 'schiffe-versenken',
     wuerfelglueck: 'wuerfelglueck', farbenjagd: 'farbenjagd', eckeanecke: 'ecke-an-ecke', grenzland: 'grenzland',
-    inselhandel: 'inselhandel', schienennetz: 'schienennetz', kachelland: 'kachelland',
+    inselhandel: 'inselhandel', schienennetz: 'schienennetz', kachelland: 'kachelland', crokinole: 'crokinole',
   }
 
   /** Erzeugt ein dekoratives Symbol. Die Größe kommt aus dem CSS (.symbol), die Farbe aus der Textfarbe. */

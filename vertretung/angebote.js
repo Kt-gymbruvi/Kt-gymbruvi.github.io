@@ -106,6 +106,14 @@ window.VERTRETUNG = [
     marken: ['2 Personen', 'gegen Rechner', 'online'],
   },
   {
+    titel: 'Crokinole',
+    text: 'Geschicklichkeitsspiel aus Kanada: Scheiben schnippen, gegnerische vom Brett stoßen und möglichst nah an die Mitte – das Loch bringt 20 Punkte.',
+    adresse: 'vertretung/crokinole/',
+    gruppe: 'spiele',
+    logo: 'crokinole',
+    marken: ['2 oder 4 Personen', 'gegen Rechner', 'an einem Gerät'],
+  },
+  {
     titel: 'Würfelglück',
     text: 'Fünf Würfel, drei Würfe, dreizehn Felder: Pasch, Full House, Straße oder Fünfling.',
     adresse: 'spielen/wuerfelglueck/',

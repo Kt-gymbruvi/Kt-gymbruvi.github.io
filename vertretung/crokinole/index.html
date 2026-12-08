@@ -1,0 +1,817 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Crokinole</title>
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <script src="../../gemeinsam/design.js"></script>
+    <link rel="stylesheet" href="../../gemeinsam/tokens.css" />
+    <link rel="stylesheet" href="../../gemeinsam/grundlage.css" />
+    <link rel="stylesheet" href="../../werkzeuge/werkzeug.css" />
+    <link rel="stylesheet" href="../../spielen/spiel.css" />
+    <style>
+      .brett-flaeche { padding: 0.5rem; }
+      #brett {
+        display: block;
+        width: min(100%, calc(100dvh - 12rem));
+        min-width: 16rem;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        touch-action: none;
+        cursor: crosshair;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      #brett:focus-visible { outline: 3px solid var(--fokus); outline-offset: 4px; }
+      /* Farben für die Zeichnung: Werte nur aus tokens.css, gelesen von zeichne() */
+      #farben {
+        --c-brett: var(--lernen-hell);
+        --c-linie: var(--lernen);
+        --c-graben: var(--flaeche-2);
+        --c-team0: var(--navy);
+        --c-team1: var(--tuerkis);
+        --c-stift: var(--text);
+        --c-rand: var(--text);
+        --c-ziel: var(--fokus);
+        --c-fehler: var(--fehler);
+        --c-licht: var(--flaeche);
+        display: none;
+      }
+      .meldung { min-height: 2.8rem; margin: 0 0 0.75rem; font-size: 1.05rem; font-weight: var(--gewicht-betont); }
+      .meldung.gut { color: var(--bibliothek); }
+      .meldung.schlecht { color: var(--fehler); }
+      .tabelle { display: grid; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+      .tabelle li {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.45rem 0.7rem;
+        border: 2px solid transparent;
+        border-radius: var(--radius);
+        background: var(--flaeche-2);
+      }
+      .tabelle li.dran { border-color: var(--fokus); }
+      .tabelle .punkte { font-size: 1.35rem; font-weight: var(--gewicht-titel); font-variant-numeric: tabular-nums; }
+      .tabelle .klein { display: block; color: var(--text-2); font-size: 0.8rem; }
+      .tabelle b { font-weight: var(--gewicht-betont); }
+      .punkt { display: inline-block; width: 1.1rem; height: 1.1rem; border-radius: 50%; vertical-align: middle; }
+      .punkt.t0 { background: var(--navy); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--flaeche) 55%, transparent); }
+      .punkt.t1 { background: var(--tuerkis); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--flaeche) 55%, transparent); }
+      .vorrat { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 0.2rem; }
+      .vorrat i { display: block; width: 0.55rem; height: 0.55rem; border-radius: 50%; }
+      .vorrat i.t0 { background: var(--navy); }
+      .vorrat i.t1 { background: var(--tuerkis); }
+      .rundeninfo { margin: 0.6rem 0 0; color: var(--text-2); font-size: 0.9rem; }
+      .kraft { height: 0.5rem; margin: 0.4rem 0 0; border-radius: 999px; background: var(--flaeche-2); overflow: hidden; }
+      .kraft i { display: block; width: 0; height: 100%; background: var(--fokus); }
+      .optionen { display: grid; gap: 0.9rem; margin: 0.75rem 0 1rem; }
+      .optionen h3 { margin: 0 0 0.3rem; font-size: 0.85rem; color: var(--text-2); font-weight: 600; }
+      .optionen .segmente { display: flex; width: 100%; }
+      .optionen .segmente button { flex: 1 1 0; min-width: 0; padding: 0.35rem 0.5rem; white-space: normal; }
+      .platzzeile { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); align-items: center; gap: 0.5rem; margin: 0.3rem 0; }
+      .knoepfe { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+      .knoepfe .knopf { flex: 1 1 8rem; }
+      details.regelbox summary { cursor: pointer; font-weight: var(--gewicht-betont); }
+      details.regelbox .regeln { margin-top: 0.5rem; }
+      .ergebnis { margin: 0.5rem 0 0; font-size: 0.95rem; }
+      @media (max-width: 52rem) {
+        #brett { width: min(100%, 34rem); }
+        .platzzeile { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="werkzeug-kopf">
+      <a href="../">Vertretung</a>
+      <h1>Crokinole</h1>
+    </header>
+    <main class="werkzeug-inhalt">
+      <div class="spielkopf">
+        <img src="../../gemeinsam/crokinole-logo.svg" alt="" width="56" height="56" />
+        <div>
+          <p class="spielkopf-titel">Crokinole</p>
+          <p class="spielkopf-text">Scheiben schnippen, gegnerische vom Brett schießen und möglichst nah an die Mitte – am besten ins Loch.</p>
+        </div>
+      </div>
+      <div class="buehne" id="buehne"></div>
+      <span id="farben"></span>
+    </main>
+
+    <script src="../../gemeinsam/symbole.js"></script>
+    <script src="../../werkzeuge/werkzeug.js"></script>
+    <script src="kern.js"></script>
+    <script>
+      ;(function () {
+        'use strict'
+        const C = window.Crokinole
+        const K = C.K
+        const $ = (id) => document.getElementById(id)
+        const el = (name, klasse, text) => {
+          const e = document.createElement(name)
+          if (klasse) e.className = klasse
+          if (text != null) e.textContent = text
+          return e
+        }
+        const pause = (ms) => new Promise((r) => setTimeout(r, ms))
+        const TEAMS = ['Grün', 'Orange']
+        const ANSICHT = K.R_BRETT + 1.45 // halbe Breite der Zeichnung in Zoll
+
+        // Einstellungen nur im Speicher dieser Seite
+        const einst = { anzahl: 2, art: ['mensch', 'rechner', 'rechner', 'rechner'], stufe: 2, ende: 'r4' }
+        let gen = 0 // erhöht sich bei Neustart: laufende Abläufe brechen ab
+        let spiel = null
+
+        // ---------- Menü ----------
+        function segment(titel, werte, aktuell, bei) {
+          const box = el('div')
+          if (titel) box.append(el('h3', null, titel))
+          const seg = el('div', 'segmente voll')
+          seg.setAttribute('role', 'group')
+          if (titel) seg.setAttribute('aria-label', titel)
+          for (const [w, t] of werte) {
+            const b = el('button', null, t)
+            b.type = 'button'
+            b.setAttribute('aria-pressed', String(aktuell === w))
+            b.addEventListener('click', () => {
+              ;[...seg.children].forEach((x) => x.setAttribute('aria-pressed', String(x === b)))
+              bei(w)
+            })
+            seg.append(b)
+          }
+          box.append(seg)
+          return box
+        }
+
+        function sitzListe(anzahl) {
+          return anzahl === 4 ? [0, 1, 2, 3] : [0, 2]
+        }
+        function sitzName(anzahl, sitz) {
+          if (anzahl === 2) return sitz === 0 ? 'Grün' : 'Orange'
+          return ['Grün 1', 'Orange 1', 'Grün 2', 'Orange 2'][sitz]
+        }
+
+        function menue() {
+          gen++
+          spiel = null
+          const b = $('buehne')
+          b.textContent = ''
+          const k = el('section', 'werkzeug-karte')
+          k.style.maxWidth = '40rem'
+          k.style.margin = '0 auto'
+          k.append(el('h2', null, 'Neues Spiel'))
+          const o = el('div', 'optionen')
+          const plaetze = el('div')
+          const stufeBox = el('div')
+          const zeichnePlaetze = () => {
+            plaetze.textContent = ''
+            plaetze.append(el('h3', null, 'Wer spielt?'))
+            sitzListe(einst.anzahl).forEach((sitz, i) => {
+              const z = el('div', 'platzzeile')
+              const name = el('span')
+              name.append(el('span', 'punkt t' + (einst.anzahl === 4 ? sitz % 2 : i)), ' ' + sitzName(einst.anzahl, sitz))
+              z.append(name, segment(null, [['mensch', 'Mensch'], ['rechner', 'Rechner']], einst.art[sitz], (w) => {
+                einst.art[sitz] = w
+                stufeBox.hidden = !sitzListe(einst.anzahl).some((s) => einst.art[s] === 'rechner')
+              }))
+              plaetze.append(z)
+            })
+            stufeBox.hidden = !sitzListe(einst.anzahl).some((s) => einst.art[s] === 'rechner')
+          }
+          o.append(
+            segment('Personen', [[2, 'Zu zweit'], [4, 'Zu viert (2 Teams)']], einst.anzahl, (w) => {
+              einst.anzahl = w
+              if (w === 2 && einst.art[0] === 'mensch' && einst.art[2] === 'mensch') einst.art[2] = 'rechner'
+              zeichnePlaetze()
+            }),
+            plaetze,
+            stufeBox,
+            segment('Spielende', [['r4', '4 Runden'], ['r8', '8 Runden'], ['p100', 'Bis 100 Punkte']], einst.ende, (w) => (einst.ende = w)),
+          )
+          stufeBox.append(segment('Stärke des Rechners', [[1, 'Leicht'], [2, 'Mittel'], [3, 'Schwer']], einst.stufe, (w) => (einst.stufe = w)))
+          zeichnePlaetze()
+          const los = el('button', 'knopf gross', 'Spiel starten')
+          los.type = 'button'
+          los.addEventListener('click', starten)
+          const reihe = el('div', 'knoepfe')
+          reihe.append(los)
+          k.append(o, reihe, regelBox(true))
+          b.append(k)
+        }
+
+        function regelBox(offen) {
+          const d = el('details', 'regelbox')
+          d.open = !!offen
+          d.append(el('summary', null, 'So geht’s'))
+          const ul = el('ul', 'regeln')
+          ;[
+            'Reihum schnippt jede Person eine Scheibe von der Schusslinie im eigenen Viertel (hervorgehoben).',
+            'Bedienung: Am Rand im eigenen Viertel tippen oder ziehen = Scheibe verschieben. Irgendwo sonst drücken, zurückziehen wie eine Schleuder und loslassen = schießen. Je weiter gezogen, desto kräftiger.',
+            'Tastatur: ← → verschieben, ↑ ↓ zielen, Bild↑ Bild↓ Kraft, Leertaste schießt.',
+            'Liegt eine gegnerische Scheibe auf dem Brett, musst du eine treffen (direkt oder über eine eigene). Sonst kommen deine Scheibe und die dabei bewegten eigenen vom Brett.',
+            'Liegt keine gegnerische Scheibe da, muss deine Scheibe den 15er-Ring erreichen (Linie berühren reicht).',
+            'Scheiben, die die Schusslinie berühren oder vom Brett fallen, sind raus. Wer ins Loch trifft, bekommt sofort 20 Punkte.',
+            'Am Ende der Runde zählen die Ringe 15, 10 und 5 (auf der Linie zählt der kleinere Ring). Nur der Vorsprung wird gutgeschrieben: 45 zu 30 ergibt 15 Punkte für das bessere Team.',
+          ].forEach((t) => ul.append(el('li', null, t)))
+          d.append(ul)
+          return d
+        }
+
+        // ---------- Spiel ----------
+        function starten() {
+          const sitze = sitzListe(einst.anzahl)
+          spiel = {
+            sitze: sitze.map((sitz, i) => ({
+              sitz,
+              name: sitzName(einst.anzahl, sitz),
+              team: einst.anzahl === 4 ? sitz % 2 : i,
+              mensch: einst.art[sitz] === 'mensch',
+            })),
+            stufe: einst.stufe,
+            ende: einst.ende,
+            punkte: [0, 0],
+            runde: 0,
+            verlauf: [],
+          }
+          aufbauen()
+          neueRunde()
+        }
+
+        let cv, ctx, ui
+        const ziel = { phi: 0, richtung: 0, kraft: 0, zeigen: false, gueltig: true }
+        let phase = 'warten' // 'zielen' (Mensch), 'rechner', 'rollt', 'pause', 'runde', 'ende'
+        let drehung = 0 // angezeigte Drehung
+        let zielDrehung = 0
+        let letzterSchuss = -1
+
+        function aufbauen() {
+          const b = $('buehne')
+          b.textContent = ''
+          const wrap = el('div', 'spiel')
+          const links = el('div', 'brett-flaeche')
+          cv = el('canvas')
+          cv.id = 'brett'
+          cv.tabIndex = 0
+          cv.setAttribute('role', 'img')
+          cv.setAttribute('aria-label', 'Crokinole-Brett')
+          links.append(cv)
+          const seite = el('div', 'seite')
+          const karte = el('section', 'werkzeug-karte')
+          const kopf = el('h2', null, '')
+          const meldung = el('p', 'meldung')
+          meldung.setAttribute('role', 'status')
+          meldung.setAttribute('aria-live', 'polite')
+          const kraft = el('div', 'kraft')
+          const kraftBalken = el('i')
+          kraft.append(kraftBalken)
+          kraft.hidden = true
+          const tabelle = el('ul', 'tabelle')
+          const info = el('p', 'rundeninfo')
+          const aktion = el('div', 'knoepfe')
+          karte.append(kopf, meldung, kraft, tabelle, info, aktion)
+          const karte2 = el('section', 'werkzeug-karte')
+          const reihe = el('div', 'knoepfe')
+          reihe.style.marginTop = '0'
+          const neu = el('button', 'knopf zweit', 'Neues Spiel')
+          neu.type = 'button'
+          neu.addEventListener('click', () => {
+            if (phase === 'ende' || confirm('Laufendes Spiel beenden?')) menue()
+          })
+          reihe.append(neu)
+          karte2.append(reihe, regelBox(false))
+          seite.append(karte, karte2)
+          wrap.append(links, seite)
+          b.append(wrap)
+          ui = { kopf, meldung, kraft, kraftBalken, tabelle, info, aktion }
+          eingabe()
+          new ResizeObserver(groesse).observe(cv)
+          groesse()
+          const g = gen
+          const schleife = (t) => {
+            if (g !== gen) return
+            animieren(t)
+            requestAnimationFrame(schleife)
+          }
+          requestAnimationFrame(schleife)
+        }
+
+        function groesse() {
+          const r = cv.getBoundingClientRect()
+          const dpr = Math.min(2, window.devicePixelRatio || 1)
+          const px = Math.max(1, Math.round(r.width * dpr))
+          if (cv.width !== px) {
+            cv.width = px
+            cv.height = px
+          }
+        }
+
+        function melde(text, art) {
+          ui.meldung.textContent = text
+          ui.meldung.className = 'meldung' + (art ? ' ' + art : '')
+        }
+
+        const aktSitz = () => spiel.sitze[spiel.dran]
+        const menschen = () => spiel.sitze.filter((s) => s.mensch)
+
+        function neueRunde() {
+          spiel.runde++
+          spiel.welt = C.neueWelt(spiel.sitze.map((s) => s.sitz))
+          spiel.dran = (spiel.runde - 1) % spiel.sitze.length
+          letzterSchuss = -1
+          ui.aktion.textContent = ''
+          zug()
+        }
+
+        function tabelle() {
+          ui.tabelle.textContent = ''
+          const jetzt = C.zaehlen(spiel.welt)
+          for (const team of [0, 1]) {
+            const li = el('li')
+            if (spiel.sitze[spiel.dran] && spiel.sitze[spiel.dran].team === team && (phase === 'zielen' || phase === 'rechner' || phase === 'rollt')) li.classList.add('dran')
+            li.append(el('span', 'punkt t' + team))
+            const mitte = el('span')
+            const namen = spiel.sitze.filter((s) => s.team === team)
+            const kopf = el('b', null, namen.length > 1 ? 'Team ' + TEAMS[team] : namen[0].name + (namen[0].mensch ? '' : ' (Rechner)'))
+            const zwanzig = spiel.welt.scheiben.filter((x) => x.team === team && x.ort === 'loch').length
+            mitte.append(kopf, el('span', 'klein', 'diese Runde: ' + jetzt[team] + ' Punkte' + (zwanzig ? ' (' + zwanzig + ' × 20)' : '')))
+            for (const s of namen) {
+              const v = el('span', 'vorrat')
+              v.setAttribute('aria-label', s.name + ': noch ' + C.vorrat(spiel.welt, s.sitz) + ' Scheiben')
+              v.title = s.name
+              for (let i = 0; i < C.vorrat(spiel.welt, s.sitz); i++) v.append(el('i', 't' + team))
+              mitte.append(v)
+            }
+            li.append(mitte, el('span', 'punkte', String(spiel.punkte[team])))
+            ui.tabelle.append(li)
+          }
+          const ende = spiel.ende === 'p100' ? 'Spiel bis 100 Punkte' : 'von ' + spiel.ende.slice(1) + ' Runden'
+          ui.info.textContent = 'Runde ' + spiel.runde + ' ' + (spiel.ende === 'p100' ? '· ' + ende : ende)
+        }
+
+        /** Drehung so, dass die Person am Zug unten sitzt (bei einem Menschen: immer dessen Platz). */
+        function setzeDrehung() {
+          const m = menschen()
+          let sitz = null
+          if (m.length === 1) sitz = m[0].sitz
+          else if (m.length > 1 && aktSitz().mensch) sitz = aktSitz().sitz
+          if (sitz == null) return
+          let z = -(sitz * Math.PI) / 2
+          while (z - drehung > Math.PI) z -= 2 * Math.PI
+          while (z - drehung < -Math.PI) z += 2 * Math.PI
+          zielDrehung = z
+        }
+
+        function freierPlatz(sitz, wunsch) {
+          const [von, bis] = C.bereich(sitz)
+          const w = Math.min(bis, Math.max(von, wunsch))
+          if (C.platzFrei(spiel.welt, sitz, w)) return w
+          for (let i = 1; i < 80; i++) {
+            for (const v of [w + i * 0.01, w - i * 0.01]) if (v >= von && v <= bis && C.platzFrei(spiel.welt, sitz, v)) return v
+          }
+          return w
+        }
+
+        async function zug() {
+          const g = gen
+          if (!spiel.welt.scheiben.some((s) => s.ort === 'vorrat')) return rundenEnde()
+          let n = 0
+          while (!C.vorrat(spiel.welt, aktSitz().sitz) && n++ < 4) spiel.dran = (spiel.dran + 1) % spiel.sitze.length
+          const s = aktSitz()
+          setzeDrehung()
+          const mitte = C.sitzWinkel(s.sitz)
+          ziel.phi = freierPlatz(s.sitz, mitte)
+          ziel.richtung = ziel.phi + Math.PI
+          ziel.kraft = 0
+          ziel.zeigen = false
+          ui.kraft.hidden = true
+          if (s.mensch) {
+            phase = 'zielen'
+            tabelle()
+            melde(s.name + (menschen().length > 1 ? ' ist dran.' : ': Du bist dran.') + ' Zurückziehen und loslassen.')
+            return
+          }
+          phase = 'rechner'
+          tabelle()
+          melde(s.name + ' (Rechner) überlegt …')
+          await pause(450)
+          if (g !== gen) return
+          const wahl = C.rechnerSchuss(spiel.welt, s.sitz, spiel.stufe)
+          // Scheibe sichtbar an den Platz schieben und kurz zielen
+          const start = ziel.phi
+          const t0 = performance.now()
+          while (performance.now() - t0 < 450) {
+            const f = Math.min(1, (performance.now() - t0) / 450)
+            ziel.phi = start + (wahl.phi - start) * (1 - Math.pow(1 - f, 3))
+            await pause(16)
+            if (g !== gen) return
+          }
+          ziel.phi = wahl.phi
+          ziel.richtung = wahl.richtung
+          ziel.kraft = kraftAusWeite(wahl.weite)
+          ziel.zeigen = true
+          await pause(650)
+          if (g !== gen) return
+          abschuss(s.sitz, wahl.phi, wahl.richtung, wahl.weite)
+        }
+
+        // Kraft 0–1 ↔ Weite (wie weit die Scheibe frei rollen würde); kleine Kräfte fein dosierbar
+        const weiteAusKraft = (k) => K.WEITE_MIN + (K.WEITE_MAX - K.WEITE_MIN) * Math.pow(k, 1.6)
+        const kraftAusWeite = (w) => Math.pow(Math.max(0, (w - K.WEITE_MIN) / (K.WEITE_MAX - K.WEITE_MIN)), 1 / 1.6)
+
+        let vorher = null
+        function abschuss(sitz, phi, richtung, weite) {
+          vorher = spiel.welt.scheiben.map((s) => ({ ...s }))
+          const s = C.schiesse(spiel.welt, sitz, phi, richtung, weite)
+          letzterSchuss = s ? s.id : -1
+          ziel.zeigen = false
+          ui.kraft.hidden = true
+          phase = 'rollt'
+          tabelle()
+        }
+
+        async function schussFertig() {
+          const g = gen
+          const s = aktSitz()
+          const erg = C.auswerten(spiel.welt, vorher)
+          phase = 'pause'
+          const teile = []
+          let art = ''
+          const name = (id) => spiel.sitze.find((x) => x.sitz === spiel.welt.scheiben[id].sitz).name
+          if (erg.zwanzig.length) {
+            teile.push(erg.zwanzig.map((id) => '20 für ' + name(id) + '!').join(' '))
+            art = 'gut'
+          }
+          if (erg.foul) {
+            teile.push('Foul – ' + erg.grund + '. ' + (erg.entfernt.length > 1 ? erg.entfernt.length + ' eigene Scheiben kommen' : 'Die Scheibe kommt') + ' vom Brett.')
+            art = 'schlecht'
+          } else if (erg.grund) {
+            teile.push('Zu kurz – ' + erg.grund + '.')
+            art = 'schlecht'
+          } else {
+            const raus = spiel.welt.scheiben.filter((x) => x.ort === 'graben' && vorher[x.id].ort !== 'graben').length + erg.entfernt.length
+            if (raus) teile.push(raus === 1 ? 'Eine Scheibe ist raus.' : raus + ' Scheiben sind raus.')
+          }
+          tabelle()
+          melde(teile.join(' ') || s.name + ' hat geschossen.', art)
+          await pause(teile.length ? 1300 : 600)
+          if (g !== gen) return
+          spiel.dran = (spiel.dran + 1) % spiel.sitze.length
+          zug()
+        }
+
+        function rundenEnde() {
+          phase = 'runde'
+          const r = C.rundenErgebnis(spiel.welt)
+          spiel.punkte[0] += r.gewinn[0]
+          spiel.punkte[1] += r.gewinn[1]
+          spiel.verlauf.push(r)
+          tabelle()
+          const sieger = r.gewinn[0] ? 0 : r.gewinn[1] ? 1 : -1
+          const text =
+            'Runde ' + spiel.runde + ': ' + TEAMS[0] + ' ' + r.roh[0] + ', ' + TEAMS[1] + ' ' + r.roh[1] + ' – ' +
+            (sieger < 0 ? 'Gleichstand, niemand bekommt Punkte.' : TEAMS[sieger] + ' bekommt ' + r.gewinn[sieger] + ' Punkte.')
+          let ende = false
+          if (spiel.ende === 'p100') ende = spiel.punkte[0] >= 100 || spiel.punkte[1] >= 100
+          else ende = spiel.runde >= Number(spiel.ende.slice(1)) && spiel.punkte[0] !== spiel.punkte[1]
+          ui.aktion.textContent = ''
+          if (ende) {
+            phase = 'ende'
+            const w = spiel.punkte[0] > spiel.punkte[1] ? 0 : 1
+            melde(text + ' ' + (spiel.sitze.length === 4 ? 'Team ' + TEAMS[w] : TEAMS[w]) + ' gewinnt ' + spiel.punkte[w] + ' zu ' + spiel.punkte[1 - w] + '!', 'gut')
+            const nochmal = el('button', 'knopf', 'Nochmal')
+            nochmal.type = 'button'
+            nochmal.addEventListener('click', starten)
+            const andere = el('button', 'knopf zweit', 'Andere Einstellungen')
+            andere.type = 'button'
+            andere.addEventListener('click', menue)
+            ui.aktion.append(nochmal, andere)
+            return
+          }
+          const gleich = spiel.ende !== 'p100' && spiel.runde >= Number(spiel.ende.slice(1))
+          melde(text + (gleich ? ' Unentschieden – es gibt eine Entscheidungsrunde.' : ''), sieger < 0 ? '' : 'gut')
+          const weiter = el('button', 'knopf', 'Nächste Runde')
+          weiter.type = 'button'
+          weiter.addEventListener('click', () => {
+            ui.aktion.textContent = ''
+            neueRunde()
+          })
+          ui.aktion.append(weiter)
+          weiter.focus()
+        }
+
+        // ---------- Eingabe ----------
+        function welt(ev) {
+          const r = cv.getBoundingClientRect()
+          const s = r.width / (2 * ANSICHT)
+          const x = (ev.clientX - r.left - r.width / 2) / s
+          const y = (ev.clientY - r.top - r.height / 2) / s
+          const c = Math.cos(-drehung)
+          const n = Math.sin(-drehung)
+          return { x: x * c - y * n, y: x * n + y * c, px: ev.clientX, py: ev.clientY }
+        }
+
+        function zielPruefen() {
+          const s = aktSitz()
+          const platz = C.platzFrei(spiel.welt, s.sitz, ziel.phi)
+          const richtung = C.richtungOk(ziel.phi, ziel.richtung)
+          ziel.gueltig = platz && richtung
+          return !platz ? 'Hier liegt schon eine Scheibe – verschiebe deine.' : !richtung ? 'So geht der Schuss nicht ins Brett.' : ''
+        }
+
+        function eingabe() {
+          let modus = null
+          let start = null
+          const bereichNah = (p) => {
+            const s = aktSitz()
+            const r = Math.hypot(p.x, p.y)
+            if (r < K.R_SCHUSS - 1.6 || r > ANSICHT) return false
+            const sp = C.startpunkt(ziel.phi)
+            if (Math.hypot(p.x - sp.x, p.y - sp.y) < 1.6) return false // auf der Scheibe: zielen
+            const m = C.sitzWinkel(s.sitz)
+            const d = C.normWinkel(Math.atan2(p.y, p.x) - m)
+            return Math.abs(d) <= Math.PI / 4 + 0.08
+          }
+          const verschiebe = (p) => {
+            const s = aktSitz()
+            const [von, bis] = C.bereich(s.sitz)
+            const m = C.sitzWinkel(s.sitz)
+            const a = m + C.normWinkel(Math.atan2(p.y, p.x) - m)
+            const alt = ziel.phi
+            ziel.phi = Math.min(bis, Math.max(von, a))
+            if (!ziel.zeigen) ziel.richtung = ziel.phi + Math.PI
+            else ziel.richtung += ziel.phi - alt
+            const f = zielPruefen()
+            melde(f || 'Zurückziehen und loslassen.', f ? 'schlecht' : '')
+          }
+          cv.addEventListener('pointerdown', (ev) => {
+            if (phase !== 'zielen') return
+            const p = welt(ev)
+            cv.setPointerCapture(ev.pointerId)
+            if (bereichNah(p)) {
+              modus = 'schieben'
+              verschiebe(p)
+            } else {
+              modus = 'zielen'
+              start = p
+            }
+            ev.preventDefault()
+          })
+          cv.addEventListener('pointermove', (ev) => {
+            if (phase !== 'zielen' || !modus) return
+            const p = welt(ev)
+            if (modus === 'schieben') return verschiebe(p)
+            const dx = start.x - p.x
+            const dy = start.y - p.y
+            const r = cv.getBoundingClientRect()
+            const laenge = Math.hypot(ev.clientX - start.px, ev.clientY - start.py)
+            if (laenge < 6) {
+              ziel.zeigen = false
+              ui.kraft.hidden = true
+              return
+            }
+            ziel.richtung = Math.atan2(dy, dx)
+            ziel.kraft = Math.min(1, laenge / (r.width * 0.42))
+            ziel.zeigen = true
+            ui.kraft.hidden = false
+            ui.kraftBalken.style.width = Math.round(ziel.kraft * 100) + '%'
+            const f = zielPruefen()
+            melde(f || 'Kraft ' + Math.round(ziel.kraft * 100) + ' % – loslassen zum Schießen.', f ? 'schlecht' : '')
+          })
+          const ende = (ev) => {
+            if (!modus) return
+            const war = modus
+            modus = null
+            if (phase !== 'zielen' || war !== 'zielen') return
+            if (ev.type === 'pointercancel' || !ziel.zeigen) {
+              ziel.zeigen = false
+              ui.kraft.hidden = true
+              return
+            }
+            schiessenWennGueltig()
+          }
+          cv.addEventListener('pointerup', ende)
+          cv.addEventListener('pointercancel', ende)
+          cv.addEventListener('keydown', (ev) => {
+            if (phase !== 'zielen') return
+            const s = aktSitz()
+            const [von, bis] = C.bereich(s.sitz)
+            let ok = true
+            if (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight') {
+              // „links“ aus Sicht der Person am Zug (das Brett ist zu ihr gedreht)
+              const d = (ev.key === 'ArrowLeft' ? 1 : -1) * 0.02
+              const alt = ziel.phi
+              ziel.phi = Math.min(bis, Math.max(von, ziel.phi + d))
+              ziel.richtung += ziel.phi - alt
+            } else if (ev.key === 'ArrowUp' || ev.key === 'ArrowDown') {
+              ziel.richtung += (ev.key === 'ArrowUp' ? -1 : 1) * 0.01
+            } else if (ev.key === 'PageUp' || ev.key === '+') {
+              ziel.kraft = Math.min(1, ziel.kraft + 0.02)
+            } else if (ev.key === 'PageDown' || ev.key === '-') {
+              ziel.kraft = Math.max(0, ziel.kraft - 0.02)
+            } else if (ev.key === ' ' || ev.key === 'Enter') {
+              ev.preventDefault()
+              if (ziel.kraft > 0) schiessenWennGueltig()
+              return
+            } else ok = false
+            if (!ok) return
+            ev.preventDefault()
+            ziel.zeigen = true
+            ui.kraft.hidden = false
+            ui.kraftBalken.style.width = Math.round(ziel.kraft * 100) + '%'
+            const f = zielPruefen()
+            melde(f || 'Kraft ' + Math.round(ziel.kraft * 100) + ' % – Leertaste schießt.', f ? 'schlecht' : '')
+          })
+        }
+
+        function schiessenWennGueltig() {
+          const f = zielPruefen()
+          if (f) {
+            melde(f, 'schlecht')
+            ziel.zeigen = false
+            ui.kraft.hidden = true
+            return
+          }
+          abschuss(aktSitz().sitz, ziel.phi, ziel.richtung, weiteAusKraft(ziel.kraft))
+        }
+
+        // ---------- Zeichnen ----------
+        let letzteZeit = 0
+        let rest = 0
+        function animieren(t) {
+          const dt = Math.min(0.05, letzteZeit ? (t - letzteZeit) / 1000 : 0)
+          letzteZeit = t
+          // Brett weich drehen
+          const d = zielDrehung - drehung
+          drehung += Math.abs(d) < 0.002 ? d : d * Math.min(1, dt * 6)
+          if (phase === 'rollt') {
+            rest += dt
+            let laeuft = true
+            let n = 0
+            while (rest >= K.DT && n < 40) {
+              rest -= K.DT
+              n++
+              if (!C.schritt(spiel.welt)) {
+                laeuft = false
+                break
+              }
+            }
+            if (!laeuft) {
+              rest = 0
+              schussFertig()
+            }
+          }
+          zeichne()
+        }
+
+        function farben() {
+          const cs = getComputedStyle($('farben'))
+          const f = (n) => cs.getPropertyValue('--c-' + n).trim()
+          return { brett: f('brett'), linie: f('linie'), graben: f('graben'), team: [f('team0'), f('team1')], stift: f('stift'), rand: f('rand'), ziel: f('ziel'), fehler: f('fehler'), licht: f('licht') }
+        }
+
+        function zeichne() {
+          if (!ctx) ctx = cv.getContext('2d')
+          if (!spiel || !spiel.welt) return
+          const F = farben()
+          const w = cv.width
+          const s = w / (2 * ANSICHT)
+          ctx.setTransform(1, 0, 0, 1, 0, 0)
+          ctx.clearRect(0, 0, w, w)
+          ctx.setTransform(s, 0, 0, s, w / 2, w / 2)
+          ctx.rotate(drehung)
+          const kreis = (r, fuell, strich, breite) => {
+            ctx.beginPath()
+            ctx.arc(0, 0, r, 0, Math.PI * 2)
+            if (fuell) {
+              ctx.fillStyle = fuell
+              ctx.fill()
+            }
+            if (strich) {
+              ctx.strokeStyle = strich
+              ctx.lineWidth = breite
+              ctx.stroke()
+            }
+          }
+          // Graben und Rand
+          kreis(ANSICHT - 0.05, F.graben, F.rand, 0.08)
+          ctx.globalAlpha = 0.35
+          kreis(K.R_BRETT + 0.02, null, F.rand, 0.12)
+          ctx.globalAlpha = 1
+          kreis(K.R_BRETT, F.brett)
+          // eigenes Viertel der Person am Zug
+          if (phase === 'zielen' || phase === 'rechner') {
+            const m = C.sitzWinkel(aktSitz().sitz)
+            ctx.beginPath()
+            ctx.arc(0, 0, K.R_SCHUSS + 0.55, m - Math.PI / 4, m + Math.PI / 4)
+            ctx.arc(0, 0, K.R_SCHUSS - 0.55, m + Math.PI / 4, m - Math.PI / 4, true)
+            ctx.closePath()
+            ctx.globalAlpha = 0.28
+            ctx.fillStyle = F.team[aktSitz().team]
+            ctx.fill()
+            ctx.globalAlpha = 1
+          }
+          // Ringe und Viertellinien
+          kreis(K.R_SCHUSS, null, F.linie, 0.13)
+          kreis(K.R10, null, F.linie, 0.08)
+          kreis(K.R15, null, F.linie, 0.08)
+          ctx.strokeStyle = F.linie
+          ctx.lineWidth = 0.08
+          for (let k = 0; k < 4; k++) {
+            const a = Math.PI / 4 + (k * Math.PI) / 2
+            ctx.beginPath()
+            ctx.moveTo(K.R10 * Math.cos(a), K.R10 * Math.sin(a))
+            ctx.lineTo(K.R_SCHUSS * Math.cos(a), K.R_SCHUSS * Math.sin(a))
+            ctx.stroke()
+          }
+          // Ringwerte (vom unteren Platz aus lesbar, mitgedreht)
+          ctx.fillStyle = F.linie
+          ctx.font = '600 0.85px system-ui, sans-serif'
+          ctx.textAlign = 'center'
+          ctx.textBaseline = 'middle'
+          ctx.globalAlpha = 0.85
+          for (const [r, t] of [[(K.R15 + K.R10) / 2, '10'], [(K.R10 + K.R_SCHUSS) / 2, '5'], [K.R15 - 1.3, '15']]) {
+            ctx.save()
+            ctx.rotate(-drehung)
+            ctx.fillText(t, 0, r)
+            ctx.restore()
+          }
+          ctx.globalAlpha = 1
+          // Loch
+          kreis(K.R_LOCH, F.graben, F.linie, 0.08)
+          // Stifte
+          for (const p of C.STIFTE) {
+            ctx.beginPath()
+            ctx.arc(p.x, p.y, K.R_STIFT, 0, Math.PI * 2)
+            ctx.fillStyle = F.stift
+            ctx.fill()
+          }
+          // Scheiben
+          const scheibe = (x, y, team, alpha, rahmen) => {
+            ctx.globalAlpha = alpha
+            ctx.beginPath()
+            ctx.arc(x, y, K.R, 0, Math.PI * 2)
+            ctx.fillStyle = F.team[team]
+            ctx.fill()
+            ctx.lineWidth = 0.06
+            ctx.strokeStyle = F.rand
+            ctx.globalAlpha = alpha * 0.55
+            ctx.stroke()
+            ctx.globalAlpha = alpha * 0.45
+            ctx.beginPath()
+            ctx.arc(x, y, K.R * 0.62, 0, Math.PI * 2)
+            ctx.strokeStyle = F.licht
+            ctx.lineWidth = 0.07
+            ctx.stroke()
+            ctx.globalAlpha = 1
+            if (rahmen) {
+              ctx.beginPath()
+              ctx.arc(x, y, K.R + 0.16, 0, Math.PI * 2)
+              ctx.strokeStyle = rahmen
+              ctx.lineWidth = 0.1
+              ctx.stroke()
+            }
+          }
+          for (const sch of spiel.welt.scheiben) {
+            if (sch.ort === 'graben' || sch.ort === 'weg') scheibe(sch.x, sch.y, sch.team, 0.5)
+          }
+          for (const sch of spiel.welt.scheiben) {
+            if (sch.ort === 'brett') scheibe(sch.x, sch.y, sch.team, 1, sch.id === letzterSchuss && phase !== 'rollt' ? F.ziel : null)
+          }
+          // Scheibe am Abschuss und Zielhilfe
+          if (phase === 'zielen' || phase === 'rechner') {
+            const p = C.startpunkt(ziel.phi)
+            const team = aktSitz().team
+            const frei = C.platzFrei(spiel.welt, aktSitz().sitz, ziel.phi)
+            scheibe(p.x, p.y, team, phase === 'zielen' ? 0.9 : 1, frei ? F.ziel : F.fehler)
+            if (ziel.zeigen) {
+              const ok = phase === 'rechner' || ziel.gueltig
+              const laenge = 1.2 + ziel.kraft * 9
+              const ex = p.x + Math.cos(ziel.richtung) * laenge
+              const ey = p.y + Math.sin(ziel.richtung) * laenge
+              ctx.strokeStyle = ok ? F.ziel : F.fehler
+              ctx.lineWidth = 0.14
+              ctx.setLineDash([0.35, 0.25])
+              ctx.beginPath()
+              ctx.moveTo(p.x + Math.cos(ziel.richtung) * K.R, p.y + Math.sin(ziel.richtung) * K.R)
+              ctx.lineTo(ex, ey)
+              ctx.stroke()
+              ctx.setLineDash([])
+              const a = ziel.richtung
+              ctx.beginPath()
+              ctx.moveTo(ex + Math.cos(a) * 0.5, ey + Math.sin(a) * 0.5)
+              ctx.lineTo(ex + Math.cos(a + 2.5) * 0.5, ey + Math.sin(a + 2.5) * 0.5)
+              ctx.lineTo(ex + Math.cos(a - 2.5) * 0.5, ey + Math.sin(a - 2.5) * 0.5)
+              ctx.closePath()
+              ctx.fillStyle = ok ? F.ziel : F.fehler
+              ctx.fill()
+            }
+          }
+          ctx.setTransform(1, 0, 0, 1, 0, 0)
+        }
+
+        menue()
+      })()
+    </script>
+  </body>
+</html>
