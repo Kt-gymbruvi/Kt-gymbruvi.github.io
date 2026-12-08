@@ -2,6 +2,13 @@
 
 Neue Entscheidungen oben anfügen: Datum, Entscheidung, Grund, verworfene Alternativen.
 
+## 2026-12-08 – Lernwelten: Grundsätze für den Pilot
+- Konzept in `docs/KONZEPT-LERNWELTEN.md`: Unterrichtsreihen als erkundbare Welten mit Orten, Fähigkeiten und Sperren; eine Welt ist ein Lernangebot (Daten in `welt.js`, ein gemeinsamer Spieler).
+- **Fortschritt im `localStorage` des Schülergeräts** (besuchte Orte, Fähigkeiten, Tagebuch), ohne Namen, nie an einen Server; dazu ein Fortschrittscode für den Gerätewechsel. Grund: Reihen laufen über mehrere Stunden. Verworfen: nur Fortschrittscode (Codes gehen verloren), Speicherung auf dem Server (Schülerdaten).
+- Allein oder als Team an einem Gerät, ohne Rollen im Team. Verworfen: Teams mit verteilten Rollen (deutlich aufwendiger).
+- Rahmengeschichte mit Leitfrage, wenigen Figuren und Finale. Verworfen: durchgehendes Abenteuer (zu viel Text), rein sachliche Karte (zu wenig Sog).
+- Pilot mit einem Thema, das die Lehrkraft demnächst unterrichtet.
+
 ## 2026-11-23 – Spiele für mehrere: eigene Spiele statt Nachbauten, Spielleitung auf einem Gerät
 - **Eigene Namen und eigenes Aussehen.** Gewünscht waren bekannte Brett- und Kartenspiele (Kniffel, Uno, Blokus, Risiko, Catan, Zug um Zug, Carcassonne). Gebaut sind eigene Spiele mit ähnlichen Abläufen (Würfelglück, Farbenjagd, Ecke an Ecke, Grenzland, Inselhandel, Schienennetz, Kachelland): Namen, Karten, Bretter und Grafiken der Originale sind geschützt und gehören nicht auf eine öffentliche Seite. Regeln teils vereinfacht (z. B. Inselhandel nur mit Bankhandel 4:1, ohne Häfen und Handel unter Spielern; seine Erweiterung heißt „Ritter & Piraten“ statt wie das Original, Denkmäler werden sofort aufgedeckt, Fortschrittskarten sind die Entwicklungskarten ohne Wächter, Kartenabwurf bei der 7 geschieht per Zufall, die geplünderte Stadt wählt das Spiel (zuerst eine ohne Mauer); Grenzland mit Rundenzahl, damit es in eine Stunde passt).
 - **Spielleitung beim Anbieter (host-autoritativ).** Bei 2 bis 6 Personen und verdeckten Karten taugt das Zwei-Personen-Verfahren (jeder prüft selbst) nicht. Ein Gerät rechnet, alle anderen schicken nur Wünsche. Verworfen: Stand in der Datenbank (Speicherung, Datenschutz), jeder rechnet selbst (verdeckte Karten wären sichtbar, Abweichungen). Bewusst hingenommen: Wer es darauf anlegt, kann im Browser die Karten der anderen sehen – ein Unterrichtsspiel, kein Wettbewerb.

@@ -3,6 +3,9 @@
 Stand: 21.11.2026 · live unter https://kt-gymbruvi.github.io/ (`main` = `origin/main`). Zweig `sofort-paket` (Fehler aus dem Audit vom 21.11.2026) wartet auf Zustimmung. Die neue Startseite „Lehrraum“ ist damit die Startseite der Plattform; der Zweig `lehrraum-phase-1` ist in `main` aufgegangen.
 Plan und Hintergrund: `docs/PROJECT_AUDIT.md`, `FEATURE_INVENTORY.md`, `ARCHITECTURE.md`, `IMPLEMENTATION_ROADMAP.md`.
 
+## Konzept „Lernwelten“ (08.12.2026, nur Konzept, nichts gebaut)
+- Unterrichtsreihen als erkundbare Abenteuer: Start, Karte mit Orten, je Ort eine andere Methode, Fähigkeiten als „Gegenstände“, Sperren zwischen Orten, Finale. Bestehende Lernangebote werden zu Orten. Konzept in `docs/KONZEPT-LERNWELTEN.md`, Entscheidungen dort in Abschnitt 10 (Fortschritt im `localStorage` der Schülergeräte erlaubt, allein oder als Team, Rahmengeschichte). Pilotwelt „Die Spur des Kohlenstoffs“ (Kohlenstoffkreislauf, Energiefluss, Nahrungsnetz im Wald; Sek II, zwei Doppelstunden) in Abschnitt 11 entworfen. Offen: Name.
+
 ## Startseite neu gestaltet: Entwurf D ohne Seitenleiste (veröffentlicht am 25.11.2026, Zweig `startseite-entwurf-d`)
 - Ziel der Lehrkraft: Startseite „edel und clean“ und auf dem iPad (quer) ohne Scrollen. Entwürfe A–D auf einer Claude-Zeichenfläche, gewählt wurde D (Cockpit aus B + Docks aus C).
 - **Aufbau:** Glas-Kopfleiste (Logo, Suche, Hell/Dunkel, QR, Anmelden/Konto); keine Seitenleiste mehr. Oben grüne Karte (`--kopf`): angemeldet Datum, „Guten Morgen/Tag/Abend“, `SEITE.willkommenZeile`, Knöpfe „Tafel öffnen“ (orange) und „Notenbuch“; daneben „Meine Klassen“ als Raster mit „Tafel starten“. Gast: PIN-Feld mit „Zum Quiz“/„Zur Abstimmung“ in der grünen Karte, daneben große Karte „Tafel als Gast“. Darunter vier Kacheln, unten zwei Docks (Werkzeuge, Links) mit Logos.
