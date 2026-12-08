@@ -3,7 +3,7 @@
 Stand: 21.11.2026 · live unter https://kt-gymbruvi.github.io/ (`main` = `origin/main`). Zweig `sofort-paket` (Fehler aus dem Audit vom 21.11.2026) wartet auf Zustimmung. Die neue Startseite „Lehrraum“ ist damit die Startseite der Plattform; der Zweig `lehrraum-phase-1` ist in `main` aufgegangen.
 Plan und Hintergrund: `docs/PROJECT_AUDIT.md`, `FEATURE_INVENTORY.md`, `ARCHITECTURE.md`, `IMPLEMENTATION_ROADMAP.md`.
 
-## Feinschliff nach den Apple-Skills (08.12.2026, Zweig `ccr-b758b285-0if1rs`, nicht veröffentlicht)
+## Feinschliff nach den Apple-Skills (veröffentlicht am 08.12.2026, Zweig `ccr-b758b285-0if1rs`)
 - Grüne Karte auch im dunklen Modus grün; Wechsel hell/dunkel blendet weich über; Fenster (QR, Anmeldung, Passwort) blenden mit leichter Vergrößerung ein und aus; „Transparenz reduzieren“ und „Kontrast erhöhen“ des Geräts werden beachtet (Token `--glas-filter`, auch in Werkzeugen und Lernangeboten); Impressum als Textlink im Fuß statt Symbol im Kopf. Gründe in `docs/DECISIONS.md`.
 - Geprüft in Chromium: Bildschirmfotos 1180 × 820 hell/dunkel und 375 px, Umschalten, Öffnen/Schließen des QR-Fensters, „Mehr Kontrast“, „Bewegung reduzieren“; `pruefen.mjs` und `darstellung.mjs`. Nicht geprüft: Safari/iPad (Überblendungen erst ab Safari 17.5/18), Lehrkraft-Ansicht.
 
