@@ -1,0 +1,1028 @@
+/* Lernwelten – gemeinsames Aussehen des Spielers (lernen/welt/spieler.js).
+   Braucht gemeinsam/tokens.css, gemeinsam/grundlage.css und werkzeuge/werkzeug.css (Glas-Kopfleiste).
+   Farben nur über die Variablen aus gemeinsam/tokens.css. */
+
+.welt {
+  width: min(var(--breite), 100% - 2rem);
+  margin: 0 auto 3rem;
+}
+
+/* ---------- Kopf der Welt ---------- */
+.welt-kopf {
+  margin: 0.5rem 0 1.25rem;
+}
+.welt-kopf .pfad {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 0.9375rem;
+}
+.welt-kopf h2 {
+  margin: 0.15rem 0 0.4rem;
+  font-size: clamp(1.9rem, 4vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: var(--abstand-titel);
+}
+.welt-kopf .leitfrage {
+  max-width: 62ch;
+  margin: 0;
+  color: var(--text-2);
+}
+
+/* ---------- Karten, Kleintitel, Knöpfe ---------- */
+.w-karte {
+  padding: 1.25rem;
+  border: 1px solid var(--haarlinie);
+  border-radius: var(--radius-gross);
+  background: var(--flaeche);
+  box-shadow: var(--schatten-klein);
+}
+.w-kleintitel {
+  margin: 0 0 0.5rem;
+  color: var(--text-2);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.w-knopf {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: var(--tippflaeche);
+  padding: 0.5rem 1.25rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--akzent);
+  color: var(--akzent-text);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform var(--schnell), background-color var(--schnell);
+}
+.w-knopf:hover {
+  background: var(--akzent-schwebe);
+}
+.w-knopf:active {
+  transform: scale(0.96);
+}
+.w-knopf:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.w-knopf.zweit {
+  background: var(--flaeche-2);
+  color: var(--text);
+}
+.w-knopf.zweit:hover {
+  background: var(--druecken);
+}
+.w-knopf.leise {
+  background: transparent;
+  color: var(--verweis);
+}
+.w-knopf.leise:hover {
+  background: var(--schwebe);
+}
+.w-knopf.klein {
+  min-height: 2.25rem;
+  padding: 0.25rem 0.9rem;
+  font-size: 0.9375rem;
+}
+.w-knopf .symbol {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+.w-knopfzeile {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-top: 1rem;
+}
+.w-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2rem;
+  padding: 0.2rem 0.75rem;
+  border-radius: 999px;
+  background: var(--flaeche-2);
+  color: var(--text-2);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+.w-chip .symbol {
+  width: 1rem;
+  height: 1rem;
+}
+.w-chip.faehigkeit {
+  background: var(--tafel-hell);
+  color: var(--tafel);
+  font-weight: 600;
+}
+.w-chip.abzeichen {
+  background: var(--lernen-hell);
+  color: var(--lernen);
+  font-weight: 600;
+}
+
+/* ---------- Übersicht: Karte + Seitenspalte ---------- */
+.welt-uebersicht {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+@media (min-width: 60rem) {
+  .welt-uebersicht {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+    align-items: start;
+  }
+}
+.welt-seite {
+  display: grid;
+  gap: 1rem;
+}
+.rucksack-liste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.rucksack-leer {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 0.9375rem;
+}
+.fortschritt-balken {
+  height: 0.5rem;
+  margin: 0.5rem 0 0.25rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--flaeche-2);
+}
+.fortschritt-balken span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--akzent);
+  transition: width var(--sanft);
+}
+.fortschritt-text {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 0.9375rem;
+}
+
+/* ---------- Die Karte (SVG) ---------- */
+.weltkarte {
+  padding: 0.5rem;
+  overflow: hidden;
+}
+.weltkarte svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.wk-grund {
+  fill: var(--bibliothek-hell);
+}
+.wk-baum {
+  fill: var(--bibliothek);
+  opacity: 0.16;
+}
+.wk-see {
+  fill: var(--unterrichten-hell);
+}
+.wk-weg {
+  fill: none;
+  stroke: var(--linie-stark);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 2 12;
+}
+.wk-weg.frei {
+  stroke: var(--tafel);
+  opacity: 0.55;
+}
+.wk-ort {
+  cursor: pointer;
+  outline: none;
+}
+.wk-ort circle.wk-kreis {
+  fill: var(--flaeche);
+  stroke: var(--linie-stark);
+  stroke-width: 3;
+  transition: transform var(--schnell);
+}
+.wk-ort .wk-symbol {
+  color: var(--text-2);
+}
+.wk-ort.offen circle.wk-kreis {
+  stroke: var(--akzent);
+  stroke-width: 5;
+}
+.wk-ort.offen .wk-symbol {
+  color: var(--akzent);
+}
+.wk-ort.fertig circle.wk-kreis {
+  fill: var(--gewaehlt);
+  stroke: var(--gewaehlt);
+}
+.wk-ort.fertig .wk-symbol {
+  color: var(--gewaehlt-text);
+}
+.wk-ort.gesperrt circle.wk-kreis {
+  fill: var(--flaeche-2);
+  stroke-dasharray: 6 6;
+}
+.wk-ort.neben circle.wk-kreis {
+  stroke: var(--lernen);
+}
+.wk-ort.neben.offen .wk-symbol {
+  color: var(--lernen);
+}
+.wk-ort.hilfe circle.wk-kreis {
+  stroke: var(--unterrichten);
+}
+.wk-ort.hilfe .wk-symbol {
+  color: var(--unterrichten);
+}
+.wk-ort:hover circle.wk-kreis,
+.wk-ort:focus-visible circle.wk-kreis {
+  stroke: var(--fokus);
+  stroke-width: 6;
+}
+.wk-name {
+  fill: var(--text);
+  font-family: var(--schrift);
+  font-size: 22px;
+  font-weight: 600;
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: var(--bibliothek-hell);
+  stroke-width: 6px;
+  stroke-linejoin: round;
+}
+.wk-art {
+  fill: var(--text-2);
+  font-family: var(--schrift);
+  font-size: 16px;
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: var(--bibliothek-hell);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+.wk-schloss {
+  fill: var(--flaeche);
+  stroke: var(--linie-stark);
+  stroke-width: 2;
+}
+.wk-haken {
+  fill: var(--akzent-hell);
+  stroke: var(--gewaehlt);
+  stroke-width: 2;
+}
+.wk-zeichen {
+  color: var(--text-2);
+}
+
+/* ---------- Liste der Orte (Handy; auf großen Bildschirmen zusätzlich unter der Karte) ---------- */
+.ortliste {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+  border: 1px solid var(--haarlinie);
+  border-radius: var(--radius-gross);
+  background: var(--flaeche);
+  box-shadow: var(--schatten-klein);
+}
+.ortliste li + li {
+  border-top: 1px solid var(--haarlinie);
+}
+.ortliste button {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  align-items: center;
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 0.6rem 1rem;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.ortliste button:hover {
+  background: var(--schwebe);
+}
+.ortliste .ol-symbol {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.7rem;
+  background: var(--flaeche-2);
+  color: var(--text-2);
+}
+.ortliste .offen .ol-symbol {
+  background: var(--akzent-hell);
+  color: var(--akzent);
+}
+.ortliste .fertig .ol-symbol {
+  background: var(--gewaehlt);
+  color: var(--gewaehlt-text);
+}
+.ortliste .ol-name {
+  display: block;
+  font-weight: 600;
+}
+.ortliste .ol-text {
+  display: block;
+  color: var(--text-2);
+  font-size: 0.875rem;
+}
+.ortliste .ol-status {
+  color: var(--text-2);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+@media (min-width: 40rem) {
+  .welt-handyliste {
+    display: none;
+  }
+}
+@media (max-width: 39.99rem) {
+  .weltkarte {
+    display: none;
+  }
+}
+
+/* ---------- Ein Ort ---------- */
+.ort-kopf {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+.ort-kopf h2 {
+  margin: 0;
+  font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+  line-height: 1.15;
+  letter-spacing: var(--abstand-titel);
+}
+.ort-kopf .ort-art {
+  margin: 0.15rem 0 0;
+  color: var(--text-2);
+}
+.schritte {
+  display: grid;
+  gap: 1rem;
+  max-width: 52rem;
+}
+.schritt-erledigt > summary {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.4rem 1rem;
+  border-radius: var(--radius);
+  background: var(--flaeche-2);
+  color: var(--text-2);
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+}
+.schritt-erledigt > summary::-webkit-details-marker {
+  display: none;
+}
+.schritt-erledigt > summary .symbol {
+  width: 1.1rem;
+  height: 1.1rem;
+  color: var(--tafel);
+}
+.schritt-erledigt[open] > summary {
+  margin-bottom: 0.5rem;
+}
+.schritt h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.2rem;
+}
+.schritt p {
+  margin: 0 0 0.75rem;
+}
+.schritt p:last-child {
+  margin-bottom: 0;
+}
+.schritt .frage {
+  margin-top: 1rem;
+  font-weight: 600;
+}
+.figur {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  margin: 0 0 0.9rem;
+}
+.figur .figur-bild {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  background: var(--lernen-hell);
+  color: var(--lernen);
+  font-weight: 700;
+}
+.figur .figur-rede {
+  padding: 0.7rem 1rem;
+  border-radius: 0.25rem var(--radius-gross) var(--radius-gross) var(--radius-gross);
+  background: var(--flaeche-2);
+}
+.figur .figur-name {
+  display: block;
+  color: var(--text-2);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.merke {
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--akzent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--akzent-hell);
+}
+.formel {
+  overflow-x: auto;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius);
+  background: var(--flaeche-2);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  white-space: nowrap;
+}
+.w-tabelle-rahmen {
+  overflow-x: auto;
+  margin: 0.5rem 0 1rem;
+}
+.w-tabelle {
+  min-width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+.w-tabelle th,
+.w-tabelle td {
+  padding: 0.45rem 0.7rem;
+  border-bottom: 1px solid var(--linie);
+  text-align: left;
+}
+.w-tabelle th {
+  color: var(--text-2);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.w-tabelle td.zahl,
+.w-tabelle th.zahl {
+  text-align: right;
+}
+.w-quelle {
+  color: var(--text-2);
+  font-size: 0.8125rem;
+}
+
+/* Diagramm */
+.w-diagramm {
+  margin: 0.5rem 0 1rem;
+}
+.w-diagramm svg {
+  display: block;
+  width: 100%;
+  max-width: 44rem;
+  height: auto;
+}
+.wd-achse {
+  stroke: var(--linie-stark);
+  stroke-width: 1.5;
+}
+.wd-gitter {
+  stroke: var(--linie);
+  stroke-width: 1;
+}
+.wd-null {
+  stroke: var(--text-2);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+.wd-text {
+  fill: var(--text-2);
+  font-family: var(--schrift);
+  font-size: 13px;
+}
+.wd-titel {
+  fill: var(--text);
+  font-family: var(--schrift);
+  font-size: 13px;
+  font-weight: 600;
+}
+.wd-linie {
+  fill: none;
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.wd-punkt {
+  stroke: var(--flaeche);
+  stroke-width: 2;
+}
+.wd-farbe-0 {
+  stroke: var(--tafel);
+  fill: var(--tafel);
+}
+.wd-farbe-1 {
+  stroke: var(--lernen);
+  fill: var(--lernen);
+}
+.wd-farbe-2 {
+  stroke: var(--unterrichten);
+  fill: var(--unterrichten);
+}
+.wd-farbe-3 {
+  stroke: var(--interaktion);
+  fill: var(--interaktion);
+}
+.wd-linie[class*='wd-farbe'] {
+  fill: none;
+}
+.wd-legende {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin-top: 0.25rem;
+  color: var(--text-2);
+  font-size: 0.875rem;
+}
+.wd-legende span::before {
+  content: '';
+  display: inline-block;
+  width: 1rem;
+  height: 0.25rem;
+  margin-right: 0.35rem;
+  border-radius: 999px;
+  vertical-align: middle;
+  background: currentColor;
+}
+.wd-legende .wd-l-0::before {
+  background: var(--tafel);
+}
+.wd-legende .wd-l-1::before {
+  background: var(--lernen);
+}
+.wd-legende .wd-l-2::before {
+  background: var(--unterrichten);
+}
+.wd-legende .wd-l-3::before {
+  background: var(--interaktion);
+}
+
+/* ---------- Aufgaben ---------- */
+.optionen {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+.option {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  width: 100%;
+  min-height: var(--tippflaeche);
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--linie);
+  border-radius: var(--radius);
+  background: var(--flaeche);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--schnell), border-color var(--schnell);
+}
+.option:hover {
+  background: var(--schwebe);
+}
+.option input {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0.15rem 0 0;
+  accent-color: var(--akzent);
+}
+.option.gewaehlt {
+  border-color: var(--akzent);
+}
+.option.richtig {
+  border-color: var(--tafel);
+  background: var(--tafel-hell);
+}
+.option.falsch {
+  border-color: var(--fehler);
+}
+.option.gesperrt {
+  border-style: dashed;
+  color: var(--text-2);
+  cursor: not-allowed;
+}
+.option .symbol {
+  flex: none;
+  width: 1.2rem;
+  height: 1.2rem;
+  margin-top: 0.15rem;
+}
+.rueckmeldung {
+  margin-top: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  background: var(--flaeche-2);
+}
+.rueckmeldung.richtig {
+  background: var(--tafel-hell);
+}
+.rueckmeldung.falsch {
+  box-shadow: inset 4px 0 0 var(--fehler);
+}
+.rueckmeldung strong {
+  display: block;
+}
+.hinweise {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+.hinweis-text {
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius);
+  background: var(--unterrichten-hell);
+}
+.hinweis-text strong {
+  color: var(--unterrichten);
+}
+.foerder-hinweis {
+  margin-top: 0.5rem;
+  color: var(--text-2);
+  font-size: 0.9375rem;
+}
+.w-eingabe {
+  min-height: var(--tippflaeche);
+  padding: 0.5rem 0.9rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--flaeche-2);
+  color: var(--text);
+  font: inherit;
+}
+.w-eingabe:focus {
+  outline: none;
+  background: var(--flaeche);
+  box-shadow:
+    0 0 0 1px var(--haarlinie),
+    0 0 0 4px color-mix(in srgb, var(--fokus) 35%, transparent);
+}
+.w-eingabe.falsch {
+  box-shadow: inset 0 0 0 2px var(--fehler);
+}
+.zahl-zeile {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-top: 0.75rem;
+}
+.zahl-zeile .w-eingabe {
+  width: 9rem;
+  font-variant-numeric: tabular-nums;
+}
+.code-eingabe {
+  width: 10rem;
+  font-size: 1.5rem;
+  letter-spacing: 0.3em;
+  text-align: center;
+  text-transform: uppercase;
+}
+textarea.w-eingabe {
+  display: block;
+  width: 100%;
+  min-height: 8rem;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+/* Reihenfolge */
+.reihe {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: reihe;
+}
+.reihe li {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) auto;
+  gap: 0.5rem;
+  align-items: center;
+  min-height: var(--tippflaeche);
+  padding: 0.35rem 0.4rem 0.35rem 0.75rem;
+  border: 1px solid var(--linie);
+  border-radius: var(--radius);
+  background: var(--flaeche);
+  counter-increment: reihe;
+}
+.reihe li::before {
+  content: counter(reihe);
+  color: var(--text-2);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.reihe li.falsch {
+  border-color: var(--fehler);
+}
+.reihe li.richtig {
+  border-color: var(--tafel);
+  background: var(--tafel-hell);
+}
+.reihe .schieber {
+  display: flex;
+  gap: 0.25rem;
+}
+.reihe .schieber button {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--flaeche-2);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.reihe .schieber button:hover {
+  background: var(--druecken);
+}
+.reihe .schieber button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.reihe .schieber .symbol {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+.reihe .hoch .symbol {
+  transform: rotate(90deg);
+}
+.reihe .runter .symbol {
+  transform: rotate(-90deg);
+}
+
+/* Zuordnung */
+.zuordnung {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+}
+.zuordnung-zeile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.35rem;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--linie);
+  border-radius: var(--radius);
+  background: var(--flaeche);
+}
+@media (min-width: 40rem) {
+  .zuordnung-zeile {
+    grid-template-columns: minmax(0, 1fr) minmax(12rem, 16rem);
+  }
+}
+.zuordnung-zeile.falsch {
+  border-color: var(--fehler);
+}
+.zuordnung-zeile.richtig {
+  border-color: var(--tafel);
+  background: var(--tafel-hell);
+}
+.zuordnung-zeile select {
+  width: 100%;
+}
+
+/* Labor (eingebettetes Lernangebot) */
+.labor-rahmen {
+  overflow: hidden;
+  margin-top: 1rem;
+  border: 1px solid var(--haarlinie);
+  border-radius: var(--radius-gross);
+  background: var(--flaeche);
+}
+.labor-rahmen iframe {
+  display: block;
+  width: 100%;
+  height: min(78vh, 52rem);
+  border: 0;
+}
+
+/* Kriterien zur Selbstprüfung */
+.kriterien {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.kriterien label {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  min-height: 2.5rem;
+  padding: 0.3rem 0;
+  cursor: pointer;
+}
+.kriterien input {
+  flex: none;
+  width: 1.2rem;
+  height: 1.2rem;
+  margin-top: 0.2rem;
+  accent-color: var(--akzent);
+}
+.fruehere-notiz {
+  margin: 0 0 0.75rem;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius);
+  background: var(--flaeche-2);
+  color: var(--text-2);
+  font-style: italic;
+  white-space: pre-wrap;
+}
+
+/* Belohnung am Ende eines Ortes */
+.belohnung {
+  text-align: center;
+}
+.belohnung .belohnung-symbol {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  margin: 0 auto 0.75rem;
+  border-radius: 999px;
+  background: var(--gewaehlt);
+  color: var(--gewaehlt-text);
+}
+.belohnung .belohnung-symbol .symbol {
+  width: 2rem;
+  height: 2rem;
+}
+.belohnung h3 {
+  margin: 0 0 0.25rem;
+}
+.belohnung .rucksack-liste {
+  justify-content: center;
+  margin: 0.75rem 0;
+}
+.belohnung .w-knopfzeile {
+  justify-content: center;
+}
+.faehigkeit-text {
+  max-width: 40rem;
+  margin: 0 auto 0.5rem;
+  color: var(--text-2);
+}
+
+/* Lehrkraft-Leiste und Lösungen */
+.lehrkraft-leiste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px dashed var(--linie-stark);
+  border-radius: var(--radius-gross);
+  color: var(--text-2);
+  font-size: 0.9375rem;
+}
+.loesung {
+  margin-top: 0.75rem;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius);
+  background: var(--interaktion-hell);
+  font-size: 0.9375rem;
+}
+.loesung strong {
+  color: var(--interaktion);
+}
+
+/* Fenster (Fortschrittscode, Tagebuch) */
+.w-fenster {
+  width: min(40rem, 100% - 2rem);
+  max-height: calc(100dvh - 2rem);
+  padding: 1.5rem;
+  border: 1px solid var(--haarlinie);
+  border-radius: calc(var(--rund) + 0.5rem);
+  background: var(--flaeche);
+  color: var(--text);
+  box-shadow: var(--schatten-hoch);
+}
+.w-fenster::backdrop {
+  background: var(--abdunkeln);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.w-fenster h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.4rem;
+}
+.code-anzeige {
+  margin: 0.5rem 0 1rem;
+  padding: 0.75rem;
+  border-radius: var(--radius);
+  background: var(--flaeche-2);
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Gutachten / Tagebuch zum Drucken */
+.gutachten h2 {
+  margin: 0 0 0.25rem;
+}
+.gutachten .g-unter {
+  margin: 0 0 1.25rem;
+  color: var(--text-2);
+}
+.gutachten section {
+  margin-top: 1.25rem;
+  break-inside: avoid;
+}
+.gutachten h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+}
+.gutachten .g-eintrag {
+  margin: 0 0 0.75rem;
+}
+.gutachten .g-frage {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 0.875rem;
+}
+.gutachten .g-antwort {
+  margin: 0.15rem 0 0;
+  white-space: pre-wrap;
+}
+.gutachten .g-leer {
+  color: var(--text-2);
+  font-style: italic;
+}
+
+@media print {
+  .werkzeug-kopf,
+  .welt-kopf,
+  .lehrkraft-leiste,
+  .w-knopfzeile,
+  .welt-uebersicht,
+  .ort-ansicht,
+  .w-fuss {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+  .gutachten-ansicht {
+    display: block !important;
+  }
+}
+
+.w-fuss {
+  margin-top: 3rem;
+  padding: 1.25rem 0 2rem;
+  border-top: 1px solid var(--linie);
+  color: var(--text-2);
+  font-size: 0.95rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

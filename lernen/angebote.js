@@ -458,6 +458,16 @@ window.ANGEBOTE = [
     datum: '2026-11-17',
   },
   {
+    ordner: 'spur-des-kohlenstoffs',
+    titel: 'Lernwelt: Die Spur des Kohlenstoffs',
+    fach: 'bio',
+    stufen: ['sek2'],
+    thema: 'oeko',
+    art: 'lernwelt',
+    text: 'Eine Unterrichtsreihe als Expedition durch den Buchenwald: Kohlenstoffkreislauf, Energiefluss und Nahrungsnetz an neun Orten erforschen, Fähigkeiten sammeln und ein Gutachten schreiben (2 Doppelstunden).',
+    datum: '2026-12-08',
+  },
+  {
     ordner: 'lebensmittel-sortieren',
     titel: 'Lebensmittel sortieren',
     fach: 'bio',

@@ -2,6 +2,13 @@
 
 Neue Entscheidungen oben anfügen: Datum, Entscheidung, Grund, verworfene Alternativen.
 
+## 2026-12-08 – Lernwelten: Grundsätze für den Pilot
+- Konzept in `docs/KONZEPT-LERNWELTEN.md`: Unterrichtsreihen als erkundbare Welten mit Orten, Fähigkeiten und Sperren; eine Welt ist ein Lernangebot (Daten in `welt.js`, ein gemeinsamer Spieler).
+- **Fortschritt im `localStorage` des Schülergeräts** (besuchte Orte, Fähigkeiten, Tagebuch), ohne Namen, nie an einen Server; dazu ein Fortschrittscode für den Gerätewechsel. Grund: Reihen laufen über mehrere Stunden. Verworfen: nur Fortschrittscode (Codes gehen verloren), Speicherung auf dem Server (Schülerdaten).
+- Allein oder als Team an einem Gerät, ohne Rollen im Team. Verworfen: Teams mit verteilten Rollen (deutlich aufwendiger).
+- Rahmengeschichte mit Leitfrage, wenigen Figuren und Finale. Verworfen: durchgehendes Abenteuer (zu viel Text), rein sachliche Karte (zu wenig Sog).
+- Pilot mit einem Thema, das die Lehrkraft demnächst unterrichtet.
+
 ## 2026-12-04 – Stoppuhr für Läufe: Kacheln zum Antippen, Lauf nur im Tab
 - **Wunsch der Lehrkraft:** elegante Stoppuhr für bis zu 30 Kinder mit Rundenzähler, fürs iPad, ganze Seite. Umgesetzt als Werkzeug `werkzeuge/stoppuhr/` im Dock „Werkzeuge“.
 - **Eine Kachel je Person, feste Reihenfolge**, Größe passt sich der Fläche an (30 Kacheln auf dem iPad quer ca. 187 × 134 px). Antippen zählt eine Runde; die Zeit gilt ab dem Auflegen des Fingers. Feste Plätze statt Sortierung nach Rang, damit die Hand die Kachel blind findet. Doppeltipp-Schutz (Vorgabe 5 s), Rückgängig für den letzten Schritt, lange drücken für Korrekturen (Runde streichen/nachtragen, ins Ziel, aufgegeben).
