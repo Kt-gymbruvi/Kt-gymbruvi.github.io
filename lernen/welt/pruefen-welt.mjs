@@ -84,6 +84,10 @@ function pruefe(W) {
         case 'labor':
           if (!existsSync(join(lernen, s.angebot || '-', 'index.html'))) fehler.push(`${wo}: Lernangebot lernen/${s.angebot}/ fehlt`)
           break
+        case 'begruendung':
+          if (!s.musterloesung) fehler.push(`${wo}: musterloesung fehlt`)
+          if (!s.frage) fehler.push(`${wo}: frage fehlt`)
+          break
         case 'tagebuch':
           if (s.zeige && !tagebuchSchluessel.has(s.zeige)) fehler.push(`${wo}: zeige verweist auf keinen Tagebuch-Schritt (${s.zeige})`)
           break

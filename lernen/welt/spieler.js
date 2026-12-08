@@ -455,7 +455,7 @@
     if (s.kurz) return s.kurz
     const frage = (s.frage || '').replace(/<[^>]+>/g, '')
     if (frage) return frage.length > 80 ? frage.slice(0, 78) + ' …' : frage
-    return { text: 'Gelesen', tagebuch: 'Tagebuch-Eintrag', labor: 'Labor', streit: 'Streitgespräch' }[s.typ] || 'Aufgabe gelöst'
+    return { text: 'Gelesen', tagebuch: 'Tagebuch-Eintrag', begruendung: 'Begründung', labor: 'Labor', streit: 'Streitgespräch' }[s.typ] || 'Aufgabe gelöst'
   }
 
   function zeigeBelohnung(o) {
@@ -967,6 +967,72 @@
       weiterKnopf(k, ctx, s.weiter || 'Ich habe untersucht – weiter')
     },
 
+    /* Begründen und vergleichen: eigene Antwort schreiben, dann mit der Musterlösung vergleichen.
+       Die Antwort landet im Forschertagebuch (Gutachten). */
+    begruendung(k, s, ctx) {
+      if (s.frage) k.append(el('p', { class: 'frage', html: s.frage }))
+      const feld = el('textarea', { class: 'w-eingabe', 'aria-label': 'Deine Antwort', placeholder: s.platzhalter || 'Schreibe deine Antwort in ganzen Sätzen …' })
+      feld.value = zustand.tagebuch[ctx.schluessel] || ''
+      feld.addEventListener('input', () => {
+        zustand.tagebuch[ctx.schluessel] = feld.value
+        speichern()
+      })
+      k.append(feld)
+      const vergleich = () => {
+        feld.readOnly = true
+        k.append(
+          el('p', { class: 'w-kleintitel', style: 'margin-top:1rem', text: 'Musterlösung' }),
+          el('div', { class: 'merke', html: s.musterloesung })
+        )
+        if (s.kriterien) {
+          k.append(el('p', { class: 'w-kleintitel', style: 'margin-top:1rem', text: 'Vergleiche: Was steht auch in deiner Antwort?' }))
+          k.append(el('ul', { class: 'kriterien' }, s.kriterien.map((t) => el('li', {}, el('label', {}, el('input', { type: 'checkbox' }), el('span', { html: t }))))))
+        }
+        if (!ctx.erledigt) {
+          k.append(el('p', { class: 'foerder-hinweis', text: 'Fehlt dir etwas Wichtiges? Ergänze es jetzt in deinem Tagebuch, bevor du weitergehst.' }))
+          const ergaenzen = el('button', {
+            class: 'w-knopf zweit',
+            type: 'button',
+            text: 'Antwort ergänzen',
+            onclick: () => {
+              feld.readOnly = false
+              feld.focus()
+              ergaenzen.remove()
+            },
+          })
+          const weiter = el('button', { class: 'w-knopf', type: 'button', onclick: () => {
+            zustand.tagebuch[ctx.schluessel] = feld.value
+            speichern()
+            ctx.fertig()
+          } }, 'Weiter', sym('weiter'))
+          k.append(el('div', { class: 'w-knopfzeile' }, weiter, ergaenzen))
+        }
+      }
+      if (ctx.erledigt) {
+        vergleich()
+        return
+      }
+      const mindestens = s.mindestens ?? 80
+      const knopf = el('button', {
+        class: 'w-knopf',
+        type: 'button',
+        onclick: () => {
+          if (feld.value.trim().length < mindestens) {
+            rueckmeldung(k, false, 'Schreib zuerst deine eigene Antwort – mindestens zwei bis drei vollständige Sätze. Erst dann erscheint die Musterlösung.')
+            feld.focus()
+            return
+          }
+          zustand.tagebuch[ctx.schluessel] = feld.value
+          speichern()
+          k.querySelector(':scope > .rueckmeldung')?.remove()
+          zeile.remove()
+          vergleich()
+        },
+      }, sym('stift'), 'Mit Musterlösung vergleichen')
+      const zeile = el('div', { class: 'w-knopfzeile' }, knopf)
+      k.append(zeile)
+    },
+
     /* Forschertagebuch: eigener Text, Kriterien zur Selbstprüfung */
     tagebuch(k, s, ctx) {
       if (s.zeige) {
@@ -1028,7 +1094,7 @@
     for (const o of orte) {
       const eintraege = o.schritte
         .map((s, i) => [s, zustand.tagebuch[o.id + ':' + i]])
-        .filter(([s, t]) => s.typ === 'tagebuch' && t && t.trim())
+        .filter(([s, t]) => (s.typ === 'tagebuch' || s.typ === 'begruendung') && t && t.trim())
       if (!eintraege.length) continue
       g.append(
         el(

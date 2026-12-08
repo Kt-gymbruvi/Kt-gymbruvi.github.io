@@ -348,3 +348,31 @@ Abweichungen vom Entwurf oben:
 
 Offen: Fachliche Durchsicht der Texte und Modellwerte durch die Lehrkraft; Erprobung auf iPad und am Beamer;
 Fortschritt auf Schülergeräten im Schul-WLAN; Live-Übersicht für die Lehrkraft (Schritt 4); Name der Reihe.
+
+## 13. Überarbeitung auf Oberstufenniveau (08.12.2026)
+
+Eine Durchsicht ergab: Viele Aufgaben waren Auswahlfragen mit offensichtlich falschen Ablenkern, Fuchsbau und
+Waldboden lagen eher auf Sek-I-Niveau, und am Hochsitz wurden Wachstumseffizienzen fälschlich mit der 10-%-Regel
+verglichen. Überarbeitet:
+
+- **Neuer Aufgabentyp `begruendung`:** Die Schülerin oder der Schüler schreibt zuerst eine eigene Antwort (Mindestlänge,
+  Standard 80 Zeichen). Erst danach erscheinen Musterlösung und Kriterien zum Selbstvergleich; die Antwort kann
+  ergänzt werden und landet im Gutachten. Prüfskript verlangt `frage` und `musterloesung`.
+- **Operatoren der Oberstufe:** Erläutern, Beurteilen, Bewerten, Erklären mit Musterlösung an Lichtung (Sonnen-/
+  Schattenblatt), Waldboden (saure Böden als Speicher), Fuchsbau (Mastjahr, bottom-up), Hochsitz (Sperber),
+  Alte Buche (stärkstes Gegenargument) und Gemeinderat (Kohlenstoff und Energie eines Buchenblatts getrennt).
+- **Fachfehler behoben:** Am Hochsitz werden Wachstumseffizienz (innerhalb einer Stufe) und ökologische Effizienz
+  (zwischen Stufen, hier 1,5 ÷ 140 ≈ 1,1 %) getrennt berechnet; die 10-%-Regel gilt als Faustregel (real etwa 1–20 %).
+- **Neue Inhalte:** Lichtsättigung (Calvin-Zyklus begrenzt), Brutto mit Hinweis auf Fotorespiration; Streubeutel
+  mit Anteilsrechnung (53 %), exponentiellem Abbau und Versuchskritik (Code 524); Individuen-, Biomasse- und
+  Energiepyramide (umgekehrte Pyramiden); Ernte-Rechnung am Messturm (Ausgleich nach 25 Jahren, Vorteil ohne Ernte
+  50 t C/ha) und globale Einordnung (≈ 1,1 ha Buchenwald je 8 t CO₂, Umrechnung C → CO₂, Bundeswaldinventur 2022);
+  Verbrennung und fossiler Kohlenstoff im Kreislauf; Energie-Aussagen auf Sek-II-Niveau.
+- **Streitgespräch:** Je Zug zwei plausible Argumente, das fachlich stärkere ist zu wählen; die Holznutzung
+  (Substitution) wird als echtes Gegenargument anerkannt.
+- Mäusejahr und Waldsee: anspruchsvollere Abschlussfragen (Grenzen von Lotka-Volterra; Kausalkette der
+  Eutrophierung).
+
+**Zeit:** Die Hauptorte sind länger geworden. Ob zwei Doppelstunden reichen, zeigt erst die Erprobung; die drei Nebenaufträge eignen
+sich als Zusatz für Schnelle oder als Hausaufgabe. Alle Zahlen sind als vereinfachte Modellwerte gekennzeichnet –
+bitte fachlich gegenlesen, vor allem Streubeutel-, Pyramiden- und Ernte-Werte.
