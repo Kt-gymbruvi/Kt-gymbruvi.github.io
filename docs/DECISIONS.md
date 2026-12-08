@@ -2,6 +2,13 @@
 
 Neue Entscheidungen oben anfügen: Datum, Entscheidung, Grund, verworfene Alternativen.
 
+## 2026-12-08 – Ein- und Ausstiegstickets über Klassenfunk, kein eigenes Werkzeug
+- **Frage der Lehrkraft:** Entry- und Exit-Tickets sinnvoll in die Startseite einbinden.
+- **Entscheidung:** Tickets sind kurze Klassenfunk-Präsentationen (1–3 Folien) aus festen Vorlagen, Texte in `docs/VORLAGEN-TICKETS.md`. Klassenfunk hat die nötigen Folientypen (Wortwolke, Umfrage, Offene Frage, Skala, Fragen der Klasse), ist anonym und läuft über PIN – das PIN-Feld der Startseite reicht für Schülerinnen und Schüler.
+- **Etappen:** 1 Vorlagen ohne Code (jetzt), 2 Schnellstart aus Tafel bzw. grüner Karte, 3 Ergebnisse behalten/Export in Klassenfunk (eigenes Repo). 2 und 3 erst nach einem Probelauf.
+- **Bekannte Grenzen:** „Beenden“ löscht die Antworten (bis Etappe 3 Bildschirmfoto); anonym heißt, man sieht die Klasse, nicht einzelne Personen.
+- **Verworfen:** eigenes Ticket-Werkzeug auf der Startseite (doppelt zu Klassenfunk), Tickets mit Namen (Schülerdaten auf öffentlicher Plattform), Knöpfe an jeder Klassenkarte (Startseite muss auf dem iPad quer ohne Scrollen passen).
+
 ## 2026-12-08 – Kein Nachbau von „Can't Stop“, stattdessen eigenes Spiel „Gipfelsturm“
 - **Wunsch der Lehrkraft:** „Can't Stop“ (Sid Sackson) mit dessen Regeln, Name egal. Claude baut veröffentlichte Spiele bestimmter Autoren nicht mit ihren Regeln nach, auch nicht umbenannt; traditionelle Spiele ohne Autor (Schach, Mühle, Crokinole) und eigene Spiele derselben Gattung schon. Die Lehrkraft hat dem eigenen Spiel zugestimmt.
 - Hinweis: Einige ältere Spiele der Vertretung (u. a. Inselhandel, Farbenjagd, Kachelland, Schienennetz) sind bekannten Spielen sehr nah; nach diesem Maßstab ging das zu weit. Geändert wird daran nur auf Wunsch der Lehrkraft.

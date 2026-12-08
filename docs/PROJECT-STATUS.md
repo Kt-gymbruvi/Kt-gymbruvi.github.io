@@ -3,6 +3,10 @@
 Stand: 21.11.2026 · live unter https://kt-gymbruvi.github.io/ (`main` = `origin/main`). Zweig `sofort-paket` (Fehler aus dem Audit vom 21.11.2026) wartet auf Zustimmung. Die neue Startseite „Lehrraum“ ist damit die Startseite der Plattform; der Zweig `lehrraum-phase-1` ist in `main` aufgegangen.
 Plan und Hintergrund: `docs/PROJECT_AUDIT.md`, `FEATURE_INVENTORY.md`, `ARCHITECTURE.md`, `IMPLEMENTATION_ROADMAP.md`.
 
+## Ein- und Ausstiegstickets – Etappe 1 (08.12.2026, Zweig `claude/pensive-mendel-7axalc`, nur Doku)
+- Vorlagen für Tickets in Klassenfunk: `docs/VORLAGEN-TICKETS.md` (Exit: Mitnehmen & Fragen, Ich-kann-Check, Hinge-Frage, Sport-Stundenrückblick; Entry: Vorwissen, Diagnose, Rückblick; mit Beispielen Biologie/Sport und Notiztabelle für den Probelauf). Kein Code geändert.
+- Offen: Lehrkraft legt die Vorlagen im Klassenfunk-Editor an und probiert sie 2–3 Wochen; danach Entscheidung über Etappe 2 (Schnellstart) und 3 (Export). Nicht geprüft: genaue Felder des Klassenfunk-Editors.
+
 ## Gipfelsturm in der Vertretung (veröffentlicht am 08.12.2026, Zweig `ccr-412d76f5-neuqk5`)
 - Wunsch der Lehrkraft war „Can't Stop“; gebaut wurde stattdessen ein eigenes Würfelspiel derselben Gattung (weiterwürfeln oder sichern), siehe `docs/DECISIONS.md`. Ordner `vertretung/gipfelsturm/` (`kern.js` Regeln und Rechner, auch in Node; `index.html` mit SVG-Bergen, Farben nur aus `tokens.css`), Logo `gemeinsam/gipfelsturm-logo.svg` (`LOGOS.gipfelsturm`), Eintrag in `vertretung/angebote.js`.
 - Regeln: sechs Routen (Augenzahl 1–6, Länge 4–9, Lager auf halber Höhe, 2–7 Punkte); drei Würfel, je passender Würfel 1 Schritt, Pasch 3, Drilling 5; höchstens zwei Routen pro Zug, je Wurf eine neue; Absturz zurück zum Zugbeginn bzw. zum in diesem Zug erreichten Lager; Sturm sperrt je Runde eine Route; Erstbesteigung volle Punkte, später halbe; Ziel 12 oder 18 Punkte; Startspieler ausgelost. Absturzrisiko für den nächsten Wurf wird angezeigt (abschaltbar).
