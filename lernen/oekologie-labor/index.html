@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html data-theme="light" lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ökologie-Labor</title>
+<style>
+/* VOICE: ruhiges Laborwerkzeug wie die Lernangebote-Seite.
+   IDEA: ein Versuchsprotokoll, das man Schritt für Schritt ausfüllt.
+   PICTURE: der Versuch selbst – Planung, Messtabelle, eigenes Diagramm.
+   COLOUR and TYPE: Schul-Tokens (Dunkelgrün/Orange), Systemschrift.
+   LAYOUT: schwebende Glasleiste, Schrittleiste, eine Spalte mit Karten. */
+:root{color-scheme:light;
+--navy:#0f5c47;--navy-hell:#16745a;--seite:#f3f6f2;--flaeche:#fff;--flaeche-2:#e8efeb;--flaeche-hoch:#fff;
+--glas:rgb(255 255 255/.78);--schwebe:rgb(15 92 71/.07);--druecken:rgb(15 92 71/.12);
+--text:#0c3d31;--text-2:#5b6f68;--haarlinie:rgb(15 92 71/.1);--linie:#d9e4de;--linie-stark:#a3b8ae;
+--verweis:#0f5c47;--akzent:#0f5c47;--akzent-text:#fff;--akzent-hell:#fff1e0;--orange:#ff8a14;
+--gewaehlt:#0f5c47;--gewaehlt-text:#fff;--fokus:#d96d00;--fehler:#c4291f;--gut:#1f7a3a;--gut-hell:#e3f1ec;--fehler-hell:#fdeceb;
+--schatten:0 1px 2px rgb(15 92 71/.06),0 8px 28px rgb(15 92 71/.1);--schatten-klein:0 1px 2px rgb(15 92 71/.06),0 2px 8px rgb(15 92 71/.05);
+--schrift:-apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,'Segoe UI Variable Text','Segoe UI',Roboto,Arial,sans-serif;
+--radius:.75rem;--radius-gross:1.25rem;--breite:60rem;--nass:#e6eefc;--samen:#b25a00;--keim:#2d6a2f;--truebe:#fff0dc;--kalt:#1d4fc4}
+@media (prefers-color-scheme:dark){:root:not([data-design='hell']){color-scheme:dark;--seite:#07241c;--flaeche:#0d3329;--flaeche-2:#144536;--flaeche-hoch:#1d5a47;--glas:rgb(13 51 41/.92);--schwebe:rgb(255 255 255/.08);--druecken:rgb(255 255 255/.14);--text:#fff;--text-2:#b6d3c7;--haarlinie:rgb(255 255 255/.1);--linie:#215545;--linie-stark:#3f7d68;--verweis:#ffb067;--akzent:#ff8a14;--akzent-text:#2b1500;--akzent-hell:#3a2410;--gewaehlt:#ff8a14;--gewaehlt-text:#2b1500;--fokus:#ffb067;--fehler:#ffb4ab;--gut:#a6dba2;--gut-hell:#1c4320;--fehler-hell:#4a1f1b;--nass:#17357a;--samen:#ffc980;--keim:#a6dba2;--truebe:#4d3105;--kalt:#a9c5ff;--schatten:0 1px 2px rgb(0 0 0/.3),0 8px 28px rgb(0 0 0/.35);--schatten-klein:0 1px 2px rgb(0 0 0/.3),0 2px 8px rgb(0 0 0/.2)}}
+:root[data-design='dunkel']{color-scheme:dark;--seite:#07241c;--flaeche:#0d3329;--flaeche-2:#144536;--flaeche-hoch:#1d5a47;--glas:rgb(13 51 41/.92);--schwebe:rgb(255 255 255/.08);--druecken:rgb(255 255 255/.14);--text:#fff;--text-2:#b6d3c7;--haarlinie:rgb(255 255 255/.1);--linie:#215545;--linie-stark:#3f7d68;--verweis:#ffb067;--akzent:#ff8a14;--akzent-text:#2b1500;--akzent-hell:#3a2410;--gewaehlt:#ff8a14;--gewaehlt-text:#2b1500;--fokus:#ffb067;--fehler:#ffb4ab;--gut:#a6dba2;--gut-hell:#1c4320;--fehler-hell:#4a1f1b;--nass:#17357a;--samen:#ffc980;--keim:#a6dba2;--truebe:#4d3105;--kalt:#a9c5ff;--schatten:0 1px 2px rgb(0 0 0/.3),0 8px 28px rgb(0 0 0/.35);--schatten-klein:0 1px 2px rgb(0 0 0/.3),0 2px 8px rgb(0 0 0/.2)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:var(--seite);color:var(--text);font:1.0625rem/1.5 var(--schrift);letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-weight:700;letter-spacing:-.02em;margin:0}
+a{color:var(--verweis)}
+:focus-visible{outline:3px solid var(--fokus);outline-offset:2px}
+.wrap{width:min(var(--breite),100% - 2rem);margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="../schriften/schriften.css">
+<link rel="stylesheet" href="../lernstil.css">
+<script src="../lehrkraft.js"></script>
+</head>
+<body>
+
+<nav class="lernangebot-leiste" aria-label="Zurück"><style>.lernangebot-leiste{all:initial!important;display:flex!important;align-items:center!important;box-sizing:border-box!important;width:100%!important;min-height:44px!important;padding:0 8px!important;background:#eef2f7!important;border-bottom:1px solid rgba(10,45,83,.1)!important;font:500 16px/1.3 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI Variable Text","Segoe UI",Roboto,Arial,sans-serif!important;letter-spacing:-.01em!important}.lernangebot-leiste a{all:initial!important;display:inline-flex!important;align-items:center!important;gap:2px!important;box-sizing:border-box!important;min-height:36px!important;padding:0 12px 0 6px!important;border-radius:999px!important;color:#0f6f8f!important;font:inherit!important;cursor:pointer!important}.lernangebot-leiste a:hover{background:rgba(10,45,83,.07)!important}.lernangebot-leiste a:focus-visible{outline:3px solid #0f7f6c!important;outline-offset:2px!important}.lernangebot-leiste svg{display:block!important;width:20px!important;height:20px!important;flex:none!important}@media (prefers-color-scheme:dark){.lernangebot-leiste{background:#061a33!important;border-bottom-color:rgba(255,255,255,.1)!important}.lernangebot-leiste a{color:#6fd3bf!important}.lernangebot-leiste a:hover{background:rgba(255,255,255,.08)!important}.lernangebot-leiste a:focus-visible{outline-color:#6fd3bf!important}}@media print{.lernangebot-leiste{display:none!important}}</style><a href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>Lernangebote</a></nav>
+<style>
+.nav{position:sticky;top:0;z-index:30;padding:.5rem}
+.nav-in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:3.25rem;padding:.25rem;border:1px solid var(--haarlinie);border-radius:999px;background:var(--glas);box-shadow:var(--schatten);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);width:min(var(--breite),100%);margin:0 auto}
+.nav-t{font-weight:600;font-size:.9375rem;opacity:0;transition:opacity .2s}
+.nav-t.zeigen{opacity:1}
+.nav-l{padding-left:1rem;font-size:.9375rem;color:var(--text-2)}
+.rund{justify-self:end;width:2.75rem;height:2.75rem;border-radius:50%;border:0;background:transparent;color:var(--text);display:grid;place-items:center;cursor:pointer}
+.rund:hover{background:var(--schwebe)}
+.kopf{padding:1.5rem 0 1rem}
+.pfad{font-size:.9375rem;color:var(--text-2)}
+.kopf h1{font-size:clamp(1.9rem,4vw,2.5rem);line-height:1.1;margin:.25rem 0 .5rem}
+.kopf p{margin:0;color:var(--text-2);max-width:42rem}
+</style>
+<nav class="nav"><div class="nav-in">
+  <span class="nav-l">Ökologie-Labor</span>
+  <span class="nav-t" id="navTitel">Ökologie-Labor</span>
+  <button class="rund" id="design" aria-label="Hell- oder Dunkelmodus umschalten">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+  </button>
+</div></nav>
+
+<header class="wrap kopf">
+  <div class="pfad">Gymnasium Bruchhausen-Vilsen · Biologie Oberstufe · Ökologie</div>
+  <h1 id="h1">Ökologie-Labor</h1>
+  <p id="intro">Plane ein Experiment zur Toleranz bzw. Vorliebe von Organismen gegenüber einem abiotischen Faktor, führe es durch, stelle deine Daten dar und werte sie aus.</p>
+</header>
+
+<style>
+.schritte{display:flex;gap:.25rem;overflow-x:auto;padding:.25rem;background:var(--flaeche-2);border-radius:999px;margin-bottom:1.25rem;scrollbar-width:none}
+.schritte button{flex:1 0 auto;min-height:2.5rem;border:0;border-radius:999px;background:transparent;color:var(--text-2);font:inherit;font-size:.875rem;font-weight:500;padding:.25rem .9rem;cursor:pointer;white-space:nowrap}
+.schritte button[aria-current]{background:var(--flaeche-hoch);color:var(--text);font-weight:600;box-shadow:var(--schatten-klein)}
+.schritte button:disabled{opacity:.45;cursor:default}
+.karte{border:1px solid var(--haarlinie);border-radius:var(--radius-gross);background:var(--flaeche);box-shadow:var(--schatten-klein);padding:1.25rem;margin-bottom:1rem}
+.karte h2{font-size:1.25rem;margin-bottom:.5rem}
+.karte h3{font-size:1rem;margin:1rem 0 .5rem}
+.klein-t{font-size:.8125rem;font-weight:600;text-transform:uppercase;letter-spacing:.02em;color:var(--text-2);margin:0 0 .4rem}
+.leise-t{color:var(--text-2);font-size:.9375rem;margin:.25rem 0}
+.knopf{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:3rem;padding:.5rem 1.25rem;border:0;border-radius:999px;background:var(--akzent);color:var(--akzent-text);font:inherit;font-weight:600;cursor:pointer;transition:transform .16s}
+.knopf:active{transform:scale(.96)}
+.knopf:disabled{opacity:.5;cursor:default}
+.knopf.zweit{background:var(--flaeche-2);color:var(--text)}
+.knopf.leise{background:transparent;color:var(--verweis)}
+.leiste{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:space-between;margin-top:1rem}
+.chip{display:inline-block;border-radius:999px;background:var(--flaeche-2);color:var(--text-2);font-size:.8125rem;font-weight:500;padding:.2rem .65rem;margin:.15rem .2rem .15rem 0;white-space:nowrap}
+.hinweis{border-radius:var(--radius);background:var(--akzent-hell);padding:.75rem 1rem;font-size:.9375rem;margin:.75rem 0}
+</style>
+<main class="wrap">
+  <div class="seg" id="module" style="margin-bottom:.75rem"><button data-m="1" aria-pressed="true">Modul 1 · Toleranzlabor</button><button data-m="2" aria-pressed="false">Modul 2 · Freilandlabor</button><button data-m="3" aria-pressed="false">Modul 3 · Populationslabor</button><button data-m="4" aria-pressed="false">Prüfung</button></div>
+  <div class="schritte" id="schritte" role="tablist"></div>
+  <div id="inhalt"></div>
+</main>
+
+<style>
+.wahl{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.75rem}
+.wahl button{display:flex;gap:.8rem;align-items:flex-start;text-align:left;border:1px solid var(--haarlinie);border-radius:var(--radius-gross);background:var(--flaeche);color:var(--text);font:inherit;padding:1rem;cursor:pointer;box-shadow:var(--schatten-klein);transition:transform .16s,box-shadow .16s}
+.wahl button:hover{box-shadow:var(--schatten);transform:translateY(-1px)}
+.wahl button[aria-pressed=true]{border-color:var(--gewaehlt);box-shadow:0 0 0 2px var(--gewaehlt)}
+.sym{flex:none;width:2.5rem;height:2.5rem;border-radius:.7rem;background:var(--akzent-hell);color:var(--orange);display:grid;place-items:center}
+.wahl b{display:block}.wahl small{color:var(--text-2);font-size:.875rem}
+.seg{display:inline-flex;background:var(--flaeche-2);border-radius:999px;padding:.2rem;gap:.2rem;flex-wrap:wrap}
+.seg button{min-height:2.5rem;border:0;border-radius:999px;background:transparent;color:var(--text-2);font:inherit;font-size:.9375rem;font-weight:500;padding:.25rem 1rem;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--flaeche-hoch);color:var(--text);font-weight:600;box-shadow:var(--schatten-klein)}
+.opt{display:flex;gap:.6rem;align-items:flex-start;padding:.6rem .75rem;border-radius:var(--radius);cursor:pointer;min-height:3rem}
+.opt:hover{background:var(--schwebe)}
+.opt input{width:1.25rem;height:1.25rem;margin:.15rem 0 0;accent-color:var(--gewaehlt);flex:none}
+.liste{border:1px solid var(--haarlinie);border-radius:var(--radius);overflow:hidden}
+.liste .opt{border-radius:0;border-bottom:1px solid var(--haarlinie)}
+.liste .opt:last-child{border-bottom:0}
+.raster{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem}
+label.f{display:block;font-size:.9375rem;font-weight:600;margin-bottom:.3rem}
+select,input[type=number],input[type=text],textarea{width:100%;font:inherit;font-size:1rem;color:var(--text);background:var(--flaeche-2);border:0;border-radius:var(--radius);padding:.7rem .85rem;min-height:3rem}
+select:focus,input:focus,textarea:focus{outline:none;background:var(--flaeche);box-shadow:0 0 0 1px var(--haarlinie),0 0 0 4px color-mix(in srgb,var(--fokus) 35%,transparent)}
+textarea{min-height:7rem;resize:vertical}
+input[type=range]{width:100%;accent-color:var(--gewaehlt);min-height:2.5rem}
+.wert{font-weight:700;color:var(--verweis)}
+.fb{list-style:none;padding:0;margin:.75rem 0 0}
+.fb li{display:flex;gap:.6rem;padding:.55rem .75rem;border-radius:var(--radius);margin-bottom:.35rem;font-size:.9375rem}
+.fb li.ok{background:var(--gut-hell)}.fb li.nein{background:var(--fehler-hell)}
+.fb li span:first-child{flex:none;font-weight:700}
+.fb li.ok span:first-child{color:var(--gut)}.fb li.nein span:first-child{color:var(--fehler)}
+</style>
+
+<style>
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9375rem}
+th,td{padding:.5rem .6rem;border-bottom:1px solid var(--haarlinie);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-size:.8125rem;color:var(--text-2);font-weight:600}
+td.mw{font-weight:700;color:var(--verweis)}
+tbody tr{animation:rein .35s both}
+.ruhig tbody tr{animation:none}
+@keyframes rein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.protokoll{margin:0;padding-left:1.1rem;font-size:.9375rem}
+.protokoll li{margin-bottom:.3rem}
+.protokoll li.stoer{color:var(--fehler)}
+.fig{position:relative;height:22rem;border-radius:var(--radius);background:var(--flaeche-2);margin-top:1rem}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;color:var(--text)}
+.punkte{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.75rem;margin:.5rem 0 1rem}
+.punkte div{border-radius:var(--radius);background:var(--flaeche-2);padding:.8rem 1rem}
+.punkte b{display:block;font-size:1.6rem;line-height:1.1}
+.punkte span{font-size:.875rem;color:var(--text-2)}
+.punkte .gesamt{background:var(--gewaehlt);color:var(--gewaehlt-text)}
+.punkte .gesamt span{color:inherit;opacity:.85}
+.ani-kopf{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between;margin:.5rem 0}
+.uhr{font-weight:700;font-variant-numeric:tabular-nums;color:var(--verweis);min-width:6.5rem}
+.ani-wrap{overflow-x:auto;border-radius:var(--radius);background:var(--flaeche);border:1px solid var(--haarlinie)}
+.ani-wrap canvas{display:block}
+.ani-steuer{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.75rem}
+.fuss{margin-top:3rem;padding:1.25rem 0 2rem;border-top:1px solid var(--linie);font-size:.95rem;color:var(--text-2)}
+</style>
+<footer class="wrap fuss">
+  Gymnasium Bruchhausen-Vilsen · Ökologie-Labor (Modul 1 Toleranzlabor, Modul 2 Freilandlabor, Modul 3 Populationslabor, Prüfung) · Alle Messwerte sind <b>fiktive Simulationsdaten</b> nach einem vereinfachten Modell; Toleranzgrenzen und Optima sind Richtwerte. Es werden keine Daten gespeichert oder übertragen.
+</footer>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rnd = Math.random;
+const fmt = (x, d = 0) => Number(x).toLocaleString('de-DE', {minimumFractionDigits: d, maximumFractionDigits: d});
+
+const SYM = {
+  blatt: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z"/><path d="M2 21c0-3 1.9-5.4 5.1-6"/></svg>',
+  wasser: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7 6.3 9a7 7 0 1 0 11.4 0Z"/></svg>',
+  assel: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="5" ry="8"/><path d="M7.5 9H4M7.5 12H3.5M7.5 15H4M16.5 9H20M16.5 12h4M16.5 15H20M10 4 8.5 2M14 4l1.5-2"/></svg>'
+};
+
+// ---------- Szenarien (vereinfachte Modelle, fiktive Daten) ----------
+const SZ = {
+  kresse: {
+    sym: 'blatt', org: 'Gartenkresse', titel: 'Kresse und Temperatur', kurz: 'Keimung von Kressesamen bei verschiedenen Temperaturen (Auswertung nach 3 Tagen).',
+    art: 'toleranz', uv: 'Temperatur', av: 'Keimrate', ue: '°C', ae: '%', grenzen: [0, 45], start: [10, 30],
+    tmin: 2, topt: 24, tmax: 36, pmax: 95, nName: 'Samen pro Schale', nBer: [5, 50], ansatz: 'Schale',
+    vars: ['Temperatur', 'Keimrate', 'Wassermenge', 'Anzahl der Samen'],
+    hyp: [
+      ['Die Keimrate von Kresse hängt von der Temperatur ab: Sie ist bei einer mittleren Temperatur am höchsten und nimmt zu niedrigeren und höheren Temperaturen hin ab.', 1],
+      ['Je höher die Temperatur, desto höher ist die Keimrate von Kresse.', 0],
+      ['Die Keimrate von Kresse bestimmt die Temperatur im Wärmeschrank.', 0],
+      ['Kresse keimt nur, wenn sie Licht erhält.', 0]],
+    kontr: [
+      ['wasser', 'gleiche Wassermenge pro Schale', 1, 'In einigen Schalen war das Filterpapier deutlich trockener als in anderen.', [.5, .3, 1]],
+      ['licht', 'gleiche Lichtverhältnisse für alle Schalen', 1, 'Einige Schalen standen am Fenster, andere im dunklen Schrank.', [.5, .8, 1]],
+      ['charge', 'Samen derselben Sorte und Packung', 1, 'Für einen Teil der Ansätze wurden Samen aus einer alten Packung verwendet.', [.5, .4, .6]],
+      ['dauer', 'gleiche Zeit bis zur Auswertung', 1, 'Einige Schalen wurden schon nach einem Tag ausgezählt.', [.4, .3, .7]],
+      ['etikett', 'gleiche Stiftfarbe auf den Etiketten', 0],
+      ['tag', 'alle Schalen an einem Montag angesetzt', 0]],
+    xKey: ['temp'], xEinh: ['°c', 'grad'], yKey: ['keim'], yEinh: ['%', 'prozent']
+  },
+  daphnie: {
+    sym: 'wasser', org: 'Wasserflöhe (Daphnia)', titel: 'Wasserflöhe und Wassertemperatur', kurz: 'Überleben von Wasserflöhen nach 48 Stunden bei verschiedenen Wassertemperaturen.',
+    art: 'toleranz', uv: 'Wassertemperatur', av: 'Überlebensrate', ue: '°C', ae: '%', grenzen: [0, 40], start: [10, 25],
+    tmin: 5, topt: 20, tmax: 31, pmax: 95, nName: 'Tiere pro Becherglas', nBer: [3, 30], ansatz: 'Becherglas',
+    vars: ['Wassertemperatur', 'Überlebensrate', 'Futtermenge', 'Größe der Tiere'],
+    hyp: [
+      ['Die Überlebensrate von Wasserflöhen hängt von der Wassertemperatur ab: Sie ist in einem mittleren Bereich am höchsten und sinkt zu niedrigen und hohen Temperaturen hin.', 1],
+      ['Je kälter das Wasser, desto mehr Wasserflöhe überleben.', 0],
+      ['Wasserflöhe überleben bei jeder Temperatur gleich gut.', 0],
+      ['Die Zahl der Wasserflöhe verändert die Wassertemperatur.', 0]],
+    kontr: [
+      ['volumen', 'gleiches Wasservolumen pro Becherglas', 1, 'Die Bechergläser waren unterschiedlich voll.', [.5, .6, 1]],
+      ['futter', 'gleiche Fütterung in allen Ansätzen', 1, 'Nicht alle Ansätze wurden gefüttert.', [.5, .5, .8]],
+      ['groesse', 'Tiere gleicher Größe bzw. gleichen Alters', 1, 'Jungtiere und große Alttiere wurden gemischt.', [.5, .7, 1]],
+      ['herkunft', 'alle Tiere aus derselben Zucht', 1, 'Ein Teil der Tiere stammte aus einem stark verschmutzten Teich.', [.4, .3, .6]],
+      ['hersteller', 'Bechergläser vom selben Hersteller', 0],
+      ['uhrzeit', 'Ansetzen um genau 8:00 Uhr', 0]],
+    xKey: ['temp'], xEinh: ['°c', 'grad'], yKey: ['überleb', 'ueberleb', 'lebend'], yEinh: ['%', 'prozent']
+  },
+  assel: {
+    sym: 'assel', org: 'Kellerasseln', titel: 'Asseln und Luftfeuchtigkeit', kurz: 'Wahlversuch in einer Feuchteorgel: In welchen Kammern halten sich Kellerasseln nach 30 Minuten auf?',
+    art: 'praeferenz', uv: 'relative Luftfeuchtigkeit', av: 'Anteil der Asseln je Kammer', ue: '%', ae: '%', grenzen: [10, 100], start: [30, 70],
+    zentrum: 93, breite: 14, nName: 'Asseln pro Durchgang', nBer: [5, 40], ansatz: 'Durchgang',
+    vars: ['relative Luftfeuchtigkeit', 'Anteil der Asseln je Kammer', 'Lichtstärke', 'Größe der Asseln'],
+    hyp: [
+      ['Kellerasseln halten sich bevorzugt in Bereichen mit hoher Luftfeuchtigkeit auf.', 1],
+      ['Kellerasseln verteilen sich gleichmäßig auf alle Kammern.', 0],
+      ['Kellerasseln bevorzugen trockene Luft, weil sie dort schneller laufen können.', 0],
+      ['Die Asseln erhöhen die Luftfeuchtigkeit in den Kammern.', 0]],
+    kontr: [
+      ['licht', 'gleichmäßige Beleuchtung aller Kammern', 1, 'Die Lampe stand seitlich neben der Feuchteorgel.'],
+      ['temp', 'gleiche Temperatur in allen Kammern', 1, 'Eine Kammer lag direkt über der Heizung.'],
+      ['eingew', 'gleiche Eingewöhnungszeit vor dem Auszählen', 1, 'Die Asseln wurden teils direkt nach dem Einsetzen ausgezählt.'],
+      ['haltung', 'alle Tiere vorher unter gleichen Bedingungen gehalten', 1, 'Die Asseln kamen teils aus feuchter, teils aus trockener Haltung.'],
+      ['box', 'Kammern aus Kunststoff desselben Herstellers', 0],
+      ['farbe', 'Asseln gleicher Färbung auswählen', 0]],
+    xKey: ['feucht'], xEinh: ['%', 'prozent'], yKey: ['assel', 'anteil'], yEinh: ['%', 'prozent']
+  }
+};
+
+// ---------- Zustand ----------
+const S = {modul: 1, schritt: 1, modus: 'uebung', id: null, plan: null, daten: null, dia: null, aw: null, fbPlan: false, fbDia: false, fbAw: false};
+const sz = () => SZ[S.id];
+function neuPlan() {
+  const z = sz();
+  S.plan = {hyp: null, uv: '', av: '', k: new Set(), min: z.start[0], max: z.start[1], stufen: 5, wdh: 2, n: Math.round((z.nBer[0] + z.nBer[1]) / 4)};
+  S.daten = null; neuAuswertung();
+}
+function neuAuswertung() {
+  S.dia = {typ: '', x: '', y: '', xl: '', yl: '', fb: false};
+  S.aw = {opt: '', optNb: false, lo: '', loNb: false, hi: '', hiNb: false, mc: null, zv: new Set(), text: ''};
+  S.fbPlan = S.fbDia = S.fbAw = false;
+}
+const stufenWerte = () => {
+  const p = S.plan, out = [];
+  for (let i = 0; i < p.stufen; i++) out.push(Math.round((p.min + (p.max - p.min) * i / (p.stufen - 1)) * 10) / 10);
+  return out;
+};
+const planFertig = () => S.plan && S.plan.hyp !== null && S.plan.uv && S.plan.av && S.plan.max > S.plan.min;
+
+// ---------- Simulation ----------
+function wahr(z, x) {
+  if (x <= z.tmin || x >= z.tmax) return 0;
+  const a = (z.topt - z.tmin) / (z.tmax - z.topt);
+  return z.pmax / 100 * ((z.tmax - x) / (z.tmax - z.topt)) * Math.pow((x - z.tmin) / (z.topt - z.tmin), a);
+}
+const binom = (n, p) => { let k = 0; for (let i = 0; i < n; i++) if (rnd() < p) k++; return k; };
+function simuliere() {
+  const z = sz(), p = S.plan, xs = stufenWerte(), fehlt = z.kontr.filter(k => k[2] && !p.k.has(k[0]));
+  const log = [], werte = [], counts = [], stoer = [], meta = [];
+  log.push([`${p.stufen} Stufen von ${fmt(p.min, 0)} bis ${fmt(p.max, 0)} ${z.ue}, je Stufe ${p.wdh} Wiederholung${p.wdh > 1 ? 'en' : ''} mit ${p.n} ${z.nName.split(' ')[0]}.`, 0]);
+  fehlt.forEach(k => log.push(['Beobachtung: ' + k[3], 1]));
+  if (z.art === 'toleranz') {
+    xs.forEach(x => {
+      const reihe = [], cz = [], st = [];
+      for (let w = 0; w < p.wdh; w++) {
+        let f = 1; const aff = [];
+        fehlt.forEach(k => { const [pr, lo, hi] = k[4]; if (rnd() < pr) { f *= lo + (hi - lo) * rnd(); aff.push(k[0]); } });
+        const c = binom(p.n, wahr(z, x) * f);
+        reihe.push(Math.round(c / p.n * 100)); cz.push(c); st.push(aff);
+      }
+      werte.push(reihe); counts.push(cz); stoer.push(st);
+    });
+  } else {
+    xs.forEach(() => { werte.push([]); counts.push([]); });
+    for (let w = 0; w < p.wdh; w++) {
+      let g = xs.map(x => Math.exp(-(((x - z.zentrum) / z.breite) ** 2)) + .04);
+      const m = new Set(fehlt.map(k => k[0])), mt = {licht: null, heiz: null, eingew: m.has('eingew')};
+      if (m.has('licht')) { const r = rnd() < .5; mt.licht = r ? 'links' : 'rechts'; g = g.map((v, i) => v * (.25 + .75 * (r ? i : xs.length - 1 - i) / Math.max(1, xs.length - 1))); }
+      if (m.has('temp')) { const j = Math.floor(rnd() * xs.length); mt.heiz = j; g[j] *= rnd() < .5 ? 3 : .3; }
+      meta.push(mt);
+      if (m.has('haltung')) g = g.map(v => v * (.5 + rnd()));
+      let s = g.reduce((a, b) => a + b, 0); g = g.map(v => v / s);
+      if (m.has('eingew')) g = g.map(v => .4 * v + .6 / xs.length);
+      const zahl = xs.map(() => 0);
+      for (let i = 0; i < p.n; i++) { let r = rnd(), j = 0; while (j < g.length - 1 && r > g[j]) { r -= g[j]; j++; } zahl[j]++; }
+      zahl.forEach((c, i) => { werte[i].push(Math.round(c / p.n * 100)); counts[i].push(c); });
+    }
+  }
+  const mw = werte.map(r => r.reduce((a, b) => a + b, 0) / r.length);
+  S.daten = {xs, werte, mw, mn: werte.map(r => Math.min(...r)), mx: werte.map(r => Math.max(...r)), log, fehlt: fehlt.map(k => k[0]), counts, stoer, meta, aniFertig: false};
+}
+
+// ---------- Bewertung ----------
+function bewPlan() {
+  const z = sz(), p = S.plan, it = [];
+  const add = (ok, t, pkt) => it.push({ok, t, pkt});
+  const h = p.hyp !== null && z.hyp[p.hyp][1];
+  add(h, h ? 'Die Hypothese ist sinnvoll und prüfbar.' : 'Die gewählte Hypothese passt nicht: ' + (p.hyp === null ? 'keine gewählt.' : 'Sie vertauscht Ursache und Wirkung, ist zu einseitig oder betrifft einen anderen Faktor.'), h ? 1 : 0);
+  add(p.uv === z.uv, p.uv === z.uv ? `Unabhängige Variable richtig: ${z.uv} (wird von dir verändert).` : `Unabhängige Variable falsch – du veränderst gezielt die ${z.uv}.`, p.uv === z.uv ? 1 : 0);
+  add(p.av === z.av, p.av === z.av ? `Abhängige Variable richtig: ${z.av} (wird gemessen).` : `Abhängige Variable falsch – gemessen wird die ${z.av}.`, p.av === z.av ? 1 : 0);
+  const rel = z.kontr.filter(k => k[2]), fehl = rel.filter(k => !p.k.has(k[0])), unn = z.kontr.filter(k => !k[2] && p.k.has(k[0]));
+  const kp = fehl.length ? 0 : unn.length ? 1 : 2;
+  add(kp === 2, fehl.length ? 'Nicht konstant gehalten: ' + fehl.map(k => k[1]).join('; ') + '.' : unn.length ? 'Alle wichtigen Kontrollvariablen gewählt, aber auch unwichtige: ' + unn.map(k => k[1]).join('; ') + '.' : 'Alle relevanten Kontrollvariablen werden konstant gehalten.', kp);
+  let deckt, tDeck;
+  if (z.art === 'toleranz') { deckt = p.min <= z.tmin && p.max >= z.tmax; tDeck = deckt ? 'Der Messbereich erfasst beide Toleranzgrenzen.' : 'Der Messbereich ist zu eng: Er erfasst nicht beide Grenzen, an denen kein Organismus mehr keimt bzw. überlebt.'; }
+  else { deckt = p.max >= 98 && p.min <= 50; tDeck = deckt ? 'Der Messbereich reicht von trocken bis sehr feucht.' : 'Der Messbereich ist zu eng: Er sollte von trockener Luft bis nahe 100 % Luftfeuchtigkeit reichen.'; }
+  add(deckt, tDeck, deckt ? 1 : 0);
+  add(p.stufen >= 6, p.stufen >= 6 ? `${p.stufen} Stufen: fein genug abgestuft.` : `Nur ${p.stufen} Stufen: Optimum und Grenzen lassen sich so nur grob bestimmen (mind. 6).`, p.stufen >= 6 ? 1 : 0);
+  add(p.wdh >= 3, p.wdh >= 3 ? `${p.wdh} Wiederholungen je Stufe.` : `Nur ${p.wdh} Wiederholung${p.wdh > 1 ? 'en' : ''}: Zufallsschwankungen bleiben unerkannt (mind. 3).`, p.wdh >= 3 ? 1 : 0);
+  add(p.n >= 20, p.n >= 20 ? `Stichprobe von ${p.n} ist ausreichend.` : `Stichprobe von ${p.n} ist zu klein (mind. 20), einzelne Ausreißer wirken stark.`, p.n >= 20 ? 1 : 0);
+  return {it, p: it.reduce((a, b) => a + b.pkt, 0), max: 9};
+}
+function enthaelt(t, keys) { t = t.toLowerCase(); return keys.some(k => t.includes(k)); }
+function bewDia() {
+  const z = sz(), d = S.dia, it = [];
+  const typOk = z.art === 'toleranz' ? d.typ === 'linie' : (d.typ === 'saeule' || d.typ === 'linie');
+  it.push({ok: typOk, pkt: typOk ? 1 : 0, t: typOk ? 'Der Diagrammtyp passt zu den Daten.' : d.typ === 'kreis' ? 'Ein Kreisdiagramm zeigt Anteile eines Ganzen – hier soll aber eine Abhängigkeit von einer Messgröße gezeigt werden.' : z.art === 'toleranz' ? 'Bei einer stetigen unabhängigen Variablen (Temperatur) ist ein Punkt-Linien-Diagramm besser geeignet als ein Säulendiagramm.' : 'Wähle einen Diagrammtyp.'});
+  const ax = d.x === z.uv && d.y === z.av;
+  it.push({ok: ax, pkt: ax ? 1 : 0, t: ax ? 'Achsen richtig belegt: unabhängige Variable auf der x-Achse, abhängige auf der y-Achse.' : 'Achsen falsch belegt: Die unabhängige Variable gehört auf die x-Achse, die abhängige auf die y-Achse.'});
+  const xo = enthaelt(d.xl, z.xKey) && enthaelt(d.xl, z.xEinh), yo = enthaelt(d.yl, z.yKey) && enthaelt(d.yl, z.yEinh);
+  it.push({ok: xo, pkt: xo ? 1 : 0, t: xo ? 'x-Achse vollständig beschriftet (Größe und Einheit).' : `x-Achse: Beschriftung mit Größe und Einheit fehlt, z. B. „${z.uv} in ${z.ue}“.`});
+  it.push({ok: yo, pkt: yo ? 1 : 0, t: yo ? 'y-Achse vollständig beschriftet (Größe und Einheit).' : `y-Achse: Beschriftung mit Größe und Einheit fehlt, z. B. „${z.av} in ${z.ae}“.`});
+  return {it, p: it.reduce((a, b) => a + b.pkt, 0), max: 4};
+}
+function kennwerte() {
+  const D = S.daten, xs = D.xs, mw = D.mw, step = xs.length > 1 ? xs[1] - xs[0] : 1;
+  const top = Math.max(...mw), idx = mw.map((v, i) => v === top ? i : -1).filter(i => i >= 0);
+  const opt = idx.reduce((a, i) => a + xs[i], 0) / idx.length;
+  const rand = idx.includes(0) || idx.includes(xs.length - 1);
+  const pos = mw.map(v => v > 0), first = pos.indexOf(true), last = pos.lastIndexOf(true);
+  const lo = first <= 0 ? null : [xs[first - 1], xs[first]], hi = last < 0 || last === xs.length - 1 ? null : [xs[last], xs[last + 1]];
+  return {step, opt, rand, top, lo, hi};
+}
+const ZV = [
+  ['wdh', 'Es wurden zu wenige Wiederholungen durchgeführt.'],
+  ['n', 'Die Stichprobe pro Ansatz war zu klein.'],
+  ['kontr', 'Nicht alle relevanten Variablen wurden konstant gehalten.'],
+  ['bereich', 'Der Messbereich war zu eng gewählt.'],
+  ['stufen', 'Die Abstufung war zu grob.'],
+  ['keine', 'Es gibt keine wesentlichen Einschränkungen.']];
+function zvWahr() {
+  const p = S.plan, b = bewPlan().it, w = new Set();
+  if (p.wdh < 3) w.add('wdh'); if (p.n < 20) w.add('n'); if (!b[3].ok && S.daten.fehlt.length) w.add('kontr');
+  if (!b[4].ok) w.add('bereich'); if (p.stufen < 6) w.add('stufen'); if (!w.size) w.add('keine');
+  return w;
+}
+function bewAw() {
+  const z = sz(), a = S.aw, k = kennwerte(), it = [], tol = k.step / 2 + .01, u = z.ue;
+  const num = v => v === '' ? NaN : parseFloat(String(v).replace(',', '.'));
+  if (z.art === 'toleranz') {
+    const o = num(a.opt), ok = !a.optNb && Math.abs(o - k.opt) <= tol;
+    it.push({ok, pkt: ok ? 1 : 0, t: ok ? `Optimum richtig abgelesen (ca. ${fmt(k.opt)} ${u}).` : `Optimum laut deinen Daten: ca. ${fmt(k.opt)} ${u} (höchster Mittelwert).`});
+    const g = (wert, nb, iv, name) => {
+      if (!iv) { const ok = nb; return {ok, pkt: ok ? 1 : 0, t: ok ? `${name}: richtig erkannt, dass sie mit deinem Messbereich nicht bestimmbar ist.` : `${name}: Mit deinem Messbereich nicht bestimmbar – an dieser Seite wurde nie der Wert 0 erreicht.`}; }
+      const v = num(wert), ok = !nb && v >= iv[0] - .01 && v <= iv[1] + .01;
+      return {ok, pkt: ok ? 1 : 0, t: ok ? `${name} richtig eingegrenzt.` : `${name}: liegt laut deinen Daten zwischen ${fmt(iv[0])} und ${fmt(iv[1])} ${u}.`};
+    };
+    it.push(g(a.lo, a.loNb, k.lo, 'Untere Toleranzgrenze'));
+    it.push(g(a.hi, a.hiNb, k.hi, 'Obere Toleranzgrenze'));
+    const mc = a.mc === 0;
+    it.push({ok: mc, pkt: mc ? 1 : 0, t: mc ? 'Richtig: Im Labor ohne Konkurrenz zeigt die Kurve die physiologische Potenz.' : 'Die Kurve zeigt die physiologische Potenz: Toleranz unter Laborbedingungen ohne Konkurrenz. Die ökologische Potenz wird am natürlichen Standort mit Konkurrenz ermittelt.'});
+  } else {
+    const o = num(a.opt), ok1 = k.rand ? a.optNb : (!a.optNb && Math.abs(o - k.opt) <= tol);
+    it.push({ok: ok1, pkt: ok1 ? 2 : 0, t: k.rand ? (ok1 ? 'Richtig erkannt: Das Maximum liegt am Rand des Messbereichs, das Präferendum ist so nicht sicher bestimmbar.' : 'Das Maximum liegt am Rand deines Messbereichs – das Präferendum könnte außerhalb liegen und ist nicht sicher bestimmbar.') : (ok1 ? `Präferendum richtig abgelesen (ca. ${fmt(k.opt)} ${u}).` : `Präferendum laut deinen Daten: ca. ${fmt(k.opt)} ${u}.`)});
+    const mc = a.mc === 0;
+    it.push({ok: mc, pkt: mc ? 2 : 0, t: mc ? 'Richtig: Ein Wahlversuch zeigt den Vorzugsbereich (Präferendum), nicht die Toleranzgrenzen.' : 'Ein Wahlversuch zeigt den Vorzugsbereich (Präferendum). Über Toleranzgrenzen sagt er nichts aus, denn in allen Kammern können die Tiere überleben.'});
+  }
+  const w = zvWahr(); let r = 0; ZV.forEach(([id]) => { if (w.has(id) === a.zv.has(id)) r++; });
+  const zp = r === ZV.length ? 2 : r >= ZV.length - 2 ? 1 : 0;
+  it.push({ok: zp === 2, pkt: zp, t: 'Zuverlässigkeit: Zutreffend wäre gewesen: ' + ZV.filter(([id]) => w.has(id)).map(v => '„' + v[1] + '“').join(', ')});
+  return {it, p: it.reduce((s, b) => s + b.pkt, 0), max: 6};
+}
+function musterText() {
+  const z = sz(), k = kennwerte(), u = z.ue;
+  if (z.art === 'toleranz') {
+    let t = `Die ${z.av} der ${z.org} war bei ca. ${fmt(k.opt)} ${u} am höchsten (Mittelwert ${fmt(k.top)} %). Zu niedrigeren und höheren Werten nimmt sie ab. `;
+    t += k.lo ? `Unterhalb von ca. ${fmt(k.lo[0])}–${fmt(k.lo[1])} ${u} ` : 'Die untere Toleranzgrenze lag außerhalb des Messbereichs; ';
+    t += k.hi ? `und oberhalb von ca. ${fmt(k.hi[0])}–${fmt(k.hi[1])} ${u} wurde der Wert 0 erreicht. ` : k.lo ? 'wurde der Wert 0 erreicht; die obere Grenze lag außerhalb des Messbereichs. ' : 'die obere ebenso. ';
+    return t + 'Die Kurve beschreibt die physiologische Potenz mit Optimum und Toleranzbereich. Die Hypothese wird ' + (k.lo && k.hi ? 'gestützt.' : 'nur teilweise gestützt, weil der Messbereich nicht beide Grenzen erfasst.');
+  }
+  return k.rand
+    ? `Der größte Anteil der Asseln fand sich in der Kammer mit ${fmt(k.opt)} ${u} Luftfeuchtigkeit (${fmt(k.top)} %), also am Rand des Messbereichs. Die Asseln bevorzugen feuchtere Bereiche; das genaue Präferendum kann außerhalb des untersuchten Bereichs liegen. Die Hypothese wird gestützt.`
+    : `Der größte Anteil der Asseln hielt sich bei ca. ${fmt(k.opt)} ${u} relativer Luftfeuchtigkeit auf (${fmt(k.top)} %). Dort liegt das Präferendum. Trockene Kammern wurden gemieden. Die Hypothese wird gestützt.`;
+}
+
+// ---------- Darstellung ----------
+const SCHR = ['Szenario', 'Planung', 'Durchführung', 'Diagramm', 'Auswertung', 'Ergebnis'];
+function erlaubt(i) { return i === 1 || (i === 2 && S.id) || (i === 3 && planFertig()) || (i >= 4 && S.daten && S.daten.aniFertig); }
+function renderSchritte() {
+  $('#schritte').innerHTML = SCHR.map((n, i) => `<button role="tab" data-s="${i + 1}" ${S.schritt === i + 1 ? 'aria-current="step"' : ''} ${erlaubt(i + 1) ? '' : 'disabled'}>${i + 1} ${n}</button>`).join('');
+}
+const fbListe = b => `<ul class="fb">${b.it.map(x => `<li class="${x.ok ? 'ok' : 'nein'}"><span>${x.ok ? '✓' : '✗'}</span><span>${esc(x.t)}</span></li>`).join('')}</ul>`;
+const weiter = (zurueck, vor, vorText, dis) => `<div class="leiste">${zurueck ? `<button class="knopf zweit" data-geh="${zurueck}">‹ Zurück</button>` : '<span></span>'}${vor ? `<button class="knopf" data-geh="${vor}" ${dis ? 'disabled' : ''}>${vorText} ›</button>` : ''}</div>`;
+
+function s1() {
+  return `<section class="karte"><h2>Welchen Versuch möchtest du planen?</h2>
+  <div class="wahl">${Object.entries(SZ).map(([id, z]) => `<button data-sz="${id}" aria-pressed="${S.id === id}"><span class="sym">${SYM[z.sym]}</span><span><b>${z.titel}</b><small>${z.kurz}</small></span></button>`).join('')}</div>
+  <h3>Modus</h3>
+  <div class="seg"><button data-modus="uebung" aria-pressed="${S.modus === 'uebung'}">Übung mit Rückmeldungen</button><button data-modus="test" aria-pressed="${S.modus === 'test'}">Test – Rückmeldung erst am Ende</button></div>
+  <p class="leise-t">Im Übungsmodus kannst du jeden Schritt prüfen lassen. Im Test siehst du deine Punkte erst im Ergebnis.</p>
+  ${weiter(0, 2, 'Zur Planung', !S.id)}</section>`;
+}
+function s2() {
+  const z = sz(), p = S.plan, xs = stufenWerte();
+  const sel = (f, w) => `<select data-f="${f}"><option value="">– bitte wählen –</option>${z.vars.map(v => `<option ${w === v ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select>`;
+  return `<section class="karte"><h2>Planung: ${esc(z.titel)}</h2><p class="leise-t">${esc(z.kurz)}</p>
+  <h3>1 Hypothese</h3><div class="liste">${z.hyp.map((h, i) => `<label class="opt"><input type="radio" name="hyp" value="${i}" ${p.hyp === i ? 'checked' : ''}><span>${esc(h[0])}</span></label>`).join('')}</div>
+  <h3>2 Variablen</h3><div class="raster"><div><label class="f">Unabhängige Variable (wird verändert)</label>${sel('uv', p.uv)}</div><div><label class="f">Abhängige Variable (wird gemessen)</label>${sel('av', p.av)}</div></div>
+  <h3>3 Was hältst du konstant?</h3><div class="liste">${z.kontr.map(k => `<label class="opt"><input type="checkbox" data-k="${k[0]}" ${p.k.has(k[0]) ? 'checked' : ''}><span>${esc(k[1])}</span></label>`).join('')}</div>
+  <h3>4 Versuchsaufbau</h3><div class="raster">
+    <div><label class="f">Messbereich von (${z.ue})</label><input type="number" inputmode="decimal" data-f="min" min="${z.grenzen[0]}" max="${z.grenzen[1]}" value="${p.min}"></div>
+    <div><label class="f">bis (${z.ue})</label><input type="number" inputmode="decimal" data-f="max" min="${z.grenzen[0]}" max="${z.grenzen[1]}" value="${p.max}"></div>
+    <div><label class="f">Anzahl der Stufen: <span class="wert" id="wStufen">${p.stufen}</span></label><input type="range" data-f="stufen" min="3" max="10" value="${p.stufen}"></div>
+    <div><label class="f">Wiederholungen je Stufe: <span class="wert" id="wWdh">${p.wdh}</span></label><input type="range" data-f="wdh" min="1" max="5" value="${p.wdh}"></div>
+    <div><label class="f">${z.nName}: <span class="wert" id="wN">${p.n}</span></label><input type="range" data-f="n" min="${z.nBer[0]}" max="${z.nBer[1]}" value="${p.n}"></div>
+  </div>
+  <p class="leise-t">Möglich: ${z.grenzen[0]} bis ${z.grenzen[1]} ${z.ue}. Deine Stufen: <span id="chips">${xs.map(x => `<span class="chip">${fmt(x, x % 1 ? 1 : 0)} ${z.ue}</span>`).join('')}</span></p>
+  ${S.modus === 'uebung' ? `<div class="leiste"><button class="knopf zweit" id="prPlan">Planung prüfen</button></div><div id="fbPlan">${S.fbPlan ? fbListe(bewPlan()) : ''}</div>` : ''}
+  ${p.max <= p.min ? '<p class="hinweis">Der Endwert muss größer als der Startwert sein.</p>' : ''}
+  ${weiter(1, 3, 'Versuch durchführen', !planFertig())}</section>`;
+}
+function tabelleHtml() {
+  const z = sz(), D = S.daten, p = S.plan;
+  return `<h3>Messwerte: ${esc(z.av)} in ${z.ae}</h3>
+  <div class="scroll"><table><thead><tr><th>${esc(z.uv)} in ${z.ue}</th>${Array.from({length: p.wdh}, (_, i) => `<th>${z.ansatz} ${i + 1}</th>`).join('')}<th>Mittelwert</th></tr></thead>
+  <tbody>${D.xs.map((x, i) => `<tr style="animation-delay:${i * 60}ms"><td>${fmt(x, x % 1 ? 1 : 0)}</td>${D.werte[i].map(v => `<td>${v}</td>`).join('')}<td class="mw">${fmt(D.mw[i], 1)}</td></tr>`).join('')}</tbody></table></div>
+  <p class="leise-t">Fiktive Simulationsdaten. Jede Durchführung liefert neue Zufallswerte – wie im echten Experiment.</p>`;
+}
+function s3() {
+  const z = sz(), D = S.daten, p = S.plan, wl = z.art === 'praeferenz' ? 'Durchgang' : 'Wiederholung';
+  return `<section class="karte"><h2>Durchführung</h2>
+  <p class="klein-t">Versuchsprotokoll</p><ol class="protokoll">${D.log.map(l => `<li class="${l[1] ? 'stoer' : ''}">${esc(l[0])}</li>`).join('')}</ol>
+  <div class="ani-kopf"><h3 style="margin:.5rem 0">Versuch beobachten</h3><span class="uhr" id="uhr"></span></div>
+  ${p.wdh > 1 ? `<div class="seg" id="wdhWahl">${Array.from({length: p.wdh}, (_, w) => `<button data-wdh="${w}" aria-pressed="${w === 0}">${wl} ${w + 1}</button>`).join('')}</div>` : ''}
+  <div class="ani-wrap" id="aniWrap" style="margin-top:.6rem"><canvas id="ani" role="img" aria-label="Animation des Versuchs"></canvas></div>
+  <div class="ani-steuer">
+    <button class="knopf zweit" id="aniPlay">Pause</button>
+    <div class="seg">${[1, 2, 4].map(v => `<button data-tempo="${v}" aria-pressed="${v === 1}">${v}×</button>`).join('')}</div>
+    ${S.modus === 'uebung' ? '<button class="knopf leise" id="aniSkip">Überspringen</button>' : ''}
+  </div>
+  <p class="leise-t" id="aniInfo">${D.aniFertig ? 'Versuch abgeschlossen.' : (S.modus === 'test' ? 'Beobachte den Versuch bis zum Ende. Erst dann erscheinen die Messwerte.' : 'Beobachte den Versuch. Achte auf Störungen!')}</p>
+  <div id="tabelle">${D.aniFertig ? tabelleHtml() : ''}</div>
+  <div class="leiste"><button class="knopf zweit" data-geh="2">‹ Planung ändern</button><button class="knopf leise" id="nochmal">Erneut durchführen</button><button class="knopf" data-geh="4" id="weiter4" ${D.aniFertig ? '' : 'disabled'}>Diagramm erstellen ›</button></div></section>`;
+}
+function s4() {
+  const z = sz(), d = S.dia;
+  const typ = (v, t) => `<button data-typ="${v}" aria-pressed="${d.typ === v}">${t}</button>`;
+  const sel = (f, w) => `<select data-d="${f}"><option value="">– wählen –</option>${z.vars.map(v => `<option ${w === v ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select>`;
+  return `<section class="karte"><h2>Daten darstellen</h2><p class="leise-t">Erstelle aus den Mittelwerten ein geeignetes Diagramm.</p>
+  <h3>Diagrammtyp</h3><div class="seg">${typ('linie', 'Punkt-Linien-Diagramm')}${typ('saeule', 'Säulendiagramm')}${typ('kreis', 'Kreisdiagramm')}</div>
+  <div class="raster" style="margin-top:1rem">
+    <div><label class="f">x-Achse: Variable</label>${sel('x', d.x)}</div>
+    <div><label class="f">x-Achse: Beschriftung</label><input type="text" data-d="xl" value="${esc(d.xl)}" placeholder="Größe in Einheit"></div>
+    <div><label class="f">y-Achse: Variable</label>${sel('y', d.y)}</div>
+    <div><label class="f">y-Achse: Beschriftung</label><input type="text" data-d="yl" value="${esc(d.yl)}" placeholder="Größe in Einheit"></div>
+  </div>
+  <label class="opt"><input type="checkbox" data-d="fb" ${d.fb ? 'checked' : ''}><span>Spannweite der Wiederholungen als Fehlerbalken anzeigen</span></label>
+  <div class="fig"><svg id="dia" role="img" aria-label="Dein Diagramm"></svg></div>
+  ${S.modus === 'uebung' ? `<div class="leiste"><button class="knopf zweit" id="prDia">Diagramm prüfen</button></div><div id="fbDia">${S.fbDia ? fbListe(bewDia()) : ''}</div>` : ''}
+  ${weiter(3, 5, 'Zur Auswertung')}</section>`;
+}
+function s5() {
+  const z = sz(), a = S.aw, u = z.ue;
+  const feld = (f, nb, label) => `<div><label class="f">${label} (${u})</label><input type="number" inputmode="decimal" data-a="${f}" value="${esc(a[f])}" ${a[nb] ? 'disabled' : ''}><label class="opt"><input type="checkbox" data-a="${nb}" ${a[nb] ? 'checked' : ''}><span>mit meinen Daten nicht bestimmbar</span></label></div>`;
+  const mcs = z.art === 'toleranz'
+    ? ['die physiologische Potenz', 'die ökologische Potenz', 'das Präferendum', 'die Konkurrenzstärke']
+    : ['den Vorzugsbereich (Präferendum)', 'den Toleranzbereich', 'die physiologische Potenz', 'die Überlebensgrenzen'];
+  return `<section class="karte"><h2>Auswertung</h2><p class="leise-t">Nutze deine Messwerte und dein Diagramm.</p>
+  <h3>a) ${z.art === 'toleranz' ? 'Optimum und Toleranzgrenzen ablesen' : 'Präferendum ablesen'}</h3>
+  <div class="raster">${feld('opt', 'optNb', z.art === 'toleranz' ? 'Optimum' : 'Präferendum')}${z.art === 'toleranz' ? feld('lo', 'loNb', 'Untere Toleranzgrenze') + feld('hi', 'hiNb', 'Obere Toleranzgrenze') : ''}</div>
+  <h3>b) ${z.art === 'toleranz' ? 'Die Kurve aus diesem Laborversuch beschreibt …' : 'Ein Wahlversuch zeigt …'}</h3>
+  <div class="liste">${mcs.map((m, i) => `<label class="opt"><input type="radio" name="mc" value="${i}" ${a.mc === i ? 'checked' : ''}><span>${m}</span></label>`).join('')}</div>
+  <h3>c) Was schränkt die Zuverlässigkeit deines Versuchs ein?</h3>
+  <div class="liste">${ZV.map(([id, t]) => `<label class="opt"><input type="checkbox" data-zv="${id}" ${a.zv.has(id) ? 'checked' : ''}><span>${t}</span></label>`).join('')}</div>
+  <h3>d) Formuliere dein Ergebnis und prüfe die Hypothese</h3>
+  <textarea data-a="text" placeholder="Mein Ergebnis …">${esc(a.text)}</textarea>
+  <p class="leise-t">Dieser Text wird nicht automatisch bewertet. Im Ergebnis siehst du eine Musterformulierung zum Vergleich.</p>
+  ${S.modus === 'uebung' ? `<div class="leiste"><button class="knopf zweit" id="prAw">Auswertung prüfen</button></div><div id="fbAw">${S.fbAw ? fbListe(bewAw()) : ''}</div>` : ''}
+  ${weiter(4, 6, 'Ergebnis anzeigen')}</section>`;
+}
+function s6() {
+  const z = sz(), bp = bewPlan(), bd = bewDia(), ba = bewAw(), ges = bp.p + bd.p + ba.p, max = bp.max + bd.max + ba.max;
+  return `<section class="karte"><h2>Ergebnis: ${esc(z.titel)}</h2>
+  <div class="punkte"><div><b>${bp.p}/${bp.max}</b><span>Planung</span></div><div><b>${bd.p}/${bd.max}</b><span>Darstellung</span></div><div><b>${ba.p}/${ba.max}</b><span>Auswertung</span></div><div class="gesamt"><b>${ges}/${max}</b><span>gesamt · ${Math.round(ges / max * 100)} %</span></div></div>
+  <h3>Planung</h3>${fbListe(bp)}<h3>Darstellung</h3>${fbListe(bd)}<h3>Auswertung</h3>${fbListe(ba)}
+  <h3>Dein Ergebnissatz</h3><p class="leise-t">${S.aw.text ? esc(S.aw.text) : '– nicht ausgefüllt –'}</p>
+  <h3>Musterformulierung (aus deinen Daten)</h3><p class="hinweis">${esc(musterText())}</p>
+  <p class="leise-t">Vergleiche: Hast du den Zusammenhang beschrieben, Werte mit Einheit genannt und die Hypothese ausdrücklich bewertet?</p>
+  <div class="leiste"><button class="knopf zweit" id="kopie">Zusammenfassung kopieren</button><span id="kopieInfo" class="leise-t"></span>
+  <span><button class="knopf leise" id="neuSz">Anderes Szenario</button> <button class="knopf" id="neuVers">Neu planen ›</button></span></div></section>`;
+}
+
+const INTRO = ['Plane ein Experiment zur Toleranz bzw. Vorliebe von Organismen gegenüber einem abiotischen Faktor, führe es durch, stelle deine Daten dar und werte sie aus.', 'Vergleiche zwei Standorte im Freiland: Wähle eine geeignete Methode, nimm Proben, bestimme die Funde und leite Aussagen zur Biodiversität ab.', 'Verfolge das Wachstum einer Hefepopulation: Plane Kulturen mit unterschiedlichem Nährstoffangebot, zähle die Zellen, stelle die Wachstumskurve dar und deute sie.', 'Prüfe dein Wissen aus allen Modulen: zufällig erzeugte Aufgaben mit Material, Operatoren und Anforderungsbereichen. Die Auswertung gibt es erst nach der Abgabe.'];
+function kopf() {
+  document.querySelectorAll('[data-m]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.m === S.modul));
+  $('#intro').textContent = INTRO[S.modul - 1];
+  $('#h1').textContent = S.modul === 1 ? (S.id ? 'Toleranzlabor: ' + sz().titel : 'Toleranzlabor') : S.modul === 2 ? (S2.id ? 'Freilandlabor: ' + fl().titel : 'Freilandlabor') : S.modul === 3 ? 'Populationslabor: Hefe' : 'Prüfung: Ökologie-Labor';
+  $('#navTitel').textContent = ['Toleranzlabor', 'Freilandlabor', 'Populationslabor', 'Prüfung'][S.modul - 1];
+}
+function render() {
+  kopf();
+  if (S.modul === 2) { stopAni(); stopAni3(); return render2(); }
+  if (S.modul === 3) { stopAni(); stopAni2(); return render3(); }
+  if (S.modul === 4) return render4();
+  stopAni2(); stopAni3();
+  renderSchritte();
+  stopAni();
+  $('#inhalt').innerHTML = [s1, s2, s3, s4, s5, s6][S.schritt - 1]();
+  if (S.schritt === 3) startAni();
+  if (S.schritt === 4) beobachte();
+}
+function geh(n) {
+  if (!erlaubt(n)) return;
+  if (n === 3 && !S.daten) simuliere();
+  S.schritt = n; render(); window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// ---------- Diagramm ----------
+let ro = null;
+function beobachte() { const s = $('#dia'); if (ro) ro.disconnect(); ro = new ResizeObserver(zeichne); ro.observe(s); }
+function zeichne() {
+  const s = $('#dia'); if (!s) return;
+  const W = s.clientWidth, H = s.clientHeight; if (W < 160 || H < 120) return; const z = sz(), d = S.dia, D = S.daten, schmal = W < 520;
+  const txt = (x, y, t, o = '') => `<text x="${x}" y="${y}" fill="currentColor" font-size="13" ${o}>${esc(t)}</text>`;
+  const leer = t => s.innerHTML = txt(W / 2, H / 2, t, 'text-anchor="middle" opacity=".65"');
+  if (!d.typ) return leer('Wähle einen Diagrammtyp.');
+  if (!d.x || !d.y) return leer('Ordne den Achsen Variablen zu.');
+  const gemessen = v => v === z.uv || v === z.av;
+  if (!gemessen(d.x) || !gemessen(d.y)) return leer('Zu dieser Variablen liegen keine Messwerte vor.');
+  if (d.x === d.y) return leer('Beide Achsen zeigen dieselbe Variable.');
+  const werteVon = v => v === z.uv ? D.xs : D.mw;
+  const px = werteVon(d.x), py = werteVon(d.y), farbe = 'var(--akzent)';
+  if (d.typ === 'kreis') {
+    const sum = py.reduce((a, b) => a + b, 0) || 1, r = Math.min(W, H) / 2 - 40, cx = W / 2, cy = H / 2;
+    let a0 = -Math.PI / 2, out = '';
+    py.forEach((v, i) => {
+      const a1 = a0 + v / sum * 2 * Math.PI, gr = a1 - a0 > Math.PI ? 1 : 0;
+      out += `<path d="M${cx},${cy} L${cx + r * Math.cos(a0)},${cy + r * Math.sin(a0)} A${r},${r} 0 ${gr} 1 ${cx + r * Math.cos(a1)},${cy + r * Math.sin(a1)} Z" fill="${farbe}" opacity="${.35 + .6 * i / py.length}" stroke="var(--flaeche)" stroke-width="2"/>`;
+      const am = (a0 + a1) / 2; if (v > 0) out += txt(cx + (r + 16) * Math.cos(am), cy + (r + 16) * Math.sin(am) + 4, fmt(px[i], 0), 'text-anchor="middle"');
+      a0 = a1;
+    });
+    s.innerHTML = out; return;
+  }
+  const L = schmal ? 46 : 62, R = 16, T = 18, B = schmal ? 44 : 54, iw = W - L - R, ih = H - T - B;
+  const istProz = v => v === z.av || z.ue === '%';
+  const dom = (vals, v) => istProz(v) ? [0, 100] : [Math.min(...vals), Math.max(...vals)];
+  const [ya, yb] = dom(py, d.y);
+  let out = '', X, xt = [];
+  const Y = v => T + ih - (v - ya) / ((yb - ya) || 1) * ih;
+  if (d.typ === 'saeule') {
+    const bw = iw / px.length;
+    X = i => L + bw * (i + .5);
+    px.forEach((v, i) => { const h = Y(ya) - Y(py[i]); out += `<rect x="${X(i) - bw * .32}" y="${Y(py[i])}" width="${bw * .64}" height="${Math.max(0, h)}" rx="4" fill="${farbe}"/>`; xt.push([X(i), v]); });
+  } else {
+    const [xa, xb] = istProz(d.x) && d.x === z.av ? [0, 100] : [Math.min(...px), Math.max(...px)];
+    const Xv = v => L + (v - xa) / ((xb - xa) || 1) * iw;
+    X = i => Xv(px[i]);
+    for (let k = 0; k <= 5; k++) xt.push([Xv(xa + (xb - xa) * k / 5), xa + (xb - xa) * k / 5]);
+    const ord = px.map((v, i) => i).sort((a, b) => px[a] - px[b]);
+    out += `<polyline fill="none" stroke="${farbe}" stroke-width="2.5" points="${ord.map(i => X(i) + ',' + Y(py[i])).join(' ')}"/>`;
+    ord.forEach(i => out += `<circle cx="${X(i)}" cy="${Y(py[i])}" r="5" fill="${farbe}" stroke="var(--flaeche)" stroke-width="2"/>`);
+  }
+  if (d.fb && d.x === z.uv && d.y === z.av) px.forEach((v, i) => { out += `<path d="M${X(i)},${Y(D.mn[i])}V${Y(D.mx[i])}M${X(i) - 5},${Y(D.mn[i])}h10M${X(i) - 5},${Y(D.mx[i])}h10" stroke="var(--text)" stroke-width="1.5" opacity=".7"/>`; });
+  let ax = `<path d="M${L},${T}V${T + ih}H${L + iw}" fill="none" stroke="currentColor" stroke-width="1.5"/>`;
+  for (let k = 0; k <= 5; k++) { const v = ya + (yb - ya) * k / 5, y = Y(v); ax += `<path d="M${L - 5},${y}H${L + iw}" stroke="currentColor" opacity="${k ? .12 : 0}"/><path d="M${L - 5},${y}H${L}" stroke="currentColor"/>` + txt(L - 8, y + 4, fmt(v, 0), 'text-anchor="end"'); }
+  const jede = schmal && xt.length > 6 ? 2 : 1;
+  xt.forEach(([x, v], i) => { if (i % jede) return; ax += `<path d="M${x},${T + ih}v5" stroke="currentColor"/>` + txt(x, T + ih + 19, fmt(v, v % 1 ? 1 : 0), 'text-anchor="middle"'); });
+  ax += txt(L + iw / 2, H - 8, d.xl || '? (Beschriftung fehlt)', `text-anchor="middle" font-weight="600" ${d.xl ? '' : 'opacity=".55"'}`);
+  ax += txt(14, T + ih / 2, d.yl || '? (Beschriftung fehlt)', `text-anchor="middle" font-weight="600" transform="rotate(-90 14 ${T + ih / 2})" ${d.yl ? '' : 'opacity=".55"'}`);
+  s.innerHTML = ax + out;
+}
+
+
+// ---------- Animation der Versuche (2D-Canvas, schematisch) ----------
+const DAUER = 30; // Sekunden bei 1×
+let SC = null, aniRo = null;
+function mische(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function baueSzene() {
+  const z = sz(), D = S.daten, p = S.plan, sc = {t: D.aniFertig ? 1 : 0, lauf: true, tempo: 1, w: 0, last: null, raf: 0};
+  if (S.id === 'kresse') {
+    sc.zellen = D.xs.map((x, i) => D.counts[i].map((k, w) => {
+      const aff = D.stoer[i][w], fruh = aff.includes('dauer'), ok = new Set(mische([...Array(p.n).keys()]).slice(0, k));
+      return {aff, k, fruh, samen: Array.from({length: p.n}, (_, j) => {
+        const a = j * 2.39996, r = Math.sqrt((j + .5) / p.n);
+        return {x: r * Math.cos(a), y: r * Math.sin(a), rot: rnd() * 6.283, g: ok.has(j) ? (fruh ? .04 + .25 * rnd() : .1 + .7 * rnd()) : null};
+      })};
+    }));
+  } else if (S.id === 'daphnie') {
+    sc.zellen = D.xs.map((x, i) => D.counts[i].map((k, w) => {
+      const aff = D.stoer[i][w], lebt = new Set(mische([...Array(p.n).keys()]).slice(0, k));
+      return {aff, k, algen: Array.from({length: 14}, () => [rnd(), rnd()]), tiere: Array.from({length: p.n}, (_, j) => ({
+        bx: .12 + .76 * rnd(), by: .1 + .6 * rnd(), ph: rnd(), sp: .7 + .6 * rnd(), gr: aff.includes('groesse') ? .55 + rnd() * 1.1 : 1,
+        d: lebt.has(j) ? null : .08 + .82 * rnd()}))};
+    }));
+  } else {
+    sc.laeufe = D.meta.map((mt, w) => {
+      const ziele = []; D.xs.forEach((x, i) => { for (let c = 0; c < D.counts[i][w]; c++) ziele.push(i); });
+      return {mt, n: D.xs.map((x, i) => D.counts[i][w]), tiere: mische(ziele).map(c => ({sx: .05 + .9 * rnd(), sy: .1 + .8 * rnd(), c, tx: (c + .18 + .64 * rnd()) / D.xs.length, ty: .15 + .7 * rnd(), ph: rnd() * 6.283}))};
+    });
+  }
+  return sc;
+}
+function startAni() {
+  SC = baueSzene();
+  const wrap = $('#aniWrap'); if (aniRo) aniRo.disconnect(); aniRo = new ResizeObserver(groesseAni); aniRo.observe(wrap);
+  groesseAni(); SC.raf = requestAnimationFrame(tick);
+  if (S.daten.aniFertig) { SC.lauf = false; $('#aniPlay').textContent = 'Abgeschlossen'; $('#aniPlay').disabled = true; }
+}
+function stopAni() { if (SC) cancelAnimationFrame(SC.raf); SC = null; if (aniRo) { aniRo.disconnect(); aniRo = null; } }
+function groesseAni() {
+  const c = $('#ani'), wrap = $('#aniWrap'); if (!c || !wrap || !SC) return;
+  const cw = wrap.clientWidth, m = S.daten.xs.length, dpr = window.devicePixelRatio || 1;
+  let W, H;
+  if (S.id === 'assel') { const kw = Math.max(64, (cw - 90) / m); W = Math.max(cw, kw * m + 90); H = 290; SC.kw = kw; }
+  else { const zw = Math.max(118, (cw - 12) / m); W = Math.max(cw, zw * m + 12); H = Math.max(200, Math.round(zw * 1.4)) + 12; SC.zw = zw; }
+  c.style.width = W + 'px'; c.style.height = H + 'px'; c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
+  SC.W = W; SC.H = H; SC.dpr = dpr;
+}
+function tick(now) {
+  if (!SC) return;
+  const D = S.daten;
+  if (SC.lauf && !D.aniFertig) {
+    if (SC.last !== null) SC.t = Math.min(1, SC.t + (now - SC.last) / 1000 * SC.tempo / DAUER);
+    SC.last = now;
+    if (SC.t >= 1) fertigAni();
+  } else SC.last = null;
+  zeichneAni(now);
+  SC.raf = requestAnimationFrame(tick);
+}
+function fertigAni() {
+  S.daten.aniFertig = true; SC.lauf = false;
+  $('#tabelle').innerHTML = tabelleHtml(); $('#weiter4').disabled = false;
+  $('#aniInfo').textContent = 'Versuch abgeschlossen – die Messwerte stehen unten in der Tabelle.';
+  const b = $('#aniPlay'); b.textContent = 'Abgeschlossen'; b.disabled = true; const sk = $('#aniSkip'); if (sk) sk.remove();
+  renderSchritte();
+}
+function farben() {
+  const cs = getComputedStyle(document.documentElement), g = n => cs.getPropertyValue(n).trim();
+  return {text: g('--text'), text2: g('--text-2'), fl: g('--flaeche'), fl2: g('--flaeche-2'), linie: g('--linie-stark'), orange: g('--orange'), fehler: g('--fehler'), nass: g('--nass'), samen: g('--samen'), keim: g('--keim'), truebe: g('--truebe'), kalt: g('--kalt'), gew: g('--gewaehlt')};
+}
+function rrect(x, y, w, h, r, c) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+function zeichneAni(now) {
+  const c = $('#ani'); if (!c || !SC) return;
+  const x = c.getContext('2d'), F = farben(), z = sz(), D = S.daten, t = SC.t;
+  x.setTransform(SC.dpr, 0, 0, SC.dpr, 0, 0); x.clearRect(0, 0, SC.W, SC.H);
+  x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+  const uhr = $('#uhr');
+  if (uhr) uhr.textContent = S.id === 'kresse' ? `Tag ${fmt(t * 3, 1)} von 3` : S.id === 'daphnie' ? `${Math.round(t * 48)} h von 48 h` : `${Math.round(t * 30)} min von 30 min`;
+  if (S.id === 'assel') return zeichneAssel(x, F, now);
+  const [gmin, gmax] = z.grenzen;
+  D.xs.forEach((temp, i) => {
+    const zl = SC.zellen[i][Math.min(SC.w, SC.zellen[i].length - 1)], x0 = 6 + i * SC.zw, w = SC.zw, h = SC.H - 12, y0 = 6;
+    rrect(x0 + 4, y0, w - 8, h, 12, x); x.fillStyle = F.fl2; x.fill();
+    x.fillStyle = F.text; x.font = '600 13px ' + getComputedStyle(document.body).fontFamily; x.fillText(`${fmt(temp, temp % 1 ? 1 : 0)} °C`, x0 + w / 2 + 6, y0 + 20);
+    // Thermometer
+    const th = h * .3, tx = x0 + 14, ty = y0 + 30, fr = Math.max(0, Math.min(1, (temp - gmin) / (gmax - gmin)));
+    rrect(tx - 3, ty, 6, th, 3, x); x.strokeStyle = F.linie; x.lineWidth = 1; x.stroke();
+    x.fillStyle = fr > .55 ? F.orange : F.kalt; x.fillRect(tx - 2, ty + th * (1 - fr), 4, th * fr);
+    x.beginPath(); x.arc(tx, ty + th + 4, 5, 0, 6.283); x.fill();
+    const tags = [];
+    if (S.id === 'kresse') zeichneKresse(x, F, zl, x0, y0, w, h, t, tags); else zeichneDaphnie(x, F, zl, x0, y0, w, h, t, tags, now);
+    if (tags.length) { x.fillStyle = F.fehler; x.font = '600 10.5px ' + getComputedStyle(document.body).fontFamily; tags.forEach((tg, j) => x.fillText(tg, x0 + w / 2, y0 + h * .75 + j * 13)); }
+  });
+}
+function zeichneKresse(x, F, zl, x0, y0, w, h, t, tags) {
+  const cx = x0 + w / 2 + 5, cy = y0 + h * .43, r = Math.min(w * .32, h * .23), aff = zl.aff, tt = zl.fruh ? Math.min(t, .33) : t;
+  const zaehlen = zl.fruh ? t >= .33 : t >= .95;
+  if (aff.includes('licht')) { x.save(); x.globalAlpha = .9; x.fillStyle = F.orange; x.beginPath(); x.arc(x0 + w - 18, y0 + 36, 6, 0, 6.283); x.fill(); x.strokeStyle = F.orange; x.lineWidth = 1.5; for (let k = 0; k < 8; k++) { const a = k * .785; x.beginPath(); x.moveTo(x0 + w - 18 + 9 * Math.cos(a), y0 + 36 + 9 * Math.sin(a)); x.lineTo(x0 + w - 18 + 12 * Math.cos(a), y0 + 36 + 12 * Math.sin(a)); x.stroke(); } x.restore(); tags.push('am Fenster'); }
+  x.beginPath(); x.arc(cx, cy, r + 4, 0, 6.283); x.fillStyle = F.fl; x.fill(); x.strokeStyle = F.linie; x.lineWidth = 1.5; x.stroke();
+  x.beginPath(); x.arc(cx, cy, r, 0, 6.283); x.fillStyle = aff.includes('wasser') ? F.fl : F.nass; x.fill();
+  if (aff.includes('wasser')) tags.push('Papier trocken');
+  if (aff.includes('charge')) tags.push('alte Samen');
+  if (aff.includes('dauer')) tags.push('früh ausgezählt');
+  const s = Math.max(1.6, r * .055);
+  zl.samen.forEach(q => {
+    const sx = cx + q.x * r * .82, sy = cy + q.y * r * .82;
+    if (q.g !== null && tt > q.g) {
+      const gr = Math.min(1, (tt - q.g) / .25);
+      x.strokeStyle = F.keim; x.lineWidth = 1.4; x.beginPath(); x.moveTo(sx, sy); x.lineTo(sx + Math.cos(q.rot) * r * .2 * gr, sy + Math.sin(q.rot) * r * .2 * gr); x.stroke();
+      if (gr > .6) { x.fillStyle = F.keim; x.beginPath(); x.arc(sx - Math.cos(q.rot) * s * 1.3, sy - Math.sin(q.rot) * s * 1.3, s * .9, 0, 6.283); x.fill(); }
+    }
+    x.save(); x.translate(sx, sy); x.rotate(q.rot); x.beginPath(); x.ellipse(0, 0, s * 1.2, s * .8, 0, 0, 6.283);
+    x.fillStyle = zl.aff.includes('charge') ? F.text2 : F.samen; x.fill(); x.restore();
+    if (zaehlen && q.g !== null) { x.strokeStyle = F.orange; x.lineWidth = 1.5; x.beginPath(); x.arc(sx, sy, s * 2, 0, 6.283); x.stroke(); }
+  });
+  if (zaehlen) { x.fillStyle = F.text; x.font = '700 13px ' + getComputedStyle(document.body).fontFamily; x.fillText(`${zl.k}/${zl.samen.length} gekeimt`, x0 + w / 2, y0 + h - 10); }
+}
+function zeichneDaphnie(x, F, zl, x0, y0, w, h, t, tags, now) {
+  const aff = zl.aff, gx = x0 + w * .24, gw = w * .6, gy = y0 + 34, gh = h * .46, lev = aff.includes('volumen') ? .45 : .85;
+  const wy = gy + gh * (1 - lev), wb = gy + gh - 4, zaehlen = t >= .95;
+  x.fillStyle = aff.includes('herkunft') ? F.truebe : F.nass; x.fillRect(gx, wy, gw, gb(gy, gh) - wy);
+  x.strokeStyle = F.linie; x.lineWidth = 2; x.beginPath(); x.moveTo(gx, gy); x.lineTo(gx, gy + gh); x.lineTo(gx + gw, gy + gh); x.lineTo(gx + gw, gy); x.stroke();
+  if (!aff.includes('futter')) { x.fillStyle = F.keim; x.globalAlpha = .55; zl.algen.forEach(([a, b]) => { x.beginPath(); x.arc(gx + 4 + a * (gw - 8), wy + 4 + b * (wb - wy - 8), 1.4, 0, 6.283); x.fill(); }); x.globalAlpha = 1; }
+  else tags.push('ohne Futter');
+  if (aff.includes('volumen')) tags.push('wenig Wasser');
+  if (aff.includes('herkunft')) tags.push('verschmutzt');
+  if (aff.includes('groesse')) tags.push('Tiere gemischt');
+  const sek = now / 1000;
+  zl.tiere.forEach(a => {
+    const u = (sek * a.sp * .45 + a.ph) % 1, hub = u < .8 ? u / .8 : 1 - (u - .8) / .2;
+    let px = gx + gw * (a.bx + .05 * Math.sin(sek * a.sp * .7 + a.ph * 6)), py = wy + (wb - wy) * Math.min(.92, a.by + .12 * hub);
+    const tot = a.d !== null && t > a.d;
+    if (tot) { const pr = Math.min(1, (t - a.d) / .05); px = gx + gw * a.bx; py = py + (wb - py) * pr; }
+    const sz = 3.3 * a.gr;
+    x.save(); x.translate(px, py); x.rotate(tot ? 1.2 : -.25);
+    x.globalAlpha = tot ? .45 : .85; x.fillStyle = tot ? F.text2 : F.text;
+    x.beginPath(); x.ellipse(0, 0, sz, sz * .72, 0, 0, 6.283); x.fill();
+    if (!tot) { x.strokeStyle = F.text; x.lineWidth = 1; x.beginPath(); x.moveTo(-sz * .6, -sz * .5); x.lineTo(-sz * 1.5, -sz * (1.2 - .5 * hub)); x.stroke(); }
+    x.restore(); x.globalAlpha = 1;
+    if (zaehlen && !tot) { x.strokeStyle = F.orange; x.lineWidth = 1.3; x.beginPath(); x.arc(px, py, sz + 3, 0, 6.283); x.stroke(); }
+  });
+  if (zaehlen) { x.fillStyle = F.text; x.font = '700 13px ' + getComputedStyle(document.body).fontFamily; x.fillText(`${zl.k}/${zl.tiere.length} leben`, x0 + w / 2, y0 + h - 10); }
+}
+function gb(gy, gh) { return gy + gh; }
+function zeichneAssel(x, F, now) {
+  const D = S.daten, L = SC.laeufe[Math.min(SC.w, SC.laeufe.length - 1)], m = D.xs.length, kw = SC.kw, bx = 45, by = 48, bw = kw * m, bh = 160, t = SC.t;
+  const te = L.mt.eingew ? .35 : 1, s = Math.min(1, t / te), zaehlen = L.mt.eingew ? t >= .35 : t >= .95;
+  const font = getComputedStyle(document.body).fontFamily;
+  D.xs.forEach((rh, i) => {
+    x.fillStyle = F.nass; x.globalAlpha = .12 + .8 * rh / 100; x.fillRect(bx + i * kw, by, kw, bh); x.globalAlpha = 1;
+    x.fillStyle = F.text; x.font = '600 13px ' + font; x.fillText(`${fmt(rh, rh % 1 ? 1 : 0)} %`, bx + (i + .5) * kw, by - 10);
+    if (i) { x.strokeStyle = F.linie; x.lineWidth = 1.5; x.beginPath(); x.moveTo(bx + i * kw, by); x.lineTo(bx + i * kw, by + bh * .38); x.moveTo(bx + i * kw, by + bh * .62); x.lineTo(bx + i * kw, by + bh); x.stroke(); }
+    if (zaehlen) { x.fillStyle = F.text; x.font = '700 13px ' + font; x.fillText(`${L.n[i]} Tiere`, bx + (i + .5) * kw, by + bh + 20); }
+  });
+  x.strokeStyle = F.linie; x.lineWidth = 2; x.strokeRect(bx, by, bw, bh);
+  const tags = [];
+  if (L.mt.licht) {
+    const lx = L.mt.licht === 'links' ? bx - 24 : bx + bw + 24, ly = by + bh / 2;
+    const gr = x.createRadialGradient(lx, ly, 2, lx, ly, 90); gr.addColorStop(0, F.orange); gr.addColorStop(1, 'transparent');
+    x.globalAlpha = .35; x.fillStyle = gr; x.beginPath(); x.arc(lx, ly, 90, 0, 6.283); x.fill(); x.globalAlpha = 1;
+    x.fillStyle = F.orange; x.beginPath(); x.arc(lx, ly, 9, 0, 6.283); x.fill(); tags.push('Lampe steht seitlich');
+  }
+  if (L.mt.heiz !== null) {
+    const hx = bx + L.mt.heiz * kw; x.strokeStyle = F.fehler; x.lineWidth = 2; x.beginPath();
+    for (let k = 0; k <= 8; k++) x.lineTo(hx + 8 + k * (kw - 16) / 8, by + bh + 34 + (k % 2 ? 6 : 0)); x.stroke();
+    x.fillStyle = F.fehler; x.font = '600 11px ' + font; x.fillText('Heizung', hx + kw / 2, by + bh + 56);
+  }
+  if (L.mt.eingew) tags.push(t >= .35 ? 'ohne Eingewöhnung nach 10 min ausgezählt' : 'Auszählung ohne Eingewöhnung');
+  const pos = (a, sv, jit) => {
+    const wd = v => [Math.min(.97, Math.max(.03, a.sx + .1 * Math.sin(v * 9 + a.ph))), Math.min(.92, Math.max(.08, a.sy + .14 * Math.sin(v * 11 + a.ph * 2)))];
+    if (sv < .35) return wd(sv);
+    const p0 = wd(.35);
+    if (sv < .9) { const e = (sv - .35) / .55, q = e * e * (3 - 2 * e), wob = .03 * Math.sin(sv * 30 + a.ph) * (1 - q); return [p0[0] + (a.tx - p0[0]) * q, p0[1] + (a.ty - p0[1]) * q + wob]; }
+    return [a.tx + jit * Math.sin(now / 600 + a.ph), a.ty + jit * Math.cos(now / 700 + a.ph)];
+  };
+  L.tiere.forEach(a => {
+    const [u, v] = pos(a, s, .004), [u2, v2] = pos(a, Math.max(0, s - .004), .004);
+    const px = bx + u * bw, py = by + v * bh, ang = Math.atan2((v - v2) * bh, (u - u2) * bw);
+    x.save(); x.translate(px, py); x.rotate(isFinite(ang) && (u !== u2 || v !== v2) ? ang : a.ph);
+    x.fillStyle = F.text2; x.beginPath(); x.ellipse(0, 0, 6.5, 3.8, 0, 0, 6.283); x.fill();
+    x.strokeStyle = F.fl; x.lineWidth = .8; for (let k = -2; k <= 2; k++) { x.beginPath(); x.moveTo(k * 2.2, -3.4); x.lineTo(k * 2.2, 3.4); x.stroke(); }
+    x.strokeStyle = F.text2; x.lineWidth = 1; x.beginPath(); x.moveTo(6, -1.5); x.lineTo(9.5, -4); x.moveTo(6, 1.5); x.lineTo(9.5, 4); x.stroke();
+    x.restore();
+  });
+  x.textAlign = 'left'; x.fillStyle = F.fehler; x.font = '600 11.5px ' + font; tags.forEach((tg, j) => x.fillText(tg, bx, by + bh + 74 + j * 15)); x.textAlign = 'center';
+}
+
+
+// =================== MODUL 2: FREILANDLABOR ===================
+const FL = {
+  boden: {
+    sym: 'assel', titel: 'Bodentiere: Hecke und Rasen', kurz: 'Vergleich der Bodentiere in der Laubstreu unter der Schulhecke und im gemähten Rasen.',
+    A: 'Hecke mit Laubstreu', B: 'gemähter Rasen', wer: 'Tiergruppen', probe: {name: 'Probenmenge je Probe', opts: [0.5, 1, 2], u: 'L'}, schwelle: 5,
+    meth: [
+      ['berlese', 'Berlese-Trichter: Streuprobe unter einer Lampe', 2, 'Geeignet: Wärme und Trockenheit der Lampe treiben die Bodentiere aus der Streu nach unten ins Sammelgefäß.'],
+      ['barber', 'Barberfalle: eingegrabener Becher', 1, 'Nur eingeschränkt geeignet: Die Falle erfasst vor allem laufaktive Tiere an der Oberfläche, kleine Tiere in der Streu kaum.'],
+      ['kescher', 'Kescher: durch die Krautschicht streifen', 0, 'Ungeeignet: Der Kescher erfasst Insekten der Krautschicht, keine Bodentiere.'],
+      ['klopf', 'Klopfschirm: Äste abklopfen', 0, 'Ungeeignet: Der Klopfschirm erfasst Tiere in Gebüschen und Bäumen, nicht in der Streu.']],
+    mf: {berlese: {}, barber: {milbe: .1, spring: .4, wurm: 0, larve: .3, assel: 1.2, spinne: 1.5, hundert: 1.2, doppel: .8}, kescher: .02, klopf: .03},
+    taxa: [['milbe', 'Milben', 12, 6], ['spring', 'Springschwänze', 10, 14], ['assel', 'Asseln', 3, .1], ['doppel', 'Doppelfüßer', 1.5, .05], ['hundert', 'Hundertfüßer', 1, .2], ['spinne', 'Spinnen', 1.2, .4], ['larve', 'Käfer und Käferlarven', 1.5, 1], ['wurm', 'Regenwürmer', .5, 1]],
+    steck: {wurm: 'ca. 6 cm lang, keine Beine, Körper aus vielen Ringen, feucht glänzend.', spring: 'ca. 1,5 mm lang, 3 Beinpaare, Fühler; springt bei Berührung mit einer Gabel am Hinterleib.', larve: 'ca. 8 mm lang, 3 Beinpaare vorn, länglicher weißlicher Körper mit brauner Kopfkapsel.', spinne: 'ca. 4 mm lang, 4 Beinpaare, Körper aus Vorderkörper und Hinterleib, Spinnwarzen am Hinterleib.', milbe: 'ca. 0,6 mm groß, 4 Beinpaare, rundlicher brauner Körper ohne erkennbare Gliederung.', assel: 'ca. 9 mm lang, grau, abgeflacht, 7 Beinpaare, Rücken aus einzelnen Platten.', hundert: 'ca. 25 mm lang, gelbbraun, abgeflacht, an jedem Körpersegment ein Beinpaar, kräftige Giftklauen am Kopf.', doppel: 'ca. 20 mm lang, dunkel, drehrund, an den meisten Segmenten zwei Beinpaare, rollt sich spiralig ein.'},
+    key: {
+      s: ['Hat das Tier gegliederte Beine?', [['Nein – wurmförmiger, geringelter Körper', 'T:wurm'], ['Ja', 'b']]],
+      b: ['Wie viele Beinpaare hat das Tier?', [['3 Beinpaare', 'c'], ['4 Beinpaare', 'd'], ['7 oder mehr Beinpaare', 'e']]],
+      c: ['3 Beinpaare: Welche Merkmale passen?', [['sehr klein (unter 2 mm), Sprunggabel am Hinterleib', 'T:spring'], ['länglicher Körper mit Kopfkapsel oder harte Flügeldecken', 'T:larve']]],
+      d: ['4 Beinpaare: Wie ist der Körper gebaut?', [['deutlich in Vorderkörper und Hinterleib gegliedert, Spinnwarzen', 'T:spinne'], ['rundlich, ohne erkennbare Gliederung, meist unter 1 mm', 'T:milbe']]],
+      e: ['Viele Beinpaare: Welche Merkmale passen?', [['abgeflacht, 7 Beinpaare, Rücken aus Platten', 'T:assel'], ['ein Beinpaar pro Segment, Giftklauen am Kopf', 'T:hundert'], ['zwei Beinpaare pro Segment, oft drehrund', 'T:doppel']]]},
+    hyp: [['In der Laubstreu unter der Hecke ist die Biodiversität der Bodentiere höher als im gemähten Rasen.', 1], ['Im Rasen leben mehr Bodentiergruppen, weil er regelmäßig gemäht wird.', 0], ['An beiden Standorten leben dieselben Tiere in gleicher Anzahl.', 0], ['Die Bodentiere bestimmen, wo die Hecke wächst.', 0]],
+    gruende: [['Die Laubstreu bietet Nahrung für Zersetzer und ein feuchtes, ausgeglichenes Mikroklima.', 1], ['Hecke und Streu bieten viele unterschiedliche Kleinlebensräume.', 1], ['Regelmäßiges Mähen und Betreten stören den Rasen und machen ihn einheitlicher.', 1], ['Im Rasen gibt es mehr Licht, das alle Bodentiere zum Leben brauchen.', 0], ['Gras ist für Bodentiere giftig.', 0]],
+    grundSatz: 'Die Laubstreu bietet Nahrung, Versteckmöglichkeiten und ein feuchtes, ausgeglichenes Mikroklima; der Rasen wird durch Mähen gestört und ist strukturärmer.'
+  },
+  wiese: {
+    sym: 'blatt', titel: 'Pflanzen: Blühwiese und Zierrasen', kurz: 'Vergleich der Pflanzen auf der selten gemähten Blühwiese und im häufig gemähten Zierrasen.',
+    A: 'Blühwiese', B: 'Zierrasen', wer: 'Arten bzw. Gruppen', probe: {name: 'Größe der Probefläche', opts: [0.25, 0.5, 1], u: 'm²'}, schwelle: 1.25,
+    meth: [
+      ['quadrat', 'Quadratmethode: Zählrahmen auslegen, Pflanzen darin zählen', 2, 'Geeignet: Der Zählrahmen erfasst Häufigkeiten auf einer festen Fläche.'],
+      ['linie', 'Linientaxierung: Pflanzen entlang eines Maßbands zählen', 1, 'Möglich, aber für Häufigkeiten pro Fläche ungenauer als der Zählrahmen.'],
+      ['barber', 'Barberfalle: eingegrabener Becher', 0, 'Ungeeignet: Barberfallen fangen laufende Tiere, keine Pflanzen.'],
+      ['berlese', 'Berlese-Trichter: Bodenprobe unter einer Lampe', 0, 'Ungeeignet: Der Berlese-Trichter treibt Bodentiere aus, Pflanzen werden damit nicht erfasst.']],
+    mf: {quadrat: {}, linie: .45, barber: 0, berlese: 0},
+    taxa: [['gras', 'Gräser (als Gruppe)', 80, 240], ['klee', 'Weißklee', 16, 20], ['loewe', 'Löwenzahn', 8, 4], ['wegerich', 'Spitzwegerich', 16, 1.2], ['gaense', 'Gänseblümchen', 4, 12], ['schaf', 'Schafgarbe', 12, .4], ['hahn', 'Scharfer Hahnenfuß', 12, .8], ['flocke', 'Wiesen-Flockenblume', 8, 0]],
+    steck: {gras: 'schmale, lange Blätter mit parallelen Nerven, runder Halm mit Knoten.', klee: 'Blätter aus drei rundlichen Teilblättchen, weiße kugelige Blütenköpfchen.', loewe: 'Blätter in einer Rosette am Boden, tief und grob gezähnt, weißer Milchsaft, gelbe Körbchenblüte.', wegerich: 'Blätter in einer Rosette, lanzettlich mit 3–7 parallelen Längsnerven, kurze Ähre an langem Stiel.', gaense: 'kleine spatelförmige Blätter in einer Rosette, Körbchenblüte weiß mit gelber Mitte.', schaf: 'Blätter am Stängel, sehr fein fiederschnittig, viele kleine weiße Blüten in einer flachen Rispe.', hahn: 'Blätter am Stängel, handförmig tief geteilt, gelbe glänzende Blüten.', flocke: 'Blätter am Stängel, ungeteilt bis buchtig, violette Körbchenblüte mit Hüllblättern.'},
+    key: {
+      s: ['Wie sind die Blätter gebaut?', [['schmal, lang, parallelnervig; runder Halm mit Knoten', 'T:gras'], ['dreizählig – aus drei Teilblättchen', 'T:klee'], ['anders', 'b']]],
+      b: ['Wo sitzen die Blätter?', [['nur in einer Rosette am Boden', 'c'], ['auch am Stängel', 'd']]],
+      c: ['Rosettenpflanze: Welche Merkmale passen?', [['Blätter grob gezähnt, Milchsaft, gelbe Körbchenblüte', 'T:loewe'], ['Blätter lanzettlich mit parallelen Längsnerven, Ähre', 'T:wegerich'], ['Blätter spatelförmig, weiße Körbchenblüte mit gelber Mitte', 'T:gaense']]],
+      d: ['Blätter am Stängel: Welche Merkmale passen?', [['Blätter fein fiederschnittig, weiße Blüten in flacher Rispe', 'T:schaf'], ['Blätter handförmig geteilt, gelbe glänzende Blüten', 'T:hahn'], ['Blätter ungeteilt bis buchtig, violette Körbchenblüte', 'T:flocke']]]},
+    hyp: [['Auf der Blühwiese ist die Biodiversität der Pflanzen höher als im Zierrasen.', 1], ['Im Zierrasen wachsen mehr Arten, weil er häufiger gemäht wird.', 0], ['Auf beiden Flächen wachsen dieselben Pflanzen in gleicher Anzahl.', 0], ['Die Zahl der Pflanzen bestimmt, wie oft gemäht wird.', 0]],
+    gruende: [['Die Blühwiese wird selten gemäht, viele Kräuter kommen zur Blüte und Samenreife.', 1], ['Häufiges Mähen fördert wenige schnittverträgliche Arten, vor allem Gräser.', 1], ['Im Zierrasen dominieren Gräser, die Individuen verteilen sich sehr ungleich auf die Arten.', 1], ['Im Zierrasen ist es zu dunkel für Kräuter.', 0], ['Gräser fressen andere Pflanzen.', 0]],
+    grundSatz: 'Die selten gemähte Wiese erlaubt vielen Kräutern Blüte und Samenreife; im häufig gemähten Zierrasen dominieren wenige schnittverträgliche Gräser.'
+  }
+};
+const K2 = [['gleich', 'gleiche Methode und Probengröße an beiden Standorten', 1], ['wetter', 'beide Standorte am selben Tag bei gleicher Witterung beproben', 1], ['zeit', 'gleich viel Zeit zum Auslesen bzw. Zählen', 1], ['tueten', 'Proben in gleichfarbigen Tüten transportieren', 0], ['protokoll', 'dieselbe Person schreibt das Protokoll', 0]];
+const VERT = [['zufall', 'zufällig verteilt (Probenstellen z. B. per Koordinaten auslosen)'], ['gezielt', 'gezielt dort, wo man viele Organismen sieht'], ['rand', 'alle Proben am Rand des Standorts']];
+const ZV2 = [['meth', 'Die Methode war für die untersuchten Organismen nicht oder nur eingeschränkt geeignet.'], ['menge', 'Es wurden zu wenige oder zu kleine Proben genommen.'], ['vert', 'Die Probenstellen wurden nicht zufällig gewählt.'], ['bed', 'Die Bedingungen an beiden Standorten waren nicht vergleichbar.'], ['keine', 'Es gibt keine wesentlichen Einschränkungen.']];
+const S2 = {schritt: 1, id: null, plan: null, daten: null, best: null, aw: null, fb: {}};
+const fl = () => FL[S2.id];
+function neuPlan2() { S2.plan = {hyp: null, meth: '', proben: 3, gr: fl().probe.opts[0], vert: '', k: new Set()}; S2.daten = null; neu2(); }
+function neu2() { S2.best = null; S2.aw = {sA: '', sB: '', dA: '', dB: '', dANb: false, dBNb: false, hoeher: null, gr: new Set(), avd: null, zv: new Set(), text: ''}; S2.fb = {}; }
+const plan2Fertig = () => S2.plan && S2.plan.hyp !== null && S2.plan.meth && S2.plan.vert;
+function poisson(l) { if (l <= 0) return 0; if (l > 40) return Math.max(0, Math.round(l + Math.sqrt(l) * (rnd() + rnd() + rnd() - 1.5) * 2)); const L = Math.exp(-l); let k = 0, p = 1; do { k++; p *= rnd(); } while (p > L); return k - 1; }
+function simuliere2() {
+  const f = fl(), p = S2.plan, fehlt = new Set(K2.filter(k => k[2] && !p.k.has(k[0])).map(k => k[0])), mfac = f.mf[p.meth];
+  const eff = p.proben * p.gr, effB = fehlt.has('gleich') ? eff / 2 : eff, wB = fehlt.has('wetter') ? .5 : 1;
+  const log = [[`${p.proben} Proben je Standort, je ${fmt(p.gr, p.gr % 1 ? 2 : 0)} ${f.probe.u}; Methode: ${f.meth.find(m => m[0] === p.meth)[1].split(':')[0]}.`, 0]];
+  if (fehlt.has('gleich')) log.push([`Beobachtung: Am Standort „${f.B}“ wurde nur die Hälfte der Probenmenge genommen.`, 1]);
+  if (fehlt.has('wetter')) log.push([`Beobachtung: „${f.B}“ wurde erst eine Woche später nach Frost und Regen beprobt.`, 1]);
+  if (fehlt.has('zeit')) log.push(['Beobachtung: Ein Teil der Proben wurde unter Zeitdruck nur oberflächlich ausgelesen.', 1]);
+  if (p.vert === 'gezielt') log.push(['Beobachtung: Die Proben wurden dort genommen, wo besonders viel los war.', 1]);
+  if (p.vert === 'rand') log.push(['Beobachtung: Alle Proben lagen am Rand, im Übergang zum Nachbarstandort.', 1]);
+  const dom = (ix) => f.taxa.map((t, i) => i).sort((a, b) => f.taxa[b][ix] - f.taxa[a][ix]).slice(0, 2);
+  const domA = dom(2), domB = dom(3);
+  const nA = [], nB = [];
+  f.taxa.forEach((t, i) => {
+    let a = t[2], b = t[3];
+    if (p.vert === 'rand') [a, b] = [.6 * a + .4 * b, .6 * b + .4 * a];
+    if (p.vert === 'gezielt') { if (domA.includes(i)) a *= 2; if (domB.includes(i)) b *= 2; }
+    const m = typeof mfac === 'number' ? mfac : (mfac[t[0]] ?? 1);
+    let dA = 1, dB = 1;
+    if (fehlt.has('zeit')) { if (t[2] < 2 && rnd() < .5) dA = .4; if (t[3] < 2 && rnd() < .5) dB = .4; }
+    nA.push(poisson(a * m * eff * dA)); nB.push(poisson(b * m * effB * wB * dB));
+  });
+  const orte = n => Array.from({length: n}, (_, j) => {
+    if (p.vert === 'gezielt') { const h = j % 2 ? [.7, .62] : [.3, .38]; return [h[0] + (rnd() - .5) * .18, h[1] + (rnd() - .5) * .2]; }
+    if (p.vert === 'rand') return [j % 2 ? .9 + rnd() * .05 : .05 + rnd() * .05, .12 + rnd() * .76];
+    return [.12 + rnd() * .76, .15 + rnd() * .7];
+  });
+  S2.daten = {nA, nB, log, fehlt: [...fehlt], effB, oA: orte(p.proben), oB: orte(fehlt.has('gleich') ? Math.max(1, Math.round(p.proben / 2)) : p.proben), aniFertig: false};
+}
+function kenn(n) { const N = n.reduce((a, b) => a + b, 0), S = n.filter(v => v > 0).length; const D = N > 0 ? 1 - n.reduce((a, v) => a + (v / N) ** 2, 0) : null; return {N, S, D}; }
+function bewPlan2() {
+  const f = fl(), p = S2.plan, it = [], add = (ok, t, pkt) => it.push({ok, t, pkt});
+  const h = p.hyp !== null && f.hyp[p.hyp][1]; add(h, h ? 'Die Hypothese ist sinnvoll und prüfbar.' : 'Die gewählte Hypothese passt nicht zur Untersuchung.', h ? 1 : 0);
+  const m = f.meth.find(x => x[0] === p.meth); add(m && m[2] === 2, m ? m[3] : 'Keine Methode gewählt.', m ? m[2] : 0);
+  add(p.proben >= 5, p.proben >= 5 ? `${p.proben} Proben je Standort.` : `Nur ${p.proben} Probe${p.proben > 1 ? 'n' : ''} je Standort: Zufällige Unterschiede zwischen Probenstellen fallen stark ins Gewicht (mind. 5).`, p.proben >= 5 ? 1 : 0);
+  const ges = p.proben * p.gr, gok = ges >= f.schwelle;
+  add(gok, gok ? `Gesamte Probenmenge je Standort (${fmt(ges, ges % 1 ? 2 : 0)} ${f.probe.u}) ist ausreichend.` : `Gesamte Probenmenge je Standort (${fmt(ges, ges % 1 ? 2 : 0)} ${f.probe.u}) ist zu gering, seltene ${f.wer} werden leicht übersehen (mind. ${fmt(f.schwelle, 2)} ${f.probe.u}).`, gok ? 1 : 0);
+  add(p.vert === 'zufall', p.vert === 'zufall' ? 'Zufällige Verteilung der Probenstellen vermeidet eine Auswahl nach Erwartung.' : p.vert === 'gezielt' ? 'Gezielt gewählte Probenstellen überschätzen häufige Arten – die Stichprobe ist nicht repräsentativ.' : 'Am Rand mischen sich die Standorte (Randeffekt) – die Proben sind nicht typisch für den Standort.', p.vert === 'zufall' ? 1 : 0);
+  const rel = K2.filter(k => k[2]), fe = rel.filter(k => !p.k.has(k[0])), un = K2.filter(k => !k[2] && p.k.has(k[0]));
+  const kp = fe.length ? 0 : un.length ? 1 : 2;
+  add(kp === 2, fe.length ? 'Nicht vergleichbar gehalten: ' + fe.map(k => k[1]).join('; ') + '.' : un.length ? 'Alle wichtigen Bedingungen gewählt, aber auch unwichtige: ' + un.map(k => k[1]).join('; ') + '.' : 'Die Bedingungen an beiden Standorten sind vergleichbar.', kp);
+  return {it, p: it.reduce((a, b) => a + b.pkt, 0), max: 8};
+}
+function neueBestimmung() {
+  const f = fl(), D = S2.daten, da = f.taxa.filter((t, i) => D.nA[i] + D.nB[i] > 0).map(t => t[0]);
+  const pool = mische([...new Set(da)]); mische(f.taxa.map(t => t[0])).forEach(t => { if (pool.length < 4 && !pool.includes(t)) pool.push(t); });
+  S2.best = pool.slice(0, 4).map(tax => ({tax, pfad: ['s'], antwort: null})); S2.best.sammlung = da.length < 4;
+}
+const taxName = id => fl().taxa.find(t => t[0] === id)[1];
+function bewBest() { const it = S2.best.map((b, i) => ({ok: b.antwort === b.tax, pkt: b.antwort === b.tax ? 1 : 0, t: `Fund ${i + 1}: ` + (b.antwort === b.tax ? `richtig bestimmt (${taxName(b.tax)}).` : `${b.antwort ? 'bestimmt als ' + taxName(b.antwort) + ' – ' : 'nicht bestimmt – '}richtig wäre ${taxName(b.tax)}.`)})); return {it, p: it.reduce((a, b) => a + b.pkt, 0), max: 4}; }
+function zv2Wahr() {
+  const b = bewPlan2().it, w = new Set();
+  if (b[1].pkt < 2) w.add('meth'); if (!b[2].ok || !b[3].ok) w.add('menge'); if (!b[4].ok) w.add('vert'); if (S2.daten.fehlt.length) w.add('bed');
+  if (!w.size) w.add('keine'); return w;
+}
+function hoeherWahr() { const a = kenn(S2.daten.nA), b = kenn(S2.daten.nB); if (a.N < 2 || b.N < 2) return 3; if (Math.abs(a.D - b.D) < .03) return 2; return a.D > b.D ? 0 : 1; }
+function bewAw2() {
+  const f = fl(), a = S2.aw, kA = kenn(S2.daten.nA), kB = kenn(S2.daten.nB), it = [], num = v => v === '' ? NaN : parseFloat(String(v).replace(',', '.'));
+  const sOk = num(a.sA) === kA.S && num(a.sB) === kB.S;
+  it.push({ok: sOk, pkt: sOk ? 1 : 0, t: sOk ? `Anzahl der ${f.wer} richtig (A: ${kA.S}, B: ${kB.S}).` : `Anzahl der ${f.wer}: A ${kA.S}, B ${kB.S} (nur ${f.wer} mit mindestens einem Fund zählen).`});
+  const dCheck = (v, nb, k, name) => { if (k.D === null) { return {ok: nb, pkt: nb ? 1 : 0, t: nb ? `${name}: richtig – ohne Funde nicht berechenbar.` : `${name}: ohne Funde nicht berechenbar.`}; } const ok = !nb && Math.abs(num(v) - k.D) <= .02; return {ok, pkt: ok ? 1 : 0, t: ok ? `${name} richtig berechnet (D ≈ ${fmt(k.D, 2)}).` : `${name}: D = 1 − Σ (nᵢ/N)² ≈ ${fmt(k.D, 2)} (N = ${k.N}).`}; };
+  it.push(dCheck(a.dA, a.dANb, kA, 'Simpson-Index A')); it.push(dCheck(a.dB, a.dBNb, kB, 'Simpson-Index B'));
+  const hw = hoeherWahr(), hok = a.hoeher === hw;
+  it.push({ok: hok, pkt: hok ? 1 : 0, t: hok ? 'Vergleich der Diversität passt zu deinen Daten.' : 'Vergleich: Laut deinen Daten ' + ['ist die Diversität an Standort A höher.', 'ist die Diversität an Standort B höher.', 'unterscheiden sich die Indizes kaum.', 'ist keine Aussage möglich, weil zu wenige Funde vorliegen.'][hw]});
+  let r = 0; f.gruende.forEach((g, i) => { if (!!g[1] === a.gr.has(i)) r++; }); const gp = r === f.gruende.length ? 2 : r >= f.gruende.length - 1 ? 1 : 0;
+  it.push({ok: gp === 2, pkt: gp, t: 'Ökologische Begründung: zutreffend sind ' + f.gruende.filter(g => g[1]).map(g => '„' + g[0] + '“').join(', ')});
+  const av = a.avd === 1; it.push({ok: av, pkt: av ? 1 : 0, t: av ? 'Richtig: Die Diversität hängt von der Artenzahl und von der Gleichverteilung der Individuen ab.' : 'Die Diversität hängt nicht nur von der Artenzahl ab, sondern auch davon, wie gleichmäßig sich die Individuen auf die Arten verteilen.'});
+  const w = zv2Wahr(); let q = 0; ZV2.forEach(([id]) => { if (w.has(id) === a.zv.has(id)) q++; }); const zp = q === ZV2.length ? 2 : q >= ZV2.length - 1 ? 1 : 0;
+  it.push({ok: zp === 2, pkt: zp, t: 'Zuverlässigkeit: Zutreffend wäre gewesen: ' + ZV2.filter(([id]) => w.has(id)).map(v => '„' + v[1] + '“').join(', ')});
+  return {it, p: it.reduce((s, b) => s + b.pkt, 0), max: 9};
+}
+function muster2() {
+  const f = fl(), kA = kenn(S2.daten.nA), kB = kenn(S2.daten.nB), hw = hoeherWahr();
+  const st = (k, n) => k.N ? `${k.S} ${f.wer} mit ${k.N} Individuen (Simpson-Index D ≈ ${fmt(k.D, 2)})` : 'keine Organismen';
+  let t = `Am Standort „${f.A}“ wurden ${st(kA)} erfasst, am Standort „${f.B}“ ${st(kB)}. `;
+  t += [`Die Diversität ist an Standort A höher. ${f.grundSatz} Die Hypothese wird gestützt.`, `Die Diversität ist an Standort B höher. Das widerspricht der Hypothese; die Ursache sollte in der Methode oder Probennahme gesucht werden.`, 'Die Indizes unterscheiden sich kaum; die Hypothese lässt sich mit diesen Daten nicht sicher bestätigen.', 'Mit so wenigen Funden ist keine Aussage zur Biodiversität möglich – Methode und Probenmenge müssen überprüft werden.'][hw];
+  return t;
+}
+
+// ---------- Darstellung Modul 2 ----------
+const SCHR2 = ['Szenario', 'Probenplan', 'Probennahme', 'Bestimmen', 'Auswertung', 'Ergebnis'];
+function erlaubt2(i) { return i === 1 || (i === 2 && S2.id) || (i === 3 && plan2Fertig()) || (i >= 4 && S2.daten && S2.daten.aniFertig); }
+function renderSchritte2() { $('#schritte').innerHTML = SCHR2.map((n, i) => `<button role="tab" data-s2="${i + 1}" ${S2.schritt === i + 1 ? 'aria-current="step"' : ''} ${erlaubt2(i + 1) ? '' : 'disabled'}>${i + 1} ${n}</button>`).join(''); }
+const weiter2 = (z, v, txt, dis, id) => `<div class="leiste">${z ? `<button class="knopf zweit" data-geh2="${z}">‹ Zurück</button>` : '<span></span>'}${v ? `<button class="knopf" data-geh2="${v}" ${id ? `id="${id}"` : ''} ${dis ? 'disabled' : ''}>${txt} ›</button>` : ''}</div>`;
+function t1() {
+  return `<section class="karte"><h2>Welchen Standortvergleich möchtest du untersuchen?</h2>
+  <div class="wahl">${Object.entries(FL).map(([id, z]) => `<button data-fsz="${id}" aria-pressed="${S2.id === id}"><span class="sym">${SYM[z.sym]}</span><span><b>${z.titel}</b><small>${z.kurz}</small></span></button>`).join('')}</div>
+  <h3>Modus</h3>
+  <div class="seg"><button data-modus="uebung" aria-pressed="${S.modus === 'uebung'}">Übung mit Rückmeldungen</button><button data-modus="test" aria-pressed="${S.modus === 'test'}">Test – Rückmeldung erst am Ende</button></div>
+  ${weiter2(0, 2, 'Zum Probenplan', !S2.id)}</section>`;
+}
+function t2() {
+  const f = fl(), p = S2.plan;
+  return `<section class="karte"><h2>Probenplan: ${esc(f.titel)}</h2><p class="leise-t">Standort A: ${esc(f.A)} · Standort B: ${esc(f.B)}</p>
+  <h3>1 Hypothese</h3><div class="liste">${f.hyp.map((h, i) => `<label class="opt"><input type="radio" name="hyp2" value="${i}" ${p.hyp === i ? 'checked' : ''}><span>${esc(h[0])}</span></label>`).join('')}</div>
+  <h3>2 Erfassungsmethode</h3><div class="liste">${f.meth.map(m => `<label class="opt"><input type="radio" name="meth" value="${m[0]}" ${p.meth === m[0] ? 'checked' : ''}><span>${esc(m[1])}</span></label>`).join('')}</div>
+  <h3>3 Proben</h3><div class="raster">
+    <div><label class="f">Anzahl der Proben je Standort: <span class="wert" id="wProben">${p.proben}</span></label><input type="range" data-f2="proben" min="1" max="8" value="${p.proben}"></div>
+    <div><label class="f">${f.probe.name}</label><div class="seg">${f.probe.opts.map(o => `<button data-pgr="${o}" aria-pressed="${p.gr === o}">${fmt(o, o % 1 ? 2 : 0)} ${f.probe.u}</button>`).join('')}</div></div></div>
+  <h3>4 Wo werden die Proben genommen?</h3><div class="liste">${VERT.map(v => `<label class="opt"><input type="radio" name="vert" value="${v[0]}" ${p.vert === v[0] ? 'checked' : ''}><span>${v[1]}</span></label>`).join('')}</div>
+  <h3>5 Was hältst du an beiden Standorten gleich?</h3><div class="liste">${K2.map(k => `<label class="opt"><input type="checkbox" data-k2="${k[0]}" ${p.k.has(k[0]) ? 'checked' : ''}><span>${k[1]}</span></label>`).join('')}</div>
+  ${S.modus === 'uebung' ? `<div class="leiste"><button class="knopf zweit" id="pr2Plan">Probenplan prüfen</button></div><div id="fb2Plan">${S2.fb.plan ? fbListe(bewPlan2()) : ''}</div>` : ''}
+  ${weiter2(1, 3, 'Proben nehmen', !plan2Fertig(), 'weiter3b')}</section>`;
+}
+function fundTabelle() {
+  const f = fl(), D = S2.daten, kA = kenn(D.nA), kB = kenn(D.nB);
+  return `<h3>Fundliste (Anzahl der Individuen)</h3><div class="scroll"><table><thead><tr><th>${f.wer}</th><th>A: ${esc(f.A)}</th><th>B: ${esc(f.B)}</th></tr></thead>
+  <tbody>${f.taxa.map((t, i) => `<tr style="animation-delay:${i * 50}ms"><td>${esc(t[1])}</td><td>${D.nA[i]}</td><td>${D.nB[i]}</td></tr>`).join('')}
+  <tr><td><b>Summe N</b></td><td class="mw">${kA.N}</td><td class="mw">${kB.N}</td></tr></tbody></table></div>
+  <p class="leise-t">Fiktive Simulationsdaten. Vereinfachung: Es werden ${f.wer} statt einzelner Arten unterschieden.</p>`;
+}
+function t3() {
+  const D = S2.daten;
+  return `<section class="karte"><h2>Probennahme</h2>
+  <p class="klein-t">Protokoll</p><ol class="protokoll">${D.log.map(l => `<li class="${l[1] ? 'stoer' : ''}">${esc(l[0])}</li>`).join('')}</ol>
+  <div class="ani-kopf"><h3 style="margin:.5rem 0">Untersuchung beobachten</h3><span class="uhr" id="uhr2"></span></div>
+  <div class="ani-wrap" id="ani2Wrap"><canvas id="ani2" role="img" aria-label="Animation der Probennahme"></canvas></div>
+  <div class="ani-steuer"><button class="knopf zweit" id="ani2Play">Pause</button>
+    <div class="seg">${[1, 2, 4].map(v => `<button data-tempo2="${v}" aria-pressed="${v === 1}">${v}×</button>`).join('')}</div>
+    ${S.modus === 'uebung' ? '<button class="knopf leise" id="ani2Skip">Überspringen</button>' : ''}</div>
+  <p class="leise-t" id="ani2Info">${D.aniFertig ? 'Probennahme abgeschlossen.' : 'Beobachte die Probennahme bis zum Ende. Erst dann erscheint die Fundliste.'}</p>
+  <div id="tab2">${D.aniFertig ? fundTabelle() : ''}</div>
+  <div class="leiste"><button class="knopf zweit" data-geh2="2">‹ Probenplan ändern</button><button class="knopf leise" id="nochmal2">Erneut durchführen</button><button class="knopf" data-geh2="4" id="weiter4b" ${D.aniFertig ? '' : 'disabled'}>Funde bestimmen ›</button></div></section>`;
+}
+function t4() {
+  const f = fl(); if (!S2.best) neueBestimmung();
+  return `<section class="karte"><h2>Funde bestimmen</h2><p class="leise-t">Bestimme jeden Fund mit dem vereinfachten Bestimmungsschlüssel. Lies den Steckbrief genau.</p>
+  ${S2.best.sammlung ? '<p class="hinweis">Deine Proben enthielten zu wenige verschiedene Funde. Ergänzend bestimmst du Belegexemplare aus der Schulsammlung.</p>' : ''}
+  ${S2.best.map((b, i) => { const leer = b.antwort === null, nd = leer ? f.key[b.pfad[b.pfad.length - 1]] : null;
+    return `<div class="karte" style="box-shadow:none;background:var(--flaeche-2)"><p class="klein-t">Fund ${i + 1}</p><p style="margin:.2rem 0 .6rem">${esc(f.steck[b.tax])}</p>
+    ${leer ? `<p style="font-weight:600;margin:.3rem 0">${esc(nd[0])}</p><div class="liste" style="background:var(--flaeche)">${nd[1].map(o => `<button class="opt" style="width:100%;border:0;border-bottom:1px solid var(--haarlinie);background:transparent;color:var(--text);font:inherit;text-align:left" data-fund="${i}" data-ziel="${o[1]}">${esc(o[0])} ›</button>`).join('')}</div>`
+      : `<p>Bestimmt als: <b>${esc(taxName(b.antwort))}</b></p>`}
+    ${b.pfad.length > 1 || !leer ? `<button class="knopf leise" data-freset="${i}">Neu bestimmen</button>` : ''}</div>`; }).join('')}
+  ${S.modus === 'uebung' ? `<div class="leiste"><button class="knopf zweit" id="pr2Best">Bestimmung prüfen</button></div><div id="fb2Best">${S2.fb.best ? fbListe(bewBest()) : ''}</div>` : ''}
+  ${weiter2(3, 5, 'Zur Auswertung')}</section>`;
+}
+function t5() {
+  const f = fl(), a = S2.aw;
+  const dfeld = (k, nb, name) => `<div><label class="f">${name}</label><input type="text" inputmode="decimal" data-a2="${k}" value="${esc(a[k])}" ${a[nb] ? 'disabled' : ''} placeholder="z. B. 0,62"><label class="opt"><input type="checkbox" data-a2="${nb}" ${a[nb] ? 'checked' : ''}><span>nicht berechenbar</span></label></div>`;
+  return `<section class="karte"><h2>Auswertung</h2>${fundTabelle()}
+  <h3>a) Anzahl der ${f.wer}</h3><div class="raster"><div><label class="f">Standort A</label><input type="number" inputmode="numeric" data-a2="sA" value="${esc(a.sA)}"></div><div><label class="f">Standort B</label><input type="number" inputmode="numeric" data-a2="sB" value="${esc(a.sB)}"></div></div>
+  <h3>b) Simpson-Index berechnen</h3><p class="hinweis">D = 1 − Σ (nᵢ / N)² &nbsp;·&nbsp; nᵢ: Individuen der Gruppe i, N: Individuen insgesamt. D liegt zwischen 0 (eine Gruppe dominiert) und knapp 1 (viele, gleich häufige Gruppen). Auf zwei Nachkommastellen runden.</p>
+  <div class="raster">${dfeld('dA', 'dANb', 'D für Standort A')}${dfeld('dB', 'dBNb', 'D für Standort B')}</div>
+  <h3>c) Vergleiche die Biodiversität</h3><div class="liste">${['An Standort A ist die Diversität höher.', 'An Standort B ist die Diversität höher.', 'Die Diversität unterscheidet sich kaum.', 'Mit diesen Daten ist keine Aussage möglich.'].map((t, i) => `<label class="opt"><input type="radio" name="hoeher" value="${i}" ${a.hoeher === i ? 'checked' : ''}><span>${t}</span></label>`).join('')}</div>
+  <h3>d) Welche ökologischen Ursachen erklären den Unterschied?</h3><div class="liste">${f.gruende.map((g, i) => `<label class="opt"><input type="checkbox" data-gr2="${i}" ${a.gr.has(i) ? 'checked' : ''}><span>${esc(g[0])}</span></label>`).join('')}</div>
+  <h3>e) Hat ein Standort mit mehr ${f.wer} automatisch die höhere Diversität?</h3><div class="liste">${['Ja, die Artenzahl allein bestimmt die Diversität.', 'Nein, auch die Gleichverteilung der Individuen auf die Arten spielt eine Rolle.', 'Nein, nur die Gesamtzahl der Individuen zählt.'].map((t, i) => `<label class="opt"><input type="radio" name="avd" value="${i}" ${a.avd === i ? 'checked' : ''}><span>${t}</span></label>`).join('')}</div>
+  <h3>f) Was schränkt die Zuverlässigkeit deiner Untersuchung ein?</h3><div class="liste">${ZV2.map(([id, t]) => `<label class="opt"><input type="checkbox" data-zv2="${id}" ${a.zv.has(id) ? 'checked' : ''}><span>${t}</span></label>`).join('')}</div>
+  <h3>g) Formuliere dein Ergebnis und prüfe die Hypothese</h3><textarea data-a2="text" placeholder="Mein Ergebnis …">${esc(a.text)}</textarea>
+  ${S.modus === 'uebung' ? `<div class="leiste"><button class="knopf zweit" id="pr2Aw">Auswertung prüfen</button></div><div id="fb2Aw">${S2.fb.aw ? fbListe(bewAw2()) : ''}</div>` : ''}
+  ${weiter2(4, 6, 'Ergebnis anzeigen')}</section>`;
+}
+function t6() {
+  const f = fl(), bp = bewPlan2(), bb = bewBest(), ba = bewAw2(), ges = bp.p + bb.p + ba.p, max = bp.max + bb.max + ba.max;
+  return `<section class="karte"><h2>Ergebnis: ${esc(f.titel)}</h2>
+  <div class="punkte"><div><b>${bp.p}/${bp.max}</b><span>Probenplan</span></div><div><b>${bb.p}/${bb.max}</b><span>Bestimmen</span></div><div><b>${ba.p}/${ba.max}</b><span>Auswertung</span></div><div class="gesamt"><b>${ges}/${max}</b><span>gesamt · ${Math.round(ges / max * 100)} %</span></div></div>
+  <h3>Probenplan</h3>${fbListe(bp)}<h3>Bestimmen</h3>${fbListe(bb)}<h3>Auswertung</h3>${fbListe(ba)}
+  <h3>Dein Ergebnissatz</h3><p class="leise-t">${S2.aw.text ? esc(S2.aw.text) : '– nicht ausgefüllt –'}</p>
+  <h3>Musterformulierung (aus deinen Daten)</h3><p class="hinweis">${esc(muster2())}</p>
+  <div class="leiste"><button class="knopf zweit" id="kopie2">Zusammenfassung kopieren</button><span id="kopie2Info" class="leise-t"></span>
+  <span><button class="knopf leise" id="neuSz2">Anderes Szenario</button> <button class="knopf" id="neuVers2">Neu planen ›</button></span></div></section>`;
+}
+function render2() {
+  renderSchritte2(); stopAni2();
+  $('#inhalt').innerHTML = [t1, t2, t3, t4, t5, t6][S2.schritt - 1]();
+  if (S2.schritt === 3) startAni2();
+}
+function geh2(n) {
+  if (!erlaubt2(n)) return;
+  if (n === 3 && !S2.daten) simuliere2();
+  S2.schritt = n; render2(); window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// ---------- Animation Modul 2 ----------
+let SC2 = null, ro2 = null;
+function startAni2() {
+  const D = S2.daten;
+  SC2 = {t: D.aniFertig ? 1 : 0, lauf: !D.aniFertig, tempo: 1, last: null, raf: 0, deko: Array.from({length: 70}, () => [rnd(), rnd(), rnd()])};
+  ro2 = new ResizeObserver(groesse2); ro2.observe($('#ani2Wrap')); groesse2(); SC2.raf = requestAnimationFrame(tick2);
+  if (D.aniFertig) { $('#ani2Play').textContent = 'Abgeschlossen'; $('#ani2Play').disabled = true; }
+}
+function stopAni2() { if (SC2) cancelAnimationFrame(SC2.raf); SC2 = null; if (ro2) { ro2.disconnect(); ro2 = null; } }
+function groesse2() {
+  const c = $('#ani2'), w = $('#ani2Wrap'); if (!c || !SC2) return;
+  const W = Math.max(300, w.clientWidth), eng = W < 600, blk = 200 + fl().taxa.length * 22 + 20, H = eng ? blk * 2 + 40 : blk + 50, dpr = window.devicePixelRatio || 1;
+  SC2.eng = eng; SC2.blk = blk;
+  c.style.width = W + 'px'; c.style.height = H + 'px'; c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); Object.assign(SC2, {W, H, dpr});
+}
+function tick2(now) {
+  if (!SC2) return;
+  if (SC2.lauf && !S2.daten.aniFertig) { if (SC2.last !== null) SC2.t = Math.min(1, SC2.t + (now - SC2.last) / 1000 * SC2.tempo / 26); SC2.last = now; if (SC2.t >= 1) fertig2(); } else SC2.last = null;
+  zeichne2(now); SC2.raf = requestAnimationFrame(tick2);
+}
+function fertig2() {
+  S2.daten.aniFertig = true; SC2.lauf = false; $('#tab2').innerHTML = fundTabelle(); $('#weiter4b').disabled = false;
+  $('#ani2Info').textContent = 'Probennahme abgeschlossen – die Fundliste steht unten.'; const b = $('#ani2Play'); b.textContent = 'Abgeschlossen'; b.disabled = true;
+  const sk = $('#ani2Skip'); if (sk) sk.remove(); renderSchritte2();
+}
+function zeichne2(now) {
+  const c = $('#ani2'); if (!c || !SC2) return;
+  const x = c.getContext('2d'), F = farben(), f = fl(), D = S2.daten, p = S2.plan, t = SC2.t, font = getComputedStyle(document.body).fontFamily;
+  x.setTransform(SC2.dpr, 0, 0, SC2.dpr, 0, 0); x.clearRect(0, 0, SC2.W, SC2.H); x.textAlign = 'center';
+  const u = $('#uhr2'); if (u) u.textContent = t < .3 ? 'Probenstellen festlegen' : t < 1 ? (p.meth === 'quadrat' || p.meth === 'linie' ? 'Zählen' : 'Auslesen und Zählen') : 'abgeschlossen';
+  const gap = 14, cw = SC2.eng ? SC2.W - 2 * gap : (SC2.W - 3 * gap) / 2, mh = 130;
+  const maxN = Math.max(1, ...D.nA, ...D.nB), e = Math.max(0, Math.min(1, (t - .3) / .62)), q = e * e * (3 - 2 * e);
+  [['A', D.nA, D.oA], ['B', D.nB, D.oB]].forEach(([s, n, orte], k) => {
+    const x0 = SC2.eng ? gap : gap + k * (cw + gap), oy = SC2.eng ? k * SC2.blk : 0, my = oy + 30, name = k ? f.B : f.A;
+    x.fillStyle = F.text; x.font = '700 13px ' + font; x.fillText(`${s}: ${name}`, x0 + cw / 2, oy + 18);
+    rrect(x0, my, cw, mh, 12, x); x.save(); x.clip();
+    x.fillStyle = F.keim; x.globalAlpha = .16; x.fillRect(x0, my, cw, mh); x.globalAlpha = 1;
+    if ((S2.id === 'boden' && !k) || (S2.id === 'wiese' && !k)) {
+      SC2.deko.forEach(([a, b, c2], j) => { x.fillStyle = S2.id === 'boden' ? (j % 3 ? F.samen : F.keim) : [F.orange, F.kalt, F.fl, F.keim][j % 4]; x.globalAlpha = .55; x.beginPath(); x.ellipse(x0 + a * cw, my + b * mh, S2.id === 'boden' ? 4 : 2.6, S2.id === 'boden' ? 2.2 : 2.6, c2 * 3, 0, 6.283); x.fill(); });
+      x.globalAlpha = 1;
+      if (S2.id === 'boden') { x.fillStyle = F.keim; x.globalAlpha = .45; for (let j = 0; j < 6; j++) { x.beginPath(); x.arc(x0 + (j + .5) * cw / 6, my + 6, cw / 9, 0, 6.283); x.fill(); } x.globalAlpha = 1; }
+    } else { x.strokeStyle = F.keim; x.globalAlpha = .18; x.lineWidth = 10; for (let j = 0; j < cw / 20; j++) { x.beginPath(); x.moveTo(x0 + j * 20, my); x.lineTo(x0 + j * 20, my + mh); x.stroke(); } x.globalAlpha = 1; }
+    x.restore(); x.strokeStyle = F.linie; x.lineWidth = 1.5; rrect(x0, my, cw, mh, 12, x); x.stroke();
+    orte.forEach(([a, b], j) => {
+      const tj = .02 + j * .26 / orte.length; if (t < tj) return;
+      const px = x0 + a * cw, py = my + b * mh, sz = Math.min(18, 8 + 6 * p.gr);
+      x.strokeStyle = F.orange; x.lineWidth = 2;
+      if (p.meth === 'linie') { x.beginPath(); x.moveTo(px - 16, py); x.lineTo(px + 16, py); x.stroke(); }
+      else if (p.meth === 'quadrat') x.strokeRect(px - sz / 2, py - sz / 2, sz, sz);
+      else { x.beginPath(); x.arc(px, py, sz / 2, 0, 6.283); x.stroke(); }
+      x.fillStyle = F.text; x.font = '600 10px ' + font; x.fillText(j + 1, px, py + 3.5);
+    });
+    const tags = [];
+    if (k && D.fehlt.includes('gleich')) tags.push('nur halbe Probenmenge');
+    if (k && D.fehlt.includes('wetter')) tags.push('nach Frost und Regen beprobt');
+    if (D.fehlt.includes('zeit')) tags.push('unter Zeitdruck ausgelesen');
+    x.fillStyle = F.fehler; x.font = '600 11px ' + font; tags.forEach((tg, j) => x.fillText(tg, x0 + cw / 2, my + mh + 16 + j * 13));
+    const ly = my + mh + 60, lab = Math.min(cw * .5, 150), bw = cw - lab - 34;
+    x.textAlign = 'left'; x.font = '12px ' + font;
+    f.taxa.forEach((tx, i) => {
+      const y = ly + i * 22, wert = Math.round(n[i] * q);
+      x.fillStyle = F.text; let nm = tx[1]; while (x.measureText(nm).width > lab - 6 && nm.length > 4) nm = nm.slice(0, -2) + '…';
+      x.fillText(nm, x0, y + 4);
+      x.fillStyle = F.fl2; rrect(x0 + lab, y - 7, bw, 13, 6, x); x.fill();
+      if (wert > 0) { x.fillStyle = F.gew; rrect(x0 + lab, y - 7, Math.max(6, bw * wert / maxN), 13, 6, x); x.fill(); }
+      x.fillStyle = F.text; x.font = '700 12px ' + font; x.textAlign = 'right'; x.fillText(wert, x0 + cw, y + 4); x.textAlign = 'left'; x.font = '12px ' + font;
+    });
+    x.textAlign = 'center';
+  });
+  if (t > .3 && t < 1) {
+    const m = f.meth.find(v => v[0] === p.meth); x.fillStyle = F.text2; x.font = '600 11.5px ' + font;
+    x.fillText(m[2] === 0 ? `${m[1].split(':')[0]}: Es landen kaum passende Organismen in der Probe.` : m[1].split(':')[0] + ' im Einsatz', SC2.W / 2, SC2.H - 10);
+  }
+}
+
+// ---------- Ereignisse ----------
+
+// =================== MODUL 3: POPULATIONSLABOR ===================
+const P3 = {
+  zucker: [1, 2, 5, 10], start: [0.1, 1, 10], temp: [15, 22, 30, 37], intervall: [1, 2, 4, 8], dauer: [12, 24, 48, 72], quadrate: [1, 4, 10, 20],
+  hyp: [['Mit mehr Zucker in der Nährlösung erreicht die Hefepopulation eine höhere Zelldichte (Kapazität).', 1], ['Mit mehr Zucker wächst die Hefepopulation unbegrenzt weiter.', 0], ['Die Zuckermenge hat keinen Einfluss auf die Hefepopulation.', 0], ['Hefezellen bilden bei der Teilung neuen Zucker.', 0]],
+  vars: ['Zuckerkonzentration', 'Zelldichte', 'Zeit', 'Temperatur'],
+  kontr: [['temp', 'gleiche Temperatur für beide Kolben', 1, 'Kolben B stand im Wärmeschrank mit anderer Temperatur.'], ['start', 'gleiche Startdichte in beiden Kolben', 1, 'In Kolben B wurde eine andere Menge Hefe eingeimpft.'], ['misch', 'vor jeder Probenahme gleich gut durchmischen', 1, 'Die Kolben wurden vor der Probenahme nicht geschüttelt – Zellen setzen sich ab.'], ['gefaess', 'gleiches Volumen und gleiches Gefäß', 1, 'Kolben B war ein enges, fast verschlossenes Röhrchen.'], ['etikett', 'Etiketten in gleicher Schriftfarbe', 0], ['logo', 'Kolben vom selben Hersteller', 0]],
+  phasen: [['anlauf', 'Anlaufphase (lag-Phase)'], ['exp', 'exponentielle Phase'], ['stat', 'stationäre Phase'], ['abst', 'Absterbephase']],
+  zv: [['intervall', 'Die Messintervalle waren zu groß.'], ['quadrate', 'Es wurden zu wenige Quadrate ausgezählt.'], ['dauer', 'Der Versuch war zu kurz.'], ['bed', 'Die Bedingungen in beiden Kolben waren nicht gleich.'], ['keine', 'Es gibt keine wesentlichen Einschränkungen.']]
+};
+const S3 = {schritt: 1, plan: null, daten: null, dia: null, aw: null, fb: {}};
+function neuPlan3() { S3.plan = {hyp: null, uv: '', av: '', zA: 2, zB: 2, start: 10, temp: 22, intervall: 4, dauer: 24, quadrate: 4, k: new Set()}; S3.daten = null; neu3(); }
+function neu3() { S3.dia = {typ: '', x: '', y: '', xl: '', yl: '', log: false}; S3.aw = {kA: '', kANb: false, kB: '', kBNb: false, td: '', ph: new Set(), kap: null, mod: null, rk: null, lg: null, zv: new Set(), text: ''}; S3.fb = {}; }
+const plan3Fertig = () => S3.plan && S3.plan.hyp !== null && S3.plan.uv && S3.plan.av;
+function tempF(T) { const mn = 5, op = 32, mx = 42; if (T <= mn || T >= mx) return 0; const a = (op - mn) / (mx - op); return ((mx - T) / (mx - op)) * Math.pow((T - mn) / (op - mn), a); }
+function kultur(z, T, N0, kf) {
+  const r = .4 * tempF(T), lag = T < 20 ? 5 : 3, K = 15 * z * kf;
+  const t95 = r > 0 ? lag + Math.log(19 * (K - N0) / N0) / r : Infinity;
+  return {z, T, N0, K, r, lag, t95};
+}
+function dichte(c, t) { if (t <= c.lag || c.r === 0) return c.N0; let N = c.K / (1 + ((c.K - c.N0) / c.N0) * Math.exp(-c.r * (t - c.lag))); const td = c.t95 + 12; if (t > td) N *= Math.exp(-.025 * (t - td)); return N; }
+function messen(N, q, misch) {
+  const c = N * .25; let d = 1; while (c / d > 8) d *= 10;
+  const g = c < .5 ? 16 : 1; // bei geringer Dichte: Großquadrate (je 16 Kleinquadrate) auszählen
+  let m = poisson(c / d * q * g) * d / (q * g * .25); if (misch) m *= .45 + rnd() * 1.1;
+  return m < 10 ? Math.round(m * 100) / 100 : Math.round(m * 10) / 10;
+}
+function simuliere3() {
+  const p = S3.plan, fehlt = new Set(P3.kontr.filter(k => k[2] && !p.k.has(k[0])).map(k => k[0]));
+  const A = kultur(p.zA, p.temp, p.start, 1);
+  const B = kultur(p.zB, fehlt.has('temp') ? (p.temp === 30 ? 22 : 30) : p.temp, fehlt.has('start') ? (p.start === 10 ? 1 : p.start * 10) : p.start, fehlt.has('gefaess') ? .7 : 1);
+  const zeiten = []; for (let t = 0; t <= p.dauer + 1e-9; t += p.intervall) zeiten.push(t);
+  const log = [[`Kolben A: ${p.zA} g/L Zucker, Kolben B: ${p.zB} g/L Zucker; Start ${fmt(p.start, p.start < 1 ? 1 : 0)} Mio. Zellen/mL, ${p.temp} °C; Probe alle ${p.intervall} h über ${p.dauer} h; je Probe ${p.quadrate} Quadrat${p.quadrate > 1 ? 'e' : ''} ausgezählt.`, 0]];
+  P3.kontr.forEach(k => { if (fehlt.has(k[0])) log.push(['Beobachtung: ' + k[3], 1]); });
+  const reihe = c => zeiten.map(t => messen(dichte(c, t), p.quadrate, fehlt.has('misch')));
+  S3.daten = {zeiten, A, B, mA: reihe(A), mB: reihe(B), log, fehlt: [...fehlt], aniFertig: false};
+}
+function bewPlan3() {
+  const p = S3.plan, D = S3.daten, it = [], add = (ok, t, pkt) => it.push({ok, t, pkt});
+  const h = p.hyp !== null && P3.hyp[p.hyp][1]; add(h, h ? 'Die Hypothese ist sinnvoll und prüfbar.' : 'Die gewählte Hypothese passt nicht.', h ? 1 : 0);
+  add(p.uv === 'Zuckerkonzentration', p.uv === 'Zuckerkonzentration' ? 'Unabhängige Variable richtig: die Zuckerkonzentration.' : 'Unabhängige Variable falsch – du veränderst zwischen den Kolben die Zuckerkonzentration.', p.uv === 'Zuckerkonzentration' ? 1 : 0);
+  add(p.av === 'Zelldichte', p.av === 'Zelldichte' ? 'Abhängige Variable richtig: die Zelldichte.' : 'Abhängige Variable falsch – gemessen wird die Zelldichte.', p.av === 'Zelldichte' ? 1 : 0);
+  add(p.zA !== p.zB, p.zA !== p.zB ? 'Die Kolben unterscheiden sich in der Zuckermenge.' : 'Beide Kolben haben dieselbe Zuckermenge – so lässt sich die Hypothese nicht prüfen.', p.zA !== p.zB ? 1 : 0);
+  add(p.start <= 1, p.start <= 1 ? 'Niedrige Startdichte: Das Wachstum ist über mehrere Verdopplungen verfolgbar.' : 'Die Startdichte ist sehr hoch – die exponentielle Phase ist kaum zu sehen.', p.start <= 1 ? 1 : 0);
+  add(p.intervall <= 2, p.intervall <= 2 ? `Messintervall von ${p.intervall} h löst die Wachstumsphasen auf.` : `Ein Messintervall von ${p.intervall} h ist zu grob für eine Verdopplungszeit von etwa 2 h.`, p.intervall <= 2 ? 1 : 0);
+  const a = kultur(p.zA, p.temp, p.start, 1), b = kultur(p.zB, p.temp, p.start, 1), reicht = Math.max(a.t95, b.t95) + p.intervall <= p.dauer;
+  add(reicht, reicht ? 'Die Versuchsdauer reicht, um die Kapazität zu erreichen.' : 'Die Versuchsdauer ist zu kurz: Mindestens ein Kolben erreicht die stationäre Phase nicht.', reicht ? 1 : 0);
+  add(p.quadrate >= 10, p.quadrate >= 10 ? `${p.quadrate} ausgezählte Quadrate je Probe.` : `Nur ${p.quadrate} Quadrat${p.quadrate > 1 ? 'e' : ''} je Probe: Gerade bei geringer Dichte schwanken die Zählwerte stark (mind. 10).`, p.quadrate >= 10 ? 1 : 0);
+  const fe = P3.kontr.filter(k => k[2] && !p.k.has(k[0])), un = P3.kontr.filter(k => !k[2] && p.k.has(k[0])), kp = fe.length ? 0 : un.length ? 1 : 2;
+  add(kp === 2, fe.length ? 'Nicht gleich gehalten: ' + fe.map(k => k[1]).join('; ') + '.' : un.length ? 'Alle wichtigen Kontrollvariablen gewählt, aber auch unwichtige: ' + un.map(k => k[1]).join('; ') + '.' : 'Alle relevanten Bedingungen werden gleich gehalten.', kp);
+  return {it, p: it.reduce((s, x) => s + x.pkt, 0), max: 10};
+}
+function bewDia3() {
+  const d = S3.dia, it = [];
+  it.push({ok: d.typ === 'linie', pkt: d.typ === 'linie' ? 1 : 0, t: d.typ === 'linie' ? 'Punkt-Linien-Diagramm passt zu einem zeitlichen Verlauf.' : 'Für einen zeitlichen Verlauf ist ein Punkt-Linien-Diagramm geeignet.'});
+  const ax = d.x === 'Zeit' && d.y === 'Zelldichte';
+  it.push({ok: ax, pkt: ax ? 1 : 0, t: ax ? 'Achsen richtig: Zeit auf der x-Achse, Zelldichte auf der y-Achse.' : 'Achsen: Bei Wachstumskurven steht die Zeit auf der x-Achse, die Zelldichte auf der y-Achse.'});
+  const xo = enthaelt(d.xl, ['zeit']) && enthaelt(d.xl, ['h', 'stunde']), yo = enthaelt(d.yl, ['zell', 'dichte']) && enthaelt(d.yl, ['ml']);
+  it.push({ok: xo, pkt: xo ? 1 : 0, t: xo ? 'x-Achse vollständig beschriftet.' : 'x-Achse: z. B. „Zeit in h“.'});
+  it.push({ok: yo, pkt: yo ? 1 : 0, t: yo ? 'y-Achse vollständig beschriftet.' : 'y-Achse: z. B. „Zelldichte in Mio. Zellen/mL“.'});
+  return {it, p: it.reduce((s, x) => s + x.pkt, 0), max: 4};
+}
+function phasenWahr() {
+  const D = S3.daten, c = D.A, z = D.zeiten, w = new Set(), last = z[z.length - 1];
+  if (z.filter(t => t > 0 && t <= c.lag).length >= 1) w.add('anlauf');
+  if (z.filter(t => t > c.lag && t < c.t95 * .95).length >= 2) w.add('exp');
+  if (z.filter(t => t >= c.t95 && t <= c.t95 + 14).length >= 1) w.add('stat');
+  if (last >= c.t95 + 30) w.add('abst');
+  return w;
+}
+function zv3Wahr() { const b = bewPlan3().it, w = new Set(); if (!b[5].ok) w.add('intervall'); if (!b[7].ok) w.add('quadrate'); if (!b[6].ok) w.add('dauer'); if (S3.daten.fehlt.length) w.add('bed'); if (!w.size) w.add('keine'); return w; }
+function bewAw3() {
+  const D = S3.daten, a = S3.aw, it = [], num = v => v === '' ? NaN : parseFloat(String(v).replace(',', '.')), last = D.zeiten[D.zeiten.length - 1];
+  const kCheck = (v, nb, c, n) => { const erreicht = c.t95 + 1 <= last; if (!erreicht) return {ok: nb, pkt: nb ? 1 : 0, t: nb ? `Kolben ${n}: richtig – die Kapazität wurde im Versuchszeitraum nicht erreicht.` : `Kolben ${n}: Die Kapazität wurde im Versuchszeitraum nicht erreicht und ist nicht bestimmbar.`}; const ok = !nb && Math.abs(num(v) - c.K) <= .25 * c.K; return {ok, pkt: ok ? 1 : 0, t: ok ? `Kapazität von Kolben ${n} gut abgelesen (Modellwert ca. ${fmt(c.K)} Mio./mL).` : `Kapazität von Kolben ${n}: Plateau bei etwa ${fmt(c.K)} Mio. Zellen/mL.`}; };
+  it.push(kCheck(a.kA, a.kANb, D.A, 'A')); it.push(kCheck(a.kB, a.kBNb, D.B, 'B'));
+  const tdW = Math.log(2) / D.A.r, tok = D.A.r > 0 && Math.abs(num(a.td) - tdW) <= .35 * tdW;
+  it.push({ok: tok, pkt: tok ? 1 : 0, t: tok ? `Verdopplungszeit plausibel bestimmt (Modell: ca. ${fmt(tdW, 1)} h).` : `Verdopplungszeit in der exponentiellen Phase: ca. ${fmt(tdW, 1)} h (Zeit, in der sich die Zelldichte verdoppelt).`});
+  const pw = phasenWahr(); let r = 0; P3.phasen.forEach(([id]) => { if (pw.has(id) === a.ph.has(id)) r++; }); const pp = r === 4 ? 2 : r === 3 ? 1 : 0;
+  it.push({ok: pp === 2, pkt: pp, t: 'Erkennbare Phasen in Kolben A: ' + P3.phasen.filter(([id]) => pw.has(id)).map(x => x[1]).join(', ') + '.'});
+  const mc = (v, w, ok, nein) => it.push({ok: v === w, pkt: v === w ? 1 : 0, t: v === w ? ok : nein});
+  mc(a.kap, 0, 'Richtig: Die begrenzte Nährstoffmenge bestimmt die Kapazität.', 'Die Kapazität wird durch die begrenzten Ressourcen (hier Zucker) bestimmt – mehr Zucker erhöht K, aber nicht die Teilungsgeschwindigkeit.');
+  mc(a.mod, 1, 'Richtig: Der Gesamtverlauf mit Plateau entspricht dem logistischen Modell.', 'Der Gesamtverlauf mit Plateau entspricht dem logistischen Modell; exponentiell ist nur der Anfang.');
+  mc(a.lg, 0, 'Richtig: Bei logarithmischer y-Achse erscheint exponentielles Wachstum als Gerade.', 'Bei logarithmischer y-Achse erscheint exponentielles Wachstum als ansteigende Gerade.');
+  mc(a.rk, 0, 'Richtig: Hohe Vermehrungsrate und kurze Generationszeit sind typisch für r-Strategen.', 'Hohe Vermehrungsrate und kurze Generationszeit sind typisch für r-Strategen.');
+  const zw = zv3Wahr(); let q = 0; P3.zv.forEach(([id]) => { if (zw.has(id) === a.zv.has(id)) q++; }); const zp = q === 5 ? 2 : q === 4 ? 1 : 0;
+  it.push({ok: zp === 2, pkt: zp, t: 'Zuverlässigkeit: Zutreffend wäre gewesen: ' + P3.zv.filter(([id]) => zw.has(id)).map(v => '„' + v[1] + '“').join(', ')});
+  return {it, p: it.reduce((s, x) => s + x.pkt, 0), max: 11};
+}
+function muster3() {
+  const D = S3.daten, last = D.zeiten[D.zeiten.length - 1], k = c => c.t95 + 1 <= last ? `erreichte nach etwa ${Math.round(c.t95)} h ein Plateau bei ca. ${fmt(c.K)} Mio. Zellen/mL` : 'erreichte im Versuchszeitraum kein Plateau';
+  const hoeher = D.A.z === D.B.z ? null : (D.A.z > D.B.z ? 'A' : 'B');
+  return `Nach einer Anlaufphase wuchsen beide Kulturen zunächst exponentiell (Verdopplungszeit in Kolben A ca. ${fmt(Math.log(2) / D.A.r, 1)} h). Kolben A (${D.A.z} g/L Zucker) ${k(D.A)}, Kolben B (${D.B.z} g/L) ${k(D.B)}. ` +
+    (hoeher ? `Die Kultur mit mehr Zucker (Kolben ${hoeher}) erreicht die höhere Kapazität, weil die Nährstoffmenge die Populationsgröße begrenzt; die Hypothese wird gestützt. ` : 'Da beide Kolben gleich viel Zucker enthielten, lässt sich die Hypothese nicht prüfen. ') +
+    'Der Gesamtverlauf entspricht dem logistischen Wachstumsmodell.';
+}
+
+// ---------- Darstellung Modul 3 ----------
+const SCHR3 = ['Start', 'Planung', 'Durchführung', 'Diagramm', 'Auswertung', 'Ergebnis'];
+function erlaubt3(i) { return i <= 2 || (i === 3 && plan3Fertig()) || (i >= 4 && S3.daten && S3.daten.aniFertig); }
+function renderSchritte3() { $('#schritte').innerHTML = SCHR3.map((n, i) => `<button role="tab" data-s3="${i + 1}" ${S3.schritt === i + 1 ? 'aria-current="step"' : ''} ${erlaubt3(i + 1) ? '' : 'disabled'}>${i + 1} ${n}</button>`).join(''); }
+const weiter3 = (z, v, txt, dis, id) => `<div class="leiste">${z ? `<button class="knopf zweit" data-geh3="${z}">‹ Zurück</button>` : '<span></span>'}${v ? `<button class="knopf" data-geh3="${v}" ${id ? `id="${id}"` : ''} ${dis ? 'disabled' : ''}>${txt} ›</button>` : ''}</div>`;
+const segW = (key, opts, akt, f = v => v) => `<div class="seg">${opts.map(o => `<button data-p3="${key}" data-v="${o}" aria-pressed="${akt === o}">${f(o)}</button>`).join('')}</div>`;
+function u1() {
+  return `<section class="karte"><h2>Wachstum einer Hefepopulation</h2>
+  <p>Bäckerhefe (<i>Saccharomyces cerevisiae</i>) vermehrt sich in einer zuckerhaltigen Nährlösung durch Knospung. Du setzt zwei Kulturen an, die sich in der Zuckermenge unterscheiden, entnimmst regelmäßig Proben und zählst die Zellen in einer Zählkammer.</p>
+  <p class="leise-t">Leitfrage: Wie entwickelt sich die Zelldichte im Laufe der Zeit – und welchen Einfluss hat das Nährstoffangebot?</p>
+  <h3>Modus</h3>
+  <div class="seg"><button data-modus="uebung" aria-pressed="${S.modus === 'uebung'}">Übung mit Rückmeldungen</button><button data-modus="test" aria-pressed="${S.modus === 'test'}">Test – Rückmeldung erst am Ende</button></div>
+  ${weiter3(0, 2, 'Zur Planung')}</section>`;
+}
+function u2() {
+  if (!S3.plan) neuPlan3();
+  const p = S3.plan, sel = (f, w) => `<select data-f3="${f}"><option value="">– bitte wählen –</option>${P3.vars.map(v => `<option ${w === v ? 'selected' : ''}>${v}</option>`).join('')}</select>`;
+  return `<section class="karte"><h2>Planung</h2>
+  <h3>1 Hypothese</h3><div class="liste">${P3.hyp.map((h, i) => `<label class="opt"><input type="radio" name="hyp3" value="${i}" ${p.hyp === i ? 'checked' : ''}><span>${h[0]}</span></label>`).join('')}</div>
+  <h3>2 Variablen</h3><div class="raster"><div><label class="f">Was unterscheidet Kolben A und B? (unabhängige Variable)</label>${sel('uv', p.uv)}</div><div><label class="f">Was misst du? (abhängige Variable)</label>${sel('av', p.av)}</div></div>
+  <h3>3 Ansätze</h3><div class="raster">
+    <div><label class="f">Zucker in Kolben A</label>${segW('zA', P3.zucker, p.zA, v => v + ' g/L')}</div>
+    <div><label class="f">Zucker in Kolben B</label>${segW('zB', P3.zucker, p.zB, v => v + ' g/L')}</div>
+    <div><label class="f">Startdichte (Mio. Zellen/mL)</label>${segW('start', P3.start, p.start, v => fmt(v, v < 1 ? 1 : 0))}</div>
+    <div><label class="f">Temperatur</label>${segW('temp', P3.temp, p.temp, v => v + ' °C')}</div></div>
+  <h3>4 Messplan</h3><div class="raster">
+    <div><label class="f">Probe alle</label>${segW('intervall', P3.intervall, p.intervall, v => v + ' h')}</div>
+    <div><label class="f">Versuchsdauer</label>${segW('dauer', P3.dauer, p.dauer, v => v + ' h')}</div>
+    <div><label class="f">Ausgezählte Quadrate je Probe</label>${segW('quadrate', P3.quadrate, p.quadrate)}</div></div>
+  <h3>5 Was hältst du in beiden Kolben gleich?</h3><div class="liste">${P3.kontr.map(k => `<label class="opt"><input type="checkbox" data-k3="${k[0]}" ${p.k.has(k[0]) ? 'checked' : ''}><span>${k[1]}</span></label>`).join('')}</div>
+  ${S.modus === 'uebung' ? `<div class="leiste"><button class="knopf zweit" id="pr3Plan">Planung prüfen</button></div><div id="fb3Plan">${S3.fb.plan ? fbListe(bewPlan3()) : ''}</div>` : ''}
+  ${weiter3(1, 3, 'Versuch durchführen', !plan3Fertig(), 'weiter3c')}</section>`;
+}
+function tabelle3() {
+  const D = S3.daten;
+  return `<h3>Messwerte: Zelldichte in Mio. Zellen/mL</h3><div class="scroll"><table><thead><tr><th>Zeit in h</th><th>Kolben A (${D.A.z} g/L)</th><th>Kolben B (${D.B.z} g/L)</th></tr></thead>
+  <tbody>${D.zeiten.map((t, i) => `<tr style="animation-delay:${Math.min(i, 20) * 40}ms"><td>${t}</td><td>${fmt(D.mA[i], D.mA[i] < 10 ? 2 : 1)}</td><td>${fmt(D.mB[i], D.mB[i] < 10 ? 2 : 1)}</td></tr>`).join('')}</tbody></table></div>
+  <p class="leise-t">Fiktive Simulationsdaten nach einem vereinfachten logistischen Modell mit Absterbephase. Die Zelldichte wurde aus den Zählwerten in der Zählkammer berechnet (vereinfacht).</p>`;
+}
+function u3() {
+  const D = S3.daten;
+  return `<section class="karte"><h2>Durchführung</h2>
+  <p class="klein-t">Versuchsprotokoll</p><ol class="protokoll">${D.log.map(l => `<li class="${l[1] ? 'stoer' : ''}">${esc(l[0])}</li>`).join('')}</ol>
+  <div class="ani-kopf"><h3 style="margin:.5rem 0">Versuch beobachten</h3><span class="uhr" id="uhr3"></span></div>
+  <div class="ani-wrap" id="ani3Wrap" style="margin-top:.6rem"><canvas id="ani3" role="img" aria-label="Animation des Hefeversuchs"></canvas></div>
+  <div class="ani-steuer"><button class="knopf zweit" id="ani3Play">Pause</button>
+    <div class="seg">${[1, 2, 4].map(v => `<button data-tempo3="${v}" aria-pressed="${v === 1}">${v}×</button>`).join('')}</div>
+    ${S.modus === 'uebung' ? '<button class="knopf leise" id="ani3Skip">Überspringen</button>' : ''}</div>
+  <p class="leise-t" id="ani3Info">${D.aniFertig ? 'Versuch abgeschlossen.' : 'Beobachte den Versuch bis zum Ende. Erst dann erscheinen die Messwerte.'}</p>
+  <div id="tab3">${D.aniFertig ? tabelle3() : ''}</div>
+  <div class="leiste"><button class="knopf zweit" data-geh3="2">‹ Planung ändern</button><button class="knopf leise" id="nochmal3">Erneut durchführen</button><button class="knopf" data-geh3="4" id="weiter4c" ${D.aniFertig ? '' : 'disabled'}>Diagramm erstellen ›</button></div></section>`;
+}
+function u4() {
+  const d = S3.dia, typ = (v, t) => `<button data-typ3="${v}" aria-pressed="${d.typ === v}">${t}</button>`;
+  const sel = (f, w) => `<select data-d3="${f}"><option value="">– wählen –</option>${P3.vars.map(v => `<option ${w === v ? 'selected' : ''}>${v}</option>`).join('')}</select>`;
+  return `<section class="karte"><h2>Wachstumskurve darstellen</h2><p class="leise-t">Stelle beide Kolben in einem gemeinsamen Diagramm dar.</p>
+  <h3>Diagrammtyp</h3><div class="seg">${typ('linie', 'Punkt-Linien-Diagramm')}${typ('saeule', 'Säulendiagramm')}${typ('kreis', 'Kreisdiagramm')}</div>
+  <div class="raster" style="margin-top:1rem">
+    <div><label class="f">x-Achse: Variable</label>${sel('x', d.x)}</div><div><label class="f">x-Achse: Beschriftung</label><input type="text" data-d3="xl" value="${esc(d.xl)}" placeholder="Größe in Einheit"></div>
+    <div><label class="f">y-Achse: Variable</label>${sel('y', d.y)}</div><div><label class="f">y-Achse: Beschriftung</label><input type="text" data-d3="yl" value="${esc(d.yl)}" placeholder="Größe in Einheit"></div></div>
+  <label class="opt"><input type="checkbox" data-d3="log" ${d.log ? 'checked' : ''}><span>y-Achse logarithmisch (Zehnerpotenzen)</span></label>
+  <div class="fig"><svg id="dia3" role="img" aria-label="Deine Wachstumskurve"></svg></div>
+  <p class="leise-t"><span style="color:var(--akzent);font-weight:700">●</span> Kolben A &nbsp; <span style="color:var(--kalt);font-weight:700">●</span> Kolben B</p>
+  ${S.modus === 'uebung' ? `<div class="leiste"><button class="knopf zweit" id="pr3Dia">Diagramm prüfen</button></div><div id="fb3Dia">${S3.fb.dia ? fbListe(bewDia3()) : ''}</div>` : ''}
+  ${weiter3(3, 5, 'Zur Auswertung')}</section>`;
+}
+function u5() {
+  const a = S3.aw, mc = (name, opts, akt) => `<div class="liste">${opts.map((t, i) => `<label class="opt"><input type="radio" name="${name}" value="${i}" ${akt === i ? 'checked' : ''}><span>${t}</span></label>`).join('')}</div>`;
+  const kf = (k, nb, n) => `<div><label class="f">Kapazität K von Kolben ${n} (Mio. Zellen/mL)</label><input type="text" inputmode="decimal" data-a3="${k}" value="${esc(a[k])}" ${a[nb] ? 'disabled' : ''}><label class="opt"><input type="checkbox" data-a3="${nb}" ${a[nb] ? 'checked' : ''}><span>im Versuch nicht erreicht</span></label></div>`;
+  return `<section class="karte"><h2>Auswertung</h2>${tabelle3()}
+  <h3>a) Kapazität ablesen</h3><div class="raster">${kf('kA', 'kANb', 'A')}${kf('kB', 'kBNb', 'B')}</div>
+  <h3>b) Verdopplungszeit in der exponentiellen Phase (Kolben A)</h3><div class="raster"><div><label class="f">Verdopplungszeit in h</label><input type="text" inputmode="decimal" data-a3="td" value="${esc(a.td)}" placeholder="z. B. 2,5"></div></div>
+  <h3>c) Welche Wachstumsphasen sind in deinen Daten für Kolben A erkennbar?</h3><div class="liste">${P3.phasen.map(([id, t]) => `<label class="opt"><input type="checkbox" data-ph3="${id}" ${a.ph.has(id) ? 'checked' : ''}><span>${t}</span></label>`).join('')}</div>
+  <h3>d) Warum unterscheiden sich die Kapazitäten der Kolben?</h3>${mc('kap3', ['Die begrenzte Nährstoffmenge bestimmt, wie viele Zellen die Lösung tragen kann.', 'Mehr Zucker beschleunigt die Zellteilung beliebig.', 'Mehr Zucker verhindert, dass Zellen absterben.'], a.kap)}
+  <h3>e) Welches Modell beschreibt den gesamten Verlauf?</h3>${mc('mod3', ['exponentielles Wachstum', 'logistisches Wachstum', 'lineares Wachstum'], a.mod)}
+  <h3>f) Wie erscheint die exponentielle Phase bei logarithmischer y-Achse?</h3>${mc('lg3', ['als ansteigende Gerade', 'als Parabel', 'als waagerechte Linie'], a.lg)}
+  <h3>g) Hefe hat eine hohe Vermehrungsrate und eine kurze Generationszeit. Das ist typisch für …</h3>${mc('rk3', ['r-Strategen', 'K-Strategen', 'beide gleichermaßen'], a.rk)}
+  <h3>h) Was schränkt die Zuverlässigkeit deines Versuchs ein?</h3><div class="liste">${P3.zv.map(([id, t]) => `<label class="opt"><input type="checkbox" data-zv3="${id}" ${a.zv.has(id) ? 'checked' : ''}><span>${t}</span></label>`).join('')}</div>
+  <h3>i) Formuliere dein Ergebnis und prüfe die Hypothese</h3><textarea data-a3="text" placeholder="Mein Ergebnis …">${esc(a.text)}</textarea>
+  ${S.modus === 'uebung' ? `<div class="leiste"><button class="knopf zweit" id="pr3Aw">Auswertung prüfen</button></div><div id="fb3Aw">${S3.fb.aw ? fbListe(bewAw3()) : ''}</div>` : ''}
+  ${weiter3(4, 6, 'Ergebnis anzeigen')}</section>`;
+}
+function u6() {
+  const bp = bewPlan3(), bd = bewDia3(), ba = bewAw3(), ges = bp.p + bd.p + ba.p, max = bp.max + bd.max + ba.max;
+  return `<section class="karte"><h2>Ergebnis: Wachstum einer Hefepopulation</h2>
+  <div class="punkte"><div><b>${bp.p}/${bp.max}</b><span>Planung</span></div><div><b>${bd.p}/${bd.max}</b><span>Darstellung</span></div><div><b>${ba.p}/${ba.max}</b><span>Auswertung</span></div><div class="gesamt"><b>${ges}/${max}</b><span>gesamt · ${Math.round(ges / max * 100)} %</span></div></div>
+  <h3>Planung</h3>${fbListe(bp)}<h3>Darstellung</h3>${fbListe(bd)}<h3>Auswertung</h3>${fbListe(ba)}
+  <h3>Dein Ergebnissatz</h3><p class="leise-t">${S3.aw.text ? esc(S3.aw.text) : '– nicht ausgefüllt –'}</p>
+  <h3>Musterformulierung (aus deinen Daten)</h3><p class="hinweis">${esc(muster3())}</p>
+  <div class="leiste"><button class="knopf zweit" id="kopie3">Zusammenfassung kopieren</button><span id="kopie3Info" class="leise-t"></span><button class="knopf" id="neuVers3">Neu planen ›</button></div></section>`;
+}
+let ro3d = null;
+function render3() {
+  renderSchritte3(); stopAni3();
+  $('#inhalt').innerHTML = [u1, u2, u3, u4, u5, u6][S3.schritt - 1]();
+  if (S3.schritt === 3) startAni3();
+  if (S3.schritt === 4) { if (ro3d) ro3d.disconnect(); ro3d = new ResizeObserver(zeichne3); ro3d.observe($('#dia3')); }
+}
+function geh3(n) { if (!erlaubt3(n)) return; if (n === 2 && !S3.plan) neuPlan3(); if (n === 3 && !S3.daten) simuliere3(); S3.schritt = n; render3(); window.scrollTo({top: 0, behavior: 'smooth'}); }
+
+// ---------- Diagramm Modul 3 ----------
+function zeichne3() {
+  const s = $('#dia3'); if (!s) return;
+  const W = s.clientWidth, H = s.clientHeight; if (W < 160 || H < 120) return;
+  const d = S3.dia, D = S3.daten, schmal = W < 520;
+  const txt = (x, y, t, o = '') => `<text x="${x}" y="${y}" fill="currentColor" font-size="13" ${o}>${esc(t)}</text>`;
+  const leer = t => s.innerHTML = txt(W / 2, H / 2, t, 'text-anchor="middle" opacity=".65"');
+  if (!d.typ) return leer('Wähle einen Diagrammtyp.');
+  if (!d.x || !d.y) return leer('Ordne den Achsen Variablen zu.');
+  const gem = v => v === 'Zeit' || v === 'Zelldichte';
+  if (!gem(d.x) || !gem(d.y)) return leer('Zu dieser Variablen liegen keine Messreihen vor.');
+  if (d.x === d.y) return leer('Beide Achsen zeigen dieselbe Variable.');
+  const reihen = [[D.mA, 'var(--akzent)'], [D.mB, 'var(--kalt)']];
+  if (d.typ === 'kreis') {
+    const v = [D.mA[D.mA.length - 1], D.mB[D.mB.length - 1]], sum = v[0] + v[1] || 1, r = Math.min(W, H) / 2 - 30, cx = W / 2, cy = H / 2; let a0 = -Math.PI / 2, out = '';
+    v.forEach((val, i) => { const a1 = a0 + val / sum * 6.283; out += `<path d="M${cx},${cy}L${cx + r * Math.cos(a0)},${cy + r * Math.sin(a0)}A${r},${r} 0 ${a1 - a0 > Math.PI ? 1 : 0} 1 ${cx + r * Math.cos(a1)},${cy + r * Math.sin(a1)}Z" fill="${reihen[i][1]}" stroke="var(--flaeche)" stroke-width="2"/>`; a0 = a1; });
+    s.innerHTML = out + txt(W / 2, H - 6, 'Ein Kreisdiagramm zeigt keine zeitliche Entwicklung.', 'text-anchor="middle" opacity=".7"'); return;
+  }
+  const L = schmal ? 50 : 66, R = 16, T = 18, B = schmal ? 44 : 54, iw = W - L - R, ih = H - T - B;
+  const tausch = d.x === 'Zelldichte';
+  const alle = [...D.mA, ...D.mB], pos = alle.filter(v => v > 0);
+  const logY = d.log && !tausch && pos.length;
+  let ya, yb, Y;
+  if (tausch) { ya = 0; yb = D.zeiten[D.zeiten.length - 1]; }
+  else if (logY) { ya = Math.floor(Math.log10(Math.min(...pos))); yb = Math.ceil(Math.log10(Math.max(...pos))); if (yb === ya) yb++; }
+  else { ya = 0; yb = Math.max(...alle) * 1.08 || 1; }
+  Y = v => logY ? (v > 0 ? T + ih - (Math.log10(v) - ya) / (yb - ya) * ih : null) : T + ih - (v - ya) / (yb - ya) * ih;
+  const xa = 0, xb = tausch ? Math.max(...alle) * 1.08 || 1 : D.zeiten[D.zeiten.length - 1];
+  const X = v => L + (v - xa) / ((xb - xa) || 1) * iw;
+  let out = '';
+  if (d.typ === 'saeule' && !tausch) {
+    const n = D.zeiten.length, bw = iw / n;
+    reihen.forEach(([m, f], k) => m.forEach((v, i) => { const y = Y(v); if (y === null) return; out += `<rect x="${L + bw * i + bw * (.12 + k * .38)}" y="${y}" width="${bw * .36}" height="${Math.max(0, T + ih - y)}" fill="${f}" rx="2"/>`; }));
+  } else {
+    reihen.forEach(([m, f]) => {
+      const pts = D.zeiten.map((t, i) => tausch ? [X(m[i]), Y(t)] : [X(t), Y(m[i])]).filter(p => p[1] !== null);
+      out += `<polyline fill="none" stroke="${f}" stroke-width="2.2" points="${pts.map(p => p.join(',')).join(' ')}"/>` + pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="3.6" fill="${f}" stroke="var(--flaeche)" stroke-width="1.5"/>`).join('');
+    });
+  }
+  let ax = `<path d="M${L},${T}V${T + ih}H${L + iw}" fill="none" stroke="currentColor" stroke-width="1.5"/>`;
+  if (logY) for (let e = ya; e <= yb; e++) { const y = T + ih - (e - ya) / (yb - ya) * ih; ax += `<path d="M${L - 5},${y}H${L + iw}" stroke="currentColor" opacity="${e > ya ? .12 : 0}"/>` + txt(L - 8, y + 4, e >= 0 ? fmt(10 ** e, 0) : fmt(10 ** e, -e), 'text-anchor="end"'); }
+  else for (let k = 0; k <= 5; k++) { const v = ya + (yb - ya) * k / 5, y = T + ih - k / 5 * ih; ax += `<path d="M${L - 5},${y}H${L + iw}" stroke="currentColor" opacity="${k ? .12 : 0}"/>` + txt(L - 8, y + 4, fmt(v, v < 10 && v % 1 ? 1 : 0), 'text-anchor="end"'); }
+  for (let k = 0; k <= 6; k++) { if (schmal && k % 2) continue; const v = xa + (xb - xa) * k / 6, x = X(v); ax += `<path d="M${x},${T + ih}v5" stroke="currentColor"/>` + txt(x, T + ih + 19, fmt(v, 0), 'text-anchor="middle"'); }
+  ax += txt(L + iw / 2, H - 8, d.xl || '? (Beschriftung fehlt)', `text-anchor="middle" font-weight="600" ${d.xl ? '' : 'opacity=".55"'}`);
+  ax += txt(14, T + ih / 2, d.yl || '? (Beschriftung fehlt)', `text-anchor="middle" font-weight="600" transform="rotate(-90 14 ${T + ih / 2})" ${d.yl ? '' : 'opacity=".55"'}`);
+  s.innerHTML = ax + out;
+}
+
+// ---------- Animation Modul 3 ----------
+let SC3 = null, ro3 = null;
+function startAni3() {
+  const D = S3.daten;
+  const zf = () => Array.from({length: 650}, () => ({x: rnd(), y: rnd(), r: rnd() * 6.28, k: rnd() < .35}));
+  SC3 = {t: D.aniFertig ? 1 : 0, lauf: !D.aniFertig, tempo: 1, last: null, raf: 0, zellen: zf(), zellenB: zf()};
+  ro3 = new ResizeObserver(groesse3); ro3.observe($('#ani3Wrap')); groesse3(); SC3.raf = requestAnimationFrame(tick3);
+  if (D.aniFertig) { $('#ani3Play').textContent = 'Abgeschlossen'; $('#ani3Play').disabled = true; }
+}
+function stopAni3() { if (SC3) cancelAnimationFrame(SC3.raf); SC3 = null; if (ro3) { ro3.disconnect(); ro3 = null; } if (ro3d) { ro3d.disconnect(); ro3d = null; } }
+function groesse3() {
+  const c = $('#ani3'), w = $('#ani3Wrap'); if (!c || !SC3) return;
+  const W = Math.max(290, w.clientWidth), ks = Math.min(240, W / 2 - 30), H = 330 + ks + 34, dpr = window.devicePixelRatio || 1, eng = false;
+  SC3.ks = ks;
+  c.style.width = W + 'px'; c.style.height = H + 'px'; c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); Object.assign(SC3, {W, H, dpr, eng});
+}
+function tick3(now) {
+  if (!SC3) return;
+  if (SC3.lauf && !S3.daten.aniFertig) { if (SC3.last !== null) SC3.t = Math.min(1, SC3.t + (now - SC3.last) / 1000 * SC3.tempo / 32); SC3.last = now; if (SC3.t >= 1) fertig3(); } else SC3.last = null;
+  zeichneAni3(); SC3.raf = requestAnimationFrame(tick3);
+}
+function fertig3() {
+  S3.daten.aniFertig = true; SC3.lauf = false; $('#tab3').innerHTML = tabelle3(); $('#weiter4c').disabled = false;
+  $('#ani3Info').textContent = 'Versuch abgeschlossen – die Messwerte stehen unten in der Tabelle.'; const b = $('#ani3Play'); b.textContent = 'Abgeschlossen'; b.disabled = true;
+  const sk = $('#ani3Skip'); if (sk) sk.remove(); renderSchritte3();
+}
+function zeichneAni3() {
+  const c = $('#ani3'); if (!c || !SC3) return;
+  const x = c.getContext('2d'), F = farben(), D = S3.daten, p = S3.plan, font = getComputedStyle(document.body).fontFamily, ts = SC3.t * p.dauer;
+  x.setTransform(SC3.dpr, 0, 0, SC3.dpr, 0, 0); x.clearRect(0, 0, SC3.W, SC3.H); x.textAlign = 'center';
+  const proben = D.zeiten.filter(t => t <= ts + 1e-9).length, u = $('#uhr3');
+  if (u) u.textContent = `${fmt(ts, 0)} h von ${p.dauer} h · Probe ${proben}/${D.zeiten.length}`;
+  const Kmax = Math.max(D.A.K, D.B.K), misch = D.fehlt.includes('misch'), colW = SC3.W / 2, ks = SC3.ks, sc = ks / 220;
+  // Trennlinie zwischen den beiden Kolben
+  x.strokeStyle = F.linie; x.globalAlpha = .5; x.lineWidth = 1; x.beginPath(); x.moveTo(colW, 12); x.lineTo(colW, SC3.H - 12); x.stroke(); x.globalAlpha = 1;
+  const anzMax = Math.max(16 * dichte(D.A, ts) * .25, 16 * dichte(D.B, ts) * .25, 1), rz = sc * Math.max(.5, Math.min(1, Math.sqrt(120 / Math.min(anzMax, SC3.zellen.length))));
+  [['A', D.A], ['B', D.B]].forEach(([n, cu], k) => {
+    const cx = colW * k + colW / 2, base = 230, bw = Math.min(110, colW * .5), N = dichte(cu, ts), tr = Math.min(1, N / Kmax);
+    const top = 84, neckW = bw * .32;
+    // Kolben
+    x.beginPath(); x.moveTo(cx - neckW / 2, 34); x.lineTo(cx - neckW / 2, top); x.lineTo(cx - bw / 2, base); x.lineTo(cx + bw / 2, base); x.lineTo(cx + neckW / 2, top); x.lineTo(cx + neckW / 2, 34); x.closePath();
+    x.save(); x.clip();
+    x.fillStyle = F.nass; x.fillRect(cx - bw, 120, bw * 2, base);
+    x.fillStyle = F.truebe; x.globalAlpha = misch ? tr * .45 : .15 + tr * .85; x.fillRect(cx - bw, 120, bw * 2, base); x.globalAlpha = 1;
+    if (misch) { x.fillStyle = F.samen; x.globalAlpha = .25 + .55 * tr; x.fillRect(cx - bw, base - 6 - 16 * tr, bw * 2, 30); x.globalAlpha = 1; }
+    x.restore();
+    x.strokeStyle = F.linie; x.lineWidth = 2; x.stroke();
+    x.fillStyle = F.text; x.font = '700 13px ' + font; x.fillText(`Kolben ${n}`, cx, 20);
+    x.font = '12px ' + font; x.fillStyle = F.text2; x.fillText(`${cu.z} g/L Zucker · ${cu.T} °C`, cx, base + 18);
+    const tags = []; if (k && D.fehlt.includes('temp')) tags.push('andere Temperatur'); if (k && D.fehlt.includes('start')) tags.push('andere Startmenge'); if (k && D.fehlt.includes('gefaess')) tags.push('enges Röhrchen'); if (misch) tags.push('nicht geschüttelt');
+    x.fillStyle = F.fehler; x.font = '600 11px ' + font; tags.forEach((tg, j) => x.fillText(tg, cx, base + 33 + j * 13));
+    // Zählkammer direkt darunter
+    const kx = cx - ks / 2, ky = 320, cq = N * .25;
+    const anz = Math.min(SC3.zellen.length, Math.round(16 * cq));
+    x.fillStyle = F.text; x.font = '700 12px ' + font; x.fillText(`Zählkammer ${n}`, cx, ky - 8);
+    rrect(kx, ky, ks, ks, 6, x); x.fillStyle = F.fl2; x.fill();
+    x.strokeStyle = F.linie; x.lineWidth = 1;
+    for (let i = 0; i <= 4; i++) { x.beginPath(); x.moveTo(kx + i * ks / 4, ky); x.lineTo(kx + i * ks / 4, ky + ks); x.moveTo(kx, ky + i * ks / 4); x.lineTo(kx + ks, ky + i * ks / 4); x.stroke(); }
+    const zellen = k ? SC3.zellenB : SC3.zellen;
+    for (let i = 0; i < anz; i++) {
+      const z = zellen[i], px = kx + 6 * sc + z.x * (ks - 12 * sc), py = ky + 6 * sc + z.y * (ks - 12 * sc);
+      x.save(); x.translate(px, py); x.rotate(z.r); x.fillStyle = F.samen; x.globalAlpha = .85; x.beginPath(); x.ellipse(0, 0, 5 * rz, 4 * rz, 0, 0, 6.283); x.fill();
+      if (z.k && cu.r > 0 && ts > cu.lag && ts < cu.t95) { x.beginPath(); x.ellipse(6 * rz, 0, 2.6 * rz, 2.2 * rz, 0, 0, 6.283); x.fill(); }
+      x.restore(); x.globalAlpha = 1;
+    }
+    x.fillStyle = F.text2; x.font = '11.5px ' + font; if (anz >= SC3.zellen.length) x.fillText('Kammer voll', cx, ky + ks + 18);
+  });
+}
+
+function klick3(t) {
+  const d = t.dataset;
+  if (d.s3) return geh3(+d.s3);
+  if (d.geh3) return geh3(+d.geh3);
+  if (d.p3) { S3.plan[d.p3] = +d.v; if (S3.daten) { S3.daten = null; neu3(); } document.querySelectorAll(`[data-p3="${d.p3}"]`).forEach(b => b.setAttribute('aria-pressed', b === t)); if (S3.fb.plan) $('#fb3Plan').innerHTML = fbListe(bewPlan3()); return renderSchritte3(); }
+  if (t.id === 'pr3Plan') { S3.fb.plan = 1; $('#fb3Plan').innerHTML = fbListe(bewPlan3()); return; }
+  if (t.id === 'pr3Dia') { S3.fb.dia = 1; $('#fb3Dia').innerHTML = fbListe(bewDia3()); return; }
+  if (t.id === 'pr3Aw') { S3.fb.aw = 1; $('#fb3Aw').innerHTML = fbListe(bewAw3()); return; }
+  if (d.typ3) { S3.dia.typ = d.typ3; document.querySelectorAll('[data-typ3]').forEach(b => b.setAttribute('aria-pressed', b === t)); if (S3.fb.dia) $('#fb3Dia').innerHTML = fbListe(bewDia3()); return zeichne3(); }
+  if (d.kam && SC3) { SC3.kam = d.kam; document.querySelectorAll('[data-kam]').forEach(b => b.setAttribute('aria-pressed', b === t)); return; }
+  if (d.tempo3 && SC3) { SC3.tempo = +d.tempo3; document.querySelectorAll('[data-tempo3]').forEach(b => b.setAttribute('aria-pressed', b === t)); return; }
+  if (t.id === 'ani3Play' && SC3) { SC3.lauf = !SC3.lauf; t.textContent = SC3.lauf ? 'Pause' : 'Weiter'; return; }
+  if (t.id === 'ani3Skip' && SC3 && S.modus === 'uebung') { SC3.t = 1; return fertig3(); }
+  if (t.id === 'nochmal3') { simuliere3(); neu3(); return render3(); }
+  if (t.id === 'neuVers3') { S3.daten = null; neu3(); return geh3(2); }
+  if (t.id === 'kopie3') {
+    const bp = bewPlan3(), bd = bewDia3(), ba = bewAw3(), D = S3.daten;
+    const txt = [`Populationslabor – Hefe (${S.modus === 'test' ? 'Test' : 'Übung'})`, `Planung ${bp.p}/${bp.max}, Darstellung ${bd.p}/${bd.max}, Auswertung ${ba.p}/${ba.max}, gesamt ${bp.p + bd.p + ba.p}/${bp.max + bd.max + ba.max}`,
+      'Zeit (h): ' + D.zeiten.join('; '), `A (${D.A.z} g/L): ` + D.mA.map(v => fmt(v, 2)).join('; '), `B (${D.B.z} g/L): ` + D.mB.map(v => fmt(v, 2)).join('; '), 'Ergebnissatz: ' + (S3.aw.text || '–')].join('\n');
+    try { navigator.clipboard.writeText(txt).then(() => $('#kopie3Info').textContent = 'Kopiert.', () => $('#kopie3Info').textContent = 'Kopieren nicht möglich.'); } catch (_) { $('#kopie3Info').textContent = 'Kopieren nicht möglich.'; }
+  }
+}
+function eingabe3(e) {
+  const t = e.target, d = t.dataset;
+  if (S3.schritt === 2) {
+    const p = S3.plan;
+    if (t.name === 'hyp3') p.hyp = +t.value; else if (d.f3) p[d.f3] = t.value; else if (d.k3) t.checked ? p.k.add(d.k3) : p.k.delete(d.k3);
+    if (S3.daten) { S3.daten = null; neu3(); }
+    const b = $('#weiter3c'); if (b) b.disabled = !plan3Fertig(); if (S3.fb.plan) $('#fb3Plan').innerHTML = fbListe(bewPlan3());
+    return renderSchritte3();
+  }
+  if (S3.schritt === 4 && d.d3) { S3.dia[d.d3] = d.d3 === 'log' ? t.checked : t.value; if (S3.fb.dia) $('#fb3Dia').innerHTML = fbListe(bewDia3()); return zeichne3(); }
+  if (S3.schritt === 5) {
+    const a = S3.aw;
+    if (t.name === 'kap3') a.kap = +t.value; else if (t.name === 'mod3') a.mod = +t.value; else if (t.name === 'lg3') a.lg = +t.value; else if (t.name === 'rk3') a.rk = +t.value;
+    else if (d.ph3) t.checked ? a.ph.add(d.ph3) : a.ph.delete(d.ph3);
+    else if (d.zv3) t.checked ? a.zv.add(d.zv3) : a.zv.delete(d.zv3);
+    else if (d.a3) { if (d.a3.endsWith('Nb')) { a[d.a3] = t.checked; const f = document.querySelector(`[data-a3="${d.a3.slice(0, -2)}"]`); if (f) f.disabled = t.checked; } else a[d.a3] = t.value; }
+    if (S3.fb.aw) $('#fb3Aw').innerHTML = fbListe(bewAw3());
+  }
+}
+
+// =================== PRÜFUNG (gemischt über alle Module) ===================
+const S4 = {phase: 'start', mods: new Set([1, 2, 3]), umfang: 'kurz', zeit: true, auf: [], ant: [], i: 0, ende: 0, timer: 0, ergebnis: null, frage: false};
+const pick = a => a[Math.floor(rnd() * a.length)];
+const NP = [[95, 15], [90, 14], [85, 13], [80, 12], [75, 11], [70, 10], [65, 9], [60, 8], [55, 7], [50, 6], [45, 5], [40, 4], [34, 3], [28, 2], [20, 1], [0, 0]];
+const notenpunkte = pz => NP.find(([g]) => pz >= g)[1];
+const zahl = v => v === '' || v === undefined ? NaN : parseFloat(String(v).replace(',', '.'));
+const tab = (kopf, zeilen) => `<div class="scroll"><table><thead><tr>${kopf.map(k => `<th>${k}</th>`).join('')}</tr></thead><tbody>${zeilen.map(z => `<tr>${z.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const radios = (i, key, opts, akt) => `<div class="liste">${opts.map((o, j) => `<label class="opt"><input type="radio" name="a4-${i}-${key}" data-a4="${i}" data-key="${key}" value="${j}" ${akt === j ? 'checked' : ''}><span>${o}</span></label>`).join('')}</div>`;
+const auswahl = (i, key, opts, akt) => `<select data-a4="${i}" data-key="${key}"><option value="">– wählen –</option>${opts.map((o, j) => `<option value="${j}" ${akt === String(j) ? 'selected' : ''}>${o}</option>`).join('')}</select>`;
+const feldT = (i, key, label, akt, ph = '') => `<div><label class="f">${label}</label><input type="text" inputmode="decimal" data-a4="${i}" data-key="${key}" value="${esc(akt ?? '')}" placeholder="${ph}"></div>`;
+const kaestchen = (i, key, opts, akt) => `<div class="liste">${opts.map((o, j) => `<label class="opt"><input type="checkbox" data-a4="${i}" data-key="${key}" value="${j}" ${(akt || []).includes(j) ? 'checked' : ''}><span>${o}</span></label>`).join('')}</div>`;
+function klass(wahr, gew, n) { let r = 0; for (let j = 0; j < n; j++) if (wahr.includes(j) === (gew || []).includes(j)) r++; return r; }
+
+const AUFG = {
+  1: [
+    () => { const id = pick(['kresse', 'daphnie', 'assel']), z = SZ[id], v = mische([...z.vars]);
+      return {op: 'Nennen', afb: 'I', pkt: 2, text: `${z.kurz} Nennen Sie die unabhängige und die abhängige Variable dieses Versuchs.`,
+        html: (i, a) => `<div class="raster"><div><label class="f">unabhängige Variable</label>${auswahl(i, 'uv', v, a.uv)}</div><div><label class="f">abhängige Variable</label>${auswahl(i, 'av', v, a.av)}</div></div>`,
+        bew: a => { const u = v[+a.uv] === z.uv, w = v[+a.av] === z.av; return {p: (u ? 1 : 0) + (w ? 1 : 0), t: `Unabhängig: ${z.uv}; abhängig: ${z.av}.`}; }}; },
+    () => { const id = pick(['kresse', 'daphnie']), z = SZ[id], xs = [], mw = [];
+      for (let k = 0; k <= 9; k++) { const x = Math.round(z.grenzen[0] + (z.grenzen[1] - z.grenzen[0]) * k / 9); xs.push(x); let s = 0; for (let w = 0; w < 3; w++) s += binom(30, wahr(z, x)) / 30 * 100; mw.push(Math.round(s / 3)); }
+      const top = Math.max(...mw), opt = xs[mw.indexOf(top)], step = xs[1] - xs[0], f = mw.findIndex(v => v > 0), l = mw.length - 1 - [...mw].reverse().findIndex(v => v > 0);
+      const lo = f > 0 ? [xs[f - 1], xs[f]] : null, hi = l < xs.length - 1 ? [xs[l], xs[l + 1]] : null;
+      return {op: 'Ermitteln', afb: 'II', pkt: 3, text: `Material: ${z.kurz} (Mittelwerte aus je drei Ansätzen, fiktive Daten). Ermitteln Sie das Optimum sowie die untere und obere Toleranzgrenze.`,
+        mat: tab([`${z.uv} in ${z.ue}`, `${z.av} in ${z.ae}`], xs.map((x, k) => [x, mw[k]])),
+        html: (i, a) => `<div class="raster">${feldT(i, 'o', `Optimum (${z.ue})`, a.o)}${feldT(i, 'u', `untere Grenze (${z.ue})`, a.u)}${feldT(i, 'h', `obere Grenze (${z.ue})`, a.h)}</div>`,
+        bew: a => { let p = 0; if (Math.abs(zahl(a.o) - opt) <= step / 2) p++; const imI = (v, iv) => iv && v >= iv[0] - .01 && v <= iv[1] + .01; if (imI(zahl(a.u), lo)) p++; if (imI(zahl(a.h), hi)) p++;
+          return {p, t: `Optimum ca. ${opt} ${z.ue}; untere Grenze zwischen ${lo ? lo.join(' und ') : '–'} ${z.ue}; obere Grenze zwischen ${hi ? hi.join(' und ') : '–'} ${z.ue}.`}; }}; },
+    () => { const M = [['Je Temperaturstufe wurde nur ein Ansatz durchgeführt.', 'Es fehlen Wiederholungen.'], ['In jede Schale wurden nur 5 Samen gelegt.', 'Die Stichprobe ist zu klein.'], ['Untersucht wurden nur Temperaturen von 18 bis 26 °C.', 'Der Messbereich ist zu eng, die Toleranzgrenzen werden nicht erfasst.'], ['Einige Schalen standen am Fenster, andere im Schrank.', 'Der Faktor Licht wurde nicht konstant gehalten.'], ['Es wurden nur drei Temperaturstufen untersucht.', 'Die Abstufung ist zu grob.']];
+      const fehler = mische([0, 1, 2, 3, 4]).slice(0, 2).sort(), gut = ['Je Stufe wurden drei Ansätze durchgeführt.', 'In jede Schale wurden 30 Samen gelegt.', 'Untersucht wurden Temperaturen von 0 bis 40 °C.', 'Alle Schalen standen im selben, abgedunkelten Wärmeschrank.', 'Es wurden neun Temperaturstufen untersucht.'];
+      const plan = [0, 1, 2, 3, 4].map(k => fehler.includes(k) ? M[k][0] : gut[k]);
+      return {op: 'Beurteilen', afb: 'III', pkt: 3, text: 'Eine Schülergruppe plant einen Versuch zur Keimung von Kresse bei verschiedenen Temperaturen. Beurteilen Sie die Versuchsplanung: Wählen Sie alle zutreffenden Mängel aus.',
+        mat: `<ul class="protokoll">${plan.map(p => `<li>${p}</li>`).join('')}</ul>`,
+        html: (i, a) => kaestchen(i, 'm', [...M.map(m => m[1]), 'Die Planung hat keine Mängel.'], a.m),
+        bew: a => { const r = klass(fehler, a.m, 6); return {p: r === 6 ? 3 : r === 5 ? 2 : r === 4 ? 1 : 0, t: 'Mängel: ' + fehler.map(k => M[k][1]).join(' ')}; }}; },
+    () => { const o = mische([[1, 'Unter Konkurrenz durch andere Arten ist die ökologische Potenz kleiner als die physiologische Potenz.'], [0, 'Im Freiland ist die physiologische Potenz größer, weil mehr Licht vorhanden ist.'], [0, 'Im Labor sterben die Pflanzen schneller, deshalb erscheint der Bereich größer.'], [0, 'Die ökologische Potenz ist immer genauso groß wie die physiologische Potenz.']]);
+      return {op: 'Erläutern', afb: 'II', pkt: 2, text: 'Eine Pflanzenart wächst im Labor in Reinkultur bei Boden-pH-Werten von 3,5 bis 8. Am natürlichen Standort findet man sie nur bei pH 3,5 bis 5. Wählen Sie die zutreffende Erläuterung.',
+        html: (i, a) => radios(i, 'w', o.map(x => x[1]), a.w), bew: a => { const ok = a.w !== undefined && o[a.w][0] === 1; return {p: ok ? 2 : 0, t: 'Unter Konkurrenz ist die ökologische Potenz kleiner als die physiologische Potenz (Laborversuch ohne Konkurrenz).'}; }}; }
+  ],
+  2: [
+    () => { const id = pick(['boden', 'wiese']), f = FL[id], k = pick([2, 3]), n = f.taxa.map(t => poisson(t[k] * (id === 'boden' ? 4 : 1.5))), K = kenn(n), ort = k === 2 ? f.A : f.B;
+      return {op: 'Berechnen', afb: 'II', pkt: 3, text: `Material: Fundliste für den Standort „${ort}“ (fiktive Daten). Geben Sie die Anzahl der ${f.wer} an und berechnen Sie den Simpson-Index D = 1 − Σ (nᵢ/N)² (zwei Nachkommastellen).`,
+        mat: tab([f.wer, 'Anzahl'], f.taxa.map((t, j) => [t[1], n[j]])),
+        html: (i, a) => `<div class="raster">${feldT(i, 's', `Anzahl der ${f.wer}`, a.s)}${feldT(i, 'd', 'Simpson-Index D', a.d, 'z. B. 0,65')}</div>`,
+        bew: a => { let p = zahl(a.s) === K.S ? 1 : 0; if (K.D !== null && Math.abs(zahl(a.d) - K.D) <= .02) p += 2; return {p, t: `${K.S} ${f.wer}, N = ${K.N}, D ≈ ${K.D === null ? '–' : fmt(K.D, 2)}.`}; }}; },
+    () => { const gleich = 4 + Math.floor(rnd() * 3), X = Array(gleich).fill(20 + Math.floor(rnd() * 10)), Y = [90 + Math.floor(rnd() * 20), ...Array(gleich).fill(1)];
+      const dX = kenn(X).D, dY = kenn(Y).D, o = mische([[1, 'weil sich die Individuen dort gleichmäßiger auf die Arten verteilen'], [0, 'weil dort mehr Arten vorkommen'], [0, 'weil dort insgesamt mehr Individuen gezählt wurden']]);
+      return {op: 'Vergleichen', afb: 'II', pkt: 2, text: `Vergleichen Sie die Diversität der beiden Flächen. Fläche X: ${gleich} Arten mit je ${X[0]} Individuen. Fläche Y: ${gleich + 1} Arten, eine davon mit ${Y[0]} Individuen, die übrigen mit je einem Individuum.`,
+        html: (i, a) => `<label class="f">Die höhere Diversität (Simpson-Index) hat …</label>${radios(i, 'f', ['Fläche X', 'Fläche Y'], a.f)}<label class="f" style="margin-top:.75rem">… und zwar</label>${radios(i, 'g', o.map(x => x[1]), a.g)}`,
+        bew: a => { const p = (a.f === 0 ? 1 : 0) + (a.g !== undefined && o[a.g][0] === 1 ? 1 : 0); return {p, t: `Fläche X hat trotz weniger Arten die höhere Diversität (D ≈ ${fmt(dX, 2)} gegenüber ${fmt(dY, 2)}), weil die Individuen gleichmäßig verteilt sind.`}; }}; },
+    () => { const id = pick(['boden', 'wiese']), f = FL[id], tax = pick(f.taxa)[0], opts = mische(f.taxa.map(t => t[0]));
+      const schl = Object.entries(f.key).map(([k, [fr, os]]) => `<li><b>${k === 's' ? 'Start' : k.toUpperCase()}:</b> ${fr}<ul>${os.map(o => `<li>${o[0]} → ${o[1].startsWith('T:') ? '<b>' + taxName2(f, o[1].slice(2)) + '</b>' : 'weiter bei ' + o[1].toUpperCase()}</li>`).join('')}</ul></li>`).join('');
+      return {op: 'Ermitteln', afb: 'I', pkt: 2, text: `Ermitteln Sie mithilfe des Bestimmungsschlüssels, zu welcher Gruppe der Fund gehört. Fund: ${f.steck[tax]}`,
+        mat: `<ul class="protokoll" style="list-style:none;padding:0">${schl}</ul>`,
+        html: (i, a) => `<label class="f">Der Fund gehört zu</label>${auswahl(i, 't', opts.map(o => taxName2(f, o)), a.t)}`,
+        bew: a => { const ok = opts[+a.t] === tax && a.t !== '' && a.t !== undefined; return {p: ok ? 2 : 0, t: `Lösung: ${taxName2(f, tax)}.`}; }}; },
+    () => { const id = pick(['boden', 'wiese']), f = FL[id], m = pick(f.meth), andere = mische(f.meth.filter(x => x !== m)).slice(0, 2), o = mische([[1, m[3].split(': ')[1] || m[3]], ...andere.map(x => [0, x[3].split(': ')[1] || x[3]])]);
+      return {op: 'Beurteilen', afb: 'III', pkt: 3, text: `Für den Vergleich „${f.titel}“ soll die Methode „${m[1]}“ eingesetzt werden. Beurteilen Sie die Eignung der Methode.`,
+        html: (i, a) => `<label class="f">Die Methode ist …</label>${radios(i, 'e', ['geeignet', 'nur eingeschränkt geeignet', 'ungeeignet'], a.e)}<label class="f" style="margin-top:.75rem">Begründung</label>${radios(i, 'b', o.map(x => x[1]), a.b)}`,
+        bew: a => { const e = ({2: 0, 1: 1, 0: 2})[m[2]]; const p = (a.e === e ? 1 : 0) + (a.b !== undefined && o[a.b][0] === 1 ? 2 : 0); return {p, t: m[3]}; }}; }
+  ],
+  3: [
+    () => { const c = kultur(pick([2, 5, 10]), 30, .1, 1), ende = Math.ceil((c.t95 + 34) / 2) * 2, zs = []; for (let t = 0; t <= ende; t += 2) zs.push(t);
+      const iv = [[0, c.lag], [c.lag + 1, c.t95 * .8], [c.t95 + 2, c.t95 + 12], [c.t95 + 22, ende]].map(([a, b]) => [Math.round(a), Math.round(b)]), ph = ['Anlaufphase', 'exponentielle Phase', 'stationäre Phase', 'Absterbephase'], reih = mische([0, 1, 2, 3]);
+      const lab = ['I', 'II', 'III', 'IV'], ord = reih.map(k => iv[k]);
+      return {op: 'Beschreiben', afb: 'I', pkt: 3, text: 'Die Abbildung zeigt das Wachstum einer Hefekultur (fiktive Daten, logarithmische y-Achse). Ordnen Sie den markierten Zeitabschnitten die Wachstumsphasen zu.',
+        mat: `<div class="fig" style="height:16rem"><svg class="kurve4" data-z="${zs.join(',')}" data-n="${zs.map(t => dichte(c, t).toFixed(3)).join(',')}" data-iv="${ord.map(x => x.join('-')).join(',')}" role="img" aria-label="Wachstumskurve"></svg></div>`,
+        html: (i, a) => `<div class="raster">${lab.map((l, k) => `<div><label class="f">Abschnitt ${l} (${ord[k][0]}–${ord[k][1]} h)</label>${auswahl(i, 'p' + k, ph, a['p' + k])}</div>`).join('')}</div>`,
+        bew: a => { let r = 0; reih.forEach((k, j) => { if (a['p' + j] !== undefined && +a['p' + j] === k) r++; }); return {p: r === 4 ? 3 : r === 3 ? 2 : r === 2 ? 1 : 0, t: lab.map((l, j) => `${l}: ${ph[reih[j]]}`).join(', ') + '.'}; }}; },
+    () => { const c = kultur(pick([2, 5, 10]), pick([22, 30]), .5, 1), zs = []; for (let t = 0; t <= Math.ceil(c.t95 + 8); t += 2) zs.push(t); const td = Math.log(2) / c.r;
+      return {op: 'Ermitteln', afb: 'II', pkt: 3, text: 'Material: Zelldichte einer Hefekultur (fiktive Daten). Ermitteln Sie die Kapazität K und die Verdopplungszeit in der exponentiellen Phase.',
+        mat: tab(['Zeit in h', 'Zelldichte in Mio. Zellen/mL'], zs.map(t => { const v = dichte(c, t); return [t, fmt(v, v < 10 ? 2 : 1)]; })),
+        html: (i, a) => `<div class="raster">${feldT(i, 'k', 'Kapazität K (Mio. Zellen/mL)', a.k)}${feldT(i, 'd', 'Verdopplungszeit (h)', a.d)}</div>`,
+        bew: a => { let p = Math.abs(zahl(a.k) - c.K) <= .15 * c.K ? 1 : 0; if (Math.abs(zahl(a.d) - td) <= .3 * td) p += 2; return {p, t: `K ≈ ${fmt(c.K)} Mio. Zellen/mL, Verdopplungszeit ≈ ${fmt(td, 1)} h.`}; }}; },
+    () => { const o = mische([[1, 'Nährstoffe werden knapp und Stoffwechselprodukte wie Ethanol reichern sich an; Vermehrung und Absterben halten sich die Waage.'], [0, 'Die Hefezellen haben ihr genetisch festgelegtes Höchstalter erreicht.'], [0, 'Die Zählkammer ist voll, deshalb können keine weiteren Zellen gezählt werden.'], [0, 'Die Zellen teilen sich weiter, werden aber immer kleiner.']]);
+      return {op: 'Erklären', afb: 'II', pkt: 2, text: 'In einer Hefekultur bleibt die Zelldichte nach etwa 30 Stunden nahezu konstant. Wählen Sie die zutreffende Erklärung.',
+        html: (i, a) => radios(i, 'w', o.map(x => x[1]), a.w), bew: a => { const ok = a.w !== undefined && o[a.w][0] === 1; return {p: ok ? 2 : 0, t: 'Ressourcenmangel und Hemmstoffe begrenzen das Wachstum; Vermehrungs- und Absterberate gleichen sich aus (Kapazität).'}; }}; },
+    () => { const A = kultur(10, 30, .5, 1), B = kultur(2, 30, .5, 1), zs = [0, 4, 8, 12, 16, 20, 24, 32, 40], o = mische([[1, 'In der Anfangsphase verlaufen beide Kurven gleich; mehr Zucker erhöht nur die Kapazität, nicht die Wachstumsgeschwindigkeit.'], [0, 'Kolben A erreicht höhere Werte, also wächst die Hefe dort von Anfang an schneller.'], [0, 'Die Daten lassen keinerlei Aussage zu, weil nur zwei Kolben untersucht wurden.']]);
+      return {op: 'Beurteilen', afb: 'III', pkt: 3, text: 'Ein Schüler behauptet: „Mehr Zucker lässt Hefe schneller wachsen.“ Beurteilen Sie die Aussage anhand des Materials.',
+        mat: tab(['Zeit in h', 'Kolben A: 10 g/L (Mio./mL)', 'Kolben B: 2 g/L (Mio./mL)'], zs.map(t => [t, fmt(dichte(A, t), dichte(A, t) < 10 ? 2 : 1), fmt(dichte(B, t), dichte(B, t) < 10 ? 2 : 1)])),
+        html: (i, a) => `<label class="f">Die Aussage ist …</label>${radios(i, 'u', ['zutreffend', 'nur teilweise zutreffend bzw. nicht haltbar'], a.u)}<label class="f" style="margin-top:.75rem">Begründung</label>${radios(i, 'b', o.map(x => x[1]), a.b)}`,
+        bew: a => { const p = (a.u === 1 ? 1 : 0) + (a.b !== undefined && o[a.b][0] === 1 ? 2 : 0); return {p, t: 'Bis etwa 12 h sind beide Kulturen gleich dicht – das Wachstumstempo hängt nicht vom Zucker ab. Mehr Zucker erhöht nur die Kapazität.'}; }}; }
+  ]
+};
+function taxName2(f, id) { return f.taxa.find(t => t[0] === id)[1]; }
+function starte4() {
+  const mods = [...S4.mods].sort(), proMod = S4.umfang === 'kurz' ? 2 : 4, auf = [];
+  mods.forEach(m => mische([...AUFG[m].keys()]).slice(0, proMod).forEach(k => auf.push(Object.assign(AUFG[m][k](), {mod: m}))));
+  S4.auf = auf; S4.ant = auf.map(() => ({})); S4.i = 0; S4.phase = 'lauf'; S4.ergebnis = null; S4.frage = false;
+  if (S4.zeit) { S4.ende = Date.now() + auf.length * 2.5 * 60000; uhr4(); clearInterval(S4.timer); S4.timer = setInterval(uhr4, 1000); }
+  render();
+}
+function uhr4() {
+  if (S4.phase !== 'lauf' || !S4.zeit) return clearInterval(S4.timer);
+  const r = Math.max(0, S4.ende - Date.now()), el = $('#timer4');
+  if (el) { el.textContent = `noch ${Math.floor(r / 60000)}:${String(Math.floor(r / 1000) % 60).padStart(2, '0')} min`; el.style.color = r < 60000 ? 'var(--fehler)' : ''; }
+  if (r <= 0) abgabe4();
+}
+function abgabe4() {
+  clearInterval(S4.timer);
+  S4.ergebnis = S4.auf.map((a, k) => a.bew(S4.ant[k])); S4.phase = 'ende'; render(); window.scrollTo({top: 0, behavior: 'smooth'});
+}
+const MODN = {1: 'Toleranz', 2: 'Freiland', 3: 'Population'};
+function beantwortet(k) { return Object.values(S4.ant[k]).some(v => Array.isArray(v) ? v.length : v !== '' && v !== undefined); }
+function render4() {
+  stopAni(); stopAni2(); stopAni3();
+  if (S4.phase === 'lauf') $('#schritte').innerHTML = S4.auf.map((a, k) => `<button data-q4="${k}" ${k === S4.i ? 'aria-current="step"' : ''}>${k + 1}${beantwortet(k) ? ' ✓' : ''}</button>`).join('');
+  else $('#schritte').innerHTML = `<button aria-current="step">${S4.phase === 'start' ? 'Einstellungen' : 'Auswertung'}</button>`;
+  if (S4.phase === 'start') {
+    $('#inhalt').innerHTML = `<section class="karte"><h2>Prüfung zusammenstellen</h2>
+    <p>Die Aufgaben werden zufällig aus den Modulen erzeugt – jede Prüfung hat eigene Daten. Rückmeldung und Punkte gibt es erst nach der Abgabe.</p>
+    <h3>Module</h3><div class="liste">${[1, 2, 3].map(m => `<label class="opt"><input type="checkbox" data-m4="${m}" ${S4.mods.has(m) ? 'checked' : ''}><span>Modul ${m}: ${['Toleranz und Versuchsplanung', 'Freilanduntersuchung und Biodiversität', 'Populationswachstum'][m - 1]}</span></label>`).join('')}</div>
+    <h3>Umfang</h3><div class="seg"><button data-u4="kurz" aria-pressed="${S4.umfang === 'kurz'}">kurz – 2 Aufgaben je Modul</button><button data-u4="lang" aria-pressed="${S4.umfang === 'lang'}">lang – 4 Aufgaben je Modul</button></div>
+    <label class="opt" style="margin-top:.5rem"><input type="checkbox" id="z4" ${S4.zeit ? 'checked' : ''}><span>Zeitlimit (2,5 Minuten je Aufgabe)</span></label>
+    <p class="leise-t" id="info4">${S4.mods.size * (S4.umfang === 'kurz' ? 2 : 4)} Aufgaben${S4.zeit ? ` · ${S4.mods.size * (S4.umfang === 'kurz' ? 2 : 4) * 2.5} Minuten` : ''}</p>
+    <div class="leiste"><span></span><button class="knopf" id="start4" ${S4.mods.size ? '' : 'disabled'}>Prüfung starten ›</button></div></section>`;
+    return;
+  }
+  if (S4.phase === 'lauf') {
+    const a = S4.auf[S4.i], an = S4.ant[S4.i], n = S4.auf.length;
+    $('#inhalt').innerHTML = `<section class="karte">
+    <div class="ani-kopf"><p class="klein-t" style="margin:0">Aufgabe ${S4.i + 1} von ${n} · Modul ${a.mod} · ${a.op} · AFB ${a.afb} · ${a.pkt} P.</p>${S4.zeit ? '<span class="uhr" id="timer4"></span>' : ''}</div>
+    <p style="font-weight:600">${a.text}</p>${a.mat ? `<div style="margin:.75rem 0">${a.mat}</div>` : ''}${a.html(S4.i, an)}
+    <div class="leiste"><button class="knopf zweit" id="zur4" ${S4.i ? '' : 'disabled'}>‹ Zurück</button>
+    ${S4.i < n - 1 ? '<button class="knopf" id="vor4">Weiter ›</button>' : '<button class="knopf" id="abg4">Abgeben</button>'}</div>
+    ${S4.frage ? `<div class="hinweis"><b>Wirklich abgeben?</b> ${S4.auf.filter((x, k) => !beantwortet(k)).length} Aufgabe(n) sind noch unbeantwortet und zählen 0 Punkte.<div class="leiste"><button class="knopf zweit" id="nein4">Weiter bearbeiten</button><button class="knopf" id="ja4">Jetzt abgeben</button></div></div>` : ''}
+    </section>`;
+    zeichneKurven4(); uhr4(); return;
+  }
+  const E = S4.ergebnis, ges = E.reduce((s, e) => s + e.p, 0), max = S4.auf.reduce((s, a) => s + a.pkt, 0), pz = Math.round(ges / max * 100);
+  const afb = ['I', 'II', 'III'].map(x => { const idx = S4.auf.map((a, k) => a.afb === x ? k : -1).filter(k => k >= 0); return [x, idx.reduce((s, k) => s + E[k].p, 0), idx.reduce((s, k) => s + S4.auf[k].pkt, 0)]; }).filter(x => x[2]);
+  $('#inhalt').innerHTML = `<section class="karte"><h2>Ergebnis der Prüfung</h2>
+  <div class="punkte"><div class="gesamt"><b>${ges}/${max}</b><span>Punkte · ${pz} %</span></div><div><b>${notenpunkte(pz)}</b><span>Notenpunkte (Orientierung nach Abiturmaßstab)</span></div>${afb.map(([x, p, m]) => `<div><b>${p}/${m}</b><span>AFB ${x}</span></div>`).join('')}</div>
+  <div class="scroll"><table class="ruhig"><thead><tr><th>Nr.</th><th style="text-align:left">Aufgabe</th><th>Punkte</th><th style="text-align:left">Lösung</th></tr></thead><tbody>
+  ${S4.auf.map((a, k) => `<tr><td>${k + 1}</td><td style="white-space:normal;text-align:left">Modul ${a.mod} · ${a.op} · AFB ${a.afb}</td><td>${E[k].p}/${a.pkt}</td><td style="white-space:normal;text-align:left">${esc(E[k].t)}</td></tr>`).join('')}</tbody></table></div>
+  <p class="leise-t">Automatische Auswertung. Die Notenpunkte sind nur eine Orientierung und ersetzen keine Bewertung durch die Lehrkraft.</p>
+  <div class="leiste"><button class="knopf zweit" id="kopie4">Zusammenfassung kopieren</button><span id="kopie4Info" class="leise-t"></span><button class="knopf" id="neu4">Neue Prüfung ›</button></div></section>`;
+}
+function zeichneKurven4() {
+  document.querySelectorAll('svg.kurve4').forEach(s => {
+    const W = s.clientWidth || 600, H = s.clientHeight || 256, zs = s.dataset.z.split(',').map(Number), ns = s.dataset.n.split(',').map(Number), iv = s.dataset.iv.split(',').map(x => x.split('-').map(Number));
+    const L = 54, R = 12, T = 12, B = 40, iw = W - L - R, ih = H - T - B, xb = zs[zs.length - 1], ya = Math.floor(Math.log10(Math.min(...ns))), yb = Math.ceil(Math.log10(Math.max(...ns)));
+    const X = v => L + v / xb * iw, Y = v => T + ih - (Math.log10(v) - ya) / (yb - ya) * ih, tx = (x, y, t, o = '') => `<text x="${x}" y="${y}" fill="currentColor" font-size="12" ${o}>${t}</text>`;
+    let o = '';
+    iv.forEach(([a, b], k) => { o += `<rect x="${X(a)}" y="${T}" width="${Math.max(2, X(b) - X(a))}" height="${ih}" fill="var(--orange)" opacity=".13"/>` + tx((X(a) + X(b)) / 2, T + 16, ['I', 'II', 'III', 'IV'][k], 'text-anchor="middle" font-weight="700"'); });
+    o += `<path d="M${L},${T}V${T + ih}H${L + iw}" fill="none" stroke="currentColor" stroke-width="1.5"/>`;
+    for (let e = ya; e <= yb; e++) o += tx(L - 6, Y(10 ** e) + 4, fmt(10 ** e, e < 0 ? -e : 0), 'text-anchor="end"');
+    for (let k = 0; k <= 6; k++) o += tx(X(xb * k / 6), T + ih + 16, fmt(xb * k / 6, 0), 'text-anchor="middle"');
+    o += tx(L + iw / 2, H - 6, 'Zeit in h', 'text-anchor="middle" font-weight="600"') + tx(12, T + ih / 2, 'Zellen (Mio./mL)', `text-anchor="middle" font-weight="600" transform="rotate(-90 12 ${T + ih / 2})"`);
+    o += `<polyline fill="none" stroke="var(--akzent)" stroke-width="2.2" points="${zs.map((t, k) => X(t) + ',' + Y(ns[k])).join(' ')}"/>`;
+    s.innerHTML = o;
+  });
+}
+function klick4(t) {
+  const d = t.dataset;
+  if (d.u4) { S4.umfang = d.u4; return render(); }
+  if (t.id === 'start4') return starte4();
+  if (d.q4) { S4.i = +d.q4; S4.frage = false; return render(); }
+  if (t.id === 'vor4') { S4.i++; return render(); }
+  if (t.id === 'zur4') { S4.i--; S4.frage = false; return render(); }
+  if (t.id === 'abg4') { S4.frage = true; return render(); }
+  if (t.id === 'nein4') { S4.frage = false; return render(); }
+  if (t.id === 'ja4') return abgabe4();
+  if (t.id === 'neu4') { S4.phase = 'start'; return render(); }
+  if (t.id === 'kopie4') {
+    const E = S4.ergebnis, ges = E.reduce((s, e) => s + e.p, 0), max = S4.auf.reduce((s, a) => s + a.pkt, 0);
+    const txt = [`Ökologie-Labor – Prüfung (${S4.auf.length} Aufgaben)`, `Ergebnis: ${ges}/${max} Punkte (${Math.round(ges / max * 100)} %)`, ...S4.auf.map((a, k) => `${k + 1}. Modul ${a.mod}, ${a.op} (AFB ${a.afb}): ${E[k].p}/${a.pkt}`)].join('\n');
+    try { navigator.clipboard.writeText(txt).then(() => $('#kopie4Info').textContent = 'Kopiert.', () => $('#kopie4Info').textContent = 'Kopieren nicht möglich.'); } catch (_) { $('#kopie4Info').textContent = 'Kopieren nicht möglich.'; }
+  }
+}
+function eingabe4(e) {
+  const t = e.target, d = t.dataset;
+  if (d.m4) { t.checked ? S4.mods.add(+d.m4) : S4.mods.delete(+d.m4); return render(); }
+  if (t.id === 'z4') { S4.zeit = t.checked; return render(); }
+  if (d.a4 !== undefined && S4.phase === 'lauf') {
+    const an = S4.ant[+d.a4];
+    if (t.type === 'radio') an[d.key] = +t.value;
+    else if (t.type === 'checkbox') { const s = new Set(an[d.key] || []); t.checked ? s.add(+t.value) : s.delete(+t.value); an[d.key] = [...s]; }
+    else an[d.key] = t.value;
+    const b = document.querySelector(`[data-q4="${d.a4}"]`); if (b) b.textContent = (+d.a4 + 1) + (beantwortet(+d.a4) ? ' ✓' : '');
+  }
+}
+
+function klick2(t) {
+  const d = t.dataset;
+  if (d.s2) return geh2(+d.s2);
+  if (d.geh2) return geh2(+d.geh2);
+  if (d.fsz) { if (S2.id !== d.fsz) { S2.id = d.fsz; neuPlan2(); } return render(); }
+  if (d.pgr) { S2.plan.gr = +d.pgr; S2.daten = null; neu2(); document.querySelectorAll('[data-pgr]').forEach(b => b.setAttribute('aria-pressed', b === t)); if (S2.fb.plan) $('#fb2Plan').innerHTML = fbListe(bewPlan2()); return renderSchritte2(); }
+  if (t.id === 'pr2Plan') { S2.fb.plan = 1; $('#fb2Plan').innerHTML = fbListe(bewPlan2()); return; }
+  if (t.id === 'pr2Best') { S2.fb.best = 1; $('#fb2Best').innerHTML = fbListe(bewBest()); return; }
+  if (t.id === 'pr2Aw') { S2.fb.aw = 1; $('#fb2Aw').innerHTML = fbListe(bewAw2()); return; }
+  if (d.fund) { const b = S2.best[+d.fund]; if (d.ziel.startsWith('T:')) b.antwort = d.ziel.slice(2); else b.pfad.push(d.ziel); return render2(); }
+  if (d.freset) { const b = S2.best[+d.freset]; b.pfad = ['s']; b.antwort = null; return render2(); }
+  if (d.tempo2 && SC2) { SC2.tempo = +d.tempo2; document.querySelectorAll('[data-tempo2]').forEach(b => b.setAttribute('aria-pressed', b === t)); return; }
+  if (t.id === 'ani2Play' && SC2) { SC2.lauf = !SC2.lauf; t.textContent = SC2.lauf ? 'Pause' : 'Weiter'; return; }
+  if (t.id === 'ani2Skip' && SC2 && S.modus === 'uebung') { SC2.t = 1; return fertig2(); }
+  if (t.id === 'nochmal2') { simuliere2(); neu2(); return render2(); }
+  if (t.id === 'neuVers2') { S2.daten = null; neu2(); return geh2(2); }
+  if (t.id === 'neuSz2') { S2.id = null; S2.plan = null; S2.daten = null; S2.schritt = 1; return render(); }
+  if (t.id === 'kopie2') {
+    const f = fl(), bp = bewPlan2(), bb = bewBest(), ba = bewAw2(), kA = kenn(S2.daten.nA), kB = kenn(S2.daten.nB);
+    const txt = [`Freilandlabor – ${f.titel} (${S.modus === 'test' ? 'Test' : 'Übung'})`, `Probenplan ${bp.p}/${bp.max}, Bestimmen ${bb.p}/${bb.max}, Auswertung ${ba.p}/${ba.max}, gesamt ${bp.p + bb.p + ba.p}/${bp.max + bb.max + ba.max}`,
+      `A: ${f.taxa.map((x, i) => x[1] + ' ' + S2.daten.nA[i]).join(', ')} (D ≈ ${kA.D === null ? '–' : fmt(kA.D, 2)})`, `B: ${f.taxa.map((x, i) => x[1] + ' ' + S2.daten.nB[i]).join(', ')} (D ≈ ${kB.D === null ? '–' : fmt(kB.D, 2)})`, 'Ergebnissatz: ' + (S2.aw.text || '–')].join('\n');
+    try { navigator.clipboard.writeText(txt).then(() => $('#kopie2Info').textContent = 'Kopiert.', () => $('#kopie2Info').textContent = 'Kopieren nicht möglich.'); } catch (_) { $('#kopie2Info').textContent = 'Kopieren nicht möglich.'; }
+  }
+}
+function eingabe2(e) {
+  const t = e.target, d = t.dataset, p = S2.plan;
+  if (S2.schritt === 2) {
+    if (t.name === 'hyp2') p.hyp = +t.value;
+    else if (t.name === 'meth') p.meth = t.value;
+    else if (t.name === 'vert') p.vert = t.value;
+    else if (d.k2) t.checked ? p.k.add(d.k2) : p.k.delete(d.k2);
+    else if (d.f2 === 'proben') { p.proben = +t.value; $('#wProben').textContent = p.proben; }
+    if (S2.daten) { S2.daten = null; neu2(); }
+    const b = $('#weiter3b'); if (b) b.disabled = !plan2Fertig();
+    if (S2.fb.plan) $('#fb2Plan').innerHTML = fbListe(bewPlan2());
+    return renderSchritte2();
+  }
+  if (S2.schritt === 5) {
+    const a = S2.aw;
+    if (t.name === 'hoeher') a.hoeher = +t.value;
+    else if (t.name === 'avd') a.avd = +t.value;
+    else if (d.gr2) t.checked ? a.gr.add(+d.gr2) : a.gr.delete(+d.gr2);
+    else if (d.zv2) t.checked ? a.zv.add(d.zv2) : a.zv.delete(d.zv2);
+    else if (d.a2) { if (d.a2.endsWith('Nb')) { a[d.a2] = t.checked; const fld = document.querySelector(`[data-a2="${d.a2.slice(0, -2)}"]`); if (fld) fld.disabled = t.checked; } else a[d.a2] = t.value; }
+    if (S2.fb.aw) $('#fb2Aw').innerHTML = fbListe(bewAw2());
+  }
+}
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.m) { S.modul = +t.dataset.m; return render(); }
+  if (t.dataset.modus) { S.modus = t.dataset.modus; return render(); }
+  if (S.modul === 2) return klick2(t);
+  if (S.modul === 3) return klick3(t);
+  if (S.modul === 4) return klick4(t);
+  if (t.dataset.s) return geh(+t.dataset.s);
+  if (t.dataset.geh) return geh(+t.dataset.geh);
+  if (t.dataset.sz) { if (S.id !== t.dataset.sz) { S.id = t.dataset.sz; neuPlan(); } return render(); }
+  if (t.dataset.modus) { S.modus = t.dataset.modus; return render(); }
+  if (t.dataset.typ) { S.dia.typ = t.dataset.typ; document.querySelectorAll('[data-typ]').forEach(b => b.setAttribute('aria-pressed', b === t)); return zeichne(); }
+  if (t.id === 'prPlan') { S.fbPlan = true; $('#fbPlan').innerHTML = fbListe(bewPlan()); return; }
+  if (t.id === 'prDia') { S.fbDia = true; $('#fbDia').innerHTML = fbListe(bewDia()); return; }
+  if (t.id === 'prAw') { S.fbAw = true; $('#fbAw').innerHTML = fbListe(bewAw()); return; }
+  if (t.id === 'nochmal') { simuliere(); neuAuswertung(); return render(); }
+  if (t.dataset.wdh && SC) { SC.w = +t.dataset.wdh; document.querySelectorAll('[data-wdh]').forEach(b => b.setAttribute('aria-pressed', b === t)); return; }
+  if (t.dataset.tempo && SC) { SC.tempo = +t.dataset.tempo; document.querySelectorAll('[data-tempo]').forEach(b => b.setAttribute('aria-pressed', b === t)); return; }
+  if (t.id === 'aniPlay' && SC) { SC.lauf = !SC.lauf; t.textContent = SC.lauf ? 'Pause' : 'Weiter'; return; }
+  if (t.id === 'aniSkip' && SC && S.modus === 'uebung') { SC.t = 1; return fertigAni(); }
+  if (t.id === 'neuVers') { S.daten = null; neuAuswertung(); return geh(2); }
+  if (t.id === 'neuSz') { S.id = null; S.plan = null; S.daten = null; return geh(1); }
+  if (t.id === 'kopie') {
+    const z = sz(), bp = bewPlan(), bd = bewDia(), ba = bewAw();
+    const txt = [`Toleranzlabor – ${z.titel} (${S.modus === 'test' ? 'Test' : 'Übung'})`, `Planung ${bp.p}/${bp.max}, Darstellung ${bd.p}/${bd.max}, Auswertung ${ba.p}/${ba.max}, gesamt ${bp.p + bd.p + ba.p}/${bp.max + bd.max + ba.max}`,
+      `Stufen: ${S.daten.xs.join('; ')} ${z.ue} | Mittelwerte: ${S.daten.mw.map(v => fmt(v, 1)).join('; ')} ${z.ae}`, 'Ergebnissatz: ' + (S.aw.text || '–')].join('\n');
+    try { navigator.clipboard.writeText(txt).then(() => $('#kopieInfo').textContent = 'Kopiert.', () => $('#kopieInfo').textContent = 'Kopieren nicht möglich.'); } catch (_) { $('#kopieInfo').textContent = 'Kopieren nicht möglich.'; }
+  }
+});
+const beiEingabe = e => {
+  if (S.modul === 2) return eingabe2(e);
+  if (S.modul === 3) return eingabe3(e);
+  if (S.modul === 4) return eingabe4(e);
+  const t = e.target, p = S.plan;
+  if (t.name === 'hyp') p.hyp = +t.value;
+  else if (t.dataset.k) { t.checked ? p.k.add(t.dataset.k) : p.k.delete(t.dataset.k); }
+  else if (t.dataset.f) {
+    const f = t.dataset.f;
+    if (f === 'uv' || f === 'av') p[f] = t.value;
+    else { const v = parseFloat(t.value); if (isNaN(v)) return; const z = sz(); p[f] = (f === 'min' || f === 'max') ? Math.min(z.grenzen[1], Math.max(z.grenzen[0], v)) : v; }
+    const m = {stufen: 'wStufen', wdh: 'wWdh', n: 'wN'}[f]; if (m) $('#' + m).textContent = p[f];
+    $('#chips').innerHTML = p.max > p.min ? stufenWerte().map(x => `<span class="chip">${fmt(x, x % 1 ? 1 : 0)} ${sz().ue}</span>`).join('') : '–';
+  }
+  if (S.schritt === 2) {
+    if (S.daten) { S.daten = null; neuAuswertung(); }
+    const btn = document.querySelector('[data-geh="3"]'); if (btn) btn.disabled = !planFertig();
+    if (S.fbPlan) $('#fbPlan').innerHTML = fbListe(bewPlan());
+    renderSchritte(); return;
+  }
+  if (t.dataset.d) { const f = t.dataset.d; S.dia[f] = f === 'fb' ? t.checked : t.value; if (S.fbDia) $('#fbDia').innerHTML = fbListe(bewDia()); return zeichne(); }
+  if (t.name === 'mc') S.aw.mc = +t.value;
+  if (t.dataset.zv) t.checked ? S.aw.zv.add(t.dataset.zv) : S.aw.zv.delete(t.dataset.zv);
+  if (t.dataset.a) {
+    const f = t.dataset.a;
+    if (f.endsWith('Nb')) { S.aw[f] = t.checked; const feld = document.querySelector(`[data-a="${f.slice(0, -2)}"]`); if (feld) feld.disabled = t.checked; }
+    else S.aw[f] = t.value;
+  }
+  if (S.fbAw && S.schritt === 5) $('#fbAw').innerHTML = fbListe(bewAw());
+};
+document.addEventListener('input', beiEingabe);
+document.addEventListener('change', e => { if (e.target.tagName === 'SELECT') beiEingabe(e); });
+$('#design').addEventListener('click', () => {
+  const r = document.documentElement, dunkel = r.dataset.design ? r.dataset.design === 'dunkel' : matchMedia('(prefers-color-scheme: dark)').matches;
+  r.dataset.design = dunkel ? 'hell' : 'dunkel';
+});
+const io = new IntersectionObserver(es => $('#navTitel').classList.toggle('zeigen', !es[0].isIntersecting));
+io.observe($('#h1'));
+render();
+}
+</script>
+</body>
+</html>

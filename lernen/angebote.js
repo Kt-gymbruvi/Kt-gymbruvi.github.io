@@ -67,6 +67,15 @@ window.ANGEBOTE = [
     datum: '2026-10-30',
   },
   {
+    ordner: 'oekologie-labor',
+    titel: 'Ökologie-Labor',
+    fach: 'bio',
+    stufen: ['sek2'],
+    thema: 'oeko',
+    text: 'Versuche selbst planen, durchführen und auswerten: Toleranzkurven (Kresse, Wasserflöhe, Asseln), Freilandvergleich mit Bestimmungsschlüssel und Simpson-Index, Hefe-Wachstumskurve – dazu eine Prüfung mit zufälligen Aufgaben.',
+    datum: '2026-12-06',
+  },
+  {
     ordner: 'waldnahrungsnetz',
     titel: 'Waldnahrungsnetz',
     fach: 'bio',
