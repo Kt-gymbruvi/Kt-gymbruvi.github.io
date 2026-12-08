@@ -3,7 +3,7 @@
 Stand: 21.11.2026 · live unter https://kt-gymbruvi.github.io/ (`main` = `origin/main`). Zweig `sofort-paket` (Fehler aus dem Audit vom 21.11.2026) wartet auf Zustimmung. Die neue Startseite „Lehrraum“ ist damit die Startseite der Plattform; der Zweig `lehrraum-phase-1` ist in `main` aufgegangen.
 Plan und Hintergrund: `docs/PROJECT_AUDIT.md`, `FEATURE_INVENTORY.md`, `ARCHITECTURE.md`, `IMPLEMENTATION_ROADMAP.md`.
 
-## Kerncurriculum Biologie Sek II als Übersicht (08.12.2026, Zweig `ccr-0fc781a4-b26ats`, nicht veröffentlicht)
+## Kerncurriculum Biologie Sek II als Übersicht (veröffentlicht am 08.12.2026, Zweig `ccr-0fc781a4-b26ats`)
 - Neue Seite `lernen/kerncurriculum/` (Knopf „Kerncurriculum Bio Sek II“ in der Lernübersicht): alle 125 Kompetenzen des KC Biologie gymnasiale Oberstufe (Niedersachsen 2022, Kap. 3.3/3.4) wörtlich, gegliedert nach den Themen der Lehrkraft (Zellatmung = QP 1.1–1.3, Fotosynthese = QP 1.4–1.5, Genetik = QP 2.1–2.4, Evolution = QP 2.5–2.8, Ökologie = QP 3, Neurobiologie = QP 4) plus Einführungsphase (Biologie der Zelle, Immunbiologie). Je Kompetenz Art (S/E/K/B), eA-Kennzeichen (im KC fett) und die passenden Lernangebote als Links.
 - Daten und Zuordnung in `lernen/kerncurriculum/kc-biologie.js` (Feld `angebote` je Kompetenz, Ordnernamen aus `angebote.js`). Neues Angebot einer Kompetenz zuordnen = Ordnernamen dort eintragen.
 - Gäste sehen nur vorhandene Angebote (in der Datenbank ausgeblendete nicht); angemeldet zusätzlich „fehlt noch“, Abdeckung je Thema (Balken, „x/y“) und Filter „Nur fehlende“. Schalter eA/gA, Thema und Niveau stehen in der Adresse (`?thema=genetik&niveau=gA`).
