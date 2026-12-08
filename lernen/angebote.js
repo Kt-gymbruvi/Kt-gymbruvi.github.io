@@ -67,6 +67,15 @@ window.ANGEBOTE = [
     datum: '2026-10-30',
   },
   {
+    ordner: 'evidenzlabor-klima',
+    titel: 'Evidenzlabor: Klimawandel und Nahrungskette',
+    fach: 'bio',
+    stufen: ['sek2'],
+    thema: 'oeko',
+    text: 'Verringert der Treibhauseffekt den Stofffluss bis zu den Seevögeln der Nordsee? Echte Studien einordnen, einen Störfaktor aufdecken, an Land vergleichen und begründet Stellung nehmen – mit eA-Zusatz zum ökologischen Fußabdruck.',
+    datum: '2026-12-08',
+  },
+  {
     ordner: 'oekologie-labor',
     titel: 'Ökologie-Labor',
     fach: 'bio',

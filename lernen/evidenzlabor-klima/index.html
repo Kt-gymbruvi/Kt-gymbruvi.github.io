@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Evidenzlabor: Klimawandel und Stofffluss in Nahrungsketten</title>
+    <meta name="description" content="Evidenzbasiert diskutieren: Verringert der anthropogene Treibhauseffekt den Stofffluss in der Nahrungskette der Nordsee? Mit eA-Zusatz zum ökologischen Fußabdruck." />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <script src="../../gemeinsam/design.js"></script>
+    <script src="../lehrkraft.js"></script>
+    <link rel="stylesheet" href="../../gemeinsam/tokens.css" />
+    <link rel="stylesheet" href="../../gemeinsam/grundlage.css" />
+    <link rel="stylesheet" href="../lernen.css" />
+    <link rel="stylesheet" href="evidenzlabor.css" />
+  </head>
+  <body>
+    <header class="navleiste">
+      <div class="navleiste-innen">
+        <a class="zurueck" href="../" aria-label="Zurück zu den Lernangeboten"><span id="zurueck-symbol" aria-hidden="true">‹</span>Lernangebote</a>
+        <span class="navleiste-titel" aria-hidden="true">Evidenzlabor</span>
+        <button class="rund-knopf" id="design-knopf" type="button" aria-label="Hell oder dunkel umschalten"></button>
+      </div>
+    </header>
+
+    <main class="labor">
+      <div class="kopfzeile">
+        <div class="titelblock">
+          <p class="pfad">Biologie · Qualifikationsphase · Ökologie</p>
+          <h1 id="ueberschrift">Evidenzlabor: Klima und Nahrungskette</h1>
+        </div>
+      </div>
+      <p class="einleitung">
+        Wirkt sich der menschengemachte Treibhauseffekt auf den Stofffluss in einer Nahrungskette aus? Du prüfst echte
+        Studien aus der Nordsee, deckst einen Störfaktor auf, vergleichst mit einem Fall an Land und schreibst am Ende eine
+        begründete Stellungnahme. Dauer: etwa 90 Minuten.
+      </p>
+
+      <details class="karte-flaeche lehrkraft-kasten" data-lehrkraft>
+        <summary>Für Lehrkräfte: Ablauf, Methoden und Erwartungshorizont</summary>
+        <div class="lehrkraft-inhalt">
+          <p><strong>Kompetenz (KC Biologie, QP 3.3, Kommunikation):</strong> Die Lernenden diskutieren evidenzbasiert zu den Auswirkungen des anthropogenen Treibhauseffekts auf den Stofffluss in einer Nahrungskette. eA-Zusatz (Bewertung): entwickeln auf Basis des ökologischen Fußabdrucks Handlungsoptionen zur CO₂-Bilanz und wägen sie ab.</p>
+          <h3>Ablauf (90 Minuten)</h3>
+          <ol>
+            <li>Einstieg, Station 1 (5 min): These lesen, Einschätzung abgeben. Optional Positionslinie im Raum.</li>
+            <li>Station 2 (10 min): Wirkungsorte Menge, Qualität, Zeitpunkt sichern – Fachbegriff „Mismatch“ einführen.</li>
+            <li>Station 3 (25 min): Evidenzkarten in Partnerarbeit; arbeitsteilig möglich (je Paar 3–4 Karten, danach Austausch).</li>
+            <li>Station 4 (10 min): Störfaktor Fischerei, Zusammenhang und Ursache unterscheiden. Gut im Plenum am Beamer.</li>
+            <li>Station 5 (10 min): Vergleichsfall an Land, Rechenbeispiel, Übertragung.</li>
+            <li>Station 6 (25 min): Stellungnahme schreiben; 5–8 min Diskussion (z. B. Fishbowl mit je einer Stimme „stützt“ und „schwächt“), dann Einschätzung erneut abgeben.</li>
+            <li>eA-Zusatz: als Hausaufgabe oder Folgestunde (etwa 45 min).</li>
+          </ol>
+          <h3>Erwartungshorizont Stellungnahme</h3>
+          <ul>
+            <li><strong>AFB I:</strong> benennt mindestens zwei Befunde korrekt mit Quelle und ordnet sie einem Wirkungsort (Menge, Qualität, Zeitpunkt) zu.</li>
+            <li><strong>AFB II:</strong> erklärt den Weg der Wirkung durch die Kette (Plankton → Sandaal → Seevögel, Steuerung „von unten“), unterscheidet Zusammenhang und Ursache, nennt Fischerei bzw. natürliche Schwankungen als Störfaktoren.</li>
+            <li><strong>AFB III:</strong> wägt stützende und einschränkende Belege ab (Region, fehlender Effekt auf den Bruterfolg, Ausgleich bei viel Beute), formuliert ein begrenztes Fazit („eher“, „unter Bedingungen“) und benennt, welche Daten fehlen.</li>
+          </ul>
+          <h3>Typische Fehlvorstellungen</h3>
+          <ul>
+            <li>„Kein Effekt gefunden“ = „Klimawandel ist unwichtig“. Gegenfrage: Was heißt „nicht nachgewiesen“? Können die Vögel noch ausgleichen?</li>
+            <li>„Korrelation beweist Ursache“ – Station 4 gezielt nutzen.</li>
+            <li>Stofffluss nur als Menge denken; Qualität (Energie, Stickstoff je Gramm) und Zeitpunkt mitdenken.</li>
+            <li>Treibhauseffekt mit Ozonloch verwechseln.</li>
+          </ul>
+          <p class="klein">Die Diagramme in Station 4 zeigen ausgedachte Modelldaten. Alle anderen Befunde stammen aus den Zusammenfassungen der genannten Studien (Recherche 08.12.2026). Eingaben bleiben nur in diesem Browser-Tab und verschwinden beim Schließen.</p>
+        </div>
+      </details>
+
+      <nav class="stationen" aria-label="Stationen">
+        <ol id="stationen-liste"></ol>
+      </nav>
+
+      <section class="station" id="station-start" data-titel="Start" aria-labelledby="t-start"></section>
+      <section class="station" id="station-orte" data-titel="Wirkungsorte" aria-labelledby="t-orte" hidden></section>
+      <section class="station" id="station-karten" data-titel="Evidenzkarten" aria-labelledby="t-karten" hidden></section>
+      <section class="station" id="station-stoer" data-titel="Störfaktor" aria-labelledby="t-stoer" hidden></section>
+      <section class="station" id="station-land" data-titel="Vergleich Land" aria-labelledby="t-land" hidden></section>
+      <section class="station" id="station-stellung" data-titel="Stellungnahme" aria-labelledby="t-stellung" hidden></section>
+      <section class="station" id="station-ea" data-titel="eA: Fußabdruck" aria-labelledby="t-ea" hidden></section>
+
+      <div class="blaettern">
+        <button type="button" class="knopf zweit" id="zurueck-knopf">‹ Zurück</button>
+        <button type="button" class="knopf" id="weiter-knopf">Weiter ›</button>
+      </div>
+
+      <details class="quellen" id="quellen">
+        <summary>Quellen</summary>
+        <ul id="quellen-liste"></ul>
+        <p class="klein">Befunde nach den Zusammenfassungen der Studien, in eigenen Worten und vereinfacht. Die Zahlen zum Fußabdruck sind Mittelwerte für Industrieländer und zeigen Größenordnungen.</p>
+      </details>
+    </main>
+
+    <script src="../../gemeinsam/symbole.js"></script>
+    <script src="inhalte.js"></script>
+    <script src="evidenzlabor.js"></script>
+  </body>
+</html>

@@ -2,6 +2,13 @@
 
 Neue Entscheidungen oben anfügen: Datum, Entscheidung, Grund, verworfene Alternativen.
 
+## 2026-12-08 – Evidenzlabor Klima: echte Studien, ausgedachte Modelldaten nur beschriftet
+- **Fall Nordsee** (Plankton → Sandaal → Seevögel) als Kern, weil es dort Langzeitstudien auf allen Ebenen gibt, die sich teils widersprechen – gut für evidenzbasiertes Diskutieren. Vergleichsfall an Land (CO₂ und Blattqualität, Trauerschnäpper).
+- **Keine erfundenen Messwerte:** Zahlen nur, wenn sie in den Zusammenfassungen der Studien stehen. Die Zeitreihen der Station „Störfaktor“ sind ausgedacht und auf der Seite als Modelldaten gekennzeichnet; sie zeigen nur das Prinzip der Trendbereinigung.
+- **Mustertext und Einordnung erst nach der eigenen Antwort**; Erwartungshorizont nur für die Lehrkraft (Sichtschutz, keine Prüfungslösung).
+- **Eingaben nur im Tab** (`sessionStorage`, ohne Namen, nichts gesendet), damit beim Neuladen nichts verloren geht; beim Schließen des Tabs gelöscht. Verworfen: `localStorage` (bliebe auf geteilten Schulgeräten liegen).
+- **eA-Werte aus Wynes u. a. 2017** als Größenordnungen; „ein Kind weniger“ bewusst weggelassen (für Schülerinnen und Schüler unpassend und methodisch umstritten).
+
 ## 2026-12-08 – Kerncurriculum Biologie Sek II als Übersicht der Lernangebote
 - **Wunsch der Lehrkraft:** Kompetenzen des KC nach den Themen Zellatmung, Fotosynthese, Genetik, Evolution, Ökologie, Neurobiologie auflisten, passende Angebote anwählbar; wo nichts existiert, sieht man die Lücke.
 - **Quelle:** KC Biologie gymnasiale Oberstufe 2022 (cuvo.nibis.de, einzige gültige Fassung in der Suche). Wortlaut übernommen mit Quellenangabe; Annahme: als amtliches Werk zulässig (nicht juristisch geprüft).
