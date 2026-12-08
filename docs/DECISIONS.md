@@ -2,6 +2,13 @@
 
 Neue Entscheidungen oben anfügen: Datum, Entscheidung, Grund, verworfene Alternativen.
 
+## 2026-12-08 – Kerncurriculum Biologie Sek II als Übersicht der Lernangebote
+- **Wunsch der Lehrkraft:** Kompetenzen des KC nach den Themen Zellatmung, Fotosynthese, Genetik, Evolution, Ökologie, Neurobiologie auflisten, passende Angebote anwählbar; wo nichts existiert, sieht man die Lücke.
+- **Quelle:** KC Biologie gymnasiale Oberstufe 2022 (cuvo.nibis.de, einzige gültige Fassung in der Suche). Wortlaut übernommen mit Quellenangabe; Annahme: als amtliches Werk zulässig (nicht juristisch geprüft).
+- **Gliederung nach den Themen der Lehrkraft**, KC-Nummer an jedem Abschnitt. QP 2.5 (PCR, Stammbäume) steht wie im KC bei Evolution, QP 4.2 (Hormone) bei Neurobiologie. Einführungsphase (Zelle, Immunbiologie) zusätzlich aufgenommen, sonst hätten fünf Angebote keinen Platz.
+- **Lücken nur für die angemeldete Lehrkraft:** Gäste sehen eine Kompetenzliste mit Links (Abi-Checkliste), keine „fehlt noch“-Marken. Verworfen: Lücken öffentlich (wirkt unfertig), Seite nur für die Lehrkraft (Schüler verlören die Übersicht).
+- **Zuordnung als Datei im Repo** (`kc-biologie.js`), nicht in der Datenbank. Ein Angebot darf mehreren Kompetenzen zugeordnet sein. Bearbeiten in der Oberfläche (`#bearbeiten`) wäre ein späterer Schritt.
+
 ## 2026-12-08 – Kein Nachbau von „Can't Stop“, stattdessen eigenes Spiel „Gipfelsturm“
 - **Wunsch der Lehrkraft:** „Can't Stop“ (Sid Sackson) mit dessen Regeln, Name egal. Claude baut veröffentlichte Spiele bestimmter Autoren nicht mit ihren Regeln nach, auch nicht umbenannt; traditionelle Spiele ohne Autor (Schach, Mühle, Crokinole) und eigene Spiele derselben Gattung schon. Die Lehrkraft hat dem eigenen Spiel zugestimmt.
 - Hinweis: Einige ältere Spiele der Vertretung (u. a. Inselhandel, Farbenjagd, Kachelland, Schienennetz) sind bekannten Spielen sehr nah; nach diesem Maßstab ging das zu weit. Geändert wird daran nur auf Wunsch der Lehrkraft.

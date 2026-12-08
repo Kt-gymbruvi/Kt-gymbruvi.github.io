@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Kerncurriculum Biologie – Oberstufe</title>
+    <meta name="description" content="Kompetenzen des niedersächsischen Kerncurriculums Biologie (gymnasiale Oberstufe) mit passenden Lernangeboten" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <script src="../../gemeinsam/design.js"></script>
+    <link rel="stylesheet" href="../../gemeinsam/tokens.css" />
+    <link rel="stylesheet" href="../../gemeinsam/grundlage.css" />
+    <link rel="stylesheet" href="../lernen.css" />
+    <link rel="stylesheet" href="kerncurriculum.css" />
+  </head>
+  <body>
+    <header class="navleiste">
+      <div class="navleiste-innen">
+        <a class="zurueck" href="../" aria-label="Zurück zu den Lernangeboten"><span id="zurueck-symbol" aria-hidden="true">‹</span>Lernangebote</a>
+        <span class="navleiste-titel" aria-hidden="true">Kerncurriculum Biologie</span>
+        <button class="rund-knopf" id="design-knopf" type="button" aria-label="Hell oder dunkel umschalten"></button>
+      </div>
+    </header>
+
+    <main class="lernen">
+      <nav class="baum" id="baum" aria-label="Themen"></nav>
+      <section class="spalte" aria-labelledby="ueberschrift">
+        <div class="kopfzeile">
+          <div class="titelblock">
+            <p class="pfad" id="pfad">Biologie · gymnasiale Oberstufe</p>
+            <h1 id="ueberschrift">Kerncurriculum</h1>
+          </div>
+        </div>
+        <div class="kc-leiste">
+          <div class="segmente" role="group" aria-label="Anforderungsniveau">
+            <button type="button" data-niveau="eA" aria-pressed="true">eA (alle)</button>
+            <button type="button" data-niveau="gA" aria-pressed="false">nur gA</button>
+          </div>
+          <div class="segmente" id="luecken-schalter" role="group" aria-label="Kompetenzen filtern" hidden>
+            <button type="button" data-luecken="nein" aria-pressed="true">Alle</button>
+            <button type="button" data-luecken="ja" aria-pressed="false">Nur fehlende</button>
+          </div>
+        </div>
+        <p class="kc-legende" id="legende"></p>
+        <div id="inhalt"></div>
+        <p class="kc-quelle" id="quelle"></p>
+      </section>
+    </main>
+
+    <script src="../../gemeinsam/symbole.js"></script>
+    <script src="../angebote.js"></script>
+    <script src="kc-biologie.js"></script>
+    <script src="../../gemeinsam/sitzung.js"></script>
+    <script src="../datenbank.js"></script>
+    <script src="kerncurriculum.js"></script>
+  </body>
+</html>

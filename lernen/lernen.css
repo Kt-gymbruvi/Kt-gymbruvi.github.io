@@ -220,6 +220,11 @@
 .pfad button:hover {
   text-decoration: underline;
 }
+.kopf-knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
 .werkzeugleiste {
   display: flex;
   flex-wrap: wrap;
