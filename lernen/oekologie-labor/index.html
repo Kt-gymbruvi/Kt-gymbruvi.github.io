@@ -19,8 +19,6 @@
 --schatten:0 1px 2px rgb(15 92 71/.06),0 8px 28px rgb(15 92 71/.1);--schatten-klein:0 1px 2px rgb(15 92 71/.06),0 2px 8px rgb(15 92 71/.05);
 --schrift:-apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,'Segoe UI Variable Text','Segoe UI',Roboto,Arial,sans-serif;
 --radius:.75rem;--radius-gross:1.25rem;--breite:60rem;--nass:#e6eefc;--samen:#b25a00;--keim:#2d6a2f;--truebe:#fff0dc;--kalt:#1d4fc4}
-@media (prefers-color-scheme:dark){:root:not([data-design='hell']){color-scheme:dark;--seite:#07241c;--flaeche:#0d3329;--flaeche-2:#144536;--flaeche-hoch:#1d5a47;--glas:rgb(13 51 41/.92);--schwebe:rgb(255 255 255/.08);--druecken:rgb(255 255 255/.14);--text:#fff;--text-2:#b6d3c7;--haarlinie:rgb(255 255 255/.1);--linie:#215545;--linie-stark:#3f7d68;--verweis:#ffb067;--akzent:#ff8a14;--akzent-text:#2b1500;--akzent-hell:#3a2410;--gewaehlt:#ff8a14;--gewaehlt-text:#2b1500;--fokus:#ffb067;--fehler:#ffb4ab;--gut:#a6dba2;--gut-hell:#1c4320;--fehler-hell:#4a1f1b;--nass:#17357a;--samen:#ffc980;--keim:#a6dba2;--truebe:#4d3105;--kalt:#a9c5ff;--schatten:0 1px 2px rgb(0 0 0/.3),0 8px 28px rgb(0 0 0/.35);--schatten-klein:0 1px 2px rgb(0 0 0/.3),0 2px 8px rgb(0 0 0/.2)}}
-:root[data-design='dunkel']{color-scheme:dark;--seite:#07241c;--flaeche:#0d3329;--flaeche-2:#144536;--flaeche-hoch:#1d5a47;--glas:rgb(13 51 41/.92);--schwebe:rgb(255 255 255/.08);--druecken:rgb(255 255 255/.14);--text:#fff;--text-2:#b6d3c7;--haarlinie:rgb(255 255 255/.1);--linie:#215545;--linie-stark:#3f7d68;--verweis:#ffb067;--akzent:#ff8a14;--akzent-text:#2b1500;--akzent-hell:#3a2410;--gewaehlt:#ff8a14;--gewaehlt-text:#2b1500;--fokus:#ffb067;--fehler:#ffb4ab;--gut:#a6dba2;--gut-hell:#1c4320;--fehler-hell:#4a1f1b;--nass:#17357a;--samen:#ffc980;--keim:#a6dba2;--truebe:#4d3105;--kalt:#a9c5ff;--schatten:0 1px 2px rgb(0 0 0/.3),0 8px 28px rgb(0 0 0/.35);--schatten-klein:0 1px 2px rgb(0 0 0/.3),0 2px 8px rgb(0 0 0/.2)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;min-height:100vh;background:var(--seite);color:var(--text);font:1.0625rem/1.5 var(--schrift);letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2,h3{font-weight:700;letter-spacing:-.02em;margin:0}
@@ -52,9 +50,6 @@ a{color:var(--verweis)}
 <nav class="nav"><div class="nav-in">
   <span class="nav-l">Ökologie-Labor</span>
   <span class="nav-t" id="navTitel">Ökologie-Labor</span>
-  <button class="rund" id="design" aria-label="Hell- oder Dunkelmodus umschalten">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-  </button>
 </div></nav>
 
 <header class="wrap kopf">
@@ -1700,10 +1695,6 @@ const beiEingabe = e => {
 };
 document.addEventListener('input', beiEingabe);
 document.addEventListener('change', e => { if (e.target.tagName === 'SELECT') beiEingabe(e); });
-$('#design').addEventListener('click', () => {
-  const r = document.documentElement, dunkel = r.dataset.design ? r.dataset.design === 'dunkel' : matchMedia('(prefers-color-scheme: dark)').matches;
-  r.dataset.design = dunkel ? 'hell' : 'dunkel';
-});
 const io = new IntersectionObserver(es => $('#navTitel').classList.toggle('zeigen', !es[0].isIntersecting));
 io.observe($('#h1'));
 render();
