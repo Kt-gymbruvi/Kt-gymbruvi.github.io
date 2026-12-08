@@ -207,7 +207,7 @@
           const ul = el('ul', 'regeln')
           ;[
             'Reihum schnippt jede Person eine Scheibe von der Schusslinie im eigenen Viertel (hervorgehoben).',
-            'Bedienung: Am Rand im eigenen Viertel tippen oder ziehen = Scheibe verschieben. Irgendwo sonst drücken, zurückziehen wie eine Schleuder und loslassen = schießen. Je weiter gezogen, desto kräftiger.',
+            'Bedienung: Am Rand im eigenen Viertel tippen oder ziehen = Scheibe verschieben. Auf die Scheibe (oder irgendwo sonst) drücken, mit dem Finger in Schussrichtung über das Brett ziehen und loslassen = schießen. Je weiter gezogen, desto kräftiger; zurück zum Anfang = abbrechen.',
             'Tastatur: ← → verschieben, ↑ ↓ zielen, Bild↑ Bild↓ Kraft, Leertaste schießt.',
             'Liegt eine gegnerische Scheibe auf dem Brett, musst du eine treffen (direkt oder über eine eigene). Sonst kommen deine Scheibe und die dabei bewegten eigenen vom Brett.',
             'Liegt keine gegnerische Scheibe da, muss deine Scheibe den 15er-Ring erreichen (Linie berühren reicht).',
@@ -388,7 +388,7 @@
           if (s.mensch) {
             phase = 'zielen'
             tabelle()
-            melde(s.name + (menschen().length > 1 ? ' ist dran.' : ': Du bist dran.') + ' Zurückziehen und loslassen.')
+            melde(s.name + (menschen().length > 1 ? ' ist dran.' : ': Du bist dran.') + ' In Schussrichtung ziehen und loslassen.')
             return
           }
           phase = 'rechner'
@@ -542,7 +542,7 @@
             if (!ziel.zeigen) ziel.richtung = ziel.phi + Math.PI
             else ziel.richtung += ziel.phi - alt
             const f = zielPruefen()
-            melde(f || 'Zurückziehen und loslassen.', f ? 'schlecht' : '')
+            melde(f || 'In Schussrichtung ziehen und loslassen.', f ? 'schlecht' : '')
           }
           cv.addEventListener('pointerdown', (ev) => {
             if (phase !== 'zielen') return
@@ -561,8 +561,9 @@
             if (phase !== 'zielen' || !modus) return
             const p = welt(ev)
             if (modus === 'schieben') return verschiebe(p)
-            const dx = start.x - p.x
-            const dy = start.y - p.y
+            // nach vorn ziehen: Das Brett selbst bietet den Platz (eine Schleuder nach hinten stößt am iPad an den Bildschirmrand)
+            const dx = p.x - start.x
+            const dy = p.y - start.y
             const r = cv.getBoundingClientRect()
             const laenge = Math.hypot(ev.clientX - start.px, ev.clientY - start.py)
             if (laenge < 6) {
@@ -571,7 +572,7 @@
               return
             }
             ziel.richtung = Math.atan2(dy, dx)
-            ziel.kraft = Math.min(1, laenge / (r.width * 0.42))
+            ziel.kraft = Math.min(1, laenge / (r.width * 0.5))
             ziel.zeigen = true
             ui.kraft.hidden = false
             ui.kraftBalken.style.width = Math.round(ziel.kraft * 100) + '%'

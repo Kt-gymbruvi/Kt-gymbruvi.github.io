@@ -5,6 +5,7 @@ Neue Entscheidungen oben anfügen: Datum, Entscheidung, Grund, verworfene Altern
 ## 2026-12-08 – Crokinole: digital an einem Gerät, ohne Online-Spiel
 - **Wunsch der Lehrkraft:** Crokinole zu den Spielen der Vertretung ergänzen. Umgesetzt als digitales Schnippspiel (`vertretung/crokinole/`), Name „Crokinole“ beibehalten (traditionelles Spiel, kein geschützter Markenname, wie Schach oder Mühle).
 - **An einem Gerät** (zu zweit, zu viert in Teams, gegen Rechner). Verworfen fürs Erste: Online im Spielraum – die Physik müsste auf einem Gerät laufen und an die Handys übertragen werden (wie bei Flip 7), deutlich mehr Aufwand.
+- **Schießen durch Ziehen nach vorn (08.12.2026):** Schussrichtung = Zugrichtung, Kraft = Zuglänge (voll bei halber Brettbreite). Grund: Beim Ziehen nach hinten (Schleuder) sitzt die Scheibe am unteren Rand, auf dem iPad bleibt dort kein Platz. Verworfen: Kraftregler oder Knopf zum Gedrückthalten (weniger Spielgefühl, ein Schritt mehr).
 - **Physik vereinfacht:** gleiten mit fester Bremsung, Stöße mit Rückprall, keine Drehung der Scheiben. Loch nur für langsame Scheiben nah der Mitte, damit 20er selten bleiben (erste Fassung: Rechner „schwer“ traf jedes Mal).
 
 ## 2026-12-08 – Lernwelten: Grundsätze für den Pilot
