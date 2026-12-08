@@ -139,6 +139,13 @@ tbody tr{animation:rein .35s both}
 .ani-wrap{overflow-x:auto;border-radius:var(--radius);background:var(--flaeche);border:1px solid var(--haarlinie)}
 .ani-wrap canvas{display:block}
 .ani-steuer{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.75rem}
+.steck{margin:1rem 0;border:1px solid var(--haarlinie);border-radius:var(--radius);background:var(--flaeche)}
+.steck summary{cursor:pointer;padding:.75rem 1rem;font-weight:600;color:var(--verweis);min-height:3rem;display:flex;align-items:center}
+.steck-raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.75rem;padding:0 1rem 1rem}
+.steck-karte{border-radius:var(--radius);background:var(--flaeche-2);padding:.75rem .9rem;font-size:.875rem}
+.steck-karte b{display:block;font-size:1rem}
+.steck-gr{display:block;color:var(--text-2);margin-bottom:.4rem}
+.steck-karte dl{margin:0}.steck-karte dt{font-weight:600;margin-top:.35rem}.steck-karte dd{margin:0}
 .fuss{margin-top:3rem;padding:1.25rem 0 2rem;border-top:1px solid var(--linie);font-size:.95rem;color:var(--text-2)}
 </style>
 <footer class="wrap fuss">
@@ -166,18 +173,18 @@ const SZ = {
     tmin: 2, topt: 24, tmax: 36, pmax: 95, nName: 'Samen pro Schale', nBer: [5, 50], ansatz: 'Schale',
     vars: ['Temperatur', 'Keimrate', 'Wassermenge', 'Anzahl der Samen'],
     hyp: [
-      ['Die Keimrate von Kresse hängt von der Temperatur ab: Sie ist bei einer mittleren Temperatur am höchsten und nimmt zu niedrigeren und höheren Temperaturen hin ab.', 1],
-      ['Je höher die Temperatur, desto höher ist die Keimrate von Kresse.', 0],
-      ['Die Keimrate von Kresse bestimmt die Temperatur im Wärmeschrank.', 0],
-      ['Kresse keimt nur, wenn sie Licht erhält.', 0]],
+      ['Die Keimrate ist bei mittleren Temperaturen am höchsten und nimmt zu kälteren und wärmeren Temperaturen hin ab.', 1],
+      ['Die Keimrate steigt mit der Temperatur stetig an, weil Wärme alle Stoffwechselvorgänge im Samen beschleunigt.', 0],
+      ['Die Keimrate ist zwischen 0 und 45 °C überall gleich, weil die Samen ihre Nährstoffreserven selbst mitbringen.', 0],
+      ['Die Keimrate ist bei niedrigen Temperaturen am höchsten, weil die Samen dann weniger Wasser verdunsten.', 0]],
     kontr: [
       ['wasser', 'gleiche Wassermenge pro Schale', 1, 'In einigen Schalen war das Filterpapier deutlich trockener als in anderen.', [.5, .3, 1]],
       ['licht', 'gleiche Lichtverhältnisse für alle Schalen', 1, 'Einige Schalen standen am Fenster, andere im dunklen Schrank.', [.5, .8, 1]],
       ['charge', 'Samen derselben Sorte und Packung', 1, 'Für einen Teil der Ansätze wurden Samen aus einer alten Packung verwendet.', [.5, .4, .6]],
       ['dauer', 'gleiche Zeit bis zur Auswertung', 1, 'Einige Schalen wurden schon nach einem Tag ausgezählt.', [.4, .3, .7]],
-      ['etikett', 'gleiche Stiftfarbe auf den Etiketten', 0],
-      ['tag', 'alle Schalen an einem Montag angesetzt', 0]],
-    xKey: ['temp'], xEinh: ['°c', 'grad'], yKey: ['keim'], yEinh: ['%', 'prozent']
+      ['etikett', 'gleicher Stift für alle Etiketten', 0],
+      ['tag', 'Ansetzen an demselben Wochentag', 0]],
+    xr: 'Temperatur in °C', yr: 'Keimrate in %', achsen: ['Temperatur in °C', 'Temperatur', 'Temperatur in K', 'Wärmemenge in °C', 'Keimrate in %', 'Keimrate', 'Keimrate in Samen', 'Keimdauer in %']
   },
   daphnie: {
     sym: 'wasser', org: 'Wasserflöhe (Daphnia)', titel: 'Wasserflöhe und Wassertemperatur', kurz: 'Überleben von Wasserflöhen nach 48 Stunden bei verschiedenen Wassertemperaturen.',
@@ -185,18 +192,18 @@ const SZ = {
     tmin: 5, topt: 20, tmax: 31, pmax: 95, nName: 'Tiere pro Becherglas', nBer: [3, 30], ansatz: 'Becherglas',
     vars: ['Wassertemperatur', 'Überlebensrate', 'Futtermenge', 'Größe der Tiere'],
     hyp: [
-      ['Die Überlebensrate von Wasserflöhen hängt von der Wassertemperatur ab: Sie ist in einem mittleren Bereich am höchsten und sinkt zu niedrigen und hohen Temperaturen hin.', 1],
-      ['Je kälter das Wasser, desto mehr Wasserflöhe überleben.', 0],
-      ['Wasserflöhe überleben bei jeder Temperatur gleich gut.', 0],
-      ['Die Zahl der Wasserflöhe verändert die Wassertemperatur.', 0]],
+      ['Die Überlebensrate ist in einem mittleren Temperaturbereich am höchsten und sinkt zu kaltem und warmem Wasser hin.', 1],
+      ['Die Überlebensrate steigt mit sinkender Temperatur, weil kaltes Wasser mehr gelösten Sauerstoff enthält.', 0],
+      ['Die Überlebensrate steigt mit der Temperatur, weil wechselwarme Tiere in warmem Wasser aktiver sind.', 0],
+      ['Die Überlebensrate hängt nicht von der Temperatur ab, weil Wasserflöhe ihre Körpertemperatur regeln.', 0]],
     kontr: [
       ['volumen', 'gleiches Wasservolumen pro Becherglas', 1, 'Die Bechergläser waren unterschiedlich voll.', [.5, .6, 1]],
       ['futter', 'gleiche Fütterung in allen Ansätzen', 1, 'Nicht alle Ansätze wurden gefüttert.', [.5, .5, .8]],
       ['groesse', 'Tiere gleicher Größe bzw. gleichen Alters', 1, 'Jungtiere und große Alttiere wurden gemischt.', [.5, .7, 1]],
       ['herkunft', 'alle Tiere aus derselben Zucht', 1, 'Ein Teil der Tiere stammte aus einem stark verschmutzten Teich.', [.4, .3, .6]],
       ['hersteller', 'Bechergläser vom selben Hersteller', 0],
-      ['uhrzeit', 'Ansetzen um genau 8:00 Uhr', 0]],
-    xKey: ['temp'], xEinh: ['°c', 'grad'], yKey: ['überleb', 'ueberleb', 'lebend'], yEinh: ['%', 'prozent']
+      ['uhrzeit', 'Ansetzen zur gleichen Uhrzeit', 0]],
+    xr: 'Wassertemperatur in °C', yr: 'Überlebensrate in %', achsen: ['Wassertemperatur in °C', 'Wassertemperatur', 'Wassertemperatur in K', 'Wärmemenge in °C', 'Überlebensrate in %', 'Überlebensrate', 'Sterberate in %', 'Überlebensrate in Tieren']
   },
   assel: {
     sym: 'assel', org: 'Kellerasseln', titel: 'Asseln und Luftfeuchtigkeit', kurz: 'Wahlversuch in einer Feuchteorgel: In welchen Kammern halten sich Kellerasseln nach 30 Minuten auf?',
@@ -204,10 +211,10 @@ const SZ = {
     zentrum: 93, breite: 14, nName: 'Asseln pro Durchgang', nBer: [5, 40], ansatz: 'Durchgang',
     vars: ['relative Luftfeuchtigkeit', 'Anteil der Asseln je Kammer', 'Lichtstärke', 'Größe der Asseln'],
     hyp: [
-      ['Kellerasseln halten sich bevorzugt in Bereichen mit hoher Luftfeuchtigkeit auf.', 1],
-      ['Kellerasseln verteilen sich gleichmäßig auf alle Kammern.', 0],
-      ['Kellerasseln bevorzugen trockene Luft, weil sie dort schneller laufen können.', 0],
-      ['Die Asseln erhöhen die Luftfeuchtigkeit in den Kammern.', 0]],
+      ['Kellerasseln halten sich bevorzugt in sehr feuchter Luft auf, weil sie über die Körperoberfläche leicht Wasser verlieren.', 1],
+      ['Kellerasseln halten sich bevorzugt in trockener Luft auf, weil sich dort weniger Schimmelpilze und Krankheitserreger finden.', 0],
+      ['Kellerasseln verteilen sich zufällig auf alle Kammern, weil die Luftfeuchtigkeit für Landtiere keine Rolle spielt.', 0],
+      ['Kellerasseln bevorzugen mittlere Luftfeuchtigkeit, weil sie dort sowohl gut atmen als auch schnell laufen können.', 0]],
     kontr: [
       ['licht', 'gleichmäßige Beleuchtung aller Kammern', 1, 'Die Lampe stand seitlich neben der Feuchteorgel.'],
       ['temp', 'gleiche Temperatur in allen Kammern', 1, 'Eine Kammer lag direkt über der Heizung.'],
@@ -215,7 +222,7 @@ const SZ = {
       ['haltung', 'alle Tiere vorher unter gleichen Bedingungen gehalten', 1, 'Die Asseln kamen teils aus feuchter, teils aus trockener Haltung.'],
       ['box', 'Kammern aus Kunststoff desselben Herstellers', 0],
       ['farbe', 'Asseln gleicher Färbung auswählen', 0]],
-    xKey: ['feucht'], xEinh: ['%', 'prozent'], yKey: ['assel', 'anteil'], yEinh: ['%', 'prozent']
+    xr: 'relative Luftfeuchtigkeit in %', yr: 'Anteil der Asseln in %', achsen: ['relative Luftfeuchtigkeit in %', 'Luftfeuchtigkeit', 'absolute Luftfeuchtigkeit in g/m³', 'relative Luftfeuchtigkeit in g/m³', 'Anteil der Asseln in %', 'Anzahl der Asseln', 'Anteil der Asseln', 'Aufenthaltsdauer in min']
   }
 };
 
@@ -309,9 +316,9 @@ function bewDia() {
   it.push({ok: typOk, pkt: typOk ? 1 : 0, t: typOk ? 'Der Diagrammtyp passt zu den Daten.' : d.typ === 'kreis' ? 'Ein Kreisdiagramm zeigt Anteile eines Ganzen – hier soll aber eine Abhängigkeit von einer Messgröße gezeigt werden.' : z.art === 'toleranz' ? 'Bei einer stetigen unabhängigen Variablen (Temperatur) ist ein Punkt-Linien-Diagramm besser geeignet als ein Säulendiagramm.' : 'Wähle einen Diagrammtyp.'});
   const ax = d.x === z.uv && d.y === z.av;
   it.push({ok: ax, pkt: ax ? 1 : 0, t: ax ? 'Achsen richtig belegt: unabhängige Variable auf der x-Achse, abhängige auf der y-Achse.' : 'Achsen falsch belegt: Die unabhängige Variable gehört auf die x-Achse, die abhängige auf die y-Achse.'});
-  const xo = enthaelt(d.xl, z.xKey) && enthaelt(d.xl, z.xEinh), yo = enthaelt(d.yl, z.yKey) && enthaelt(d.yl, z.yEinh);
-  it.push({ok: xo, pkt: xo ? 1 : 0, t: xo ? 'x-Achse vollständig beschriftet (Größe und Einheit).' : `x-Achse: Beschriftung mit Größe und Einheit fehlt, z. B. „${z.uv} in ${z.ue}“.`});
-  it.push({ok: yo, pkt: yo ? 1 : 0, t: yo ? 'y-Achse vollständig beschriftet (Größe und Einheit).' : `y-Achse: Beschriftung mit Größe und Einheit fehlt, z. B. „${z.av} in ${z.ae}“.`});
+  const xo = d.xl === z.xr, yo = d.yl === z.yr;
+  it.push({ok: xo, pkt: xo ? 1 : 0, t: xo ? 'x-Achse richtig beschriftet (Größe und passende Einheit).' : `x-Achse: Größe oder Einheit passt nicht zu den Messwerten – richtig ist „${z.xr}“.`});
+  it.push({ok: yo, pkt: yo ? 1 : 0, t: yo ? 'y-Achse richtig beschriftet (Größe und passende Einheit).' : `y-Achse: Größe oder Einheit passt nicht zu den Messwerten – richtig ist „${z.yr}“.`});
   return {it, p: it.reduce((a, b) => a + b.pkt, 0), max: 4};
 }
 function kennwerte() {
@@ -323,6 +330,10 @@ function kennwerte() {
   const lo = first <= 0 ? null : [xs[first - 1], xs[first]], hi = last < 0 || last === xs.length - 1 ? null : [xs[last], xs[last + 1]];
   return {step, opt, rand, top, lo, hi};
 }
+const MC1 = {
+  toleranz: [['die physiologische Potenz', 1], ['die ökologische Potenz', 0], ['das Präferendum', 0], ['die Konkurrenzstärke', 0]],
+  praeferenz: [['das Präferendum', 1], ['den Toleranzbereich', 0], ['die physiologische Potenz', 0], ['die ökologische Potenz', 0]]
+};
 const ZV = [
   ['wdh', 'Es wurden zu wenige Wiederholungen durchgeführt.'],
   ['n', 'Die Stichprobe pro Ansatz war zu klein.'],
@@ -349,12 +360,12 @@ function bewAw() {
     };
     it.push(g(a.lo, a.loNb, k.lo, 'Untere Toleranzgrenze'));
     it.push(g(a.hi, a.hiNb, k.hi, 'Obere Toleranzgrenze'));
-    const mc = a.mc === 0;
+    const mc = a.mc !== null && MC1.toleranz[a.mc][1] === 1;
     it.push({ok: mc, pkt: mc ? 1 : 0, t: mc ? 'Richtig: Im Labor ohne Konkurrenz zeigt die Kurve die physiologische Potenz.' : 'Die Kurve zeigt die physiologische Potenz: Toleranz unter Laborbedingungen ohne Konkurrenz. Die ökologische Potenz wird am natürlichen Standort mit Konkurrenz ermittelt.'});
   } else {
     const o = num(a.opt), ok1 = k.rand ? a.optNb : (!a.optNb && Math.abs(o - k.opt) <= tol);
     it.push({ok: ok1, pkt: ok1 ? 2 : 0, t: k.rand ? (ok1 ? 'Richtig erkannt: Das Maximum liegt am Rand des Messbereichs, das Präferendum ist so nicht sicher bestimmbar.' : 'Das Maximum liegt am Rand deines Messbereichs – das Präferendum könnte außerhalb liegen und ist nicht sicher bestimmbar.') : (ok1 ? `Präferendum richtig abgelesen (ca. ${fmt(k.opt)} ${u}).` : `Präferendum laut deinen Daten: ca. ${fmt(k.opt)} ${u}.`)});
-    const mc = a.mc === 0;
+    const mc = a.mc !== null && MC1.praeferenz[a.mc][1] === 1;
     it.push({ok: mc, pkt: mc ? 2 : 0, t: mc ? 'Richtig: Ein Wahlversuch zeigt den Vorzugsbereich (Präferendum), nicht die Toleranzgrenzen.' : 'Ein Wahlversuch zeigt den Vorzugsbereich (Präferendum). Über Toleranzgrenzen sagt er nichts aus, denn in allen Kammern können die Tiere überleben.'});
   }
   const w = zvWahr(); let r = 0; ZV.forEach(([id]) => { if (w.has(id) === a.zv.has(id)) r++; });
@@ -438,13 +449,14 @@ function s4() {
   const z = sz(), d = S.dia;
   const typ = (v, t) => `<button data-typ="${v}" aria-pressed="${d.typ === v}">${t}</button>`;
   const sel = (f, w) => `<select data-d="${f}"><option value="">– wählen –</option>${z.vars.map(v => `<option ${w === v ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select>`;
+  const beschr = (f, w) => `<select data-d="${f}"><option value="">– Beschriftung wählen –</option>${z.achsen.map(v => `<option ${w === v ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select>`;
   return `<section class="karte"><h2>Daten darstellen</h2><p class="leise-t">Erstelle aus den Mittelwerten ein geeignetes Diagramm.</p>
   <h3>Diagrammtyp</h3><div class="seg">${typ('linie', 'Punkt-Linien-Diagramm')}${typ('saeule', 'Säulendiagramm')}${typ('kreis', 'Kreisdiagramm')}</div>
   <div class="raster" style="margin-top:1rem">
     <div><label class="f">x-Achse: Variable</label>${sel('x', d.x)}</div>
-    <div><label class="f">x-Achse: Beschriftung</label><input type="text" data-d="xl" value="${esc(d.xl)}" placeholder="Größe in Einheit"></div>
+    <div><label class="f">x-Achse: Beschriftung</label>${beschr('xl', d.xl)}</div>
     <div><label class="f">y-Achse: Variable</label>${sel('y', d.y)}</div>
-    <div><label class="f">y-Achse: Beschriftung</label><input type="text" data-d="yl" value="${esc(d.yl)}" placeholder="Größe in Einheit"></div>
+    <div><label class="f">y-Achse: Beschriftung</label>${beschr('yl', d.yl)}</div>
   </div>
   <label class="opt"><input type="checkbox" data-d="fb" ${d.fb ? 'checked' : ''}><span>Spannweite der Wiederholungen als Fehlerbalken anzeigen</span></label>
   <div class="fig"><svg id="dia" role="img" aria-label="Dein Diagramm"></svg></div>
@@ -454,9 +466,7 @@ function s4() {
 function s5() {
   const z = sz(), a = S.aw, u = z.ue;
   const feld = (f, nb, label) => `<div><label class="f">${label} (${u})</label><input type="number" inputmode="decimal" data-a="${f}" value="${esc(a[f])}" ${a[nb] ? 'disabled' : ''}><label class="opt"><input type="checkbox" data-a="${nb}" ${a[nb] ? 'checked' : ''}><span>mit meinen Daten nicht bestimmbar</span></label></div>`;
-  const mcs = z.art === 'toleranz'
-    ? ['die physiologische Potenz', 'die ökologische Potenz', 'das Präferendum', 'die Konkurrenzstärke']
-    : ['den Vorzugsbereich (Präferendum)', 'den Toleranzbereich', 'die physiologische Potenz', 'die Überlebensgrenzen'];
+  const mcs = MC1[z.art].map(m => m[0]);
   return `<section class="karte"><h2>Auswertung</h2><p class="leise-t">Nutze deine Messwerte und dein Diagramm.</p>
   <h3>a) ${z.art === 'toleranz' ? 'Optimum und Toleranzgrenzen ablesen' : 'Präferendum ablesen'}</h3>
   <div class="raster">${feld('opt', 'optNb', z.art === 'toleranz' ? 'Optimum' : 'Präferendum')}${z.art === 'toleranz' ? feld('lo', 'loNb', 'Untere Toleranzgrenze') + feld('hi', 'hiNb', 'Obere Toleranzgrenze') : ''}</div>
@@ -767,8 +777,8 @@ const FL = {
       c: ['3 Beinpaare: Welche Merkmale passen?', [['sehr klein (unter 2 mm), Sprunggabel am Hinterleib', 'T:spring'], ['länglicher Körper mit Kopfkapsel oder harte Flügeldecken', 'T:larve']]],
       d: ['4 Beinpaare: Wie ist der Körper gebaut?', [['deutlich in Vorderkörper und Hinterleib gegliedert, Spinnwarzen', 'T:spinne'], ['rundlich, ohne erkennbare Gliederung, meist unter 1 mm', 'T:milbe']]],
       e: ['Viele Beinpaare: Welche Merkmale passen?', [['abgeflacht, 7 Beinpaare, Rücken aus Platten', 'T:assel'], ['ein Beinpaar pro Segment, Giftklauen am Kopf', 'T:hundert'], ['zwei Beinpaare pro Segment, oft drehrund', 'T:doppel']]]},
-    hyp: [['In der Laubstreu unter der Hecke ist die Biodiversität der Bodentiere höher als im gemähten Rasen.', 1], ['Im Rasen leben mehr Bodentiergruppen, weil er regelmäßig gemäht wird.', 0], ['An beiden Standorten leben dieselben Tiere in gleicher Anzahl.', 0], ['Die Bodentiere bestimmen, wo die Hecke wächst.', 0]],
-    gruende: [['Die Laubstreu bietet Nahrung für Zersetzer und ein feuchtes, ausgeglichenes Mikroklima.', 1], ['Hecke und Streu bieten viele unterschiedliche Kleinlebensräume.', 1], ['Regelmäßiges Mähen und Betreten stören den Rasen und machen ihn einheitlicher.', 1], ['Im Rasen gibt es mehr Licht, das alle Bodentiere zum Leben brauchen.', 0], ['Gras ist für Bodentiere giftig.', 0]],
+    hyp: [['Unter der Hecke ist die Biodiversität der Bodentiere höher, weil die Laubstreu Nahrung und Verstecke bietet.', 1], ['Im Rasen ist die Biodiversität der Bodentiere höher, weil die kurze Vegetation mehr Licht an den Boden lässt.', 0], ['Die Biodiversität ist an beiden Standorten gleich, weil beide Flächen auf demselben Schulgelände liegen.', 0], ['Unter der Hecke ist die Biodiversität höher, weil die Bodentiere die Laubstreu selbst erzeugen.', 0]],
+    gruende: [['Die Laubstreu liefert Nahrung für Zersetzer und hält den Boden gleichmäßig feucht.', 1], ['Hecke und Streu bieten viele verschiedene Kleinlebensräume und Verstecke.', 1], ['Mähen und Betreten stören den Rasen regelmäßig und machen ihn einheitlicher.', 1], ['Im Rasen ist es heller und wärmer, was Bodentiere für ihre Entwicklung brauchen.', 0], ['Die Wurzeln der Hecke geben Lockstoffe ab, die Bodentiere aus dem Rasen anziehen.', 0]],
     grundSatz: 'Die Laubstreu bietet Nahrung, Versteckmöglichkeiten und ein feuchtes, ausgeglichenes Mikroklima; der Rasen wird durch Mähen gestört und ist strukturärmer.'
   },
   wiese: {
@@ -787,8 +797,8 @@ const FL = {
       b: ['Wo sitzen die Blätter?', [['nur in einer Rosette am Boden', 'c'], ['auch am Stängel', 'd']]],
       c: ['Rosettenpflanze: Welche Merkmale passen?', [['Blätter grob gezähnt, Milchsaft, gelbe Körbchenblüte', 'T:loewe'], ['Blätter lanzettlich mit parallelen Längsnerven, Ähre', 'T:wegerich'], ['Blätter spatelförmig, weiße Körbchenblüte mit gelber Mitte', 'T:gaense']]],
       d: ['Blätter am Stängel: Welche Merkmale passen?', [['Blätter fein fiederschnittig, weiße Blüten in flacher Rispe', 'T:schaf'], ['Blätter handförmig geteilt, gelbe glänzende Blüten', 'T:hahn'], ['Blätter ungeteilt bis buchtig, violette Körbchenblüte', 'T:flocke']]]},
-    hyp: [['Auf der Blühwiese ist die Biodiversität der Pflanzen höher als im Zierrasen.', 1], ['Im Zierrasen wachsen mehr Arten, weil er häufiger gemäht wird.', 0], ['Auf beiden Flächen wachsen dieselben Pflanzen in gleicher Anzahl.', 0], ['Die Zahl der Pflanzen bestimmt, wie oft gemäht wird.', 0]],
-    gruende: [['Die Blühwiese wird selten gemäht, viele Kräuter kommen zur Blüte und Samenreife.', 1], ['Häufiges Mähen fördert wenige schnittverträgliche Arten, vor allem Gräser.', 1], ['Im Zierrasen dominieren Gräser, die Individuen verteilen sich sehr ungleich auf die Arten.', 1], ['Im Zierrasen ist es zu dunkel für Kräuter.', 0], ['Gräser fressen andere Pflanzen.', 0]],
+    hyp: [['Auf der Blühwiese ist die Pflanzenvielfalt höher, weil sie seltener gemäht wird.', 1], ['Im Zierrasen ist die Pflanzenvielfalt höher, weil häufiges Mähen Platz für neue Arten schafft.', 0], ['Beide Flächen sind etwa gleich vielfältig, weil sie auf demselben Boden liegen.', 0], ['Auf der Blühwiese ist die Pflanzenvielfalt höher, weil dort stärker gedüngt wird.', 0]],
+    gruende: [['Seltenes Mähen erlaubt vielen Kräutern, zu blühen und Samen zu bilden.', 1], ['Häufiges Mähen fördert wenige schnittverträgliche Arten, vor allem Gräser.', 1], ['Im Zierrasen verteilen sich die Individuen sehr ungleich auf wenige Arten.', 1], ['Im Zierrasen ist der Boden nährstoffärmer, weil das Schnittgut liegen bleibt.', 0], ['Kräuter brauchen mehr Licht als Gräser und werden im Rasen beschattet.', 0]],
     grundSatz: 'Die selten gemähte Wiese erlaubt vielen Kräutern Blüte und Samenreife; im häufig gemähten Zierrasen dominieren wenige schnittverträgliche Gräser.'
   }
 };
@@ -798,7 +808,7 @@ const ZV2 = [['meth', 'Die Methode war für die untersuchten Organismen nicht od
 const S2 = {schritt: 1, id: null, plan: null, daten: null, best: null, aw: null, fb: {}};
 const fl = () => FL[S2.id];
 function neuPlan2() { S2.plan = {hyp: null, meth: '', proben: 3, gr: fl().probe.opts[0], vert: '', k: new Set()}; S2.daten = null; neu2(); }
-function neu2() { S2.best = null; S2.aw = {sA: '', sB: '', dA: '', dB: '', dANb: false, dBNb: false, hoeher: null, gr: new Set(), avd: null, zv: new Set(), text: ''}; S2.fb = {}; }
+function neu2() { S2.best = null; S2.aw = {sA: '', sB: '', dom: '', hoeher: null, gr: new Set(), avd: null, zv: new Set(), text: ''}; S2.fb = {}; }
 const plan2Fertig = () => S2.plan && S2.plan.hyp !== null && S2.plan.meth && S2.plan.vert;
 function poisson(l) { if (l <= 0) return 0; if (l > 40) return Math.max(0, Math.round(l + Math.sqrt(l) * (rnd() + rnd() + rnd() - 1.5) * 2)); const L = Math.exp(-l); let k = 0, p = 1; do { k++; p *= rnd(); } while (p > L); return k - 1; }
 function simuliere2() {
@@ -855,30 +865,59 @@ function zv2Wahr() {
   if (b[1].pkt < 2) w.add('meth'); if (!b[2].ok || !b[3].ok) w.add('menge'); if (!b[4].ok) w.add('vert'); if (S2.daten.fehlt.length) w.add('bed');
   if (!w.size) w.add('keine'); return w;
 }
-function hoeherWahr() { const a = kenn(S2.daten.nA), b = kenn(S2.daten.nB); if (a.N < 2 || b.N < 2) return 3; if (Math.abs(a.D - b.D) < .03) return 2; return a.D > b.D ? 0 : 1; }
+// Vergleich ohne Rechnung: intern über den Simpson-Index, mit großzügiger Schwelle für „kaum Unterschied“
+function hoeherWahr() { const a = kenn(S2.daten.nA), b = kenn(S2.daten.nB); if (a.N < 2 || b.N < 2) return 3; if (Math.abs(a.D - b.D) < .1 && a.S === b.S) return 2; if (Math.abs(a.D - b.D) < .05) return 2; return a.D > b.D ? 0 : 1; }
+const AVD = [['Ja, die Zahl der Arten allein bestimmt die Diversität.', 0], ['Nein, auch die Verteilung der Individuen auf die Arten zählt.', 1], ['Nein, nur die Gesamtzahl der gefundenen Individuen zählt.', 0], ['Ja, wenn an beiden Standorten gleich viele Proben genommen wurden.', 0]];
+const dominant = n => { const m = Math.max(...n); return m > 0 ? n.map((v, i) => v === m ? i : -1).filter(i => i >= 0) : []; };
 function bewAw2() {
   const f = fl(), a = S2.aw, kA = kenn(S2.daten.nA), kB = kenn(S2.daten.nB), it = [], num = v => v === '' ? NaN : parseFloat(String(v).replace(',', '.'));
   const sOk = num(a.sA) === kA.S && num(a.sB) === kB.S;
   it.push({ok: sOk, pkt: sOk ? 1 : 0, t: sOk ? `Anzahl der ${f.wer} richtig (A: ${kA.S}, B: ${kB.S}).` : `Anzahl der ${f.wer}: A ${kA.S}, B ${kB.S} (nur ${f.wer} mit mindestens einem Fund zählen).`});
-  const dCheck = (v, nb, k, name) => { if (k.D === null) { return {ok: nb, pkt: nb ? 1 : 0, t: nb ? `${name}: richtig – ohne Funde nicht berechenbar.` : `${name}: ohne Funde nicht berechenbar.`}; } const ok = !nb && Math.abs(num(v) - k.D) <= .02; return {ok, pkt: ok ? 1 : 0, t: ok ? `${name} richtig berechnet (D ≈ ${fmt(k.D, 2)}).` : `${name}: D = 1 − Σ (nᵢ/N)² ≈ ${fmt(k.D, 2)} (N = ${k.N}).`}; };
-  it.push(dCheck(a.dA, a.dANb, kA, 'Simpson-Index A')); it.push(dCheck(a.dB, a.dBNb, kB, 'Simpson-Index B'));
+  const dw = dominant(S2.daten.nB), dok = a.dom !== '' && dw.includes(+a.dom);
+  it.push({ok: dok, pkt: dok ? 1 : 0, t: dw.length ? (dok ? 'Dominante Gruppe an Standort B richtig erkannt.' : `Dominant an Standort B: ${dw.map(i => f.taxa[i][1]).join(', ')} (die meisten Individuen).`) : 'An Standort B gab es keine Funde.'});
   const hw = hoeherWahr(), hok = a.hoeher === hw;
   it.push({ok: hok, pkt: hok ? 1 : 0, t: hok ? 'Vergleich der Diversität passt zu deinen Daten.' : 'Vergleich: Laut deinen Daten ' + ['ist die Diversität an Standort A höher.', 'ist die Diversität an Standort B höher.', 'unterscheiden sich die Indizes kaum.', 'ist keine Aussage möglich, weil zu wenige Funde vorliegen.'][hw]});
   let r = 0; f.gruende.forEach((g, i) => { if (!!g[1] === a.gr.has(i)) r++; }); const gp = r === f.gruende.length ? 2 : r >= f.gruende.length - 1 ? 1 : 0;
   it.push({ok: gp === 2, pkt: gp, t: 'Ökologische Begründung: zutreffend sind ' + f.gruende.filter(g => g[1]).map(g => '„' + g[0] + '“').join(', ')});
-  const av = a.avd === 1; it.push({ok: av, pkt: av ? 1 : 0, t: av ? 'Richtig: Die Diversität hängt von der Artenzahl und von der Gleichverteilung der Individuen ab.' : 'Die Diversität hängt nicht nur von der Artenzahl ab, sondern auch davon, wie gleichmäßig sich die Individuen auf die Arten verteilen.'});
+  const av = a.avd !== null && AVD[a.avd][1] === 1; it.push({ok: av, pkt: av ? 1 : 0, t: av ? 'Richtig: Die Diversität hängt von der Artenzahl und von der Gleichverteilung der Individuen ab.' : 'Die Diversität hängt nicht nur von der Artenzahl ab, sondern auch davon, wie gleichmäßig sich die Individuen auf die Arten verteilen.'});
   const w = zv2Wahr(); let q = 0; ZV2.forEach(([id]) => { if (w.has(id) === a.zv.has(id)) q++; }); const zp = q === ZV2.length ? 2 : q >= ZV2.length - 1 ? 1 : 0;
   it.push({ok: zp === 2, pkt: zp, t: 'Zuverlässigkeit: Zutreffend wäre gewesen: ' + ZV2.filter(([id]) => w.has(id)).map(v => '„' + v[1] + '“').join(', ')});
-  return {it, p: it.reduce((s, b) => s + b.pkt, 0), max: 9};
+  return {it, p: it.reduce((s, b) => s + b.pkt, 0), max: 8};
 }
 function muster2() {
   const f = fl(), kA = kenn(S2.daten.nA), kB = kenn(S2.daten.nB), hw = hoeherWahr();
-  const st = (k, n) => k.N ? `${k.S} ${f.wer} mit ${k.N} Individuen (Simpson-Index D ≈ ${fmt(k.D, 2)})` : 'keine Organismen';
+  const st = (k, n) => k.N ? `${k.S} ${f.wer} mit ${k.N} Individuen` : 'keine Organismen';
   let t = `Am Standort „${f.A}“ wurden ${st(kA)} erfasst, am Standort „${f.B}“ ${st(kB)}. `;
-  t += [`Die Diversität ist an Standort A höher. ${f.grundSatz} Die Hypothese wird gestützt.`, `Die Diversität ist an Standort B höher. Das widerspricht der Hypothese; die Ursache sollte in der Methode oder Probennahme gesucht werden.`, 'Die Indizes unterscheiden sich kaum; die Hypothese lässt sich mit diesen Daten nicht sicher bestätigen.', 'Mit so wenigen Funden ist keine Aussage zur Biodiversität möglich – Methode und Probenmenge müssen überprüft werden.'][hw];
+  t += [`Die Diversität ist an Standort A höher: Dort kommen ${kA.S >= kB.S ? 'mindestens ebenso viele' : 'zwar weniger'} ${f.wer} vor, und die Individuen verteilen sich ${kA.D > kB.D ? 'gleichmäßiger' : 'ähnlich'} auf sie. ${f.grundSatz} Die Hypothese wird gestützt.`, `Die Diversität ist an Standort B höher. Das widerspricht der Hypothese; die Ursache sollte in der Methode oder Probennahme gesucht werden.`, 'Die Indizes unterscheiden sich kaum; die Hypothese lässt sich mit diesen Daten nicht sicher bestätigen.', 'Mit so wenigen Funden ist keine Aussage zur Biodiversität möglich – Methode und Probenmenge müssen überprüft werden.'][hw];
   return t;
 }
 
+
+// ---------- Steckbriefe (Nachschlagen bei Bedarf) ----------
+// [Name, systematische Gruppe, Größe, Kennzeichen, Lebensweise und Nahrung, Rolle im Ökosystem]
+const STECK = {
+  milbe: ['Milben', 'Spinnentiere (Acari)', '0,2–1 mm', '4 Beinpaare (Larven 3), rundlicher Körper ohne deutliche Gliederung in Vorderkörper und Hinterleib.', 'Hornmilben fressen Pilzhyphen und zerfallendes Laub, Raubmilben jagen Springschwänze und Fadenwürmer.', 'Zersetzer und Räuber; die häufigsten Gliederfüßer im Waldboden.'],
+  spring: ['Springschwänze', 'Sechsfüßer (Collembola)', '0,5–3 mm', '3 Beinpaare, Fühler, Sprunggabel (Furca) unter dem Hinterleib, mit der sie bei Gefahr fortschnellen.', 'Fressen Pilzhyphen, Bakterienrasen und abgestorbene Pflanzenteile; brauchen Feuchtigkeit.', 'Zersetzer; fördern die Humusbildung und sind Beute vieler Räuber.'],
+  assel: ['Asseln', 'Krebstiere (Landasseln, Isopoda)', '5–18 mm', '7 Beinpaare, abgeflachter Körper mit Rückenplatten; atmen über kiemenähnliche Organe am Hinterleib.', 'Leben unter Laub, Steinen und Totholz; fressen Falllaub und morsches Holz; nachtaktiv und feuchtigkeitsliebend.', 'Zersetzer; zerkleinern die Streu für Mikroorganismen.'],
+  doppel: ['Doppelfüßer', 'Tausendfüßer (Diplopoda)', '0,5–5 cm', 'An den meisten Körperringen zwei Beinpaare, Körper meist drehrund; rollen sich bei Gefahr spiralig ein.', 'Langsame Bodenbewohner; fressen verrottendes Laub und Holz.', 'Zersetzer; wichtig für den Abbau der Laubstreu.'],
+  hundert: ['Hundertfüßer', 'Tausendfüßer (Chilopoda)', '1–5 cm', 'Ein Beinpaar pro Körpersegment, abgeflacht; das erste Beinpaar ist zu Giftklauen umgebildet.', 'Schnelle, nachtaktive Jäger; erbeuten Springschwänze, Insektenlarven und kleine Würmer.', 'Räuber (Konsumenten höherer Ordnung).'],
+  spinne: ['Spinnen', 'Spinnentiere (Araneae)', '1–10 mm (in der Streu)', '4 Beinpaare, Vorderkörper und Hinterleib durch einen Stiel getrennt, Spinnwarzen am Hinterleib, Giftklauen.', 'Jagen frei laufend oder mit Netzen; fressen Springschwänze, Insekten und andere Spinnen.', 'Räuber; regulieren die Bestände ihrer Beutetiere.'],
+  larve: ['Käfer und Käferlarven', 'Insekten (Coleoptera)', '2–20 mm', 'Käfer: 3 Beinpaare, harte Deckflügel. Larven: 3 Beinpaare an der Brust, längliche Gestalt mit dunkler Kopfkapsel.', 'Je nach Art räuberisch (Laufkäfer), pflanzenfressend (Wurzeln) oder von totem Material lebend.', 'Räuber, Pflanzenfresser oder Zersetzer – je nach Art.'],
+  wurm: ['Regenwürmer', 'Ringelwürmer (Lumbricidae)', '3–30 cm', 'Keine Beine, Körper aus vielen Ringen mit kurzen Borsten, verdickter Gürtel (Clitellum) bei erwachsenen Tieren; feuchte Haut.', 'Graben Gänge; fressen Falllaub und Erde mit Mikroorganismen; atmen über die Haut.', 'Zersetzer; lockern, durchmischen und düngen den Boden.'],
+  gras: ['Gräser', 'Süßgräser (Poaceae), einkeimblättrig', '5–100 cm', 'Schmale, parallelnervige Blätter; runder, meist hohler Halm mit Knoten; unscheinbare Blüten in Ähren oder Rispen.', 'Windbestäubt; die Wachstumszonen liegen bodennah, deshalb treiben Gräser nach dem Mähen schnell wieder aus.', 'Produzenten; vertragen Mahd und Tritt, dominieren daher häufig gemähte Flächen.'],
+  klee: ['Weißklee', 'Schmetterlingsblütler (Trifolium repens)', '10–30 cm', 'Dreizählige Blätter aus rundlichen Teilblättchen, oft mit heller Zeichnung; kriechende Ausläufer; weiße kugelige Blütenköpfchen.', 'Von Bienen bestäubt; Knöllchenbakterien an den Wurzeln binden Luftstickstoff.', 'Produzent; verbessert die Stickstoffversorgung des Bodens; verträgt Mahd.'],
+  loewe: ['Löwenzahn', 'Korbblütler (Taraxacum)', '10–40 cm', 'Blattrosette mit grob gezähnten Blättern, weißer Milchsaft, gelbe Körbchenblüte nur aus Zungenblüten, tiefe Pfahlwurzel.', 'Früchte mit Schirmchen werden vom Wind verbreitet („Pusteblume“); zeigt stickstoffreiche Böden an.', 'Produzent; frühe Nahrungsquelle für Bienen und Hummeln.'],
+  wegerich: ['Spitzwegerich', 'Wegerichgewächse (Plantago lanceolata)', '10–40 cm', 'Blattrosette aus lanzettlichen Blättern mit 3–7 parallelen Längsnerven; kurze, walzenförmige Ähre an gefurchtem Stängel.', 'Windbestäubt; trittverträglich, wächst auf Wiesen und an Wegrändern.', 'Produzent; Futterpflanze für die Raupen mehrerer Schmetterlingsarten.'],
+  gaense: ['Gänseblümchen', 'Korbblütler (Bellis perennis)', '3–15 cm', 'Blattrosette aus spatelförmigen Blättern; Körbchen mit weißen Zungenblüten am Rand und gelben Röhrenblüten in der Mitte.', 'Blüht fast das ganze Jahr; die flache Rosette übersteht häufiges Mähen.', 'Produzent; profitiert von kurzem Rasen mit wenig Konkurrenz.'],
+  schaf: ['Schafgarbe', 'Korbblütler (Achillea millefolium)', '20–60 cm', 'Sehr fein fiederschnittige Blätter am Stängel; viele kleine weiße bis rosa Körbchen in einer flachen Doldenrispe; aromatischer Duft.', 'Insektenbestäubt; verträgt Trockenheit; blüht nur, wenn nicht zu oft gemäht wird.', 'Produzent; Nahrungsquelle für Schwebfliegen und Wildbienen.'],
+  hahn: ['Scharfer Hahnenfuß', 'Hahnenfußgewächse (Ranunculus acris)', '30–80 cm', 'Handförmig tief geteilte Blätter; glänzend gelbe Blüten mit fünf Kronblättern.', 'Insektenbestäubt; frisch giftig (Protoanemonin), wird deshalb vom Weidevieh gemieden.', 'Produzent; typische Art feuchter, selten gemähter Wiesen.'],
+  flocke: ['Wiesen-Flockenblume', 'Korbblütler (Centaurea jacea)', '20–80 cm', 'Ungeteilte bis buchtige, lanzettliche Blätter am Stängel; violette Körbchen mit vergrößerten Randblüten und braunen Hüllblattanhängseln.', 'Blüht im Sommer; verträgt keine häufige Mahd.', 'Produzent; wichtige Nektarpflanze für Schmetterlinge und Wildbienen.']
+};
+function steckbriefe() {
+  const f = fl();
+  return `<details class="steck"><summary>Steckbriefe der ${f.wer} nachschlagen</summary><div class="steck-raster">${f.taxa.map(t => { const s = STECK[t[0]];
+    return `<div class="steck-karte"><b>${esc(s[0])}</b><span class="steck-gr">${esc(s[1])} · ${esc(s[2])}</span><dl><dt>Kennzeichen</dt><dd>${esc(s[3])}</dd><dt>Lebensweise</dt><dd>${esc(s[4])}</dd><dt>Rolle</dt><dd>${esc(s[5])}</dd></dl></div>`; }).join('')}</div></details>`;
+}
 // ---------- Darstellung Modul 2 ----------
 const SCHR2 = ['Szenario', 'Probenplan', 'Probennahme', 'Bestimmen', 'Auswertung', 'Ergebnis'];
 function erlaubt2(i) { return i === 1 || (i === 2 && S2.id) || (i === 3 && plan2Fertig()) || (i >= 4 && S2.daten && S2.daten.aniFertig); }
@@ -933,22 +972,22 @@ function t4() {
     ${leer ? `<p style="font-weight:600;margin:.3rem 0">${esc(nd[0])}</p><div class="liste" style="background:var(--flaeche)">${nd[1].map(o => `<button class="opt" style="width:100%;border:0;border-bottom:1px solid var(--haarlinie);background:transparent;color:var(--text);font:inherit;text-align:left" data-fund="${i}" data-ziel="${o[1]}">${esc(o[0])} ›</button>`).join('')}</div>`
       : `<p>Bestimmt als: <b>${esc(taxName(b.antwort))}</b></p>`}
     ${b.pfad.length > 1 || !leer ? `<button class="knopf leise" data-freset="${i}">Neu bestimmen</button>` : ''}</div>`; }).join('')}
-  ${S.modus === 'uebung' ? `<div class="leiste"><button class="knopf zweit" id="pr2Best">Bestimmung prüfen</button></div><div id="fb2Best">${S2.fb.best ? fbListe(bewBest()) : ''}</div>` : ''}
+  ${S.modus === 'uebung' ? steckbriefe() + `<div class="leiste"><button class="knopf zweit" id="pr2Best">Bestimmung prüfen</button></div><div id="fb2Best">${S2.fb.best ? fbListe(bewBest()) : ''}</div>` : ''}
   ${weiter2(3, 5, 'Zur Auswertung')}</section>`;
 }
 function t5() {
   const f = fl(), a = S2.aw;
-  const dfeld = (k, nb, name) => `<div><label class="f">${name}</label><input type="text" inputmode="decimal" data-a2="${k}" value="${esc(a[k])}" ${a[nb] ? 'disabled' : ''} placeholder="z. B. 0,62"><label class="opt"><input type="checkbox" data-a2="${nb}" ${a[nb] ? 'checked' : ''}><span>nicht berechenbar</span></label></div>`;
   return `<section class="karte"><h2>Auswertung</h2>${fundTabelle()}
   <h3>a) Anzahl der ${f.wer}</h3><div class="raster"><div><label class="f">Standort A</label><input type="number" inputmode="numeric" data-a2="sA" value="${esc(a.sA)}"></div><div><label class="f">Standort B</label><input type="number" inputmode="numeric" data-a2="sB" value="${esc(a.sB)}"></div></div>
-  <h3>b) Simpson-Index berechnen</h3><p class="hinweis">D = 1 − Σ (nᵢ / N)² &nbsp;·&nbsp; nᵢ: Individuen der Gruppe i, N: Individuen insgesamt. D liegt zwischen 0 (eine Gruppe dominiert) und knapp 1 (viele, gleich häufige Gruppen). Auf zwei Nachkommastellen runden.</p>
-  <div class="raster">${dfeld('dA', 'dANb', 'D für Standort A')}${dfeld('dB', 'dBNb', 'D für Standort B')}</div>
+  <h3>b) Welche Gruppe dominiert an Standort B?</h3><div class="raster"><div><label class="f">dominante Gruppe (die meisten Individuen)</label><select data-a2="dom"><option value="">– wählen –</option>${f.taxa.map((t, i) => `<option value="${i}" ${a.dom === String(i) ? 'selected' : ''}>${esc(t[1])}</option>`).join('')}</select></div></div>
+  <p class="hinweis">Biodiversität hängt von zwei Dingen ab: wie viele ${f.wer} vorkommen und wie gleichmäßig sich die Individuen auf sie verteilen.</p>
   <h3>c) Vergleiche die Biodiversität</h3><div class="liste">${['An Standort A ist die Diversität höher.', 'An Standort B ist die Diversität höher.', 'Die Diversität unterscheidet sich kaum.', 'Mit diesen Daten ist keine Aussage möglich.'].map((t, i) => `<label class="opt"><input type="radio" name="hoeher" value="${i}" ${a.hoeher === i ? 'checked' : ''}><span>${t}</span></label>`).join('')}</div>
   <h3>d) Welche ökologischen Ursachen erklären den Unterschied?</h3><div class="liste">${f.gruende.map((g, i) => `<label class="opt"><input type="checkbox" data-gr2="${i}" ${a.gr.has(i) ? 'checked' : ''}><span>${esc(g[0])}</span></label>`).join('')}</div>
-  <h3>e) Hat ein Standort mit mehr ${f.wer} automatisch die höhere Diversität?</h3><div class="liste">${['Ja, die Artenzahl allein bestimmt die Diversität.', 'Nein, auch die Gleichverteilung der Individuen auf die Arten spielt eine Rolle.', 'Nein, nur die Gesamtzahl der Individuen zählt.'].map((t, i) => `<label class="opt"><input type="radio" name="avd" value="${i}" ${a.avd === i ? 'checked' : ''}><span>${t}</span></label>`).join('')}</div>
+  <h3>e) Hat ein Standort mit mehr ${f.wer} automatisch die höhere Diversität?</h3><div class="liste">${AVD.map(x => x[0]).map((t, i) => `<label class="opt"><input type="radio" name="avd" value="${i}" ${a.avd === i ? 'checked' : ''}><span>${t}</span></label>`).join('')}</div>
   <h3>f) Was schränkt die Zuverlässigkeit deiner Untersuchung ein?</h3><div class="liste">${ZV2.map(([id, t]) => `<label class="opt"><input type="checkbox" data-zv2="${id}" ${a.zv.has(id) ? 'checked' : ''}><span>${t}</span></label>`).join('')}</div>
   <h3>g) Formuliere dein Ergebnis und prüfe die Hypothese</h3><textarea data-a2="text" placeholder="Mein Ergebnis …">${esc(a.text)}</textarea>
   ${S.modus === 'uebung' ? `<div class="leiste"><button class="knopf zweit" id="pr2Aw">Auswertung prüfen</button></div><div id="fb2Aw">${S2.fb.aw ? fbListe(bewAw2()) : ''}</div>` : ''}
+  ${S.modus === 'uebung' ? steckbriefe() : ''}
   ${weiter2(4, 6, 'Ergebnis anzeigen')}</section>`;
 }
 function t6() {
@@ -958,6 +997,7 @@ function t6() {
   <h3>Probenplan</h3>${fbListe(bp)}<h3>Bestimmen</h3>${fbListe(bb)}<h3>Auswertung</h3>${fbListe(ba)}
   <h3>Dein Ergebnissatz</h3><p class="leise-t">${S2.aw.text ? esc(S2.aw.text) : '– nicht ausgefüllt –'}</p>
   <h3>Musterformulierung (aus deinen Daten)</h3><p class="hinweis">${esc(muster2())}</p>
+  ${steckbriefe()}
   <div class="leiste"><button class="knopf zweit" id="kopie2">Zusammenfassung kopieren</button><span id="kopie2Info" class="leise-t"></span>
   <span><button class="knopf leise" id="neuSz2">Anderes Szenario</button> <button class="knopf" id="neuVers2">Neu planen ›</button></span></div></section>`;
 }
@@ -1052,7 +1092,15 @@ function zeichne2(now) {
 // =================== MODUL 3: POPULATIONSLABOR ===================
 const P3 = {
   zucker: [1, 2, 5, 10], start: [0.1, 1, 10], temp: [15, 22, 30, 37], intervall: [1, 2, 4, 8], dauer: [12, 24, 48, 72], quadrate: [1, 4, 10, 20],
-  hyp: [['Mit mehr Zucker in der Nährlösung erreicht die Hefepopulation eine höhere Zelldichte (Kapazität).', 1], ['Mit mehr Zucker wächst die Hefepopulation unbegrenzt weiter.', 0], ['Die Zuckermenge hat keinen Einfluss auf die Hefepopulation.', 0], ['Hefezellen bilden bei der Teilung neuen Zucker.', 0]],
+  hyp: [['Mit mehr Zucker erreicht die Hefepopulation eine höhere maximale Zelldichte (Kapazität).', 1], ['Mit mehr Zucker teilen sich die Hefezellen schneller, die Kapazität bleibt aber gleich.', 0], ['Mit mehr Zucker wächst die Hefepopulation unbegrenzt weiter, ohne ein Plateau zu erreichen.', 0], ['Die Zuckermenge spielt keine Rolle, weil Hefe ihre Energie allein aus Sauerstoff gewinnt.', 0]],
+  mc: {
+    kap: [['Die begrenzte Zuckermenge bestimmt, wie viele Zellen die Lösung tragen kann.', 1], ['Mehr Zucker verkürzt die Generationszeit, deshalb entstehen mehr Zellen.', 0], ['Mehr Zucker verhindert, dass Zellen in der Nährlösung absterben.', 0]],
+    mod: [['logistisches Wachstum', 1], ['exponentielles Wachstum', 0], ['lineares Wachstum', 0]],
+    lg: [['als ansteigende Gerade', 1], ['als Parabel', 0], ['als waagerechte Linie', 0], ['als abflachende Kurve', 0]],
+    rk: [['r-Strategen', 1], ['K-Strategen', 0], ['beide gleichermaßen', 0]]
+  },
+  xr: 'Zeit in h', yr: 'Zelldichte in Mio. Zellen/mL',
+  achsen: ['Zeit in h', 'Zeit in min', 'Zeit', 'Versuchstag in d', 'Zelldichte in Mio. Zellen/mL', 'Zelldichte in Zellen/mL', 'Zellzahl in Mio.', 'Wachstumsrate in %'],
   vars: ['Zuckerkonzentration', 'Zelldichte', 'Zeit', 'Temperatur'],
   kontr: [['temp', 'gleiche Temperatur für beide Kolben', 1, 'Kolben B stand im Wärmeschrank mit anderer Temperatur.'], ['start', 'gleiche Startdichte in beiden Kolben', 1, 'In Kolben B wurde eine andere Menge Hefe eingeimpft.'], ['misch', 'vor jeder Probenahme gleich gut durchmischen', 1, 'Die Kolben wurden vor der Probenahme nicht geschüttelt – Zellen setzen sich ab.'], ['gefaess', 'gleiches Volumen und gleiches Gefäß', 1, 'Kolben B war ein enges, fast verschlossenes Röhrchen.'], ['etikett', 'Etiketten in gleicher Schriftfarbe', 0], ['logo', 'Kolben vom selben Hersteller', 0]],
   phasen: [['anlauf', 'Anlaufphase (lag-Phase)'], ['exp', 'exponentielle Phase'], ['stat', 'stationäre Phase'], ['abst', 'Absterbephase']],
@@ -1105,9 +1153,9 @@ function bewDia3() {
   it.push({ok: d.typ === 'linie', pkt: d.typ === 'linie' ? 1 : 0, t: d.typ === 'linie' ? 'Punkt-Linien-Diagramm passt zu einem zeitlichen Verlauf.' : 'Für einen zeitlichen Verlauf ist ein Punkt-Linien-Diagramm geeignet.'});
   const ax = d.x === 'Zeit' && d.y === 'Zelldichte';
   it.push({ok: ax, pkt: ax ? 1 : 0, t: ax ? 'Achsen richtig: Zeit auf der x-Achse, Zelldichte auf der y-Achse.' : 'Achsen: Bei Wachstumskurven steht die Zeit auf der x-Achse, die Zelldichte auf der y-Achse.'});
-  const xo = enthaelt(d.xl, ['zeit']) && enthaelt(d.xl, ['h', 'stunde']), yo = enthaelt(d.yl, ['zell', 'dichte']) && enthaelt(d.yl, ['ml']);
-  it.push({ok: xo, pkt: xo ? 1 : 0, t: xo ? 'x-Achse vollständig beschriftet.' : 'x-Achse: z. B. „Zeit in h“.'});
-  it.push({ok: yo, pkt: yo ? 1 : 0, t: yo ? 'y-Achse vollständig beschriftet.' : 'y-Achse: z. B. „Zelldichte in Mio. Zellen/mL“.'});
+  const xo = d.xl === P3.xr, yo = d.yl === P3.yr;
+  it.push({ok: xo, pkt: xo ? 1 : 0, t: xo ? 'x-Achse richtig beschriftet (Größe und passende Einheit).' : `x-Achse: Größe oder Einheit passt nicht zu den Messwerten – richtig ist „${P3.xr}“.`});
+  it.push({ok: yo, pkt: yo ? 1 : 0, t: yo ? 'y-Achse richtig beschriftet (Größe und passende Einheit).' : `y-Achse: Größe oder Einheit passt nicht zu den Messwerten – richtig ist „${P3.yr}“.`});
   return {it, p: it.reduce((s, x) => s + x.pkt, 0), max: 4};
 }
 function phasenWahr() {
@@ -1127,11 +1175,11 @@ function bewAw3() {
   it.push({ok: tok, pkt: tok ? 1 : 0, t: tok ? `Verdopplungszeit plausibel bestimmt (Modell: ca. ${fmt(tdW, 1)} h).` : `Verdopplungszeit in der exponentiellen Phase: ca. ${fmt(tdW, 1)} h (Zeit, in der sich die Zelldichte verdoppelt).`});
   const pw = phasenWahr(); let r = 0; P3.phasen.forEach(([id]) => { if (pw.has(id) === a.ph.has(id)) r++; }); const pp = r === 4 ? 2 : r === 3 ? 1 : 0;
   it.push({ok: pp === 2, pkt: pp, t: 'Erkennbare Phasen in Kolben A: ' + P3.phasen.filter(([id]) => pw.has(id)).map(x => x[1]).join(', ') + '.'});
-  const mc = (v, w, ok, nein) => it.push({ok: v === w, pkt: v === w ? 1 : 0, t: v === w ? ok : nein});
-  mc(a.kap, 0, 'Richtig: Die begrenzte Nährstoffmenge bestimmt die Kapazität.', 'Die Kapazität wird durch die begrenzten Ressourcen (hier Zucker) bestimmt – mehr Zucker erhöht K, aber nicht die Teilungsgeschwindigkeit.');
-  mc(a.mod, 1, 'Richtig: Der Gesamtverlauf mit Plateau entspricht dem logistischen Modell.', 'Der Gesamtverlauf mit Plateau entspricht dem logistischen Modell; exponentiell ist nur der Anfang.');
-  mc(a.lg, 0, 'Richtig: Bei logarithmischer y-Achse erscheint exponentielles Wachstum als Gerade.', 'Bei logarithmischer y-Achse erscheint exponentielles Wachstum als ansteigende Gerade.');
-  mc(a.rk, 0, 'Richtig: Hohe Vermehrungsrate und kurze Generationszeit sind typisch für r-Strategen.', 'Hohe Vermehrungsrate und kurze Generationszeit sind typisch für r-Strategen.');
+  const mc = (v, liste, ok, nein) => { const r = v !== null && liste[v][1] === 1; it.push({ok: r, pkt: r ? 1 : 0, t: r ? ok : nein}); };
+  mc(a.kap, P3.mc.kap, 'Richtig: Die begrenzte Nährstoffmenge bestimmt die Kapazität.', 'Die Kapazität wird durch die begrenzten Ressourcen (hier Zucker) bestimmt – mehr Zucker erhöht K, aber nicht die Teilungsgeschwindigkeit.');
+  mc(a.mod, P3.mc.mod, 'Richtig: Der Gesamtverlauf mit Plateau entspricht dem logistischen Modell.', 'Der Gesamtverlauf mit Plateau entspricht dem logistischen Modell; exponentiell ist nur der Anfang.');
+  mc(a.lg, P3.mc.lg, 'Richtig: Bei logarithmischer y-Achse erscheint exponentielles Wachstum als Gerade.', 'Bei logarithmischer y-Achse erscheint exponentielles Wachstum als ansteigende Gerade.');
+  mc(a.rk, P3.mc.rk, 'Richtig: Hohe Vermehrungsrate und kurze Generationszeit sind typisch für r-Strategen.', 'Hohe Vermehrungsrate und kurze Generationszeit sind typisch für r-Strategen.');
   const zw = zv3Wahr(); let q = 0; P3.zv.forEach(([id]) => { if (zw.has(id) === a.zv.has(id)) q++; }); const zp = q === 5 ? 2 : q === 4 ? 1 : 0;
   it.push({ok: zp === 2, pkt: zp, t: 'Zuverlässigkeit: Zutreffend wäre gewesen: ' + P3.zv.filter(([id]) => zw.has(id)).map(v => '„' + v[1] + '“').join(', ')});
   return {it, p: it.reduce((s, x) => s + x.pkt, 0), max: 11};
@@ -1199,11 +1247,12 @@ function u3() {
 function u4() {
   const d = S3.dia, typ = (v, t) => `<button data-typ3="${v}" aria-pressed="${d.typ === v}">${t}</button>`;
   const sel = (f, w) => `<select data-d3="${f}"><option value="">– wählen –</option>${P3.vars.map(v => `<option ${w === v ? 'selected' : ''}>${v}</option>`).join('')}</select>`;
+  const beschr = (f, w) => `<select data-d3="${f}"><option value="">– Beschriftung wählen –</option>${P3.achsen.map(v => `<option ${w === v ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select>`;
   return `<section class="karte"><h2>Wachstumskurve darstellen</h2><p class="leise-t">Stelle beide Kolben in einem gemeinsamen Diagramm dar.</p>
   <h3>Diagrammtyp</h3><div class="seg">${typ('linie', 'Punkt-Linien-Diagramm')}${typ('saeule', 'Säulendiagramm')}${typ('kreis', 'Kreisdiagramm')}</div>
   <div class="raster" style="margin-top:1rem">
-    <div><label class="f">x-Achse: Variable</label>${sel('x', d.x)}</div><div><label class="f">x-Achse: Beschriftung</label><input type="text" data-d3="xl" value="${esc(d.xl)}" placeholder="Größe in Einheit"></div>
-    <div><label class="f">y-Achse: Variable</label>${sel('y', d.y)}</div><div><label class="f">y-Achse: Beschriftung</label><input type="text" data-d3="yl" value="${esc(d.yl)}" placeholder="Größe in Einheit"></div></div>
+    <div><label class="f">x-Achse: Variable</label>${sel('x', d.x)}</div><div><label class="f">x-Achse: Beschriftung</label>${beschr('xl', d.xl)}</div>
+    <div><label class="f">y-Achse: Variable</label>${sel('y', d.y)}</div><div><label class="f">y-Achse: Beschriftung</label>${beschr('yl', d.yl)}</div></div>
   <label class="opt"><input type="checkbox" data-d3="log" ${d.log ? 'checked' : ''}><span>y-Achse logarithmisch (Zehnerpotenzen)</span></label>
   <div class="fig"><svg id="dia3" role="img" aria-label="Deine Wachstumskurve"></svg></div>
   <p class="leise-t"><span style="color:var(--akzent);font-weight:700">●</span> Kolben A &nbsp; <span style="color:var(--kalt);font-weight:700">●</span> Kolben B</p>
@@ -1217,10 +1266,10 @@ function u5() {
   <h3>a) Kapazität ablesen</h3><div class="raster">${kf('kA', 'kANb', 'A')}${kf('kB', 'kBNb', 'B')}</div>
   <h3>b) Verdopplungszeit in der exponentiellen Phase (Kolben A)</h3><div class="raster"><div><label class="f">Verdopplungszeit in h</label><input type="text" inputmode="decimal" data-a3="td" value="${esc(a.td)}" placeholder="z. B. 2,5"></div></div>
   <h3>c) Welche Wachstumsphasen sind in deinen Daten für Kolben A erkennbar?</h3><div class="liste">${P3.phasen.map(([id, t]) => `<label class="opt"><input type="checkbox" data-ph3="${id}" ${a.ph.has(id) ? 'checked' : ''}><span>${t}</span></label>`).join('')}</div>
-  <h3>d) Warum unterscheiden sich die Kapazitäten der Kolben?</h3>${mc('kap3', ['Die begrenzte Nährstoffmenge bestimmt, wie viele Zellen die Lösung tragen kann.', 'Mehr Zucker beschleunigt die Zellteilung beliebig.', 'Mehr Zucker verhindert, dass Zellen absterben.'], a.kap)}
-  <h3>e) Welches Modell beschreibt den gesamten Verlauf?</h3>${mc('mod3', ['exponentielles Wachstum', 'logistisches Wachstum', 'lineares Wachstum'], a.mod)}
-  <h3>f) Wie erscheint die exponentielle Phase bei logarithmischer y-Achse?</h3>${mc('lg3', ['als ansteigende Gerade', 'als Parabel', 'als waagerechte Linie'], a.lg)}
-  <h3>g) Hefe hat eine hohe Vermehrungsrate und eine kurze Generationszeit. Das ist typisch für …</h3>${mc('rk3', ['r-Strategen', 'K-Strategen', 'beide gleichermaßen'], a.rk)}
+  <h3>d) Warum unterscheiden sich die Kapazitäten der Kolben?</h3>${mc('kap3', P3.mc.kap.map(x => x[0]), a.kap)}
+  <h3>e) Welches Modell beschreibt den gesamten Verlauf?</h3>${mc('mod3', P3.mc.mod.map(x => x[0]), a.mod)}
+  <h3>f) Wie erscheint die exponentielle Phase bei logarithmischer y-Achse?</h3>${mc('lg3', P3.mc.lg.map(x => x[0]), a.lg)}
+  <h3>g) Hefe hat eine hohe Vermehrungsrate und eine kurze Generationszeit. Das ist typisch für …</h3>${mc('rk3', P3.mc.rk.map(x => x[0]), a.rk)}
   <h3>h) Was schränkt die Zuverlässigkeit deines Versuchs ein?</h3><div class="liste">${P3.zv.map(([id, t]) => `<label class="opt"><input type="checkbox" data-zv3="${id}" ${a.zv.has(id) ? 'checked' : ''}><span>${t}</span></label>`).join('')}</div>
   <h3>i) Formuliere dein Ergebnis und prüfe die Hypothese</h3><textarea data-a3="text" placeholder="Mein Ergebnis …">${esc(a.text)}</textarea>
   ${S.modus === 'uebung' ? `<div class="leiste"><button class="knopf zweit" id="pr3Aw">Auswertung prüfen</button></div><div id="fb3Aw">${S3.fb.aw ? fbListe(bewAw3()) : ''}</div>` : ''}
@@ -1409,57 +1458,87 @@ const pick = a => a[Math.floor(rnd() * a.length)];
 const NP = [[95, 15], [90, 14], [85, 13], [80, 12], [75, 11], [70, 10], [65, 9], [60, 8], [55, 7], [50, 6], [45, 5], [40, 4], [34, 3], [28, 2], [20, 1], [0, 0]];
 const notenpunkte = pz => NP.find(([g]) => pz >= g)[1];
 const zahl = v => v === '' || v === undefined ? NaN : parseFloat(String(v).replace(',', '.'));
-const tab = (kopf, zeilen) => `<div class="scroll"><table><thead><tr>${kopf.map(k => `<th>${k}</th>`).join('')}</tr></thead><tbody>${zeilen.map(z => `<tr>${z.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const tab = (kopf, zeilen) => `<div class="scroll"><table class="ruhig"><thead><tr>${kopf.map(k => `<th>${k}</th>`).join('')}</tr></thead><tbody>${zeilen.map(z => `<tr>${z.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 const radios = (i, key, opts, akt) => `<div class="liste">${opts.map((o, j) => `<label class="opt"><input type="radio" name="a4-${i}-${key}" data-a4="${i}" data-key="${key}" value="${j}" ${akt === j ? 'checked' : ''}><span>${o}</span></label>`).join('')}</div>`;
 const auswahl = (i, key, opts, akt) => `<select data-a4="${i}" data-key="${key}"><option value="">– wählen –</option>${opts.map((o, j) => `<option value="${j}" ${akt === String(j) ? 'selected' : ''}>${o}</option>`).join('')}</select>`;
 const feldT = (i, key, label, akt, ph = '') => `<div><label class="f">${label}</label><input type="text" inputmode="decimal" data-a4="${i}" data-key="${key}" value="${esc(akt ?? '')}" placeholder="${ph}"></div>`;
 const kaestchen = (i, key, opts, akt) => `<div class="liste">${opts.map((o, j) => `<label class="opt"><input type="checkbox" data-a4="${i}" data-key="${key}" value="${j}" ${(akt || []).includes(j) ? 'checked' : ''}><span>${o}</span></label>`).join('')}</div>`;
 function klass(wahr, gew, n) { let r = 0; for (let j = 0; j < n; j++) if (wahr.includes(j) === (gew || []).includes(j)) r++; return r; }
 
+// Begründungen zur Methodenwahl in der Prüfung: [richtig, falsch, falsch] – gleich lang und gleich plausibel
+const MGR = {
+  berlese: {boden: ['Wärme und Austrocknung treiben die Tiere aus der Streu nach unten ins Sammelgefäß.', 'Das Licht der Lampe lockt die Bodentiere nach oben an die Oberfläche der Probe.', 'Die Wärme der Lampe tötet die Tiere ab, sodass sie sich in Ruhe auszählen lassen.'],
+    wiese: ['Der Trichter treibt Bodentiere aus einer Probe aus; Pflanzen erfasst er gar nicht.', 'Der Trichter trocknet die Pflanzen, sodass man sie anschließend besser bestimmen kann.', 'Der Trichter erfasst nur Pflanzen mit kräftigen Wurzeln, aber keine Gräser und Moose.']},
+  barber: {boden: ['Die Falle fängt vor allem laufaktive Tiere der Oberfläche, kaum kleine Streubewohner.', 'Die Falle fängt alle Bodentiere gleich gut, muss dafür aber mehrere Tage stehen.', 'Die Falle lockt mit ihrem Geruch gezielt Zersetzer an, Räuber meiden sie dagegen.'],
+    wiese: ['Barberfallen fangen umherlaufende Tiere; Pflanzen werden damit gar nicht erfasst.', 'Barberfallen erfassen Pflanzen nur über hineinfallende Samen, das reicht kaum aus.', 'Barberfallen eignen sich nur für kurz gemähte Flächen wie den Zierrasen.']},
+  kescher: {boden: ['Er erfasst Insekten der Krautschicht, aber keine Tiere in Streu und Boden.', 'Er erfasst die Bodentiere zwar, zerstört dabei aber die empfindliche Laubstreu.', 'Er fängt vor allem fliegende Tiere, die im Rasen besonders häufig vorkommen.']},
+  klopf: {boden: ['Er erfasst Tiere in Sträuchern und Bäumen, nicht in der Streu am Boden.', 'Er erfasst Bodentiere nur dort, wo eine Hecke über der Streu steht.', 'Die Erschütterung treibt die Bodentiere aus der Streu auf den Schirm.']},
+  quadrat: {wiese: ['Der Zählrahmen erfasst die Häufigkeit aller Arten auf einer festen Fläche.', 'Der Zählrahmen erfasst nur blühende Arten, das genügt für den Vergleich.', 'Der Zählrahmen wird gezielt auf besonders artenreiche Stellen gelegt.']},
+  linie: {wiese: ['Erfasst nur Pflanzen, die das Maßband berühren; Häufigkeiten pro Fläche bleiben ungenau.', 'Erfasst alle Pflanzen der Fläche vollständig, braucht aber mehr Zeit als der Zählrahmen.', 'Erfasst nur Gräser, weil niedrige Kräuter unter dem Maßband verdeckt werden.']}
+};
+const zufallTol = (tmin, topt, tmax) => ({tmin, topt, tmax, pmax: 95});
 const AUFG = {
   1: [
-    () => { const id = pick(['kresse', 'daphnie', 'assel']), z = SZ[id], v = mische([...z.vars]);
-      return {op: 'Nennen', afb: 'I', pkt: 2, text: `${z.kurz} Nennen Sie die unabhängige und die abhängige Variable dieses Versuchs.`,
-        html: (i, a) => `<div class="raster"><div><label class="f">unabhängige Variable</label>${auswahl(i, 'uv', v, a.uv)}</div><div><label class="f">abhängige Variable</label>${auswahl(i, 'av', v, a.av)}</div></div>`,
-        bew: a => { const u = v[+a.uv] === z.uv, w = v[+a.av] === z.av; return {p: (u ? 1 : 0) + (w ? 1 : 0), t: `Unabhängig: ${z.uv}; abhängig: ${z.av}.`}; }}; },
-    () => { const id = pick(['kresse', 'daphnie']), z = SZ[id], xs = [], mw = [];
-      for (let k = 0; k <= 9; k++) { const x = Math.round(z.grenzen[0] + (z.grenzen[1] - z.grenzen[0]) * k / 9); xs.push(x); let s = 0; for (let w = 0; w < 3; w++) s += binom(30, wahr(z, x)) / 30 * 100; mw.push(Math.round(s / 3)); }
-      const top = Math.max(...mw), opt = xs[mw.indexOf(top)], step = xs[1] - xs[0], f = mw.findIndex(v => v > 0), l = mw.length - 1 - [...mw].reverse().findIndex(v => v > 0);
+    () => { const id = pick(['kresse', 'daphnie', 'assel']), z = SZ[id], v = mische([...z.vars]), ko = mische([...z.kontr]), rel = ko.map((k, j) => k[2] ? j : -1).filter(j => j >= 0);
+      return {op: 'Nennen', afb: 'I', pkt: 3, text: `${z.kurz} Nennen Sie die unabhängige und die abhängige Variable und wählen Sie alle Größen aus, die konstant gehalten werden müssen.`,
+        html: (i, a) => `<div class="raster"><div><label class="f">unabhängige Variable</label>${auswahl(i, 'uv', v, a.uv)}</div><div><label class="f">abhängige Variable</label>${auswahl(i, 'av', v, a.av)}</div></div><label class="f" style="margin-top:.75rem">konstant zu halten</label>${kaestchen(i, 'k', ko.map(k => k[1]), a.k)}`,
+        bew: a => { const p = (v[+a.uv] === z.uv ? 1 : 0) + (v[+a.av] === z.av ? 1 : 0) + (klass(rel, a.k, ko.length) === ko.length ? 1 : 0); return {p, t: `Unabhängig: ${z.uv}; abhängig: ${z.av}; konstant: ${ko.filter(k => k[2]).map(k => k[1]).join('; ')}.`}; }}; },
+    () => { const id = pick(['kresse', 'daphnie']), z = SZ[id], xs = [], roh = [], mw = [];
+      for (let k = 0; k <= 9; k++) { const x = Math.round(z.grenzen[0] + (z.grenzen[1] - z.grenzen[0]) * k / 9); xs.push(x); const r = [0, 1, 2].map(() => Math.round(binom(20, wahr(z, x)) / 20 * 100)); roh.push(r); mw.push(r.reduce((s, w) => s + w, 0) / 3); }
+      const top = Math.max(...mw), oi = mw.map((v, k) => v === top ? k : -1).filter(k => k >= 0), f = mw.findIndex(v => v > 0), l = mw.length - 1 - [...mw].reverse().findIndex(v => v > 0);
       const lo = f > 0 ? [xs[f - 1], xs[f]] : null, hi = l < xs.length - 1 ? [xs[l], xs[l + 1]] : null;
-      return {op: 'Ermitteln', afb: 'II', pkt: 3, text: `Material: ${z.kurz} (Mittelwerte aus je drei Ansätzen, fiktive Daten). Ermitteln Sie das Optimum sowie die untere und obere Toleranzgrenze.`,
-        mat: tab([`${z.uv} in ${z.ue}`, `${z.av} in ${z.ae}`], xs.map((x, k) => [x, mw[k]])),
+      return {op: 'Ermitteln', afb: 'II', pkt: 3, text: `Material: ${z.kurz} Je Stufe drei Ansätze mit je 20 ${id === 'kresse' ? 'Samen' : 'Tieren'} (fiktive Rohdaten). Ermitteln Sie aus den Mittelwerten das Optimum sowie die untere und die obere Toleranzgrenze.`,
+        mat: tab([`${z.uv} in ${z.ue}`, 'Ansatz 1', 'Ansatz 2', 'Ansatz 3'], xs.map((x, k) => [x, ...roh[k]])) + `<p class="leise-t">Werte: ${z.av} in ${z.ae}.</p>`,
         html: (i, a) => `<div class="raster">${feldT(i, 'o', `Optimum (${z.ue})`, a.o)}${feldT(i, 'u', `untere Grenze (${z.ue})`, a.u)}${feldT(i, 'h', `obere Grenze (${z.ue})`, a.h)}</div>`,
-        bew: a => { let p = 0; if (Math.abs(zahl(a.o) - opt) <= step / 2) p++; const imI = (v, iv) => iv && v >= iv[0] - .01 && v <= iv[1] + .01; if (imI(zahl(a.u), lo)) p++; if (imI(zahl(a.h), hi)) p++;
-          return {p, t: `Optimum ca. ${opt} ${z.ue}; untere Grenze zwischen ${lo ? lo.join(' und ') : '–'} ${z.ue}; obere Grenze zwischen ${hi ? hi.join(' und ') : '–'} ${z.ue}.`}; }}; },
-    () => { const M = [['Je Temperaturstufe wurde nur ein Ansatz durchgeführt.', 'Es fehlen Wiederholungen.'], ['In jede Schale wurden nur 5 Samen gelegt.', 'Die Stichprobe ist zu klein.'], ['Untersucht wurden nur Temperaturen von 18 bis 26 °C.', 'Der Messbereich ist zu eng, die Toleranzgrenzen werden nicht erfasst.'], ['Einige Schalen standen am Fenster, andere im Schrank.', 'Der Faktor Licht wurde nicht konstant gehalten.'], ['Es wurden nur drei Temperaturstufen untersucht.', 'Die Abstufung ist zu grob.']];
-      const fehler = mische([0, 1, 2, 3, 4]).slice(0, 2).sort(), gut = ['Je Stufe wurden drei Ansätze durchgeführt.', 'In jede Schale wurden 30 Samen gelegt.', 'Untersucht wurden Temperaturen von 0 bis 40 °C.', 'Alle Schalen standen im selben, abgedunkelten Wärmeschrank.', 'Es wurden neun Temperaturstufen untersucht.'];
-      const plan = [0, 1, 2, 3, 4].map(k => fehler.includes(k) ? M[k][0] : gut[k]);
-      return {op: 'Beurteilen', afb: 'III', pkt: 3, text: 'Eine Schülergruppe plant einen Versuch zur Keimung von Kresse bei verschiedenen Temperaturen. Beurteilen Sie die Versuchsplanung: Wählen Sie alle zutreffenden Mängel aus.',
-        mat: `<ul class="protokoll">${plan.map(p => `<li>${p}</li>`).join('')}</ul>`,
+        bew: a => { let p = 0; if (oi.some(k => Math.abs(zahl(a.o) - xs[k]) < .01)) p++; const imI = (v, iv) => iv && v > iv[0] - .01 && v < iv[1] + .01; if (imI(zahl(a.u), lo)) p++; if (imI(zahl(a.h), hi)) p++;
+          return {p, t: `Mittelwerte: ${mw.map(v => fmt(v, 0)).join('; ')}. Optimum ${oi.map(k => xs[k]).join(' bzw. ')} ${z.ue}; untere Grenze zwischen ${lo ? lo.join(' und ') : '–'} ${z.ue}; obere Grenze zwischen ${hi ? hi.join(' und ') : '–'} ${z.ue}.`}; }}; },
+    () => { const M = [
+        ['Je Temperaturstufe wurde nur ein Ansatz durchgeführt.', 'Es fehlen Wiederholungen.', 'Je Temperaturstufe wurden drei Ansätze durchgeführt.'],
+        ['In jede Schale wurden 5 Samen gelegt.', 'Die Stichprobe ist zu klein.', 'In jede Schale wurden 30 Samen gelegt.'],
+        ['Untersucht wurden Temperaturen von 18 bis 26 °C.', 'Der Messbereich erfasst die Toleranzgrenzen nicht.', 'Untersucht wurden Temperaturen von 0 bis 40 °C.'],
+        ['Die Schalen für 30 und 35 °C standen in einem Wärmeschrank mit Glastür am Fenster.', 'Der Faktor Licht wurde nicht konstant gehalten.', 'Alle Schalen standen in abgedunkelten Wärmeschränken.'],
+        ['Untersucht wurden die Stufen 5, 20 und 35 °C.', 'Die Abstufung ist zu grob.', 'Untersucht wurden neun Stufen im Abstand von 5 °C.'],
+        ['Jede Schale wurde ausgezählt, sobald darin die ersten Keimlinge sichtbar waren.', 'Der Zeitpunkt der Auswertung war nicht einheitlich.', 'Alle Schalen wurden nach genau 72 Stunden ausgezählt.'],
+        ['Für die kalten Stufen wurden Samen aus einer angebrochenen Packung vom Vorjahr verwendet.', 'Das Samenmaterial war nicht einheitlich.', 'Alle Samen stammten aus derselben, frischen Packung.']];
+      const fehler = mische([...M.keys()]).slice(0, 2 + Math.floor(rnd() * 2)), ord = mische([...M.keys()]);
+      return {op: 'Beurteilen', afb: 'III', pkt: 3, text: 'Eine Schülergruppe hat einen Versuch zur Keimung von Kresse bei verschiedenen Temperaturen geplant. Beurteilen Sie die Planung: Wählen Sie alle zutreffenden Mängel aus.',
+        mat: `<ul class="protokoll">${ord.map(k => `<li>${fehler.includes(k) ? M[k][0] : M[k][2]}</li>`).join('')}</ul>`,
         html: (i, a) => kaestchen(i, 'm', [...M.map(m => m[1]), 'Die Planung hat keine Mängel.'], a.m),
-        bew: a => { const r = klass(fehler, a.m, 6); return {p: r === 6 ? 3 : r === 5 ? 2 : r === 4 ? 1 : 0, t: 'Mängel: ' + fehler.map(k => M[k][1]).join(' ')}; }}; },
-    () => { const o = mische([[1, 'Unter Konkurrenz durch andere Arten ist die ökologische Potenz kleiner als die physiologische Potenz.'], [0, 'Im Freiland ist die physiologische Potenz größer, weil mehr Licht vorhanden ist.'], [0, 'Im Labor sterben die Pflanzen schneller, deshalb erscheint der Bereich größer.'], [0, 'Die ökologische Potenz ist immer genauso groß wie die physiologische Potenz.']]);
-      return {op: 'Erläutern', afb: 'II', pkt: 2, text: 'Eine Pflanzenart wächst im Labor in Reinkultur bei Boden-pH-Werten von 3,5 bis 8. Am natürlichen Standort findet man sie nur bei pH 3,5 bis 5. Wählen Sie die zutreffende Erläuterung.',
-        html: (i, a) => radios(i, 'w', o.map(x => x[1]), a.w), bew: a => { const ok = a.w !== undefined && o[a.w][0] === 1; return {p: ok ? 2 : 0, t: 'Unter Konkurrenz ist die ökologische Potenz kleiner als die physiologische Potenz (Laborversuch ohne Konkurrenz).'}; }}; }
+        bew: a => { const r = klass(fehler, a.m, M.length + 1); return {p: r === 8 ? 3 : r === 7 ? 2 : r === 6 ? 1 : 0, t: 'Mängel: ' + fehler.map(k => M[k][1]).join(' ')}; }}; },
+    () => { const o = mische([[1, 'Konkurrenten verdrängen die Art am Standort aus Bereichen, in denen sie im Labor noch gut wächst.'], [0, 'Im Labor wird die Pflanze gedüngt und verträgt dadurch extremere pH-Werte als am Standort.'], [0, 'Im Freiland schwankt der pH-Wert stärker, deshalb überlebt die Art dort nur im sauren Bereich.'], [0, 'Saurer Boden ist für diese Art optimal, deshalb wächst sie am Standort nur in diesem Bereich.']]), b = mische([[1, 'pH 3,5 bis 5'], [0, 'pH 3,5 bis 8'], [0, 'pH 5 bis 8'], [0, 'pH 5 bis 5,5']]);
+      return {op: 'Erläutern', afb: 'II', pkt: 3, text: 'Eine Pflanzenart wächst im Labor in Reinkultur bei Boden-pH-Werten von 3,5 bis 8, am besten bei pH 5 bis 5,5. Am natürlichen Standort findet man sie nur bei pH 3,5 bis 5. Geben Sie die ökologische Potenz bezüglich des pH-Werts an und wählen Sie die zutreffende Erläuterung.',
+        html: (i, a) => `<label class="f">ökologische Potenz</label>${radios(i, 'p', b.map(x => x[1]), a.p)}<label class="f" style="margin-top:.75rem">Erläuterung</label>${radios(i, 'w', o.map(x => x[1]), a.w)}`,
+        bew: a => { const p = (a.p !== undefined && b[a.p][0] === 1 ? 1 : 0) + (a.w !== undefined && o[a.w][0] === 1 ? 2 : 0); return {p, t: 'Ökologische Potenz: pH 3,5 bis 5. Unter Konkurrenz ist sie kleiner als die physiologische Potenz (pH 3,5 bis 8, Laborversuch ohne Konkurrenz); die Art wird aus ihrem physiologischen Optimum verdrängt.'}; }}; },
+    () => { const eng = zufallTol(1, 9, 17), weit = zufallTol(2, 21, 34), tausch = rnd() < .5, X = tausch ? weit : eng, Y = tausch ? eng : weit, ts = [0, 4, 8, 12, 16, 20, 24, 28, 32];
+      const w = (z, t) => Math.round(wahr(z, t) * 100), stenoX = !tausch;
+      const o = mische([[1, 'Schon eine geringe Erwärmung verlässt ihren engen Toleranzbereich und verändert ihr Vorkommen deutlich.'], [0, 'Sie hat bei allen Temperaturen hohe Überlebensraten und ist deshalb im Bach immer leicht zu finden.'], [0, 'Ihr Optimum liegt bei höheren Temperaturen, deshalb nimmt sie bei einer Erwärmung stark zu.'], [0, 'Sie verträgt einen weiten Temperaturbereich und zeigt deshalb jede kleine Veränderung zuverlässig an.']]);
+      return {op: 'Beurteilen', afb: 'III', pkt: 3, text: 'Material: Überlebensrate zweier Insektenlarven (Art X und Art Y) nach 48 Stunden bei verschiedenen Wassertemperaturen (fiktive Daten). Ein Bach soll auf Erwärmung durch Kühlwasser überwacht werden. Entscheiden Sie, welche Art stenotherm ist und welche sich als Zeigerart eignet, und begründen Sie.',
+        mat: tab(['Wassertemperatur in °C', 'Art X in %', 'Art Y in %'], ts.map(t => [t, w(X, t), w(Y, t)])),
+        html: (i, a) => `<div class="raster"><div><label class="f">stenotherm ist</label>${auswahl(i, 's', ['Art X', 'Art Y', 'beide', 'keine'], a.s)}</div><div><label class="f">als Zeigerart geeignet ist</label>${auswahl(i, 'z', ['Art X', 'Art Y', 'beide gleichermaßen'], a.z)}</div></div><label class="f" style="margin-top:.75rem">Begründung für die Zeigerart</label>${radios(i, 'b', o.map(x => x[1]), a.b)}`,
+        bew: a => { const r = stenoX ? '0' : '1', p = (a.s === r ? 1 : 0) + (a.z === r ? 1 : 0) + (a.b !== undefined && o[a.b][0] === 1 ? 1 : 0); return {p, t: `Art ${stenoX ? 'X' : 'Y'} hat einen engen Toleranzbereich (stenotherm, Kaltwasserart) und zeigt eine Erwärmung empfindlich an; die eurytherme Art ist als Zeiger ungeeignet.`}; }}; }
   ],
   2: [
-    () => { const id = pick(['boden', 'wiese']), f = FL[id], k = pick([2, 3]), n = f.taxa.map(t => poisson(t[k] * (id === 'boden' ? 4 : 1.5))), K = kenn(n), ort = k === 2 ? f.A : f.B;
-      return {op: 'Berechnen', afb: 'II', pkt: 3, text: `Material: Fundliste für den Standort „${ort}“ (fiktive Daten). Geben Sie die Anzahl der ${f.wer} an und berechnen Sie den Simpson-Index D = 1 − Σ (nᵢ/N)² (zwei Nachkommastellen).`,
-        mat: tab([f.wer, 'Anzahl'], f.taxa.map((t, j) => [t[1], n[j]])),
-        html: (i, a) => `<div class="raster">${feldT(i, 's', `Anzahl der ${f.wer}`, a.s)}${feldT(i, 'd', 'Simpson-Index D', a.d, 'z. B. 0,65')}</div>`,
-        bew: a => { let p = zahl(a.s) === K.S ? 1 : 0; if (K.D !== null && Math.abs(zahl(a.d) - K.D) <= .02) p += 2; return {p, t: `${K.S} ${f.wer}, N = ${K.N}, D ≈ ${K.D === null ? '–' : fmt(K.D, 2)}.`}; }}; },
-    () => { const gleich = 4 + Math.floor(rnd() * 3), X = Array(gleich).fill(20 + Math.floor(rnd() * 10)), Y = [90 + Math.floor(rnd() * 20), ...Array(gleich).fill(1)];
-      const dX = kenn(X).D, dY = kenn(Y).D, o = mische([[1, 'weil sich die Individuen dort gleichmäßiger auf die Arten verteilen'], [0, 'weil dort mehr Arten vorkommen'], [0, 'weil dort insgesamt mehr Individuen gezählt wurden']]);
-      return {op: 'Vergleichen', afb: 'II', pkt: 2, text: `Vergleichen Sie die Diversität der beiden Flächen. Fläche X: ${gleich} Arten mit je ${X[0]} Individuen. Fläche Y: ${gleich + 1} Arten, eine davon mit ${Y[0]} Individuen, die übrigen mit je einem Individuum.`,
-        html: (i, a) => `<label class="f">Die höhere Diversität (Simpson-Index) hat …</label>${radios(i, 'f', ['Fläche X', 'Fläche Y'], a.f)}<label class="f" style="margin-top:.75rem">… und zwar</label>${radios(i, 'g', o.map(x => x[1]), a.g)}`,
-        bew: a => { const p = (a.f === 0 ? 1 : 0) + (a.g !== undefined && o[a.g][0] === 1 ? 1 : 0); return {p, t: `Fläche X hat trotz weniger Arten die höhere Diversität (D ≈ ${fmt(dX, 2)} gegenüber ${fmt(dY, 2)}), weil die Individuen gleichmäßig verteilt sind.`}; }}; },
-    () => { const id = pick(['boden', 'wiese']), f = FL[id], tax = pick(f.taxa)[0], opts = mische(f.taxa.map(t => t[0]));
+    () => { const id = pick(['boden', 'wiese']), f = FL[id], fak = id === 'boden' ? 4 : 1.5; let n1, n2, k1, k2, v = 0;
+      do { n1 = f.taxa.map(t => poisson(t[2] * fak)); n2 = f.taxa.map(t => poisson(t[3] * fak)); k1 = kenn(n1); k2 = kenn(n2); v++; } while (v < 50 && !(k1.S > k2.S && k1.D - k2.D > .15));
+      const tausch = rnd() < .5, L = tausch ? [n2, n1] : [n1, n2], K = tausch ? [k2, k1] : [k1, k2], hoch = K[0].D > K[1].D ? 0 : 1;
+      const o = mische([[1, 'Dort kommen mehr Gruppen vor, und die Individuen verteilen sich gleichmäßiger.'], [0, 'Dort wurden insgesamt deutlich mehr Individuen gefunden als am anderen Standort.'], [0, 'Dort ist eine einzelne Gruppe besonders häufig und verdrängt die übrigen.'], [0, 'Dort kommen weniger Gruppen vor, die aber jeweils mit vielen Individuen vertreten sind.']]);
+      return {op: 'Auswerten', afb: 'II', pkt: 3, text: `Material: Fundliste zweier Standorte eines Schulgeländes (${f.wer}, fiktive Daten). Geben Sie die Anzahl der ${f.wer} je Standort an, entscheiden Sie, welcher Standort die höhere Biodiversität hat, und begründen Sie.`,
+        mat: tab([f.wer, 'Standort 1', 'Standort 2'], f.taxa.map((t, j) => [t[1], L[0][j], L[1][j]])),
+        html: (i, a) => `<div class="raster">${feldT(i, 's1', `Anzahl der ${f.wer} an Standort 1`, a.s1)}${feldT(i, 's2', `Anzahl der ${f.wer} an Standort 2`, a.s2)}</div><label class="f" style="margin-top:.75rem">höhere Biodiversität hat</label>${radios(i, 'h', ['Standort 1', 'Standort 2'], a.h)}<label class="f" style="margin-top:.75rem">Begründung</label>${radios(i, 'b', o.map(x => x[1]), a.b)}`,
+        bew: a => { const p = (zahl(a.s1) === K[0].S && zahl(a.s2) === K[1].S ? 1 : 0) + (a.h === hoch ? 1 : 0) + (a.b !== undefined && o[a.b][0] === 1 ? 1 : 0); return {p, t: `Standort 1: ${K[0].S}, Standort 2: ${K[1].S} ${f.wer}. Standort ${hoch + 1} hat mehr ${f.wer}, auf die sich die Individuen gleichmäßiger verteilen.`}; }}; },
+    () => { const gleich = 4 + Math.floor(rnd() * 3), je = 20 + Math.floor(rnd() * 10), even = Array(gleich).fill(je), uneven = [gleich * je - gleich + Math.floor(rnd() * 10), ...Array(gleich).fill(1)], tausch = rnd() < .5;
+      const X = tausch ? uneven : even, Y = tausch ? even : uneven, o = mische([[1, 'weil sich die Individuen dort gleichmäßiger auf die Arten verteilen'], [0, 'weil dort insgesamt mehr verschiedene Arten gefunden wurden'], [0, 'weil dort insgesamt mehr Individuen gezählt wurden'], [0, 'weil dort eine Art besonders häufig und damit stabil vorkommt']]);
+      const be = f => f === even ? `${gleich} Arten mit je ${je} Individuen` : `${gleich + 1} Arten, eine davon mit ${uneven[0]} Individuen, die übrigen mit je einem Individuum`;
+      return {op: 'Vergleichen', afb: 'II', pkt: 2, text: `Vergleichen Sie die Biodiversität der beiden Flächen. Fläche X: ${be(X)}. Fläche Y: ${be(Y)}.`,
+        html: (i, a) => `<label class="f">Die höhere Biodiversität hat …</label>${radios(i, 'f', ['Fläche X', 'Fläche Y'], a.f)}<label class="f" style="margin-top:.75rem">… und zwar</label>${radios(i, 'g', o.map(x => x[1]), a.g)}`,
+        bew: a => { const p = (a.f === (tausch ? 1 : 0) ? 1 : 0) + (a.g !== undefined && o[a.g][0] === 1 ? 1 : 0); return {p, t: `Fläche ${tausch ? 'Y' : 'X'} hat trotz einer Art weniger die höhere Biodiversität, weil sich die Individuen gleichmäßig verteilen; auf der anderen Fläche dominiert eine Art.`}; }}; },
+    () => { const id = pick(['boden', 'wiese']), f = FL[id], taxa = mische(f.taxa.map(t => t[0])).slice(0, 2), opts = mische(f.taxa.map(t => t[0]));
       const schl = Object.entries(f.key).map(([k, [fr, os]]) => `<li><b>${k === 's' ? 'Start' : k.toUpperCase()}:</b> ${fr}<ul>${os.map(o => `<li>${o[0]} → ${o[1].startsWith('T:') ? '<b>' + taxName2(f, o[1].slice(2)) + '</b>' : 'weiter bei ' + o[1].toUpperCase()}</li>`).join('')}</ul></li>`).join('');
-      return {op: 'Ermitteln', afb: 'I', pkt: 2, text: `Ermitteln Sie mithilfe des Bestimmungsschlüssels, zu welcher Gruppe der Fund gehört. Fund: ${f.steck[tax]}`,
-        mat: `<ul class="protokoll" style="list-style:none;padding:0">${schl}</ul>`,
-        html: (i, a) => `<label class="f">Der Fund gehört zu</label>${auswahl(i, 't', opts.map(o => taxName2(f, o)), a.t)}`,
-        bew: a => { const ok = opts[+a.t] === tax && a.t !== '' && a.t !== undefined; return {p: ok ? 2 : 0, t: `Lösung: ${taxName2(f, tax)}.`}; }}; },
-    () => { const id = pick(['boden', 'wiese']), f = FL[id], m = pick(f.meth), andere = mische(f.meth.filter(x => x !== m)).slice(0, 2), o = mische([[1, m[3].split(': ')[1] || m[3]], ...andere.map(x => [0, x[3].split(': ')[1] || x[3]])]);
+      return {op: 'Ermitteln', afb: 'I', pkt: 2, text: 'Ermitteln Sie mithilfe des Bestimmungsschlüssels, zu welcher Gruppe die beiden Funde gehören.',
+        mat: `<p><b>Fund 1:</b> ${f.steck[taxa[0]]}<br><b>Fund 2:</b> ${f.steck[taxa[1]]}</p><ul class="protokoll" style="list-style:none;padding:0">${schl}</ul>`,
+        html: (i, a) => `<div class="raster"><div><label class="f">Fund 1 gehört zu</label>${auswahl(i, 't0', opts.map(o => taxName2(f, o)), a.t0)}</div><div><label class="f">Fund 2 gehört zu</label>${auswahl(i, 't1', opts.map(o => taxName2(f, o)), a.t1)}</div></div>`,
+        bew: a => { const p = [0, 1].filter(k => a['t' + k] !== undefined && a['t' + k] !== '' && opts[+a['t' + k]] === taxa[k]).length; return {p, t: `Fund 1: ${taxName2(f, taxa[0])}, Fund 2: ${taxName2(f, taxa[1])}.`}; }}; },
+    () => { const id = pick(['boden', 'wiese']), f = FL[id], m = pick(f.meth), g = MGR[m[0]][id], o = mische([[1, g[0]], [0, g[1]], [0, g[2]]]);
       return {op: 'Beurteilen', afb: 'III', pkt: 3, text: `Für den Vergleich „${f.titel}“ soll die Methode „${m[1]}“ eingesetzt werden. Beurteilen Sie die Eignung der Methode.`,
         html: (i, a) => `<label class="f">Die Methode ist …</label>${radios(i, 'e', ['geeignet', 'nur eingeschränkt geeignet', 'ungeeignet'], a.e)}<label class="f" style="margin-top:.75rem">Begründung</label>${radios(i, 'b', o.map(x => x[1]), a.b)}`,
         bew: a => { const e = ({2: 0, 1: 1, 0: 2})[m[2]]; const p = (a.e === e ? 1 : 0) + (a.b !== undefined && o[a.b][0] === 1 ? 2 : 0); return {p, t: m[3]}; }}; }
@@ -1471,20 +1550,26 @@ const AUFG = {
       return {op: 'Beschreiben', afb: 'I', pkt: 3, text: 'Die Abbildung zeigt das Wachstum einer Hefekultur (fiktive Daten, logarithmische y-Achse). Ordnen Sie den markierten Zeitabschnitten die Wachstumsphasen zu.',
         mat: `<div class="fig" style="height:16rem"><svg class="kurve4" data-z="${zs.join(',')}" data-n="${zs.map(t => dichte(c, t).toFixed(3)).join(',')}" data-iv="${ord.map(x => x.join('-')).join(',')}" role="img" aria-label="Wachstumskurve"></svg></div>`,
         html: (i, a) => `<div class="raster">${lab.map((l, k) => `<div><label class="f">Abschnitt ${l} (${ord[k][0]}–${ord[k][1]} h)</label>${auswahl(i, 'p' + k, ph, a['p' + k])}</div>`).join('')}</div>`,
-        bew: a => { let r = 0; reih.forEach((k, j) => { if (a['p' + j] !== undefined && +a['p' + j] === k) r++; }); return {p: r === 4 ? 3 : r === 3 ? 2 : r === 2 ? 1 : 0, t: lab.map((l, j) => `${l}: ${ph[reih[j]]}`).join(', ') + '.'}; }}; },
+        bew: a => { let r = 0; reih.forEach((k, j) => { if (a['p' + j] !== undefined && +a['p' + j] === k) r++; }); return {p: r === 4 ? 3 : r === 2 ? 1 : 0, t: lab.map((l, j) => `${l}: ${ph[reih[j]]}`).join(', ') + '.'}; }}; },
     () => { const c = kultur(pick([2, 5, 10]), pick([22, 30]), .5, 1), zs = []; for (let t = 0; t <= Math.ceil(c.t95 + 8); t += 2) zs.push(t); const td = Math.log(2) / c.r;
-      return {op: 'Ermitteln', afb: 'II', pkt: 3, text: 'Material: Zelldichte einer Hefekultur (fiktive Daten). Ermitteln Sie die Kapazität K und die Verdopplungszeit in der exponentiellen Phase.',
-        mat: tab(['Zeit in h', 'Zelldichte in Mio. Zellen/mL'], zs.map(t => { const v = dichte(c, t); return [t, fmt(v, v < 10 ? 2 : 1)]; })),
+      return {op: 'Ermitteln', afb: 'II', pkt: 3, text: 'Material: Gemessene Zelldichte einer Hefekultur (fiktive Daten mit Messschwankungen). Ermitteln Sie die Kapazität K und die Verdopplungszeit in der exponentiellen Phase.',
+        mat: tab(['Zeit in h', 'Zelldichte in Mio. Zellen/mL'], zs.map(t => { const v = dichte(c, t) * (1 + (rnd() - .5) * .08); return [t, fmt(v, v < 10 ? 2 : 1)]; })),
         html: (i, a) => `<div class="raster">${feldT(i, 'k', 'Kapazität K (Mio. Zellen/mL)', a.k)}${feldT(i, 'd', 'Verdopplungszeit (h)', a.d)}</div>`,
-        bew: a => { let p = Math.abs(zahl(a.k) - c.K) <= .15 * c.K ? 1 : 0; if (Math.abs(zahl(a.d) - td) <= .3 * td) p += 2; return {p, t: `K ≈ ${fmt(c.K)} Mio. Zellen/mL, Verdopplungszeit ≈ ${fmt(td, 1)} h.`}; }}; },
-    () => { const o = mische([[1, 'Nährstoffe werden knapp und Stoffwechselprodukte wie Ethanol reichern sich an; Vermehrung und Absterben halten sich die Waage.'], [0, 'Die Hefezellen haben ihr genetisch festgelegtes Höchstalter erreicht.'], [0, 'Die Zählkammer ist voll, deshalb können keine weiteren Zellen gezählt werden.'], [0, 'Die Zellen teilen sich weiter, werden aber immer kleiner.']]);
+        bew: a => { let p = Math.abs(zahl(a.k) - c.K) <= .1 * c.K ? 1 : 0; if (Math.abs(zahl(a.d) - td) <= .2 * td) p += 2; return {p, t: `K ≈ ${fmt(c.K)} Mio. Zellen/mL, Verdopplungszeit ≈ ${fmt(td, 1)} h.`}; }}; },
+    () => { const o = mische([[1, 'Zucker wird knapp und Ethanol reichert sich an; Vermehrung und Absterben halten sich die Waage.'], [0, 'Die Hefezellen erreichen ihr Höchstalter und teilen sich danach grundsätzlich nicht mehr.'], [0, 'Die Hefe stellt auf Gärung um und bildet dabei nur noch Ethanol, aber keine neuen Zellen.'], [0, 'Die Zellen teilen sich weiter, werden dabei aber kleiner, sodass die Dichte gleich bleibt.']]);
       return {op: 'Erklären', afb: 'II', pkt: 2, text: 'In einer Hefekultur bleibt die Zelldichte nach etwa 30 Stunden nahezu konstant. Wählen Sie die zutreffende Erklärung.',
         html: (i, a) => radios(i, 'w', o.map(x => x[1]), a.w), bew: a => { const ok = a.w !== undefined && o[a.w][0] === 1; return {p: ok ? 2 : 0, t: 'Ressourcenmangel und Hemmstoffe begrenzen das Wachstum; Vermehrungs- und Absterberate gleichen sich aus (Kapazität).'}; }}; },
-    () => { const A = kultur(10, 30, .5, 1), B = kultur(2, 30, .5, 1), zs = [0, 4, 8, 12, 16, 20, 24, 32, 40], o = mische([[1, 'In der Anfangsphase verlaufen beide Kurven gleich; mehr Zucker erhöht nur die Kapazität, nicht die Wachstumsgeschwindigkeit.'], [0, 'Kolben A erreicht höhere Werte, also wächst die Hefe dort von Anfang an schneller.'], [0, 'Die Daten lassen keinerlei Aussage zu, weil nur zwei Kolben untersucht wurden.']]);
+    () => { const A = kultur(10, 30, .5, 1), B = kultur(2, 30, .5, 1), zs = [0, 4, 8, 12, 16, 20, 24, 32, 40], o = mische([[1, 'Anfangs verlaufen beide Kurven gleich; mehr Zucker erhöht nur die Kapazität, nicht das Tempo.'], [0, 'Kolben A erreicht höhere Werte, also teilen sich die Zellen dort von Anfang an schneller.'], [0, 'Kolben B wächst anfangs schneller, weil weniger Zucker die Zellteilung weniger hemmt.'], [0, 'Mit nur zwei Kolben ist keine Aussage möglich; dafür bräuchte man mindestens zehn.']]);
       return {op: 'Beurteilen', afb: 'III', pkt: 3, text: 'Ein Schüler behauptet: „Mehr Zucker lässt Hefe schneller wachsen.“ Beurteilen Sie die Aussage anhand des Materials.',
         mat: tab(['Zeit in h', 'Kolben A: 10 g/L (Mio./mL)', 'Kolben B: 2 g/L (Mio./mL)'], zs.map(t => [t, fmt(dichte(A, t), dichte(A, t) < 10 ? 2 : 1), fmt(dichte(B, t), dichte(B, t) < 10 ? 2 : 1)])),
-        html: (i, a) => `<label class="f">Die Aussage ist …</label>${radios(i, 'u', ['zutreffend', 'nur teilweise zutreffend bzw. nicht haltbar'], a.u)}<label class="f" style="margin-top:.75rem">Begründung</label>${radios(i, 'b', o.map(x => x[1]), a.b)}`,
-        bew: a => { const p = (a.u === 1 ? 1 : 0) + (a.b !== undefined && o[a.b][0] === 1 ? 2 : 0); return {p, t: 'Bis etwa 12 h sind beide Kulturen gleich dicht – das Wachstumstempo hängt nicht vom Zucker ab. Mehr Zucker erhöht nur die Kapazität.'}; }}; }
+        html: (i, a) => `<label class="f">Die Aussage ist …</label>${radios(i, 'u', ['zutreffend', 'nicht haltbar'], a.u)}<label class="f" style="margin-top:.75rem">Begründung</label>${radios(i, 'b', o.map(x => x[1]), a.b)}`,
+        bew: a => { const p = (a.u === 1 ? 1 : 0) + (a.b !== undefined && o[a.b][0] === 1 ? 2 : 0); return {p, t: 'Bis etwa 12 h sind beide Kulturen gleich dicht – das Wachstumstempo hängt nicht vom Zucker ab. Mehr Zucker erhöht nur die Kapazität.'}; }}; },
+    () => { const c = kultur(pick([5, 10]), 30, .2, 1), zs = []; for (let t = 0; t <= Math.ceil(c.t95 + 6); t += 2) zs.push(t); const d = zs.map(t => dichte(c, t)), zu = zs.slice(1).map((t, k) => d[k + 1] - d[k]), best = zu.indexOf(Math.max(...zu));
+      const ab = zs.slice(1).map((t, k) => `${zs[k]}–${t} h`);
+      return {op: 'Ermitteln', afb: 'II', pkt: 2, text: 'Material: Zelldichte einer Hefekultur (fiktive Daten). Ermitteln Sie den Zeitabschnitt, in dem die Zelldichte am stärksten zunimmt (absolute Zunahme in Mio. Zellen/mL).',
+        mat: tab(['Zeit in h', 'Zelldichte in Mio. Zellen/mL'], zs.map((t, k) => [t, fmt(d[k], d[k] < 10 ? 2 : 1)])),
+        html: (i, a) => `<label class="f">stärkste Zunahme im Abschnitt</label>${auswahl(i, 'a', ab, a.a)}`,
+        bew: a => { const w = a.a === undefined || a.a === '' ? -9 : +a.a, p = w === best ? 2 : Math.abs(w - best) === 1 ? 1 : 0; return {p, t: `Stärkste Zunahme zwischen ${ab[best]} (etwa bei der halben Kapazität K/2 ≈ ${fmt(c.K / 2)} Mio. Zellen/mL) – danach bremsen knapper werdende Ressourcen das Wachstum.`}; }}; }
   ]
 };
 function taxName2(f, id) { return f.taxa.find(t => t[0] === id)[1]; }
@@ -1606,7 +1691,7 @@ function klick2(t) {
   if (t.id === 'kopie2') {
     const f = fl(), bp = bewPlan2(), bb = bewBest(), ba = bewAw2(), kA = kenn(S2.daten.nA), kB = kenn(S2.daten.nB);
     const txt = [`Freilandlabor – ${f.titel} (${S.modus === 'test' ? 'Test' : 'Übung'})`, `Probenplan ${bp.p}/${bp.max}, Bestimmen ${bb.p}/${bb.max}, Auswertung ${ba.p}/${ba.max}, gesamt ${bp.p + bb.p + ba.p}/${bp.max + bb.max + ba.max}`,
-      `A: ${f.taxa.map((x, i) => x[1] + ' ' + S2.daten.nA[i]).join(', ')} (D ≈ ${kA.D === null ? '–' : fmt(kA.D, 2)})`, `B: ${f.taxa.map((x, i) => x[1] + ' ' + S2.daten.nB[i]).join(', ')} (D ≈ ${kB.D === null ? '–' : fmt(kB.D, 2)})`, 'Ergebnissatz: ' + (S2.aw.text || '–')].join('\n');
+      `A: ${f.taxa.map((x, i) => x[1] + ' ' + S2.daten.nA[i]).join(', ')}`, `B: ${f.taxa.map((x, i) => x[1] + ' ' + S2.daten.nB[i]).join(', ')}`, 'Ergebnissatz: ' + (S2.aw.text || '–')].join('\n');
     try { navigator.clipboard.writeText(txt).then(() => $('#kopie2Info').textContent = 'Kopiert.', () => $('#kopie2Info').textContent = 'Kopieren nicht möglich.'); } catch (_) { $('#kopie2Info').textContent = 'Kopieren nicht möglich.'; }
   }
 }
@@ -1629,7 +1714,7 @@ function eingabe2(e) {
     else if (t.name === 'avd') a.avd = +t.value;
     else if (d.gr2) t.checked ? a.gr.add(+d.gr2) : a.gr.delete(+d.gr2);
     else if (d.zv2) t.checked ? a.zv.add(d.zv2) : a.zv.delete(d.zv2);
-    else if (d.a2) { if (d.a2.endsWith('Nb')) { a[d.a2] = t.checked; const fld = document.querySelector(`[data-a2="${d.a2.slice(0, -2)}"]`); if (fld) fld.disabled = t.checked; } else a[d.a2] = t.value; }
+    else if (d.a2) a[d.a2] = t.value;
     if (S2.fb.aw) $('#fb2Aw').innerHTML = fbListe(bewAw2());
   }
 }
@@ -1695,6 +1780,9 @@ const beiEingabe = e => {
 };
 document.addEventListener('input', beiEingabe);
 document.addEventListener('change', e => { if (e.target.tagName === 'SELECT') beiEingabe(e); });
+// Antwortreihenfolge bei jedem Laden neu mischen (richtige Antwort steht nicht immer an derselben Stelle)
+[...Object.values(SZ).flatMap(z => [z.hyp, z.kontr, z.achsen]), ...Object.values(FL).flatMap(f => [f.hyp, f.meth, f.gruende]),
+  K2, VERT, AVD, MC1.toleranz, MC1.praeferenz, P3.hyp, P3.kontr, P3.achsen, ...Object.values(P3.mc)].forEach(mische);
 const io = new IntersectionObserver(es => $('#navTitel').classList.toggle('zeigen', !es[0].isIntersecting));
 io.observe($('#h1'));
 render();
