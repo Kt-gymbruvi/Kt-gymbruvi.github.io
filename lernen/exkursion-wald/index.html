@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html data-theme="light" lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Exkursion Wald</title>
+<style>
+/* Schul-Layout Lehrraum (Gymnasium Bruchhausen-Vilsen): hell, Dunkelgrün = gewählt, Orange = Fokus.
+   Exkursion Wald: Bestimmen, Messen, Ordnen. */
+:root{color-scheme:light;
+--navy:#0f5c47;--navy-dunkel:#0a3d30;--tuerkis:#ff8a14;--tuerkis-hell:#ffb067;
+--seite:#f3f6f2;--flaeche:#fff;--flaeche-2:#e8efeb;--flaeche-hoch:#fff;--glas:rgb(255 255 255/.78);--schwebe:rgb(15 92 71/.07);--druecken:rgb(15 92 71/.12);
+--text:#0c3d31;--text-2:#5b6f68;--haarlinie:rgb(15 92 71/.1);--linie:#d9e4de;--linie-stark:#a3b8ae;--verweis:#0f5c47;
+--akzent:#0f5c47;--akzent-text:#fff;--akzent-hell:#fff1e0;--gewaehlt:#0f5c47;--gewaehlt-text:#fff;--fokus:#d96d00;--fehler:#c4291f;
+--schatten:0 1px 2px rgb(15 92 71/.06),0 8px 28px rgb(15 92 71/.1);--schatten-klein:0 1px 2px rgb(15 92 71/.06),0 2px 8px rgb(15 92 71/.05);
+--unterrichten:#1d4fc4;--unterrichten-hell:#e6eefc;--interaktion:#6a3fb8;--interaktion-hell:#efe9fb;--lernen:#b25a00;--lernen-hell:#fff0dc;--bibliothek:#2d6a2f;--bibliothek-hell:#e6f4e3;
+--schrift:-apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,'Segoe UI Variable Text','Segoe UI',Roboto,Arial,sans-serif;
+--radius:.75rem;--radius-gross:1.25rem;--breite:76rem;--rand:.5rem;--schnell:160ms cubic-bezier(.25,.1,.25,1)}
+:root[data-design=dunkel],:root[data-theme=dark]:not([data-design=hell]){color-scheme:dark;
+--seite:#07241c;--flaeche:#0d3329;--flaeche-2:#144536;--flaeche-hoch:#1d5a47;--glas:rgb(13 51 41/.92);--schwebe:rgb(255 255 255/.08);--druecken:rgb(255 255 255/.14);
+--text:#fff;--text-2:#b6d3c7;--haarlinie:rgb(255 255 255/.1);--linie:#215545;--linie-stark:#3f7d68;--verweis:#ffb067;
+--akzent:#ff8a14;--akzent-text:#2b1500;--akzent-hell:#3a2410;--gewaehlt:#ff8a14;--gewaehlt-text:#2b1500;--fokus:#ffb067;--fehler:#ffb4ab;
+--schatten:0 1px 2px rgb(0 0 0/.3),0 8px 28px rgb(0 0 0/.35);--schatten-klein:0 1px 2px rgb(0 0 0/.3),0 2px 8px rgb(0 0 0/.2);
+--unterrichten:#a9c5ff;--unterrichten-hell:#17357a;--interaktion:#cdbbff;--interaktion-hell:#36257a;--lernen:#ffc980;--lernen-hell:#4d3105;--bibliothek:#a6dba2;--bibliothek-hell:#1c4320}
+@media (prefers-color-scheme:dark){:root:not([data-design=hell]):not([data-theme=light]){color-scheme:dark;
+--seite:#07241c;--flaeche:#0d3329;--flaeche-2:#144536;--flaeche-hoch:#1d5a47;--glas:rgb(13 51 41/.92);--schwebe:rgb(255 255 255/.08);--druecken:rgb(255 255 255/.14);
+--text:#fff;--text-2:#b6d3c7;--haarlinie:rgb(255 255 255/.1);--linie:#215545;--linie-stark:#3f7d68;--verweis:#ffb067;
+--akzent:#ff8a14;--akzent-text:#2b1500;--akzent-hell:#3a2410;--gewaehlt:#ff8a14;--gewaehlt-text:#2b1500;--fokus:#ffb067;--fehler:#ffb4ab;
+--schatten:0 1px 2px rgb(0 0 0/.3),0 8px 28px rgb(0 0 0/.35);--schatten-klein:0 1px 2px rgb(0 0 0/.3),0 2px 8px rgb(0 0 0/.2);
+--unterrichten:#a9c5ff;--unterrichten-hell:#17357a;--interaktion:#cdbbff;--interaktion-hell:#36257a;--lernen:#ffc980;--lernen-hell:#4d3105;--bibliothek:#a6dba2;--bibliothek-hell:#1c4320}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:5rem}
+body{margin:0;min-height:100vh;background:var(--seite);color:var(--text);font:1.0625rem/1.5 var(--schrift);letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom,0px)}
+h1,h2,h3{font-weight:700;letter-spacing:-.02em;margin:0}
+a{color:var(--verweis)}
+:focus-visible{outline:3px solid var(--fokus);outline-offset:2px}
+button{font:inherit;color:inherit}
+.weite{width:min(var(--breite),100% - 2rem);margin-inline:auto}
+.karte{border:1px solid var(--haarlinie);border-radius:var(--radius-gross);background:var(--flaeche);box-shadow:var(--schatten-klein)}
+.knopf{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:3rem;padding:.5rem 1.25rem;border:0;border-radius:999px;background:var(--akzent);color:var(--akzent-text);font-weight:600;cursor:pointer;transition:transform var(--schnell)}
+.knopf:active{transform:scale(.96)}
+.knopf:disabled{opacity:.5;cursor:not-allowed}
+.knopf.zweit{background:var(--flaeche-2);color:var(--text)}
+.knopf.leise{background:transparent;color:var(--verweis)}
+.knopf.klein{min-height:2.25rem;padding:.25rem .9rem;font-size:.9375rem}
+.chip{display:inline-flex;align-items:center;gap:.35rem;border-radius:999px;background:var(--flaeche-2);color:var(--text-2);font-size:.8125rem;font-weight:500;padding:.15rem .7rem}
+.kleintitel{font-size:.8125rem;font-weight:600;text-transform:uppercase;letter-spacing:.02em;color:var(--text-2);margin:1.3rem 0 .45rem .25rem}
+.seg{display:inline-flex;flex-wrap:wrap;gap:.25rem;padding:.25rem;border-radius:999px;background:var(--flaeche-2);max-width:100%}
+.seg button{min-height:2.5rem;padding:.3rem 1rem;border:0;border-radius:999px;background:transparent;font-weight:500;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--flaeche-hoch);box-shadow:var(--schatten-klein);font-weight:600}
+.rueck{border-radius:var(--radius);padding:.75rem 1rem;margin-top:.9rem}
+.rueck.gut{background:var(--bibliothek-hell);box-shadow:inset 4px 0 0 var(--bibliothek)}
+.rueck.halb{background:var(--lernen-hell);box-shadow:inset 4px 0 0 var(--lernen)}
+.rueck ul,.panel ul{margin:.35rem 0 0;padding-left:1.2rem}
+.rueck li,.panel li{margin:.25rem 0}
+.merk{margin-top:.9rem;padding:.7rem .9rem;border-radius:var(--radius);background:var(--akzent-hell)}
+.klein{font-size:.9375rem;color:var(--text-2)}
+.zeile{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:1rem}
+.panel{padding:1.25rem}
+.panel h2{font-size:1.35rem;margin:.35rem 0 .4rem}
+.panel h3{font-size:1.1rem;margin:.9rem 0 .2rem}
+.panel p{margin:.45rem 0}
+.scroller{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.wisch{display:none;font-size:.875rem;color:var(--text-2);margin:.4rem .25rem 0}
+@media (max-width:720px){.wisch{display:block}}
+.zwei{display:grid;gap:1.25rem;margin-top:1rem;align-items:start}
+@media (min-width:960px){.zwei{grid-template-columns:minmax(0,1.45fr) minmax(0,.85fr);gap:2rem}}
+.stapel{display:flex;flex-wrap:wrap;gap:.5rem;min-height:2.75rem;margin-top:.5rem}
+.karte-v{min-height:2.75rem;padding:.35rem .95rem;border:1px solid var(--haarlinie);border-radius:999px;background:var(--flaeche);box-shadow:var(--schatten-klein);cursor:pointer;font-weight:500}
+.karte-v[aria-pressed=true]{background:var(--gewaehlt);color:var(--gewaehlt-text);border-color:transparent;font-weight:600}
+.karte-v.richtig{box-shadow:inset 0 0 0 2px var(--bibliothek);background:var(--bibliothek-hell)}
+.karte-v.falsch{box-shadow:inset 0 0 0 2px var(--fehler);background:color-mix(in srgb,var(--fehler) 10%,var(--flaeche))}
+.optionen{display:grid;gap:.5rem;margin-top:.6rem}
+.optionen button{min-height:3rem;padding:.6rem 1rem;border-radius:var(--radius);border:0;background:var(--flaeche-2);text-align:left;cursor:pointer;font-weight:500}
+.optionen button:disabled{cursor:default}
+.optionen .richtig{background:var(--bibliothek-hell);box-shadow:inset 0 0 0 2px var(--bibliothek)}
+.optionen .falsch{background:color-mix(in srgb,var(--fehler) 10%,var(--flaeche));box-shadow:inset 0 0 0 2px var(--fehler)}
+.schalter{display:flex;align-items:center;gap:.75rem;width:100%;min-height:3rem;padding:.45rem 1rem;border:0;background:transparent;text-align:left;cursor:pointer}
+.schalter:hover{background:var(--schwebe)}
+.sw{position:relative;width:2.9rem;height:1.75rem;border-radius:999px;background:var(--linie-stark);flex:none;transition:background var(--schnell)}
+.sw::after{content:"";position:absolute;top:.2rem;left:.2rem;width:1.35rem;height:1.35rem;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0/.25);transition:transform var(--schnell)}
+[aria-checked=true] .sw{background:var(--gewaehlt)}
+[aria-checked=true] .sw::after{transform:translateX(1.15rem)}
+</style>
+<link rel="stylesheet" href="../schriften/schriften.css">
+<link rel="stylesheet" href="../lernstil.css">
+<script src="../lehrkraft.js"></script>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:30;padding:var(--rand);padding-top:calc(var(--rand) + env(safe-area-inset-top,0px))}
+.nav-innen{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:3.25rem;padding:.25rem;border:1px solid var(--haarlinie);border-radius:999px;background:var(--glas);box-shadow:var(--schatten);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);width:min(var(--breite),100%);margin-inline:auto}
+.nav-zurueck{justify-self:start;display:inline-flex;align-items:center;min-height:2.75rem;padding:0 1rem;border-radius:999px;color:var(--verweis);text-decoration:none;font-weight:500;white-space:nowrap}
+.nav-zurueck:hover{background:var(--schwebe)}
+.nav-titel{font-weight:600;font-size:.9375rem;opacity:0;transition:opacity var(--schnell);white-space:nowrap}
+.nav-titel.sichtbar{opacity:1}
+@media (max-width:480px){.nav-titel{display:none}}
+.rundknopf{justify-self:end;width:2.75rem;height:2.75rem;border-radius:50%;border:0;background:transparent;display:grid;place-items:center;cursor:pointer}
+.rundknopf:hover{background:var(--schwebe)}
+.kopf{padding:1.1rem 0 .9rem}
+.pfad{font-size:.9375rem;color:var(--text-2);margin:0 0 .3rem}
+.kopf h1{font-size:clamp(1.9rem,4vw,2.5rem);line-height:1.1}
+.kopf p{max-width:66ch;color:var(--text-2);margin:.55rem 0 1rem}
+.hauptseg button{min-height:3rem;padding:.4rem 1.2rem;font-size:1rem}
+@media (max-width:560px){.hauptseg{display:flex;width:100%}.hauptseg button{flex:1 1 0;padding:.4rem .3rem;font-size:.9rem}}
+</style>
+<nav class="nav" aria-label="Navigation">
+  <div class="nav-innen">
+    <a class="nav-zurueck" href="../">‹ Lernangebote</a>
+    <span class="nav-titel" id="navTitel">Exkursion Wald</span>
+    <button class="rundknopf" id="design" aria-label="Hell oder dunkel umschalten"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+</nav>
+
+<main class="weite">
+<header class="kopf">
+  <p class="pfad">Biologie › Klasse 8 › Ökologie › Exkursion Wald</p>
+  <h1 id="titel">Exkursion Wald</h1>
+  <p>Bestimme Bäume und Bodentiere, miss Licht, Temperatur und Luftfeuchtigkeit an verschiedenen Standorten und ordne die Lebewesen des Waldes in ein System ein.</p>
+  <div class="seg hauptseg" role="group" aria-label="Bereich wählen">
+    <button data-tab="bestimmen">Bestimmen</button><button data-tab="messen">Messen</button><button data-tab="ordnen">Ordnen</button>
+  </div>
+</header>
+
+<style>
+:root{--bildgrund:#f4f8ef}
+:root[data-design=dunkel],:root[data-theme=dark]:not([data-design=hell]){--bildgrund:#e3ecdc}
+@media (prefers-color-scheme:dark){:root:not([data-design=hell]):not([data-theme=light]){--bildgrund:#e3ecdc}}
+.ic{display:block;width:100%;height:auto}
+.wahlen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin-top:.9rem}
+@media (max-width:480px){.wahlen{gap:.5rem}.wahl{padding:.4rem}.wahl span{font-size:.9375rem}}
+.wahl{display:flex;flex-direction:column;gap:.5rem;padding:.6rem;border:1px solid var(--haarlinie);border-radius:var(--radius-gross);background:var(--flaeche);box-shadow:var(--schatten-klein);cursor:pointer;text-align:left;transition:transform var(--schnell),box-shadow var(--schnell)}
+.wahl:hover{box-shadow:var(--schatten);transform:translateY(-1px)}
+.wahl:active{transform:scale(.985)}
+.wahl .bild{border-radius:var(--radius);background:var(--bildgrund);padding:.3rem}
+.wahl span{font-weight:600;padding:0 .3rem .2rem;line-height:1.35}
+.ergebnis{display:grid;gap:1rem;margin-top:.8rem}
+@media (min-width:640px){.ergebnis{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
+.ergebnis .bild{border-radius:var(--radius);background:var(--bildgrund);padding:.4rem}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem;margin:.4rem 0}
+.chip.p{background:var(--bibliothek-hell);color:var(--bibliothek)}
+.chip.k{background:var(--unterrichten-hell);color:var(--unterrichten)}
+.chip.d{background:var(--lernen-hell);color:var(--lernen)}
+.weg{margin:.5rem 0 0;padding-left:1.3rem}
+.weg li{margin:.3rem 0}
+.weg small{display:block;color:var(--text-2);font-size:.875rem}
+.felder{display:grid;grid-template-columns:repeat(auto-fill,minmax(11rem,1fr));gap:.7rem;margin-top:.7rem}
+.feld label{display:block;font-weight:600;font-size:.9375rem;margin-bottom:.25rem}
+.feld small{display:block;font-size:.8125rem;color:var(--text-2);margin-top:.2rem}
+.feld input,.feld select,textarea{width:100%;min-height:3rem;padding:.5rem .8rem;border:0;border-radius:var(--radius);background:var(--flaeche-2);font:inherit;color:var(--text);font-variant-numeric:tabular-nums}
+textarea{min-height:6rem;font-size:.875rem;font-family:ui-monospace,Menlo,Consolas,monospace;resize:vertical}
+.feld input:focus,.feld select:focus,textarea:focus{outline:none;background:var(--flaeche);box-shadow:0 0 0 1px var(--haarlinie),0 0 0 4px color-mix(in srgb,var(--fokus) 35%,transparent)}
+.feld input.warn{box-shadow:inset 0 0 0 2px var(--lernen)}
+.daten{width:100%;border-collapse:collapse;margin-top:.6rem;font-size:.9375rem;font-variant-numeric:tabular-nums}
+.daten th,.daten td{padding:.45rem .5rem;border-bottom:1px solid var(--haarlinie);text-align:left;vertical-align:top}
+.daten th{font-size:.8125rem;color:var(--text-2);font-weight:600}
+.daten td.z,.daten th.z{text-align:right}
+.weg-knopf{min-height:2.25rem;min-width:2.25rem;border:0;border-radius:999px;background:transparent;color:var(--text-2);cursor:pointer}
+.weg-knopf:hover{background:var(--schwebe);color:var(--fehler)}
+.leer{border-radius:var(--radius-gross);background:var(--flaeche-2);color:var(--text-2);text-align:center;padding:1.5rem 1rem;margin-top:.7rem}
+.subseg{margin:.2rem 0 .3rem}
+#diagramm{display:block;width:100%;min-width:520px;height:auto}
+.liste-sicher li{margin:.35rem 0}
+.hinweis-bsp{display:inline-flex;margin-left:.4rem}
+/* Ordnen */
+.reich{border-radius:var(--radius-gross);padding:.8rem;margin-top:.8rem}
+.reich>h3{margin:0 0 .4rem;font-size:1.05rem}
+.reich.pf{background:var(--bibliothek-hell)}
+.reich.pi{background:var(--lernen-hell)}
+.reich.ti{background:var(--unterrichten-hell)}
+.ast{border-left:3px solid var(--linie-stark);padding-left:.7rem;margin:.6rem 0 0 .2rem}
+.ast>b{display:block;font-size:.9375rem;margin-bottom:.35rem}
+.zonen{display:grid;grid-template-columns:repeat(auto-fill,minmax(10rem,1fr));gap:.5rem}
+.zone{min-height:4.6rem;padding:.5rem .6rem;border:1.5px dashed var(--linie-stark);border-radius:var(--radius);background:var(--flaeche);cursor:pointer}
+.zone.ziel{border:1.5px solid var(--fokus);box-shadow:0 0 0 3px color-mix(in srgb,var(--fokus) 25%,transparent)}
+.zone>strong{display:block;font-size:.9375rem}
+.zone>small{display:block;font-size:.8125rem;color:var(--text-2);margin-top:.1rem}
+.zone .stapel{min-height:0;margin-top:.35rem;gap:.3rem}
+.zone .karte-v{min-height:2.25rem;padding:.2rem .7rem;font-size:.9rem}
+.oben-stapel{position:sticky;top:4.6rem;z-index:5;background:var(--flaeche);padding:.5rem 0 .6rem;border-bottom:1px solid var(--haarlinie)}
+</style>
+
+<section id="tab-bestimmen" class="tab" aria-label="Bestimmen" hidden>
+  <div class="zwei">
+    <div class="karte panel" id="bLinks"></div>
+    <div class="karte panel" id="bRechts"></div>
+  </div>
+</section>
+
+<section id="tab-messen" class="tab" aria-label="Messen" hidden>
+  <div class="seg subseg" role="group" aria-label="Teil wählen">
+    <button data-sub="vorbereiten">Vorbereiten</button><button data-sub="eingeben">Messwerte eingeben</button><button data-sub="auswerten">Auswerten</button><button data-sub="teilen">Daten teilen</button>
+  </div>
+  <div id="mInhalt"></div>
+</section>
+
+<section id="tab-ordnen" class="tab" aria-label="Ordnen" hidden>
+  <div class="karte panel" id="oPanel"></div>
+</section>
+
+<footer class="fuss">
+  <p><strong>Gymnasium Bruchhausen-Vilsen</strong>, Biologie Klasse 8: Ökologie, Exkursion Wald (Artenbestimmung, Messung der Umweltfaktoren, FW GV 8, EG 2.3, EG 2.6, KK 1)</p>
+  <p>Die Bilder sind vereinfachte Zeichnungen, die Bestimmungsschlüssel enthalten nur häufige Arten. Vor der Exkursion erstellt die Lehrkraft eine Gefährdungsbeurteilung nach den Vorgaben der Schule. Alle Eingaben bleiben auf diesem Gerät. Bitte nur Gruppenkürzel eintragen, keine Namen.</p>
+</footer>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mische=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const neueId=()=>Math.random().toString(36).slice(2,9);
+const zahl=v=>{const n=parseFloat(String(v).replace(',','.'));return isNaN(n)?null:n};
+const fmt=(v,d=1)=>v==null?'–':(Math.round(v*10**d)/10**d).toLocaleString('de-DE');
+
+/* ===== Zustand ===== */
+const KEY='exkursion-wald-v1';
+let S={tab:'bestimmen',gruppe:'',standort:'innen',best:{sch:'baum',pfad:[]},funde:[],mess:[],sub:'vorbereiten',faktor:'licht',rel:false,mc:{},ord:null,loeschen:false};
+try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d)S=Object.assign(S,d)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+const STANDORTE=[['innen','Waldinneres (Laubwald)','Waldinneres'],['nadel','Nadelwald','Nadelwald'],['rand','Waldrand','Waldrand'],['lichtung','Lichtung','Lichtung'],['offen','Offenland (Wiese oder Feld)','Offenland']];
+const stName=(id,k=1)=>(STANDORTE.find(s=>s[0]===id)||['','unbekannt','?'])[k];
+const stOptionen=sel=>STANDORTE.map(([id,n])=>`<option value="${id}" ${id===sel?'selected':''}>${n}</option>`).join('');
+
+/* ===== Zeichnungen ===== */
+const GR='#8fc46a',GRS='#2f6b2a';
+function wf(form,t,W){
+  if(form==='ei')return W*Math.pow(Math.sin(Math.PI*Math.pow(t,.8)),.9);
+  if(form==='lanzett')return W*Math.pow(Math.sin(Math.PI*t),1.1);
+  if(form==='umgekehrt')return W*Math.pow(Math.sin(Math.PI*Math.pow(t,1.6)),.9);
+  if(form==='dreieck')return W*1.15*Math.min(1,t*4.5)*Math.pow(1-t,.85);
+  if(form==='herz')return W*Math.pow(Math.sin(Math.PI*(.12+.88*t)),.75);
+  if(form==='eiche')return W*Math.sin(Math.PI*Math.pow(t,.85))*(.5+.5*Math.abs(Math.cos(Math.PI*4*t)));
+  return 0;
+}
+function blatt(x,y,rot,L,W,form,saege=0,nerven=0,stiel=0){
+  const N=56,P=[];
+  for(let i=0;i<=N;i++){const t=i/N,w=wf(form,t,W),z=(saege&&i%2&&i<N-1&&i>1)?saege:0;let yy=-t*L;if(form==='herz'&&t<.22)yy+=(.22-t)*L*1.1;P.push([w+z,yy])}
+  const r=P.map(([a,b])=>`${a.toFixed(1)},${b.toFixed(1)}`),l=P.slice().reverse().map(([a,b])=>`${(-a).toFixed(1)},${b.toFixed(1)}`);
+  let n='';for(let k=1;k<=nerven;k++){const t=.06+k/(nerven+1)*.86,w=wf(form,t,W)*.85;n+=`<path d="M0 ${(-t*L).toFixed(1)}L${w.toFixed(1)} ${(-(t+.07)*L).toFixed(1)}M0 ${(-t*L).toFixed(1)}L${(-w).toFixed(1)} ${(-(t+.07)*L).toFixed(1)}"/>`}
+  return `<g transform="translate(${x} ${y}) rotate(${rot})">${stiel?`<line x1="0" y1="0" x2="0" y2="${stiel}" stroke="${GRS}" stroke-width="1.6"/>`:''}<path d="M0,0 L${r.join(' L')} L${l.join(' L')} Z" fill="${GR}" stroke="${GRS}" stroke-width="1.3" stroke-linejoin="round"/><g stroke="${GRS}" stroke-width=".8" opacity=".75"><line x1="0" y1="0" x2="0" y2="${(-L*.94).toFixed(1)}"/>${n}</g></g>`;
+}
+function fieder(paare,L,W,s,extra=''){
+  const top=L+4,bot=94;let h=`<line x1="60" y1="${bot+4}" x2="60" y2="${top}" stroke="${GRS}" stroke-width="1.8"/>`;
+  for(let k=0;k<paare;k++){const y=bot-8-k*((bot-8-top-4)/(paare-1||1));h+=blatt(60,y,-64,L,W,'lanzett',s,0)+blatt(60,y,64,L,W,'lanzett',s,0)}
+  return h+blatt(60,top,0,L,W,'lanzett',s,0)+extra;
+}
+function ahorn(){
+  const R=36,cx=60,cy=52,P=[];
+  for(let i=0;i<=120;i++){const th=i/120*Math.PI*2,lobe=Math.pow((1+Math.cos(5*th))/2,1.1),f=.82+.18*Math.cos(th),r=R*(.5+.5*lobe)*f+(i%2?1.4:0);P.push(`${(cx+r*Math.sin(th)).toFixed(1)},${(cy-r*Math.cos(th)).toFixed(1)}`)}
+  return `<line x1="60" y1="${cy}" x2="60" y2="98" stroke="${GRS}" stroke-width="1.8"/><path d="M${P.join(' L')}Z" fill="${GR}" stroke="${GRS}" stroke-width="1.3" stroke-linejoin="round"/><g stroke="${GRS}" stroke-width=".8" opacity=".75">${[0,72,144,216,288].map(a=>`<line x1="60" y1="${cy}" x2="${(60+R*.85*Math.sin(a*Math.PI/180)*(.82+.18*Math.cos(a*Math.PI/180))).toFixed(1)}" y2="${(cy-R*.85*Math.cos(a*Math.PI/180)*(.82+.18*Math.cos(a*Math.PI/180))).toFixed(1)}"/>`).join('')}</g>`;
+}
+function kastanie(){const w=[-78,-52,-26,0,26,52,78],l=[30,40,50,56,50,40,30];return `<line x1="60" y1="80" x2="60" y2="99" stroke="${GRS}" stroke-width="1.8"/>`+w.map((a,i)=>blatt(60,80,a*1.12,l[i]*1.1,l[i]*.19,'umgekehrt',.8,4)).join('')}
+const TW=Math.atan2(-64,92)*180/Math.PI;
+function zweig(n,cb){let s='';for(let i=0;i<n;i++){const t=(i+.5)/n;s+=cb(14+92*t,84-64*t,i)}return `<line x1="12" y1="86" x2="108" y2="18" stroke="#7a5a3a" stroke-width="3.2" stroke-linecap="round"/>`+s}
+const strahl=(x,y,a,len,c,w)=>{const r=a*Math.PI/180;return `<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${(x+len*Math.cos(r)).toFixed(1)}" y2="${(y+len*Math.sin(r)).toFixed(1)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`};
+const NADEL={
+  fichte:()=>zweig(12,(x,y)=>[60,95,130,-60,-95,-130].map(s=>strahl(x,y,TW+s,10,'#2a5f2e',1.8)).join('')),
+  douglasie:()=>zweig(14,(x,y)=>strahl(x,y,TW+82,13,'#4c8f3f',2.8)+strahl(x,y,TW-82,13,'#4c8f3f',2.8)),
+  kiefer:()=>zweig(7,(x,y,i)=>{const s=i%2?52:-52;return strahl(x,y,TW+s,30,'#2e6b38',1.6)+strahl(x,y,TW+s+(s>0?12:-12),29,'#2e6b38',1.6)+`<circle cx="${x}" cy="${y}" r="1.8" fill="#7a5a3a"/>`}),
+  laerche:()=>zweig(5,(x,y)=>{let s='';for(let k=0;k<16;k++)s+=strahl(x,y,k*22.5+7,10,'#79b84c',1.5);return s+`<circle cx="${x}" cy="${y}" r="2.8" fill="#7a5a3a"/>`})
+};
+/* Tiere */
+const BR='#6b4a2e',BRS='#3b2716';
+const bein=(pts,c=BRS,w=1.6)=>`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+function sechsBeine(y0,dy,breit=26){let s='';for(let k=0;k<3;k++){const y=y0+k*dy;[1,-1].forEach(d=>{s+=bein([[60+d*5,y],[60+d*(breit*.65),y-6+k*7],[60+d*breit,y-12+k*16]])})}return s}
+const fuehler=(y,l=16,spr=12)=>bein([[57,y],[60-spr,y-l]],BRS,1.2)+bein([[63,y],[60+spr,y-l]],BRS,1.2);
+const TIER={
+  laufkaefer:()=>sechsBeine(33,6)+fuehler(18)+`<circle cx="60" cy="22" r="6" fill="#2a2a32"/><ellipse cx="60" cy="34" rx="8" ry="7" fill="#2a2a32"/><ellipse cx="60" cy="62" rx="14" ry="22" fill="#2e3b4e"/><line x1="60" y1="41" x2="60" y2="84" stroke="#151a22" stroke-width="1.2"/><path d="M54 50 q-3 12 0 26" stroke="#7d93b3" stroke-width="1.5" fill="none" opacity=".7"/>`,
+  ameise:()=>sechsBeine(36,5,24)+fuehler(20,14,14)+`<circle cx="60" cy="24" r="6.5" fill="#8a3b1c"/><ellipse cx="60" cy="38" rx="4.5" ry="8" fill="#8a3b1c"/><circle cx="60" cy="50" r="2.6" fill="#5a2610"/><ellipse cx="60" cy="66" rx="11" ry="13" fill="#3a1d10"/>`,
+  ohrwurm:()=>sechsBeine(30,5,20)+fuehler(16,14,10)+`<circle cx="60" cy="20" r="5" fill="#6d3a1f"/><rect x="55" y="25" width="10" height="12" rx="3" fill="#8a4d26"/><rect x="54" y="37" width="12" height="38" rx="5" fill="#7a4220"/>${[45,52,59,66].map(y=>`<line x1="54" y1="${y}" x2="66" y2="${y}" stroke="#4a2611" stroke-width="1"/>`).join('')}<path d="M56 74 q-8 10 2 20 M64 74 q8 10 -2 20" stroke="#4a2611" stroke-width="2.4" fill="none" stroke-linecap="round"/>`,
+  springschwanz:()=>`<g transform="translate(60 52) scale(.75) translate(-60 -52)">${bein([[56,34],[44,20]],BRS,1.4)+bein([[64,34],[76,20]],BRS,1.4)}<circle cx="60" cy="38" r="7" fill="#7c7a6e"/><ellipse cx="60" cy="58" rx="12" ry="17" fill="#8f8c7d"/>${[[44,44],[46,52],[46,60]].map(([x,y])=>bein([[52,y],[x,y+6]],BRS,1.3)+bein([[68,y],[120-x,y+6]],BRS,1.3)).join('')}<path d="M57 72 L54 86 M63 72 L66 86" stroke="#4d4b42" stroke-width="2" stroke-linecap="round"/></g><text x="60" y="98" text-anchor="middle" font-size="9" fill="#4d4b42" font-family="var(--schrift)">kleiner als 3 mm</text>`,
+  spinne:()=>{let s='';[[-14,-1],[-5,-1],[4,1],[12,1]].forEach(([dy,dir],k)=>[1,-1].forEach(d=>{s+=bein([[60+d*6,40+dy*.4],[60+d*(22+k*2),40+dy-10*dir*-1-8],[60+d*(36+k*1.5),40+dy*2.1+10]])}));return s+`<circle cx="60" cy="40" r="9" fill="#7a5530"/><ellipse cx="60" cy="66" rx="15" ry="17" fill="#946a3c"/><path d="M60 56v20M53 64h14" stroke="#f4ead8" stroke-width="2.2" stroke-linecap="round"/>`},
+  weberknecht:()=>{let s='';[[-60,-1],[-20,-1],[20,1],[60,1]].forEach(([a,dir],k)=>[1,-1].forEach(d=>{const kx=60+d*(18+k*8),ky=14+k*3,tx=60+d*(36+k*6),ty=96;s+=bein([[60+d*3,50],[kx,ky],[tx,ty]],'#5b4636',1.1)}));return s+`<ellipse cx="60" cy="50" rx="9" ry="7" fill="#8a6a4a"/>`},
+  milbe:()=>{let s='';for(let k=0;k<4;k++)[1,-1].forEach(d=>{const y=44+k*6;s+=bein([[60+d*10,y],[60+d*20,y-4+k*3],[60+d*25,y+2+k*4]],'#6b1d16',1.6)});return s+`<circle cx="60" cy="54" r="15" fill="#c0392b"/><circle cx="60" cy="38" r="4" fill="#a3291e"/><text x="60" y="94" text-anchor="middle" font-size="9" fill="#6b1d16" font-family="var(--schrift)">oft nur 1 bis 2 mm</text>`},
+  assel:()=>{let s=bein([[55,22],[42,8]],BRS,1.3)+bein([[65,22],[78,8]],BRS,1.3);for(let k=0;k<7;k++)[1,-1].forEach(d=>{const y=34+k*7;s+=bein([[60+d*15,y],[60+d*24,y+3]],'#4b5560',1.5)});s+=`<ellipse cx="60" cy="54" rx="18" ry="32" fill="#7d8790"/>`;for(let k=0;k<8;k++)s+=`<path d="M${45+(k===0||k===7?4:0)} ${30+k*6.5} Q60 ${33+k*6.5} ${75-(k===0||k===7?4:0)} ${30+k*6.5}" stroke="#4b5560" stroke-width="1" fill="none"/>`;return s+`<path d="M55 85 l-4 7 M65 85 l4 7" stroke="#4b5560" stroke-width="1.8" stroke-linecap="round"/>`},
+  hundert:()=>{let s=bein([[104,48],[116,36]],BRS,1.2)+bein([[104,52],[116,62]],BRS,1.2);for(let k=0;k<13;k++){const x=12+k*7.2,y=50+Math.sin(k/2)*3;s+=bein([[x+3,y-3],[x+1,y-11]],'#7b4a1e',1.4)+bein([[x+3,y+3],[x+1,y+11]],'#7b4a1e',1.4)}for(let k=0;k<13;k++){const x=12+k*7.2,y=50+Math.sin(k/2)*3;s+=`<rect x="${x.toFixed(1)}" y="${(y-4.5).toFixed(1)}" width="7.6" height="9" rx="2" fill="#b8742f" stroke="#7b4a1e" stroke-width=".8"/>`}return s+`<rect x="104" y="46" width="8" height="8" rx="3" fill="#a5662b"/>`},
+  doppel:()=>{let s='';const P=[];for(let k=0;k<22;k++){const t=k/21,x=10+t*98,y=40+Math.sin(t*Math.PI)*-8+18*t*t;P.push([x,y])}P.forEach(([x,y])=>{s+=bein([[x-1,y+3],[x-2,y+10]],'#2c2320',1.1)+bein([[x+1.5,y+3],[x+1,y+10]],'#2c2320',1.1)});P.forEach(([x,y])=>{s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="#3a3330" stroke="#6a5d55" stroke-width=".8"/>`});const [hx,hy]=P[P.length-1];return s+bein([[hx+3,hy-2],[hx+9,hy-10]],BRS,1.2)},
+  wurm:()=>{const d='M14 62 C 32 30, 52 88, 72 52 S 98 34, 108 44';return `<path d="${d}" stroke="#c98484" stroke-width="10" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#a65e5e" stroke-width="10" fill="none" stroke-dasharray="1.2 3.4"/>`},
+  schnecke:()=>`<path d="M16 80 Q22 70 40 70 L92 70 Q100 66 102 58 Q112 70 98 80 Q90 84 30 84 Q16 84 16 80Z" fill="#b89a74" stroke="#7d6446" stroke-width="1.2"/>${bein([[98,60],[100,40]],'#7d6446',2)+bein([[101,62],[112,46]],'#7d6446',2)}<circle cx="100" cy="40" r="2.4" fill="#4a3a28"/><circle cx="112" cy="46" r="2.4" fill="#4a3a28"/><circle cx="56" cy="50" r="24" fill="#a9763b" stroke="#6e4a22" stroke-width="1.5"/><path d="M52 50 a4 4 0 1 1 8 0 a8 8 0 1 1 -16 0 a12 12 0 1 1 24 0 a16 16 0 1 1 -32 0 a20 20 0 1 1 40 0" stroke="#6e4a22" stroke-width="1.6" fill="none"/>`
+};
+const ICON={
+  ...Object.fromEntries(Object.entries(NADEL).map(([k,f])=>['n_'+k,f])),
+  buche:()=>blatt(60,88,0,76,24,'ei',0,7,8),
+  hainbuche:()=>blatt(60,88,0,76,22,'ei',1.3,12,8),
+  linde:()=>blatt(60,82,-6,70,30,'herz',1,5,14),
+  birke:()=>blatt(60,80,0,64,30,'dreieck',1.5,5,16),
+  eiche:()=>blatt(60,92,0,82,24,'eiche',0,5,4),
+  ahorn,kastanie,
+  esche:()=>fieder(4,27,5.2,.7,`<path d="M54 99 L60 94 L66 99" fill="#1e1e1e"/>`),
+  eberesche:()=>fieder(7,16,3.4,.7,[[92,84],[97,88],[88,90],[95,94],[100,83]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.6" fill="#d8431f" stroke="#8a2a12" stroke-width=".8"/>`).join('')),
+  ...Object.fromEntries(Object.entries(TIER).map(([k,f])=>['t_'+k,f]))
+};
+const svg=k=>`<svg class="ic" viewBox="0 0 120 100" aria-hidden="true">${ICON[k]?ICON[k]():''}</svg>`;
+
+/* ===== Bestimmungsschlüssel ===== */
+const SCHL={
+ baum:{titel:'Bäume',hinweis:'Bestimme mit einem Blatt oder Zweig. Nimm Blätter vom Boden auf und reiß keine Zweige ab.',start:'b1',
+  q:{b1:{f:'Trägt der Zweig Nadeln oder breite Laubblätter?',a:[['Nadeln','n_fichte','b2'],['Breite Laubblätter','buche','b4']]},
+     b2:{f:'Wie sitzen die Nadeln am Zweig?',a:[['Jede Nadel sitzt einzeln am Zweig.','n_fichte','b3'],['Die Nadeln sitzen zu zweit oder in Büscheln zusammen.','n_kiefer','b2b']]},
+     b2b:{f:'Wie viele Nadeln sitzen zusammen?',a:[['Immer zwei lange Nadeln (4 bis 7 cm) zusammen.','n_kiefer','r:kiefer'],['Viele kurze, weiche Nadeln (20 bis 40) in einem Büschel.','n_laerche','r:laerche']]},
+     b3:{f:'Wie sehen die einzelnen Nadeln aus?',a:[['Spitz und stechend, sie stehen rundum vom Zweig ab.','n_fichte','r:fichte'],['Flach und weich, sie stehen fast nur nach links und rechts ab.','n_douglasie','r:douglasie']]},
+     b4:{f:'Besteht das Blatt aus mehreren Teilblättchen an einem Stiel?',a:[['Ja, mehrere Teilblättchen an einem Stiel (zusammengesetztes Blatt).','esche','b5'],['Nein, eine einzige Blattfläche (einfaches Blatt).','buche','b6']]},
+     b5:{f:'Wie sind die Teilblättchen angeordnet?',a:[['Paarweise links und rechts am Stiel, wie eine Feder (gefiedert).','esche','b5b'],['Alle gehen von einem Punkt aus, wie die Finger einer Hand.','kastanie','r:kastanie']]},
+     b5b:{f:'Wie viele Teilblättchen hat das Blatt?',a:[['Meist 9 bis 13 größere Blättchen. Die Knospen am Zweig sind schwarz.','esche','r:esche'],['Meist 11 bis 19 kleine Blättchen. Oft hängen rote Beeren am Baum.','eberesche','r:eberesche']]},
+     b6:{f:'Hat das Blatt tiefe Einbuchtungen (Lappen)?',a:[['Ja, das Blatt ist gelappt.','eiche','b7'],['Nein, das Blatt hat keine Lappen.','buche','b8']]},
+     b7:{f:'Wie sehen die Lappen aus?',a:[['Viele abgerundete Lappen, das Blatt ist länger als breit und kurz gestielt.','eiche','r:eiche'],['Fünf spitze Lappen wie bei einer Hand, das Blatt hat einen langen Stiel.','ahorn','r:ahorn']]},
+     b8:{f:'Wie sieht der Blattrand aus?',a:[['Glatt oder nur leicht gewellt.','buche','r:buche'],['Gesägt, mit vielen kleinen Zähnchen.','hainbuche','b9']]},
+     b9:{f:'Ist der Blattgrund herzförmig eingebuchtet?',a:[['Ja, das Blatt ist herzförmig.','linde','r:linde'],['Nein, der Blattgrund ist gerade oder abgerundet.','hainbuche','b10']]},
+     b10:{f:'Welche Form hat das Blatt?',a:[['Fast dreieckig mit langer Spitze, an einem langen dünnen Stiel.','birke','r:birke'],['Eiförmig mit vielen parallelen Seitennerven, das Blatt wirkt gefaltet.','hainbuche','r:hainbuche']]}},
+  r:{fichte:{n:'Gemeine Fichte',ic:'n_fichte',g:'Nadelbaum',ro:'p',t:'Ihre Zapfen hängen nach unten und fallen als Ganzes ab. In Niedersachsen wurde sie oft in Forsten angepflanzt. Bei Trockenheit leidet sie stark unter dem Borkenkäfer.'},
+     douglasie:{n:'Douglasie',ic:'n_douglasie',g:'Nadelbaum',ro:'p',t:'Zerreibst du eine Nadel, riecht sie nach Zitrone. Die Douglasie stammt aus Nordamerika und wird bei uns in Forsten angepflanzt.'},
+     kiefer:{n:'Waldkiefer',ic:'n_kiefer',g:'Nadelbaum',ro:'p',t:'Die Rinde ist oben am Stamm orange-rötlich. Die Waldkiefer wächst auch auf trockenen, sandigen Böden.'},
+     laerche:{n:'Europäische Lärche',ic:'n_laerche',g:'Nadelbaum',ro:'p',t:'Die Lärche ist der einzige heimische Nadelbaum, der im Herbst seine Nadeln verliert. Vorher werden sie goldgelb.'},
+     kastanie:{n:'Rosskastanie',ic:'kastanie',g:'Laubbaum',ro:'p',t:'Meist 5 bis 7 Teilblättchen. Die Früchte stecken in einer stacheligen Hülle. Sie wächst eher am Waldrand, in Parks und an Straßen.'},
+     esche:{n:'Gemeine Esche',ic:'esche',g:'Laubbaum',ro:'p',t:'Die schwarzen Knospen sind ihr sicherstes Merkmal, auch im Winter. Viele Eschen sind zurzeit durch eine Pilzkrankheit (Eschentriebsterben) geschädigt.'},
+     eberesche:{n:'Eberesche (Vogelbeere)',ic:'eberesche',g:'Laubbaum',ro:'p',t:'Die roten Beeren sind eine wichtige Nahrung für viele Vogelarten. Der Baum wächst oft am Waldrand und auf Lichtungen.'},
+     eiche:{n:'Stieleiche',ic:'eiche',g:'Laubbaum',ro:'p',t:'Die Eicheln hängen an langen Stielen. Auf einer alten Eiche leben besonders viele Insektenarten.'},
+     ahorn:{n:'Ahorn (Berg- oder Spitzahorn)',ic:'ahorn',g:'Laubbaum',ro:'p',t:'Die Früchte haben Flügel und drehen sich beim Herunterfallen wie ein Propeller. Beim Spitzahorn tritt aus dem abgerissenen Stiel weißer Milchsaft aus.'},
+     buche:{n:'Rotbuche',ic:'buche',g:'Laubbaum',ro:'p',t:'Junge Blätter sind am Rand fein behaart. Die Früchte heißen Bucheckern. Die Buche ist einer der häufigsten Laubbäume bei uns. Unter ihrem dichten Kronendach ist es im Sommer sehr dunkel.'},
+     linde:{n:'Winterlinde',ic:'linde',g:'Laubbaum',ro:'p',t:'Auf der Blattunterseite sitzen in den Winkeln der Blattnerven kleine braune Haarbüschel. Die Blüten duften stark und werden von vielen Bienen besucht.'},
+     birke:{n:'Hängebirke',ic:'birke',g:'Laubbaum',ro:'p',t:'Die weiße Rinde ist schon von Weitem zu erkennen. Die Birke wächst schnell und ist oft eine der ersten Baumarten auf freien Flächen.'},
+     hainbuche:{n:'Hainbuche',ic:'hainbuche',g:'Laubbaum',ro:'p',t:'Der Blattrand ist doppelt gesägt. Trotz ihres Namens ist die Hainbuche nicht mit der Rotbuche verwandt, sondern mit der Birke.'}}},
+ boden:{titel:'Bodentiere',hinweis:'Suche in der Laubstreu und unter Totholz. Fange die Tiere vorsichtig mit einem Pinsel oder einem Exhaustor (Saugrohr mit Gazefilter) und setze sie nach dem Bestimmen an derselben Stelle wieder aus.',start:'t1',
+  q:{t1:{f:'Hat das Tier Beine?',a:[['Ja, es hat Beine.','t_assel','t2'],['Nein, es hat keine Beine.','t_wurm','t10']]},
+     t2:{f:'Wie viele Beine hat das Tier?',a:[['Genau 6 Beine.','t_laufkaefer','t3'],['Mehr als 6 Beine.','t_assel','t4']]},
+     t3:{f:'Hat der Hinterleib am Ende eine Zange?',a:[['Ja, am Ende sitzt eine Zange.','t_ohrwurm','r:ohrwurm'],['Nein, keine Zange.','t_laufkaefer','t3b']]},
+     t3b:{f:'Wie groß ist das Tier?',a:[['Winzig (kleiner als 3 mm). Es springt plötzlich weg.','t_springschwanz','r:springschwanz'],['Größer. Es läuft, springt aber nicht.','t_laufkaefer','t3c']]},
+     t3c:{f:'Wie sieht der Körper aus?',a:[['Zwischen Brust und Hinterleib ist eine sehr dünne Taille.','t_ameise','r:ameise'],['Der Hinterleib ist von harten, glänzenden Flügeldecken bedeckt.','t_laufkaefer','r:laufkaefer']]},
+     t4:{f:'Wie viele Beine sind es genau?',a:[['Genau 8 Beine.','t_spinne','t5'],['Mehr als 8 Beine.','t_doppel','t6']]},
+     t5:{f:'Wie groß ist das Tier?',a:[['Winzig und rundlich, oft rot gefärbt.','t_milbe','r:milbe'],['Größer als 3 mm.','t_spinne','t5b']]},
+     t5b:{f:'Wie ist der Körper gebaut?',a:[['Zwei Körperteile mit einer Taille dazwischen.','t_spinne','r:spinne'],['Ein rundlicher Körper ohne Taille, sehr lange, dünne Beine.','t_weberknecht','r:weberknecht']]},
+     t6:{f:'Wie viele Beine sind es?',a:[['14 Beine (7 Paare). Flacher Körper aus Platten.','t_assel','r:assel'],['Sehr viele Beine (mehr als 20).','t_doppel','t7']]},
+     t7:{f:'Wie sind die Beine verteilt?',a:[['Ein Beinpaar an jedem Körperring. Der Körper ist flach, das Tier läuft schnell.','t_hundert','r:hundert'],['Zwei Beinpaare an jedem Körperring. Der Körper ist rund wie ein Stab, das Tier ist langsam.','t_doppel','r:doppel']]},
+     t10:{f:'Wie sieht der Körper aus?',a:[['Lang gestreckt aus vielen gleichen Ringen.','t_wurm','r:regenwurm'],['Weich und schleimig, mit Fühlern am Kopf, oft mit Gehäuse.','t_schnecke','r:schnecke']]}},
+  r:{ohrwurm:{n:'Ohrwurm',ic:'t_ohrwurm',g:'Insekt',ro:'k',t:'Die Zange ist harmlos für Menschen. Der Ohrwurm frisst Pflanzenteile, totes Material und Blattläuse. Er ist ein Allesfresser.'},
+     springschwanz:{n:'Springschwanz',ic:'t_springschwanz',g:'Sechsfüßer, eng mit den Insekten verwandt',ro:'d',t:'Unter dem Hinterleib liegt eine Sprunggabel, mit der er wegschnellt. In einer Handvoll Waldboden leben oft Hunderte. Springschwänze fressen Pilzfäden und totes Pflanzenmaterial.'},
+     ameise:{n:'Ameise (z. B. Rote Waldameise)',ic:'t_ameise',g:'Insekt',ro:'k',t:'Ameisen leben in Staaten. Die Rote Waldameise baut große Hügel aus Nadeln und ist geschützt. Sie frisst viele andere Insekten und den Honigtau von Blattläusen.'},
+     laufkaefer:{n:'Laufkäfer',ic:'t_laufkaefer',g:'Insekt',ro:'k',t:'Laufkäfer jagen nachts Schnecken, Würmer und Insektenlarven. Viele Arten können nicht fliegen.'},
+     milbe:{n:'Milbe',ic:'t_milbe',g:'Spinnentier',ro:'d',t:'Viele Milben (z. B. Hornmilben) zersetzen totes Laub. Andere, wie die rote Samtmilbe, jagen kleine Tiere. Auch die Zecke ist eine Milbe.'},
+     spinne:{n:'Spinne',ic:'t_spinne',g:'Spinnentier',ro:'k',t:'Spinnen haben Giftklauen und fangen Insekten, manche mit Netzen, andere im Laufen (z. B. Wolfspinnen am Waldboden).'},
+     weberknecht:{n:'Weberknecht',ic:'t_weberknecht',g:'Spinnentier',ro:'k',t:'Er ist ein Spinnentier, aber keine echte Spinne: Er hat keine Giftdrüsen und spinnt keine Fäden. Er frisst kleine Tiere und Aas.'},
+     assel:{n:'Assel',ic:'t_assel',g:'Krebstier',ro:'d',t:'Asseln sind Krebstiere, die an Land leben. Sie brauchen feuchte Orte, weil sie leicht austrocknen. Sie zerkleinern totes Laub.'},
+     hundert:{n:'Hundertfüßer (Steinläufer)',ic:'t_hundert',g:'Tausendfüßer (Hundertfüßer)',ro:'k',t:'Hundertfüßer sind schnelle Räuber mit Giftklauen am Kopf. Sie jagen kleine Bodentiere.'},
+     doppel:{n:'Doppelfüßer (z. B. Schnurfüßer)',ic:'t_doppel',g:'Tausendfüßer (Doppelfüßer)',ro:'d',t:'Bei Gefahr rollt er sich ein. Doppelfüßer fressen totes Laub und Holz und sind wichtige Zersetzer.'},
+     regenwurm:{n:'Regenwurm',ic:'t_wurm',g:'Ringelwurm',ro:'d',t:'Er zieht Laub in den Boden und frisst es. Seine Gänge lockern und belüften den Boden. Sein Kot ist reich an Mineralstoffen.'},
+     schnecke:{n:'Schnecke',ic:'t_schnecke',g:'Weichtier',ro:'k',t:'Schnecken raspeln mit ihrer Zunge (Radula) Pflanzen, Pilze und totes Laub ab. Nacktschnecken haben kein Gehäuse.'}}}
+};
+const ROLLE={p:['Produzent','p'],k:['Konsument','k'],d:['Zersetzer','d']};
+const ROLLE_ERKL={p:'Stellt mit Lichtenergie durch Fotosynthese energiereiche Stoffe her.',k:'Ernährt sich von anderen Lebewesen.',d:'Zerkleinert und frisst totes Material. Pilze und Bakterien bauen die Reste dann zu Mineralstoffen ab.'};
+
+function aktFrage(){const B=S.best,K=SCHL[B.sch];let q=K.start;for(const p of B.pfad){const z=K.q[q].a[p][2];if(z.startsWith('r:'))return {erg:z.slice(2)};q=z}return {q}}
+function renderBestimmen(){
+  const B=S.best,K=SCHL[B.sch],st=aktFrage();
+  let h=`<div class="seg" role="group" aria-label="Schlüssel wählen"><button data-sch="baum" aria-pressed="${B.sch==='baum'}">Bäume</button><button data-sch="boden" aria-pressed="${B.sch==='boden'}">Bodentiere</button></div>`;
+  if(st.q){const Q=K.q[st.q];
+    h+=`<p class="klein" style="margin-top:.8rem">${esc(K.hinweis)}</p><span class="chip">Schritt ${B.pfad.length+1}</span><h2>${esc(Q.f)}</h2>
+    <div class="wahlen">${Q.a.map(([t,ic],i)=>`<button class="wahl" data-antw="${i}"><div class="bild">${svg(ic)}</div><span>${esc(t)}</span></button>`).join('')}</div>
+    <div class="zeile">${B.pfad.length?'<button class="knopf zweit klein" id="bZurueck">‹ Einen Schritt zurück</button><button class="knopf leise klein" id="bNeu">Von vorn</button>':''}</div>`;
+  }else{const R=K.r[st.erg];
+    h+=`<div class="ergebnis"><div class="bild">${svg(R.ic)}</div><div><span class="chip">Ergebnis</span><h2>${esc(R.n)}</h2>
+      <div class="chips"><span class="chip">${esc(R.g)}</span><span class="chip ${ROLLE[R.ro][1]}">${ROLLE[R.ro][0]}</span></div>
+      <p>${esc(R.t)}</p><p class="klein"><strong>${ROLLE[R.ro][0]}:</strong> ${esc(ROLLE_ERKL[R.ro])}</p></div></div>
+      <h3>Fund speichern</h3>
+      <div class="felder"><div class="feld"><label for="fGruppe">Gruppenkürzel</label><input id="fGruppe" maxlength="6" value="${esc(S.gruppe)}" placeholder="z. B. G3" autocomplete="off"><small>Keine Namen eintragen.</small></div>
+      <div class="feld"><label for="fStandort">Standort</label><select id="fStandort">${stOptionen(S.standort)}</select></div>
+      <div class="feld"><label for="fAnz">Anzahl gefunden</label><input id="fAnz" type="text" inputmode="numeric" value="1"></div></div>
+      <div id="fMeld"></div>
+      <div class="zeile"><button class="knopf" id="fSpeichern">Fund speichern</button><button class="knopf zweit" id="bNeu">Nächstes bestimmen</button><button class="knopf leise" id="bZurueck">‹ Schritt zurück</button></div>`;
+  }
+  $('bLinks').innerHTML=h;
+  // rechts: Weg + Funde
+  let w='';let q=K.start;B.pfad.forEach((p,i)=>{const Q=K.q[q];w+=`<li>${esc(Q.a[p][0])}<small>${esc(Q.f)}</small></li>`;q=Q.a[p][2]});
+  const f=S.funde.slice().reverse();
+  $('bRechts').innerHTML=`<h2>Dein Bestimmungsweg</h2>${w?`<ol class="weg">${w}</ol>`:'<p class="klein">Hier erscheinen die Merkmale, die du ausgewählt hast. Sie beschreiben, woran du das Lebewesen erkennst.</p>'}
+   <h2 style="margin-top:1.4rem">Fundliste</h2>${f.length?`<table class="daten"><thead><tr><th>Art</th><th>Standort</th><th class="z">Anzahl</th><th>Gruppe</th><th></th></tr></thead><tbody>${f.map(x=>`<tr><td>${esc(x.art)}</td><td>${esc(stName(x.s,2))}</td><td class="z">${x.anz}</td><td>${esc(x.g)}</td><td><button class="weg-knopf" data-fweg="${x.id}" aria-label="Fund löschen">✕</button></td></tr>`).join('')}</tbody></table><p class="klein">${(n=>n===1?'1 Art':n+' verschiedene Arten')(new Set(S.funde.map(x=>x.art)).size)}. Die Auswertung je Standort findest du unter „Messen › Auswerten“.</p>`:'<div class="leer">Noch keine Funde gespeichert.</div>'}`;
+}
+$('tab-bestimmen').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const B=S.best;
+  if(b.dataset.sch){B.sch=b.dataset.sch;B.pfad=[]}
+  else if(b.dataset.antw!=null){B.pfad.push(+b.dataset.antw);window.scrollTo({top:$('tab-bestimmen').offsetTop-80,behavior:'smooth'})}
+  else if(b.id==='bZurueck')B.pfad.pop();else if(b.id==='bNeu')B.pfad=[];
+  else if(b.dataset.fweg){S.funde=S.funde.filter(x=>x.id!==b.dataset.fweg)}
+  else if(b.id==='fSpeichern'){const g=$('fGruppe').value.trim(),anz=Math.round(zahl($('fAnz').value)||0);
+    if(!g){$('fMeld').innerHTML='<div class="rueck halb">Trage zuerst euer Gruppenkürzel ein, z. B. G3.</div>';return}
+    if(anz<1){$('fMeld').innerHTML='<div class="rueck halb">Gib die Anzahl als ganze Zahl ab 1 ein.</div>';return}
+    const st=aktFrage(),R=SCHL[B.sch].r[st.erg];S.gruppe=g;S.standort=$('fStandort').value;
+    S.funde.push({id:neueId(),g,s:S.standort,art:R.n,anz});B.pfad=[];save();renderBestimmen();
+    $('bRechts').insertAdjacentHTML('afterbegin',`<div class="rueck gut" style="margin:0 0 .8rem">Gespeichert: ${esc(R.n)} (${esc(stName(S.standort,2))})</div>`);return}
+  else return;save();renderBestimmen()});
+
+/* ===== Messen ===== */
+const F={licht:['Beleuchtungsstärke','lx',0,0,150000],luft:['Lufttemperatur','°C',1,-20,45],boden:['Bodentemperatur','°C',1,-10,40],feuchte:['Luftfeuchtigkeit','%',0,0,100]};
+const SUBS=['vorbereiten','eingeben','auswerten','teilen'];
+function renderMessen(){
+  if(!SUBS.includes(S.sub))S.sub='vorbereiten';
+  document.querySelectorAll('[data-sub]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sub===S.sub)));
+  ({vorbereiten:mVor,eingeben:mEin,auswerten:mAus,teilen:mTeil})[S.sub]();
+}
+function mVor(){
+  $('mInhalt').innerHTML=`<div class="zwei"><div class="karte panel"><span class="chip">Vor der Exkursion</span><h2>So messt ihr richtig</h2>
+  <p>Ihr messt an mehreren Standorten dieselben Umweltfaktoren. Am Ende vergleicht ihr die Standorte miteinander.</p>
+  <table class="daten"><thead><tr><th>Faktor</th><th>Messgerät</th><th>So wird gemessen</th></tr></thead><tbody>
+  <tr><td>Beleuchtungsstärke (lx)</td><td>Luxmeter</td><td>Sensor waagerecht in etwa 1 m Höhe halten, nicht selbst beschatten. Handy-Apps messen nur ungefähr.</td></tr>
+  <tr><td>Lufttemperatur (°C)</td><td>Thermometer</td><td>In 1 m Höhe <strong>im Schatten</strong> messen und 1 bis 2 Minuten warten, bis sich der Wert nicht mehr ändert.</td></tr>
+  <tr><td>Bodentemperatur (°C)</td><td>Bodenthermometer</td><td>5 cm tief in den Boden stecken und 2 Minuten warten.</td></tr>
+  <tr><td>Luftfeuchtigkeit (%)</td><td>Hygrometer</td><td>In 1 m Höhe messen und warten, bis der Wert ruhig bleibt.</td></tr></tbody></table>
+  <div class="merk"><strong>Messregeln:</strong> An jedem Standort messen mehrere Gruppen. Messt möglichst zur gleichen Zeit und notiert die Uhrzeit. Ein einzelner Wert kann zufällig falsch sein, der Mittelwert ist zuverlässiger.</div></div>
+  <div class="karte panel"><span class="chip">Sicherheit</span><h2>Sicher im Wald</h2>
+  <ul class="liste-sicher"><li>Lange Hose, geschlossene Schuhe. Lange Hosenbeine in die Socken stecken. Nach der Exkursion den Körper nach <strong>Zecken</strong> absuchen.</li>
+  <li>Keine Pilze, Beeren oder Pflanzen essen. Nach der Exkursion und vor dem Essen die Hände waschen.</li>
+  <li>Immer in der Gruppe bleiben und vereinbarte Treffpunkte und Zeiten einhalten.</li>
+  <li>Tiere nur kurz und vorsichtig fangen und an derselben Stelle wieder aussetzen. Keine Pflanzen ausreißen, nur Blätter vom Boden sammeln.</li>
+  <li>Bei Allergien (z. B. gegen Insektenstiche) vorher die Lehrkraft informieren.</li></ul>
+  <div class="merk"><strong>Für die Lehrkraft:</strong> Vor der Exkursion eine Gefährdungsbeurteilung nach den Vorgaben der Schule erstellen. Bei Schutzgebieten die Regeln vor Ort klären.</div>
+  <h3>Datenschutz</h3><p class="klein">Tragt nur ein Gruppenkürzel ein (z. B. G3), keine Namen. Die Daten bleiben auf diesem Gerät, bis ihr sie selbst als Code weitergebt.</p>
+  <div class="zeile"><button class="knopf" data-sub="eingeben">Zu den Messwerten ›</button></div></div></div>`;
+}
+function mEin(){
+  const eig=S.mess.filter(m=>!m.bsp).slice().reverse();
+  $('mInhalt').innerHTML=`<div class="zwei"><div class="karte panel"><span class="chip">Messwerte eingeben</span><h2>Neue Messung</h2>
+  <div class="felder"><div class="feld"><label for="mGruppe">Gruppenkürzel</label><input id="mGruppe" maxlength="6" value="${esc(S.gruppe)}" placeholder="z. B. G3" autocomplete="off"><small>Keine Namen eintragen.</small></div>
+  <div class="feld"><label for="mStandort">Standort</label><select id="mStandort">${stOptionen(S.standort)}</select></div>
+  <div class="feld"><label for="mZeit">Uhrzeit</label><input id="mZeit" type="time" value="${new Date().toTimeString().slice(0,5)}"></div></div>
+  <div class="felder">${Object.entries(F).map(([k,[n,e]])=>`<div class="feld"><label for="m_${k}">${n} (${e})</label><input id="m_${k}" type="text" inputmode="decimal" autocomplete="off"></div>`).join('')}</div>
+  <div class="feld" style="margin-top:.7rem"><label for="mNotiz">Beobachtung (freiwillig)</label><input id="mNotiz" maxlength="120" placeholder="z. B. Sonne kam kurz durch die Wolken" autocomplete="off"></div>
+  <div id="mMeld"></div><div class="zeile"><button class="knopf" id="mSpeichern">Messung speichern</button></div>
+  <p class="klein">Leere Felder sind erlaubt, wenn ein Messgerät fehlt. Kommazahlen kannst du mit Komma eingeben.</p></div>
+  <div class="karte panel"><h2>Gespeicherte Messungen</h2>${eig.length?`<div class="scroller"><table class="daten"><thead><tr><th>Gruppe</th><th>Standort</th><th>Zeit</th><th class="z">lx</th><th class="z">Luft °C</th><th class="z">Boden °C</th><th class="z">%</th><th></th></tr></thead><tbody>${eig.map(m=>`<tr><td>${esc(m.g)}</td><td>${esc(stName(m.s,2))}</td><td>${esc(m.t)}</td><td class="z">${fmt(m.licht,0)}</td><td class="z">${fmt(m.luft)}</td><td class="z">${fmt(m.boden)}</td><td class="z">${fmt(m.feuchte,0)}</td><td><button class="weg-knopf" data-mweg="${m.id}" aria-label="Messung löschen">✕</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="leer">Noch keine eigenen Messungen. Zum Üben gibt es unter „Daten teilen“ Beispieldaten.</div>'}
+  <p class="klein">${S.mess.length===1?'1 Messung':S.mess.length+' Messungen'} auf diesem Gerät${S.mess.some(m=>m.bsp)?', davon '+S.mess.filter(m=>m.bsp).length+' Beispieldaten':''}.</p>
+  <div class="zeile"><button class="knopf zweit" data-sub="auswerten">Zur Auswertung ›</button></div></div></div>`;
+}
+function messSpeichern(){
+  const g=$('mGruppe').value.trim(),m={id:neueId(),g,s:$('mStandort').value,t:$('mZeit').value||'',notiz:$('mNotiz').value.trim()};const warn=[];let werte=0;
+  if(!g){$('mMeld').innerHTML='<div class="rueck halb">Trage zuerst euer Gruppenkürzel ein, z. B. G3.</div>';return}
+  for(const [k,[n,e,d,lo,hi]] of Object.entries(F)){const el=$('m_'+k),raw=el.value.trim();el.classList.remove('warn');if(!raw){m[k]=null;continue}const v=zahl(raw);
+    if(v==null||v<lo||v>hi){el.classList.add('warn');warn.push(`${n}: ${esc(raw)} ist kein möglicher Wert (erlaubt ${lo.toLocaleString('de-DE')} bis ${hi.toLocaleString('de-DE')} ${e}).`);continue}m[k]=v;werte++}
+  if(warn.length){$('mMeld').innerHTML=`<div class="rueck halb"><strong>Bitte prüfen:</strong><ul>${warn.map(w=>`<li>${w}</li>`).join('')}</ul></div>`;return}
+  if(!werte){$('mMeld').innerHTML='<div class="rueck halb">Trage mindestens einen Messwert ein.</div>';return}
+  S.gruppe=g;S.standort=m.s;S.mess.push(m);save();mEin();
+  $('mMeld').innerHTML=`<div class="rueck gut">Messung gespeichert (${esc(stName(m.s,2))}, ${esc(m.t)}).</div>`;
+}
+const mittel=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+function statistik(fk){return STANDORTE.map(([id])=>{const v=S.mess.filter(m=>m.s===id&&m[fk]!=null).map(m=>m[fk]);return {id,v,m:mittel(v),min:v.length?Math.min(...v):null,max:v.length?Math.max(...v):null}}).filter(x=>x.v.length)}
+function schritt(max){const roh=max/5,p=10**Math.floor(Math.log10(roh||1)),n=roh/p;return (n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*p}
+function diagramm(fk,rel){
+  let st=statistik(fk);const [n,e]=F[fk];let einheit=e,titel=n;
+  if(rel){const off=st.find(x=>x.id==='offen');if(!off)return {svg:'',hinweis:'Für den Vergleich in Prozent fehlen Messwerte vom Offenland.'};const b=off.m;st=st.map(x=>({...x,v:x.v.map(v=>v/b*100),m:x.m/b*100,min:x.min/b*100,max:x.max/b*100}));einheit='% vom Offenland';titel='Licht im Vergleich zum Offenland'}
+  if(!st.length)return {svg:'',hinweis:'Für diesen Faktor gibt es noch keine Messwerte.'};
+  const W=640,H=330,l=70,r=16,t=26,b=52,pw=W-l-r,ph=H-t-b;const hoch=Math.max(...st.map(x=>x.max));const sp=schritt(hoch*1.08||1),ymax=Math.ceil(hoch*1.08/sp)*sp||sp;const Y=v=>t+ph-v/ymax*ph;
+  let s=`<text x="${l}" y="16" font-size="13" font-weight="600" fill="var(--text)" font-family="var(--schrift)">${esc(titel)} (${esc(einheit)})</text>`;
+  for(let v=0;v<=ymax+1e-9;v+=sp){s+=`<line x1="${l}" x2="${W-r}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="var(--linie)" stroke-width="1"/><text x="${l-8}" y="${(Y(v)+4).toFixed(1)}" text-anchor="end" font-size="12" fill="var(--text-2)" font-family="var(--schrift)">${fmt(v,sp<1?1:0)}</text>`}
+  const slot=pw/st.length,bw=Math.min(78,slot*.56);
+  st.forEach((x,i)=>{const cx=l+slot*(i+.5);s+=`<rect x="${(cx-bw/2).toFixed(1)}" y="${Y(x.m).toFixed(1)}" width="${bw.toFixed(1)}" height="${(Y(0)-Y(x.m)).toFixed(1)}" rx="4" fill="var(--bibliothek)" opacity=".8"/>`;
+    x.v.forEach((v,j)=>{const jx=cx+((j%5)-2)*bw/7;s+=`<circle cx="${jx.toFixed(1)}" cy="${Y(v).toFixed(1)}" r="3.4" fill="var(--flaeche)" stroke="var(--text)" stroke-width="1.3"/>`});
+    s+=`<text x="${cx.toFixed(1)}" y="${(Y(Math.max(x.m,x.max))-9).toFixed(1)}" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)" font-family="var(--schrift)">${fmt(x.m,rel||fk==='licht'||fk==='feuchte'?0:1)}</text><text x="${cx.toFixed(1)}" y="${H-b+20}" text-anchor="middle" font-size="12.5" fill="var(--text)" font-family="var(--schrift)">${esc(stName(x.id,2))}</text><text x="${cx.toFixed(1)}" y="${H-b+36}" text-anchor="middle" font-size="11" fill="var(--text-2)" font-family="var(--schrift)">n = ${x.v.length}</text>`});
+  s+=`<line x1="${l}" x2="${W-r}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--linie-stark)" stroke-width="1.5"/>`;
+  return {svg:`<svg id="diagramm" viewBox="0 0 ${W} ${H}" role="img" aria-label="Säulendiagramm ${esc(titel)}">${s}</svg>`,st,einheit};
+}
+const FRAGEN=[
+ {f:'Im Waldinneren ist es meist kühler als auf der Lichtung. Welche Erklärung passt?',a:['Die Baumkronen halten das Sonnenlicht ab. Deshalb erwärmen sich Boden und Luft weniger.','Bäume erzeugen bei der Fotosynthese Kälte.','Im Wald weht immer mehr Wind als auf der Lichtung.'],r:0,e:'Das Kronendach fängt einen großen Teil des Lichts ab. Wo weniger Licht ankommt, wird weniger Energie in Wärme umgewandelt.'},
+ {f:'Warum ist die Luftfeuchtigkeit im Wald meist höher als im Offenland?',a:['Im Wald regnet es immer häufiger als auf der Wiese.','Die Blätter geben Wasserdampf ab, und unter dem Kronendach trocknen Sonne und Wind die Luft weniger aus.','Nur der Waldboden enthält Wasser.'],r:1,e:'Pflanzen geben über ihre Blätter Wasserdampf ab. Unter dem Kronendach wird die feuchte Luft kaum weggeweht und weniger erwärmt.'},
+ {f:'Eine Gruppe misst auf der Lichtung 38 °C Lufttemperatur, die anderen Gruppen etwa 25 °C. Was ist am wahrscheinlichsten passiert?',a:['Auf der Lichtung ist es an manchen Stellen immer so heiß.','Das Thermometer lag in der prallen Sonne. Es hätte im Schatten gemessen werden müssen.','Die Gruppe hat einen Mittelwert berechnet.'],r:1,e:'Ein Thermometer in der Sonne erwärmt sich selbst und zeigt zu hohe Werte. Das ist ein typischer Messfehler.'},
+ {f:'Warum messen mehrere Gruppen am selben Standort?',a:['Damit jede Gruppe etwas zu tun hat.','Weil man einzelne Werte nicht in ein Diagramm eintragen kann.','Mit mehreren Messungen fallen Messfehler und Zufälle weniger ins Gewicht. Man bildet den Mittelwert.'],r:2,e:'Einzelne Werte können zufällig abweichen. Der Mittelwert aus mehreren Messungen ist zuverlässiger.'},
+ {f:'Im Buchenwald blühen viele Kräuter wie das Buschwindröschen schon im März und April. Warum gerade dann?',a:['Dann sind die Bäume noch nicht belaubt, und es kommt viel Licht am Waldboden an.','Im Frühling ist es im Wald wärmer als im Sommer.','Im Frühling gibt es keine Tiere, die die Blüten fressen.'],r:0,e:'Sobald die Buchen Blätter haben, wird es am Boden sehr dunkel. Die Frühblüher nutzen das Licht vorher für ihre Fotosynthese.'}];
+function mAus(){
+  const d=diagramm(S.faktor,S.rel&&S.faktor==='licht'),bsp=S.mess.some(m=>m.bsp);
+  const arten=STANDORTE.map(([id])=>{const f=S.funde.filter(x=>x.s===id);return {id,arten:new Set(f.map(x=>x.art)).size,ind:f.reduce((a,x)=>a+x.anz,0)}}).filter(x=>x.ind);
+  $('mInhalt').innerHTML=`<div class="karte panel"><span class="chip">Auswerten</span>${bsp?'<span class="chip hinweis-bsp">enthält Beispieldaten</span>':''}<h2>Standorte vergleichen</h2>
+  <div class="seg" role="group" aria-label="Faktor wählen">${Object.entries(F).map(([k,[n]])=>`<button data-faktor="${k}" aria-pressed="${S.faktor===k}">${n}</button>`).join('')}</div>
+  ${S.faktor==='licht'?`<div class="zeile" style="margin-top:.6rem"><button class="knopf zweit klein" id="mRel" aria-pressed="${S.rel}">${S.rel?'In Lux anzeigen':'In Prozent vom Offenland anzeigen'}</button></div>`:''}
+  ${d.svg?`<div class="scroller" style="margin-top:.8rem">${d.svg}</div><p class="wisch">Zum Ansehen seitlich wischen.</p><p class="klein">Säule = Mittelwert, Kreise = einzelne Messungen, n = Anzahl der Messungen.</p>
+  <table class="daten"><thead><tr><th>Standort</th><th class="z">n</th><th class="z">Mittelwert</th><th class="z">kleinster Wert</th><th class="z">größter Wert</th></tr></thead><tbody>${d.st.map(x=>{const dd=S.rel&&S.faktor==='licht'||S.faktor==='licht'||S.faktor==='feuchte'?0:1;return `<tr><td>${esc(stName(x.id,2))}</td><td class="z">${x.v.length}</td><td class="z">${fmt(x.m,dd)}</td><td class="z">${fmt(x.min,dd)}</td><td class="z">${fmt(x.max,dd)}</td></tr>`}).join('')}</tbody></table><p class="klein">Einheit: ${esc(d.einheit)}</p>`:`<div class="leer">${esc(d.hinweis)}</div>`}
+  <div class="merk"><strong>Diagramm beschreiben:</strong> Nenne zuerst, was dargestellt ist. Beschreibe dann den höchsten und den niedrigsten Wert und vergleiche die Standorte („Am Waldrand ist die Beleuchtungsstärke etwa … so hoch wie …“). Deute erst danach.</div></div>
+  <div class="zwei"><div class="karte panel"><h2>Deuten</h2>${FRAGEN.map((q,i)=>{const w=S.mc[i];return `<h3>${i+1}. ${esc(q.f)}</h3><div class="optionen">${q.a.map((a,j)=>`<button data-mc="${i}" data-j="${j}" ${w!=null?'disabled':''} class="${w!=null?(j===q.r?'richtig':j===w?'falsch':''):''}">${esc(a)}</button>`).join('')}</div>${w!=null?`<div class="rueck ${w===q.r?'gut':'halb'}"><strong>${w===q.r?'Richtig.':'Nicht ganz.'}</strong> ${esc(q.e)}</div>`:''}`}).join('')}
+  ${Object.keys(S.mc).length?'<div class="zeile"><button class="knopf leise klein" id="mcNeu">Fragen zurücksetzen</button></div>':''}</div>
+  <div class="karte panel"><h2>Arten je Standort</h2>${arten.length?`<table class="daten"><thead><tr><th>Standort</th><th class="z">Arten</th><th class="z">Tiere und Pflanzen</th></tr></thead><tbody>${arten.map(x=>`<tr><td>${esc(stName(x.id,2))}</td><td class="z">${x.arten}</td><td class="z">${x.ind}</td></tr>`).join('')}</tbody></table><p class="klein">Aus der Fundliste im Bereich „Bestimmen“. Vergleiche: Wo habt ihr die meisten Arten gefunden? Passt das zu euren Messwerten?</p>`:'<div class="leer">Noch keine Funde. Bestimmte Arten kannst du im Bereich „Bestimmen“ mit Standort speichern.</div>'}</div></div>`;
+}
+const BSP={innen:[[800,2600],[19,21],[13,15],[70,80]],nadel:[[400,1500],[18,20],[12,14],[75,85]],rand:[[8000,20000],[22,24],[16,18],[60,68]],lichtung:[[40000,70000],[25,27],[19,22],[50,58]],offen:[[70000,95000],[27,29],[22,25],[42,50]]};
+function mTeil(){
+  $('mInhalt').innerHTML=`<div class="zwei"><div class="karte panel"><span class="chip">Daten teilen</span><h2>Daten an die Lehrkraft geben</h2>
+  <p>Jede Gruppe misst auf ihrem eigenen Gerät. Für die Klassenauswertung erzeugt ihr einen <strong>Code</strong> und schickt ihn z. B. über IServ an die Lehrkraft. Sie fügt alle Codes auf einem Gerät ein.</p>
+  <div class="zeile"><button class="knopf" id="tCode">Code erzeugen</button><button class="knopf zweit" id="tCsv">Als Tabelle (CSV)</button></div>
+  <div id="tAus"></div>
+  <h3>Codes anderer Gruppen einfügen</h3><div class="feld"><label for="tEin" class="klein" style="font-weight:500">Einen oder mehrere Codes einfügen (jeweils beginnend mit EXW1:)</label><textarea id="tEin" placeholder="EXW1:..."></textarea></div>
+  <div class="zeile"><button class="knopf" id="tImport">Daten übernehmen</button></div><div id="tMeld"></div></div>
+  <div class="karte panel"><h2>Beispieldaten</h2><p>Zum Üben der Auswertung ohne Exkursion. Die Werte sind ausgedacht und typisch für einen sonnigen Sommertag gegen Mittag.</p>
+  <div class="zeile">${S.mess.some(m=>m.bsp)?'<button class="knopf zweit" id="tBspWeg">Beispieldaten entfernen</button>':'<button class="knopf zweit" id="tBsp">Beispieldaten laden</button>'}</div>
+  <h2 style="margin-top:1.4rem">Alles löschen</h2><p class="klein">Löscht alle Messungen und Funde auf diesem Gerät. Das lässt sich nicht rückgängig machen.</p>
+  <div class="zeile"><button class="knopf zweit" id="tLoeschen" ${S.mess.length||S.funde.length?'':'disabled'}>${S.loeschen?'Wirklich alles löschen? Nochmal tippen':'Alle Daten löschen'}</button></div>
+  <p class="klein">Auf diesem Gerät: ${S.mess.length} Messungen, ${S.funde.length} Funde.</p></div></div>`;
+}
+const kodieren=o=>{const b=new TextEncoder().encode(JSON.stringify(o));let s='';b.forEach(x=>s+=String.fromCharCode(x));return 'EXW1:'+btoa(s)};
+const dekodieren=c=>{const s=atob(c.slice(5));const b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return JSON.parse(new TextDecoder().decode(b))};
+async function kopieren(text,ziel){$(ziel).innerHTML=`<div class="feld" style="margin-top:.8rem"><textarea readonly id="tText">${esc(text)}</textarea></div><div id="tKop"></div>`;try{await navigator.clipboard.writeText(text);$('tKop').innerHTML='<div class="rueck gut">In die Zwischenablage kopiert. Du kannst es jetzt einfügen und verschicken.</div>'}catch(e){$('tKop').innerHTML='<p class="klein">Kopieren war nicht automatisch möglich. Markiere den Text im Feld und kopiere ihn selbst.</p>';$('tText').select()}}
+$('tab-messen').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.sub){S.sub=b.dataset.sub;S.loeschen=false;save();renderMessen();window.scrollTo({top:$('tab-messen').offsetTop-80,behavior:'smooth'});return}
+  if(b.id==='mSpeichern')return messSpeichern();
+  if(b.dataset.mweg){S.mess=S.mess.filter(m=>m.id!==b.dataset.mweg);save();return mEin()}
+  if(b.dataset.faktor){S.faktor=b.dataset.faktor;save();return mAus()}
+  if(b.id==='mRel'){S.rel=!S.rel;save();return mAus()}
+  if(b.dataset.mc!=null){S.mc[b.dataset.mc]=+b.dataset.j;save();return mAus()}
+  if(b.id==='mcNeu'){S.mc={};save();return mAus()}
+  if(b.id==='tCode'){const m=S.mess.filter(x=>!x.bsp);if(!m.length&&!S.funde.length){$('tAus').innerHTML='<div class="rueck halb">Es gibt noch keine eigenen Messungen oder Funde.</div>';return}return kopieren(kodieren({m,f:S.funde}),'tAus')}
+  if(b.id==='tCsv'){const z=[['Gruppe','Standort','Uhrzeit','Beleuchtungsstaerke_lx','Lufttemperatur_C','Bodentemperatur_C','Luftfeuchtigkeit_Prozent','Beobachtung','Beispieldaten'].join(';')];S.mess.forEach(m=>z.push([m.g,stName(m.s,2),m.t,...['licht','luft','boden','feuchte'].map(k=>m[k]==null?'':String(m[k]).replace('.',',')),'"'+String(m.notiz||'').replace(/"/g,'""')+'"',m.bsp?'ja':'nein'].join(';')));return kopieren(z.join('\n'),'tAus')}
+  if(b.id==='tImport'){const codes=($('tEin').value.match(/EXW1:[A-Za-z0-9+/=]+/g)||[]);if(!codes.length){$('tMeld').innerHTML='<div class="rueck halb">Kein gültiger Code gefunden. Ein Code beginnt mit EXW1:</div>';return}
+    let nm=0,nf=0,fehl=0;const mid=new Set(S.mess.map(x=>x.id)),fid=new Set(S.funde.map(x=>x.id));
+    codes.forEach(c=>{try{const d=dekodieren(c);(d.m||[]).forEach(x=>{if(x&&x.id&&!mid.has(x.id)&&STANDORTE.some(s=>s[0]===x.s)){mid.add(x.id);S.mess.push({id:String(x.id),g:String(x.g||'?').slice(0,6),s:x.s,t:String(x.t||'').slice(0,5),licht:typeof x.licht==='number'?x.licht:null,luft:typeof x.luft==='number'?x.luft:null,boden:typeof x.boden==='number'?x.boden:null,feuchte:typeof x.feuchte==='number'?x.feuchte:null,notiz:String(x.notiz||'').slice(0,120)});nm++}});
+      (d.f||[]).forEach(x=>{if(x&&x.id&&!fid.has(x.id)&&STANDORTE.some(s=>s[0]===x.s)){fid.add(x.id);S.funde.push({id:String(x.id),g:String(x.g||'?').slice(0,6),s:x.s,art:String(x.art||'').slice(0,60),anz:Math.max(1,Math.round(+x.anz||1))});nf++}})}catch(err){fehl++}});
+    save();mTeil();$('tMeld').innerHTML=`<div class="rueck ${fehl?'halb':'gut'}">${nm} Messungen und ${nf} Funde übernommen.${fehl?` ${fehl} Code(s) waren beschädigt.`:''} Bereits vorhandene Daten wurden nicht doppelt übernommen.</div>`;return}
+  if(b.id==='tBsp'){Object.entries(BSP).forEach(([s,r])=>{for(let g=1;g<=3;g++){const v=([a,c],d)=>Math.round((a+Math.random()*(c-a))*10**d)/10**d;S.mess.push({id:neueId(),g:'Bsp'+g,s,t:'12:'+String(10+g*5),licht:v(r[0],-2),luft:v(r[1],1),boden:v(r[2],1),feuchte:v(r[3],0),notiz:'',bsp:true})}});save();return mTeil()}
+  if(b.id==='tBspWeg'){S.mess=S.mess.filter(m=>!m.bsp);save();return mTeil()}
+  if(b.id==='tLoeschen'){if(!S.loeschen){S.loeschen=true;return mTeil()}S.mess=[];S.funde=[];S.loeschen=false;save();return mTeil()}
+});
+
+/* ===== Ordnen ===== */
+const ZONEN={laub:['Laubbäume und Kräuter','Samenpflanzen mit Blüten und breiten Blättern'],nadel:['Nadelbäume','Samenpflanzen mit Nadeln, Samen in Zapfen'],farne:['Farne','Keine Blüten, Sporen auf der Blattunterseite'],moose:['Moose','Klein, keine echten Wurzeln, Sporen'],
+ pilze:['Pilze','Kein Blattgrün, keine Fotosynthese, Fäden im Boden'],
+ saeuger:['Säugetiere','Fell, Junge werden gesäugt'],voegel:['Vögel','Federn, Schnabel, legen Eier'],amph:['Amphibien','Feuchte Haut, Laich im Wasser'],
+ insekten:['Insekten','6 Beine, Körper in Kopf, Brust und Hinterleib gegliedert'],spinnen:['Spinnentiere','8 Beine, keine Fühler'],krebse:['Krebstiere','Panzer, viele Beinpaare, z. B. 14 Beine'],tausend:['Tausendfüßer','Viele Körperringe mit sehr vielen Beinen'],weich:['Weichtiere','Weicher Körper ohne Skelett, oft Gehäuse'],ringel:['Ringelwürmer','Körper aus vielen gleichen Ringen, keine Beine']};
+const ORG=[['Rotbuche','laub','Die Buche bildet Blüten und Samen (Bucheckern) und hat breite Laubblätter.'],['Stieleiche','laub','Die Eiche bildet Blüten und Samen (Eicheln) und hat Laubblätter.'],['Buschwindröschen','laub','Ein Kraut mit Blüten und Samen. Es gehört zu den Samenpflanzen.'],['Fichte','nadel','Die Fichte hat Nadeln, ihre Samen liegen in Zapfen.'],['Waldkiefer','nadel','Die Kiefer hat Nadeln, ihre Samen liegen in Zapfen.'],['Wurmfarn','farne','Farne bilden keine Blüten und Samen, sondern Sporen an der Blattunterseite.'],['Frauenhaarmoos','moose','Moose sind kleine Pflanzen ohne echte Wurzeln. Sie vermehren sich mit Sporen.'],['Fliegenpilz','pilze','Pilze haben kein Blattgrün und können keine Fotosynthese betreiben. Sie sind weder Pflanzen noch Tiere.'],['Hallimasch','pilze','Pilze haben kein Blattgrün. Der Hallimasch zersetzt Holz.'],['Reh','saeuger','Das Reh hat ein Fell und säugt seine Jungen.'],['Rötelmaus','saeuger','Die Maus hat ein Fell und säugt ihre Jungen.'],['Fuchs','saeuger','Der Fuchs hat ein Fell und säugt seine Jungen.'],['Buntspecht','voegel','Der Specht hat Federn und einen Schnabel und legt Eier.'],['Waldkauz','voegel','Der Waldkauz hat Federn und einen Schnabel und legt Eier.'],['Erdkröte','amph','Die Kröte hat eine feuchte, drüsenreiche Haut und laicht im Wasser.'],['Feuersalamander','amph','Er ist ein Amphibium, kein Reptil: Seine Haut ist feucht, die Larven leben im Wasser.'],['Laufkäfer','insekten','Käfer haben 6 Beine. Sie sind Insekten.'],['Rote Waldameise','insekten','Ameisen haben 6 Beine. Sie sind Insekten.'],['Ohrwurm','insekten','Der Ohrwurm hat 6 Beine und ist ein Insekt, kein Wurm.'],['Kreuzspinne','spinnen','Spinnen haben 8 Beine und keine Fühler. Sie sind keine Insekten.'],['Weberknecht','spinnen','Der Weberknecht hat 8 Beine. Er ist ein Spinnentier, obwohl er keine Taille hat.'],['Zecke','spinnen','Zecken haben 8 Beine (als Larve 6). Sie sind Milben und gehören zu den Spinnentieren.'],['Kellerassel','krebse','Asseln haben 14 Beine und einen Panzer aus Platten. Sie sind Krebstiere, die an Land leben.'],['Schnurfüßer','tausend','Viele Körperringe mit je zwei Beinpaaren: ein Doppelfüßer.'],['Steinläufer','tausend','Viele Körperringe mit je einem Beinpaar: ein Hundertfüßer.'],['Weinbergschnecke','weich','Schnecken haben einen weichen Körper ohne Skelett. Sie sind Weichtiere.'],['Wegschnecke','weich','Nacktschnecken haben kein Gehäuse, sind aber trotzdem Weichtiere.'],['Regenwurm','ringel','Der Körper besteht aus vielen gleichen Ringen. Er ist ein Ringelwurm.']];
+function neueRunde(){const r=mische(ORG.map((_,i)=>i)).slice(0,12);S.ord={k:r,z:{},sel:null,gepr:false,hilfe:S.ord?S.ord.hilfe:false}}
+function zoneHtml(id){const O=S.ord,[n,m]=ZONEN[id],drin=O.k.filter(i=>O.z[i]===id);
+  return `<div class="zone ${O.sel!=null&&!O.gepr?'ziel':''}" data-zone="${id}" role="button" tabindex="0" aria-label="${esc(n)}"><strong>${esc(n)}</strong>${O.hilfe?`<small>${esc(m)}</small>`:''}<div class="stapel">${drin.map(i=>kartenHtml(i)).join('')}</div></div>`}
+function kartenHtml(i){const O=S.ord,c=O.gepr?(O.z[i]===ORG[i][1]?'richtig':'falsch'):'';return `<button class="karte-v ${c}" data-karte="${i}" aria-pressed="${O.sel===i}">${esc(ORG[i][0])}</button>`}
+function renderOrdnen(){
+  if(!S.ord)neueRunde();const O=S.ord,frei=O.k.filter(i=>!O.z[i]);
+  let fb='';if(O.gepr){const f=O.k.filter(i=>O.z[i]!==ORG[i][1]),ok=O.k.length-f.length;
+    fb=`<div class="rueck ${f.length?'halb':'gut'}"><strong>${ok} von ${O.k.length} richtig eingeordnet.</strong>${f.length?`<ul>${f.map(i=>`<li><strong>${esc(ORG[i][0])}</strong> gehört zu „${esc(ZONEN[ORG[i][1]][0])}“. ${esc(ORG[i][2])}</li>`).join('')}</ul>`:' Super!'}</div>
+    <div class="merk"><strong>Häufige Verwechslungen:</strong> Spinnen sind keine Insekten (8 statt 6 Beine). Asseln sind Krebstiere. Pilze sind keine Pflanzen, weil sie keine Fotosynthese betreiben. Der Ohrwurm ist ein Insekt, kein Wurm.</div>`}
+  $('oPanel').innerHTML=`<span class="chip">FW GV 8</span><h2>Lebewesen des Waldes ordnen</h2>
+  <p class="klein">Tippe zuerst eine Karte an, dann die Gruppe, in die sie gehört. Eine falsch abgelegte Karte kannst du antippen und neu zuordnen.</p>
+  <div class="zeile" style="margin-top:.5rem"><button class="knopf zweit klein" id="oHilfe" aria-pressed="${O.hilfe}">${O.hilfe?'Merkmale ausblenden':'Merkmale einblenden'}</button><button class="knopf leise klein" id="oNeu">Neue Runde</button></div>
+  <div class="oben-stapel"><div class="kleintitel" style="margin-top:.3rem">${frei.length?`Noch einzuordnen (${frei.length})`:'Alle Karten sind eingeordnet'}</div><div class="stapel">${frei.map(i=>kartenHtml(i)).join('')||''}</div></div>
+  <div class="reich pf"><h3>Pflanzen</h3><div class="ast"><b>Samenpflanzen</b><div class="zonen">${zoneHtml('laub')}${zoneHtml('nadel')}</div></div><div class="ast"><b>Sporenpflanzen</b><div class="zonen">${zoneHtml('farne')}${zoneHtml('moose')}</div></div></div>
+  <div class="reich pi"><h3>Pilze</h3><div class="zonen">${zoneHtml('pilze')}</div></div>
+  <div class="reich ti"><h3>Tiere</h3><div class="ast"><b>Wirbeltiere (mit Wirbelsäule)</b><div class="zonen">${zoneHtml('saeuger')}${zoneHtml('voegel')}${zoneHtml('amph')}</div></div>
+   <div class="ast"><b>Wirbellose (ohne Wirbelsäule)</b><div class="ast" style="margin-top:.2rem"><b>Gliederfüßer (Beine mit Gelenken, Außenskelett)</b><div class="zonen">${zoneHtml('insekten')}${zoneHtml('spinnen')}${zoneHtml('krebse')}${zoneHtml('tausend')}</div></div><div class="zonen" style="margin-top:.6rem">${zoneHtml('weich')}${zoneHtml('ringel')}</div></div></div>
+  ${fb}<div class="zeile">${O.gepr?'<button class="knopf" id="oNeu2">Neue Runde</button>':`<button class="knopf" id="oPruefen" ${frei.length?'disabled':''}>Prüfen</button>${frei.length?'<span class="klein">Erst alle Karten einordnen.</span>':''}`}</div>`;
+}
+$('tab-ordnen').addEventListener('click',e=>{const O=S.ord;const k=e.target.closest('[data-karte]');
+  const z=e.target.closest('[data-zone]');
+  if(k&&!O.gepr&&!(z&&O.sel!=null&&+k.dataset.karte!==O.sel)){const i=+k.dataset.karte;O.sel=O.sel===i?null:i;save();return renderOrdnen()}
+  if(z&&O.sel!=null&&!O.gepr){O.z[O.sel]=z.dataset.zone;O.sel=null;save();return renderOrdnen()}
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='oHilfe')O.hilfe=!O.hilfe;else if(b.id==='oNeu'||b.id==='oNeu2')neueRunde();else if(b.id==='oPruefen')O.gepr=true;else return;save();renderOrdnen()});
+$('tab-ordnen').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-zone]')){e.preventDefault();e.target.click()}});
+
+/* ===== Design und Tabs ===== */
+const root=document.documentElement;
+try{const d=localStorage.getItem(KEY+'-design');if(d)root.dataset.design=d}catch(e){}
+$('design').addEventListener('click',()=>{const dunkel=getComputedStyle(root).colorScheme.includes('dark');root.dataset.design=dunkel?'hell':'dunkel';try{localStorage.setItem(KEY+'-design',root.dataset.design)}catch(e){}});
+const io=new IntersectionObserver(e=>$('navTitel').classList.toggle('sichtbar',!e[0].isIntersecting));io.observe($('titel'));
+const TABS=['bestimmen','messen','ordnen'];
+function zeigeTab(t){if(!TABS.includes(t))t='bestimmen';S.tab=t;save();TABS.forEach(x=>$('tab-'+x).hidden=x!==t);document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===t)));if(t==='bestimmen')renderBestimmen();if(t==='messen')renderMessen();if(t==='ordnen')renderOrdnen()}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{if(location.hash!=='#'+b.dataset.tab)location.hash=b.dataset.tab;else zeigeTab(b.dataset.tab)}));
+window.addEventListener('hashchange',()=>zeigeTab(location.hash.slice(1)));
+zeigeTab(location.hash.slice(1)||S.tab);
+}
+</script>
+</body>
+</html>

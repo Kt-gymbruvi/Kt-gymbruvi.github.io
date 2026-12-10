@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html data-theme="light" lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zellen-Werkstatt</title>
+<style>
+/* Schul-Layout Lehrraum (Gymnasium Bruchhausen-Vilsen): hell, Dunkelgrün = gewählt, Orange = Fokus.
+   Zellen vergleichen (FW KP 2.2), Modell und Original (EG 3.1), Oberflächenvergrößerung (FW SF 1.2). */
+:root{color-scheme:light;
+--navy:#0f5c47;--tuerkis:#ff8a14;
+--seite:#f3f6f2;--flaeche:#fff;--flaeche-2:#e8efeb;--flaeche-hoch:#fff;--glas:rgb(255 255 255/.78);--schwebe:rgb(15 92 71/.07);--druecken:rgb(15 92 71/.12);
+--text:#0c3d31;--text-2:#5b6f68;--haarlinie:rgb(15 92 71/.1);--linie:#d9e4de;--linie-stark:#a3b8ae;--verweis:#0f5c47;
+--akzent:#0f5c47;--akzent-text:#fff;--akzent-hell:#fff1e0;--gewaehlt:#0f5c47;--gewaehlt-text:#fff;--fokus:#d96d00;--fehler:#c4291f;
+--schatten:0 1px 2px rgb(15 92 71/.06),0 8px 28px rgb(15 92 71/.1);--schatten-klein:0 1px 2px rgb(15 92 71/.06),0 2px 8px rgb(15 92 71/.05);
+--unterrichten:#1d4fc4;--unterrichten-hell:#e6eefc;--interaktion:#6a3fb8;--interaktion-hell:#efe9fb;--lernen:#b25a00;--lernen-hell:#fff0dc;--bibliothek:#2d6a2f;--bibliothek-hell:#e6f4e3;
+--schrift:-apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,'Segoe UI Variable Text','Segoe UI',Roboto,Arial,sans-serif;
+--radius:.75rem;--radius-gross:1.25rem;--breite:76rem;--rand:.5rem;--schnell:160ms cubic-bezier(.25,.1,.25,1)}
+:root[data-design=dunkel],:root[data-theme=dark]:not([data-design=hell]){color-scheme:dark;
+--seite:#07241c;--flaeche:#0d3329;--flaeche-2:#144536;--flaeche-hoch:#1d5a47;--glas:rgb(13 51 41/.92);--schwebe:rgb(255 255 255/.08);--druecken:rgb(255 255 255/.14);
+--text:#fff;--text-2:#b6d3c7;--haarlinie:rgb(255 255 255/.1);--linie:#215545;--linie-stark:#3f7d68;--verweis:#ffb067;
+--akzent:#ff8a14;--akzent-text:#2b1500;--akzent-hell:#3a2410;--gewaehlt:#ff8a14;--gewaehlt-text:#2b1500;--fokus:#ffb067;--fehler:#ffb4ab;
+--schatten:0 1px 2px rgb(0 0 0/.3),0 8px 28px rgb(0 0 0/.35);--schatten-klein:0 1px 2px rgb(0 0 0/.3),0 2px 8px rgb(0 0 0/.2);
+--unterrichten:#a9c5ff;--unterrichten-hell:#17357a;--interaktion:#cdbbff;--interaktion-hell:#36257a;--lernen:#ffc980;--lernen-hell:#4d3105;--bibliothek:#a6dba2;--bibliothek-hell:#1c4320}
+@media (prefers-color-scheme:dark){:root:not([data-design=hell]):not([data-theme=light]){color-scheme:dark;
+--seite:#07241c;--flaeche:#0d3329;--flaeche-2:#144536;--flaeche-hoch:#1d5a47;--glas:rgb(13 51 41/.92);--schwebe:rgb(255 255 255/.08);--druecken:rgb(255 255 255/.14);
+--text:#fff;--text-2:#b6d3c7;--haarlinie:rgb(255 255 255/.1);--linie:#215545;--linie-stark:#3f7d68;--verweis:#ffb067;
+--akzent:#ff8a14;--akzent-text:#2b1500;--akzent-hell:#3a2410;--gewaehlt:#ff8a14;--gewaehlt-text:#2b1500;--fokus:#ffb067;--fehler:#ffb4ab;
+--schatten:0 1px 2px rgb(0 0 0/.3),0 8px 28px rgb(0 0 0/.35);--schatten-klein:0 1px 2px rgb(0 0 0/.3),0 2px 8px rgb(0 0 0/.2);
+--unterrichten:#a9c5ff;--unterrichten-hell:#17357a;--interaktion:#cdbbff;--interaktion-hell:#36257a;--lernen:#ffc980;--lernen-hell:#4d3105;--bibliothek:#a6dba2;--bibliothek-hell:#1c4320}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:5rem}
+body{margin:0;min-height:100vh;background:var(--seite);color:var(--text);font:1.0625rem/1.5 var(--schrift);letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom,0px)}
+h1,h2,h3{font-weight:700;letter-spacing:-.02em;margin:0}
+a{color:var(--verweis)}
+:focus-visible{outline:3px solid var(--fokus);outline-offset:2px}
+button,select{font:inherit;color:inherit}
+.weite{width:min(var(--breite),100% - 2rem);margin-inline:auto}
+.karte{border:1px solid var(--haarlinie);border-radius:var(--radius-gross);background:var(--flaeche);box-shadow:var(--schatten-klein)}
+.knopf{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:3rem;padding:.5rem 1.25rem;border:0;border-radius:999px;background:var(--akzent);color:var(--akzent-text);font-weight:600;cursor:pointer;transition:transform var(--schnell)}
+.knopf:active{transform:scale(.96)}
+.knopf.zweit{background:var(--flaeche-2);color:var(--text)}
+.knopf.leise{background:transparent;color:var(--verweis)}
+.knopf.klein{min-height:2.25rem;padding:.25rem .9rem;font-size:.9375rem}
+.chip{display:inline-flex;align-items:center;border-radius:999px;background:var(--flaeche-2);color:var(--text-2);font-size:.8125rem;font-weight:500;padding:.15rem .7rem}
+.ebene{background:var(--bibliothek-hell);color:var(--text)}
+.kleintitel{font-size:.8125rem;font-weight:600;text-transform:uppercase;letter-spacing:.02em;color:var(--text-2);margin:1.3rem 0 .45rem .25rem}
+.seg{display:inline-flex;flex-wrap:wrap;gap:.25rem;padding:.25rem;border-radius:999px;background:var(--flaeche-2);max-width:100%}
+.seg button{min-height:2.5rem;padding:.3rem 1rem;border:0;border-radius:999px;background:transparent;font-weight:500;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--flaeche-hoch);box-shadow:var(--schatten-klein);font-weight:600}
+.rueck{border-radius:var(--radius);padding:.75rem 1rem;margin-top:.9rem}
+.rueck.gut{background:var(--bibliothek-hell);box-shadow:inset 4px 0 0 var(--bibliothek)}
+.rueck.halb{background:var(--lernen-hell);box-shadow:inset 4px 0 0 var(--lernen)}
+.rueck ul{margin:.35rem 0 0;padding-left:1.2rem}
+.merk{margin-top:.9rem;padding:.7rem .9rem;border-radius:var(--radius);background:var(--akzent-hell)}
+.klein{font-size:.9375rem;color:var(--text-2)}
+.zeile{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:1rem}
+.panel{padding:1.3rem}
+.panel h2{font-size:1.4rem;margin:.35rem 0 .4rem}
+.panel h3{font-size:1.1rem;margin:1rem 0 .3rem}
+.panel p{margin:.45rem 0}
+.zwei{display:grid;gap:1.25rem;margin-top:1rem;align-items:start}
+@media (min-width:960px){.zwei{grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:2rem}}
+select{width:100%;min-height:2.75rem;padding:.4rem .7rem;border:0;border-radius:var(--radius);background:var(--flaeche-2);font-size:1rem}
+input[type=range]{width:100%;accent-color:var(--akzent);min-height:2.75rem}
+.stapel{display:flex;flex-wrap:wrap;gap:.5rem;min-height:2.75rem;margin-top:.5rem}
+.aussage{min-height:2.75rem;padding:.5rem .95rem;border:1px solid var(--haarlinie);border-radius:var(--radius);background:var(--flaeche);box-shadow:var(--schatten-klein);cursor:pointer;font-weight:500;text-align:left;max-width:100%}
+.aussage[aria-pressed=true]{background:var(--gewaehlt);color:var(--gewaehlt-text);border-color:transparent}
+.aussage.richtig{box-shadow:inset 0 0 0 2px var(--bibliothek);background:var(--bibliothek-hell)}
+.aussage.falsch{box-shadow:inset 0 0 0 2px var(--fehler);background:color-mix(in srgb,var(--fehler) 10%,var(--flaeche))}
+</style>
+<link rel="stylesheet" href="../schriften/schriften.css">
+<link rel="stylesheet" href="../lernstil.css">
+<script src="../lehrkraft.js"></script>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:30;padding:var(--rand);padding-top:calc(var(--rand) + env(safe-area-inset-top,0px))}
+.nav-innen{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:3.25rem;padding:.25rem;border:1px solid var(--haarlinie);border-radius:999px;background:var(--glas);box-shadow:var(--schatten);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);width:min(var(--breite),100%);margin-inline:auto}
+.nav-zurueck{justify-self:start;display:inline-flex;align-items:center;min-height:2.75rem;padding:0 1rem;border-radius:999px;color:var(--verweis);text-decoration:none;font-weight:500;white-space:nowrap}
+.nav-zurueck:hover{background:var(--schwebe)}
+.nav-titel{font-weight:600;font-size:.9375rem;opacity:0;transition:opacity var(--schnell);white-space:nowrap}
+.nav-titel.sichtbar{opacity:1}
+@media (max-width:480px){.nav-titel{display:none}}
+.rundknopf{justify-self:end;width:2.75rem;height:2.75rem;border-radius:50%;border:0;background:transparent;display:grid;place-items:center;cursor:pointer}
+.rundknopf:hover{background:var(--schwebe)}
+.kopf{padding:1.1rem 0 .6rem}
+.pfad{font-size:.9375rem;color:var(--text-2);margin:0 0 .3rem}
+.kopf h1{font-size:clamp(1.9rem,4vw,2.5rem);line-height:1.1}
+.kopf p{max-width:66ch;color:var(--text-2);margin:.55rem 0 1rem}
+.hauptseg button{min-height:3rem;padding:.4rem 1.2rem;font-size:1rem}
+@media (max-width:560px){.hauptseg{display:flex;width:100%}.hauptseg button{flex:1 1 0;padding:.4rem .3rem;font-size:.9rem}}
+</style>
+<nav class="nav" aria-label="Navigation">
+  <div class="nav-innen">
+    <a class="nav-zurueck" href="../">‹ Lernangebote</a>
+    <span class="nav-titel" id="navTitel">Zellen-Werkstatt</span>
+    <button class="rundknopf" id="design" aria-label="Hell oder dunkel umschalten"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+</nav>
+
+<main class="weite">
+<header class="kopf">
+  <p class="pfad">Biologie › Klasse 8 › Zelltheorie</p>
+  <h1 id="titel">Zellen-Werkstatt</h1>
+  <p>Zellen sind die Grundeinheiten aller Lebewesen. Vergleiche Pflanzen- und Tierzellen, prüfe, was Zellmodelle zeigen und was nicht, und entdecke, warum Lebewesen ihre Oberfläche vergrößern.</p>
+  <div class="seg hauptseg" role="group" aria-label="Bereich wählen">
+    <button data-tab="vergleich">Zellen vergleichen</button><button data-tab="modell">Modell und Original</button><button data-tab="oberflaeche">Oberfläche</button>
+  </div>
+</header>
+
+<style>
+.zellwahl{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin-top:1rem}
+.zellbild{padding:.9rem}
+#zelle{display:block;width:100%;height:auto}
+.teil{cursor:pointer}
+.teil.an>*:first-child{stroke:var(--fokus)!important;stroke-width:4!important}
+.etikett{cursor:pointer;outline:none}
+.etikett rect{fill:var(--flaeche);stroke:var(--linie-stark);stroke-width:1.5}
+.etikett text{font:600 15px var(--schrift);fill:var(--text);pointer-events:none}
+.etikett line{stroke:var(--text-2);stroke-width:1.4}
+.etikett.an rect{fill:var(--gewaehlt);stroke:var(--fokus);stroke-width:2.5}
+.etikett.an text{fill:var(--gewaehlt-text)}
+.etikett:focus-visible rect{stroke:var(--fokus);stroke-width:3}
+.mikro-box{display:grid;grid-template-columns:minmax(0,9rem) minmax(0,1fr);gap:1rem;align-items:center;margin-top:.8rem;padding:.8rem;border-radius:var(--radius);background:var(--flaeche-2)}
+.mikro-box svg{width:100%;height:auto;display:block}
+.vtab{width:100%;border-collapse:separate;border-spacing:.3rem;margin-top:.6rem;font-size:.95rem}
+.vtab th{font-weight:600;text-align:center;padding:.3rem;font-size:.875rem}
+.vtab th:first-child{text-align:left}
+.vtab td:first-child{font-weight:600;padding-right:.3rem}
+.vtab button{width:100%;min-height:2.75rem;border:0;border-radius:var(--radius);background:var(--flaeche-2);font-weight:600;cursor:pointer}
+.vtab button.ja{background:var(--bibliothek-hell)}
+.vtab button.nein{background:var(--flaeche-2);color:var(--text-2)}
+.vtab button.ok{box-shadow:inset 0 0 0 2px var(--bibliothek)}
+.vtab button.x{box-shadow:inset 0 0 0 2px var(--fehler)}
+@media (max-width:480px){.vtab{font-size:.85rem}.vtab th{font-size:.75rem}}
+</style>
+<section id="tab-vergleich" class="tab" aria-label="Zellen vergleichen">
+  <div class="zellwahl"><div class="seg" role="group" aria-label="Zelle wählen" id="zSeg"></div></div>
+  <div class="zwei">
+    <div>
+      <div class="karte zellbild"><svg id="zelle" viewBox="0 0 640 420" role="img"></svg>
+        <div class="mikro-box"><svg id="mikro" viewBox="0 0 300 300" role="img" aria-label="So sieht es im Mikroskop aus"></svg><div id="mikroText"></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="karte panel" id="zPanel" aria-live="polite"></div>
+      <div class="karte panel" style="margin-top:1rem" id="vTabelle"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.modelle{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,13rem),1fr));margin-top:1rem}
+.modelle button{display:flex;align-items:center;gap:.7rem;text-align:left;min-height:4.5rem;padding:.6rem .9rem;border:1px solid var(--haarlinie);border-radius:var(--radius-gross);background:var(--flaeche);box-shadow:var(--schatten-klein);cursor:pointer}
+.modelle button svg{width:3.4rem;height:3.4rem;flex:none}
+.modelle button[aria-pressed=true]{background:var(--gewaehlt);color:var(--gewaehlt-text);border-color:transparent}
+.modelle button b{display:block}
+.modelle button span{font-size:.85rem;opacity:.8}
+#modellBild{display:block;width:100%;max-width:520px;height:auto;margin:0 auto}
+.zuord{display:grid;gap:.5rem;margin-top:.6rem}
+.zuord label{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.6rem;align-items:center;font-weight:500}
+.zuord select.ok{box-shadow:inset 0 0 0 2px var(--bibliothek);background:var(--bibliothek-hell)}
+.zuord select.x{box-shadow:inset 0 0 0 2px var(--fehler)}
+.zonen{display:grid;gap:.75rem;margin-top:.8rem}
+@media (min-width:640px){.zonen{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.zone{border-radius:var(--radius-gross);padding:.75rem;min-height:7rem}
+.zone[data-z=gut]{background:var(--bibliothek-hell)}
+.zone[data-z=grenze]{background:var(--lernen-hell)}
+.zone>button{display:flex;flex-direction:column;align-items:flex-start;width:100%;min-height:3rem;padding:.3rem .5rem;border:0;border-radius:var(--radius);background:transparent;cursor:pointer;text-align:left}
+.zone>button:hover{background:var(--druecken)}
+.zone>button span{font-size:.85rem;color:var(--text-2)}
+.zone.ziel{box-shadow:inset 0 0 0 2px var(--fokus)}
+.zone .stapel{flex-direction:column;align-items:stretch}
+</style>
+<section id="tab-modell" class="tab" aria-label="Modell und Original" hidden>
+  <div class="modelle" id="mWahl"></div>
+  <div class="zwei">
+    <div class="karte panel"><svg id="modellBild" viewBox="0 0 520 330" role="img"></svg><div id="mInfo"></div></div>
+    <div class="karte panel" id="mAufgaben"></div>
+  </div>
+</section>
+
+<style>
+.ob-grid{display:grid;gap:1.25rem;margin-top:1rem}
+@media (min-width:960px){.ob-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem}}
+#wuerfel,#falten{display:block;width:100%;height:auto}
+.werte{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin-top:.8rem}
+.werte div{border-radius:var(--radius);background:var(--flaeche-2);padding:.55rem .7rem}
+.werte b{display:block;font-size:1.35rem;font-variant-numeric:tabular-nums;line-height:1.2}
+.werte span{font-size:.8125rem;color:var(--text-2)}
+.werte .gross{background:var(--bibliothek-hell)}
+.beispiele{display:grid;gap:.6rem;margin-top:.7rem}
+@media (min-width:640px){.beispiele{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bsp{border-radius:var(--radius);background:var(--flaeche-2);padding:.7rem .8rem}
+.bsp b{display:block}
+.bsp p{margin:.2rem 0 .45rem;font-size:.9rem;color:var(--text-2)}
+.bsp select.ok{box-shadow:inset 0 0 0 2px var(--bibliothek);background:var(--bibliothek-hell)}
+.bsp select.x{box-shadow:inset 0 0 0 2px var(--fehler)}
+</style>
+<section id="tab-oberflaeche" class="tab" aria-label="Oberflächenvergrößerung" hidden>
+  <div class="ob-grid">
+    <div class="karte panel">
+      <span class="chip">Modellversuch 1</span><h2>Ein Würfel wird zerteilt</h2>
+      <p>Ein Würfel mit 6 cm Kantenlänge wird in immer kleinere Würfel zerschnitten. Das Volumen bleibt gleich. Was passiert mit der Oberfläche?</p>
+      <svg id="wuerfel" viewBox="0 0 420 300" role="img" aria-label="Zerteilter Würfel"></svg>
+      <label for="schnitte" style="font-weight:600;display:block;margin-top:.4rem">Teilungen pro Kante: <span id="schnittWert"></span></label>
+      <input type="range" id="schnitte" min="1" max="6" step="1">
+      <div class="werte" id="wWerte"></div>
+    </div>
+    <div class="karte panel">
+      <span class="chip">Modellversuch 2</span><h2>Eine Fläche wird gefaltet</h2>
+      <p>In einen Raum gleicher Breite passt viel mehr Fläche, wenn sie gefaltet ist. So ist zum Beispiel die Innenwand des Darms gebaut.</p>
+      <svg id="falten" viewBox="0 0 420 260" role="img" aria-label="Gefaltete Fläche"></svg>
+      <label for="falt" style="font-weight:600;display:block;margin-top:.4rem">Anzahl der Falten: <span id="faltWert"></span></label>
+      <input type="range" id="falt" min="0" max="12" step="1">
+      <div class="werte" id="fWerte"></div>
+    </div>
+  </div>
+  <div class="karte panel" style="margin-top:1.25rem" id="bspPanel"></div>
+</section>
+
+<style>
+.fuss{margin-top:3rem;padding:1.25rem 0 2rem;border-top:1px solid var(--linie);font-size:.95rem;color:var(--text-2)}
+.fuss p{margin:.3rem 0;max-width:80ch}
+</style>
+<footer class="fuss">
+  <p><strong>Gymnasium Bruchhausen-Vilsen</strong>, Biologie Klasse 8: Zelltheorie (FW KP 2.2, FW SF 1.2, EG 3.1, KK 2)</p>
+  <p>Die Zellbilder sind vereinfachte Zeichnungen auf lichtmikroskopischer Ebene. Eingaben bleiben nur auf diesem Gerät.</p>
+</footer>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mische=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const f=v=>Math.round(v*10)/10;
+const fmt=v=>v.toLocaleString('de-DE');
+function zufall(s){return()=>{s=(s*16807)%2147483647;return(s-1)/2147483646}}
+
+/* ===== Daten: Zellbestandteile ===== */
+const TEILE={
+wand:{n:'Zellwand',t:'Feste Hülle aus Cellulose. Sie gibt der Pflanzenzelle Form und Stabilität und schützt sie. Für Wasser und gelöste Stoffe ist sie durchlässig.'},
+membran:{n:'Zellmembran',t:'Dünne Haut, die die Zelle umschließt. Sie regelt, welche Stoffe in die Zelle hinein- und hinausgelangen.'},
+cyto:{n:'Cytoplasma',t:'Zähflüssige Grundsubstanz der Zelle. Darin liegen die anderen Bestandteile. Hier laufen viele Stoffwechselvorgänge ab.'},
+kern:{n:'Zellkern',t:'Steuert die Vorgänge in der Zelle. Er enthält die Erbinformation.'},
+vakuole:{n:'Vakuole',t:'Großer, mit Zellsaft gefüllter Raum. Sie speichert Wasser und gelöste Stoffe und hält die Zelle prall.'},
+chloro:{n:'Chloroplasten',t:'Grüne, linsenförmige Körner mit dem Farbstoff Chlorophyll. In ihnen läuft die Fotosynthese ab.'}};
+const ZELLEN={
+wasserpest:{n:'Wasserpest-Blatt',art:'Pflanzenzelle',teile:['wand','membran','cyto','kern','vakuole','chloro'],
+  mikro:'Lebende Zellen aus dem Blatt, ungefärbt. Die grünen Chloroplasten sind deutlich zu sehen. Manchmal bewegen sie sich am Rand entlang.',
+  hinweis:{membran:'Bei Pflanzenzellen liegt die Zellmembran der Zellwand eng an. Im Lichtmikroskop ist sie deshalb kaum zu sehen.',cyto:'Bei Pflanzenzellen bildet das Cytoplasma nur einen dünnen Saum am Rand, weil die Vakuole so groß ist.',kern:'Der Zellkern ist in Wasserpest-Zellen oft schwer zu erkennen, weil die Chloroplasten ihn verdecken.'}},
+zwiebel:{n:'Zwiebelhaut',art:'Pflanzenzelle',teile:['wand','membran','cyto','kern','vakuole'],
+  mikro:'Zellen aus der Haut einer Zwiebelschuppe, mit Iod-Kaliumiodid-Lösung angefärbt. Die Zellen sind lang gestreckt und liegen dicht wie Ziegelsteine.',
+  hinweis:{vakuole:'Die große Vakuole füllt fast die ganze Zelle. Der Zellkern wird dadurch an den Rand gedrückt.'},fehlt:{chloro:'Die Zwiebel ist eine Pflanze, aber die Zwiebelschuppen wachsen im Dunkeln unter der Erde. Sie speichern Nährstoffe und betreiben keine Fotosynthese. Deshalb haben ihre Zellen keine Chloroplasten.'}},
+mund:{n:'Mundschleimhaut',art:'Tierzelle (Mensch)',teile:['membran','cyto','kern'],
+  mikro:'Zellen von der Innenseite der Wange, mit Methylenblau angefärbt. Die Zellen sind flach, unregelmäßig geformt und liegen locker nebeneinander.',
+  hinweis:{membran:'Die Zellmembran ist die einzige Hülle der Tierzelle. Darum ist die Form unregelmäßig und biegsam.'},fehlt:{wand:'Tierzellen haben keine Zellwand. Sie sind deshalb weich und verformbar.',vakuole:'Tierzellen haben keine große Vakuole. Höchstens kleine Bläschen, die man im Lichtmikroskop kaum sieht.',chloro:'Tiere und Menschen betreiben keine Fotosynthese. Sie haben keine Chloroplasten.'}}};
+const ZID=['wasserpest','zwiebel','mund'],TID=['wand','membran','cyto','kern','vakuole','chloro'];
+
+/* ===== Zustand ===== */
+const KEY='zellen-werkstatt-v1';
+let S={tab:'vergleich',zelle:'wasserpest',sel:null,tab_:{},gepr:false,modell:'schema',m:{},wuerfel:2,falt:4,bsp:{},bspGepr:false};
+try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d)S=Object.assign(S,d)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ===== Design und Tabs ===== */
+const root=document.documentElement;
+try{const d=localStorage.getItem(KEY+'-design');if(d)root.dataset.design=d}catch(e){}
+$('design').addEventListener('click',()=>{const dunkel=getComputedStyle(root).colorScheme.includes('dark');root.dataset.design=dunkel?'hell':'dunkel';try{localStorage.setItem(KEY+'-design',root.dataset.design)}catch(e){}});
+const io=new IntersectionObserver(e=>$('navTitel').classList.toggle('sichtbar',!e[0].isIntersecting));io.observe($('titel'));
+const TABS=['vergleich','modell','oberflaeche'];
+function zeigeTab(t){if(!TABS.includes(t))t='vergleich';S.tab=t;save();TABS.forEach(x=>$('tab-'+x).hidden=x!==t);document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===t)));if(t==='vergleich')vergleich();if(t==='modell')modell();if(t==='oberflaeche')oberflaeche()}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{if(location.hash!=='#'+b.dataset.tab)location.hash=b.dataset.tab;else zeigeTab(b.dataset.tab)}));
+window.addEventListener('hashchange',()=>zeigeTab(location.hash.slice(1)));
+
+/* ===== Zellzeichnungen ===== */
+function chlKette(pts){return pts.map(([x,y,a])=>`<ellipse cx="${f(x)}" cy="${f(y)}" rx="13" ry="7" transform="rotate(${a} ${f(x)} ${f(y)})" fill="url(#chlG)" stroke="#2a6324" stroke-width="1"/>`).join('')}
+function kern(x,y,rx,ry,fill,stroke,kk){return `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${stroke}" stroke-width="2"/><circle cx="${x+3}" cy="${y-3}" r="${Math.round(rx/3.5)}" fill="${kk}"/>`}
+function zellSvg(id){
+  const z=ZELLEN[id],sel=S.sel;let h=`<defs><radialGradient id="chlG" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#93cf66"/><stop offset=".6" stop-color="#43923a"/><stop offset="1" stop-color="#2a6a25"/></radialGradient></defs>`;
+  const T=(tid,inner)=>`<g class="teil${sel===tid?' an':''}" data-teil="${tid}">${inner}</g>`;
+  let lab=[];
+  if(id==='wasserpest'||id==='zwiebel'){
+    const zw=id==='zwiebel',x=zw?50:110,y=zw?120:80,w=zw?540:420,hh=zw?180:260,cyto=zw?'#f2ecd6':'#e4edc8';
+    h+=T('wand',`<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="${zw?18:28}" fill="${zw?'#faf6e8':'#eef4dc'}" stroke="${zw?'#c2ad73':'#9cb077'}" stroke-width="12"/>`);
+    h+=T('cyto',`<rect x="${x+9}" y="${y+9}" width="${w-18}" height="${hh-18}" rx="${zw?12:22}" fill="${cyto}" stroke="none"/>`);
+    h+=T('membran',`<rect x="${x+9}" y="${y+9}" width="${w-18}" height="${hh-18}" rx="${zw?12:22}" fill="none" stroke="${zw?'#9c8550':'#6f8c4c'}" stroke-width="1.8"/>`);
+    h+=T('vakuole',`<rect x="${x+38}" y="${y+34}" width="${w-76}" height="${hh-68}" rx="${zw?14:34}" fill="${zw?'#fffdf6':'#f8fbf1'}" stroke="${zw?'#d8c99c':'#b9c99a'}" stroke-width="1.5"/>`);
+    const kx=x+(zw?120:46),ky=y+hh/2;
+    h+=T('kern',`<ellipse cx="${kx}" cy="${ky}" rx="${zw?34:30}" ry="${zw?30:34}" fill="${cyto}"/>${kern(kx,ky,zw?24:20,zw?20:24,zw?'#c9a86a':'#cbc2d8',zw?'#8e6f34':'#978aac',zw?'#7a5a24':'#85799c')}`);
+    if(!zw){const p=[];for(let xx=x+40;xx<x+w-30;xx+=34){p.push([xx,y+22,0],[xx+12,y+hh-22,0])}for(let yy=y+60;yy<y+hh-40;yy+=42){if(Math.abs(yy-ky)>40)p.push([x+22,yy,90]);p.push([x+w-22,yy+14,90])}h+=T('chloro',chlKette(p))}
+    lab=zw?[['wand',x+w-60,y-30,x+w-20,y+4],['membran',x+w-40,y+hh+38,x+w-14,y+hh-10],['cyto',x+260,y+hh+38,x+250,y+hh-20],['vakuole',x+360,y+hh/2,x+340,y+hh/2],['kern',x+20,y-30,kx,ky-20]]
+      :[['wand',x+w-50,y-30,x+w-8,y+20],['chloro',x+200,y-30,x+200,y+22],['membran',x+w+10,y+hh+20,x+w-12,y+hh-30],['cyto',x+70,y+hh+30,x+120,y+hh-16],['vakuole',x+260,y+hh/2,x+240,y+hh/2],['kern',x-40,y+hh+30,kx,ky+20]];
+  }else{
+    const r=zufall(5),pts=[];for(let i=0;i<14;i++){const t=i/14*Math.PI*2,k=1+(r()-.5)*.28;pts.push([320+Math.cos(t)*230*k,210+Math.sin(t)*150*k])}
+    const d=pts.map((p,i)=>{const a=pts[(i-1+14)%14],c=pts[(i+1)%14],e=pts[(i+2)%14];return (i?'':`M${f(p[0])} ${f(p[1])}`)+`C${f(p[0]+(c[0]-a[0])/6)} ${f(p[1]+(c[1]-a[1])/6)} ${f(c[0]-(e[0]-p[0])/6)} ${f(c[1]-(e[1]-p[1])/6)} ${f(c[0])} ${f(c[1])}`}).join('')+'Z';
+    let koern='';for(let i=0;i<90;i++){const t=r()*6.28,rr=Math.sqrt(r());const x=320+Math.cos(t)*200*rr,y=210+Math.sin(t)*125*rr;if(Math.hypot(x-330,y-205)>48)koern+=`<circle cx="${f(x)}" cy="${f(y)}" r="${f(1.2+r()*1.6)}" fill="#9fb0cf" opacity=".7"/>`}
+    h+=T('cyto',`<path d="${d}" fill="#e9eef8" stroke="none"/>${koern}`);
+    h+=T('membran',`<path d="${d}" fill="none" stroke="#6f82a8" stroke-width="3"/>`);
+    h+=T('kern',kern(330,205,40,34,'#a9b6d8','#5b6e9e','#40528a'));
+    lab=[['membran',520,40,500,100],['cyto',110,380,190,300],['kern',560,330,368,218]];
+  }
+  h+=lab.map(([tid,lx,ly,tx,ty])=>{const n=TEILE[tid].n,w=n.length*8.6+22;return `<g class="etikett${sel===tid?' an':''}" data-teil="${tid}" tabindex="0" role="button" aria-label="${esc(n)}"><line x1="${lx}" y1="${ly}" x2="${tx}" y2="${ty}"/><circle cx="${tx}" cy="${ty}" r="3" fill="var(--text-2)"/><rect x="${f(lx-w/2)}" y="${ly-15}" width="${f(w)}" height="30" rx="15"/><text x="${lx}" y="${ly+5}" text-anchor="middle">${esc(n)}</text></g>`}).join('');
+  return h;
+}
+function mikroSvg(id){
+  const r=zufall(id==='mund'?3:id==='zwiebel'?7:11);let h='<defs><clipPath id="mk"><circle cx="150" cy="150" r="142"/></clipPath><radialGradient id="chlM" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#93cf66"/><stop offset="1" stop-color="#2f7a2a"/></radialGradient></defs><g clip-path="url(#mk)">';
+  if(id==='mund'){h+='<rect width="300" height="300" fill="#f3f6fb"/>';for(let i=0;i<9;i++){const cx=30+r()*240,cy=30+r()*240,pts=[];for(let k=0;k<7;k++){const t=k/7*6.28+r()*.4,rr=34+r()*18;pts.push(`${f(cx+Math.cos(t)*rr)},${f(cy+Math.sin(t)*rr*.85)}`)}h+=`<polygon points="${pts.join(' ')}" fill="#b9cbeb" fill-opacity=".55" stroke="#5f7fbf" stroke-width="1.5"/><ellipse cx="${f(cx+(r()-.5)*8)}" cy="${f(cy+(r()-.5)*8)}" rx="7" ry="6" fill="#2f4a9a"/>`}}
+  else{const zw=id==='zwiebel',bg=zw?'#f7efd2':'#f6f8e8',wand=zw?'#b0904a':'#8a9a6a',cw=zw?92:58,ch=zw?30:32;h+=`<rect width="300" height="300" fill="${bg}"/><g transform="rotate(-10 150 150)">`;
+    for(let row=0,y=-40;y<340;row++,y+=ch)for(let x=-80+(row%2?-cw/2:0);x<380;x+=cw){h+=`<rect x="${x}" y="${y}" width="${cw}" height="${ch}" fill="${zw?'#f3e6bd':'#eef2d8'}" stroke="${wand}" stroke-width="2.4"/>`;
+      if(zw){if(r()<.8)h+=`<ellipse cx="${f(x+10+r()*(cw-20))}" cy="${f(y+ch/2+(r()-.5)*6)}" rx="6" ry="4.6" fill="#8a6224"/>`}
+      else for(let k=0;k<7;k++){const s=r()<.5;h+=`<ellipse cx="${f(s?x+4+r()*(cw-8):(r()<.5?x+5:x+cw-5))}" cy="${f(s?(r()<.5?y+5:y+ch-5):y+5+r()*(ch-10))}" rx="3.6" ry="2.4" fill="url(#chlM)"/>`}}
+    h+='</g>'}
+  return h+'</g><circle cx="150" cy="150" r="144" fill="none" stroke="var(--linie-stark)" stroke-width="5"/>';
+}
+
+/* ===== Bereich 1: Vergleichen ===== */
+function vergleich(){
+  const z=ZELLEN[S.zelle];
+  $('zSeg').innerHTML=ZID.map(id=>`<button data-zelle="${id}" aria-pressed="${S.zelle===id}">${esc(ZELLEN[id].n)}</button>`).join('');
+  $('zelle').innerHTML=zellSvg(S.zelle);$('zelle').setAttribute('aria-label',z.art+': '+z.n);
+  $('mikro').innerHTML=mikroSvg(S.zelle);
+  $('mikroText').innerHTML=`<strong>So sieht es im Mikroskop aus</strong><p class="klein" style="margin:.3rem 0 0">${esc(z.mikro)}</p>`;
+  const t=S.sel&&TEILE[S.sel];
+  $('zPanel').innerHTML=t?`<span class="chip ebene">Zellbestandteil</span><h2>${esc(t.n)}</h2><p>${esc(t.t)}</p>${z.hinweis&&z.hinweis[S.sel]?`<div class="merk">${esc(z.hinweis[S.sel])}</div>`:''}<div class="zeile"><button class="knopf zweit klein" id="selAus">Auswahl aufheben</button></div>`
+   :`<span class="chip">${esc(z.art)}</span><h2>${esc(z.n)}</h2><p>Tippe auf eine Beschriftung, um zu erfahren, wozu der Bestandteil da ist.</p>${z.fehlt?`<h3>Was fehlt hier?</h3><ul style="margin:.3rem 0 0;padding-left:1.2rem">${Object.entries(z.fehlt).map(([k,v])=>`<li><strong>${esc(TEILE[k].n)}:</strong> ${esc(v)}</li>`).join('')}</ul>`:'<p class="klein">Diese Zelle hat alle sechs Bestandteile, die du im Lichtmikroskop erkennen kannst.</p>'}`;
+  tabelle();
+}
+function tabelle(){
+  const T=S.tab_,g=S.gepr;
+  const zeilen=TID.map(t=>`<tr><td>${esc(TEILE[t].n)}</td>${ZID.map(z=>{const w=T[t+'-'+z],soll=ZELLEN[z].teile.includes(t)?'ja':'nein';let c=w||'';if(g&&w)c+=w===soll?' ok':' x';return `<td><button data-tz="${t}-${z}" class="${c}" aria-label="${esc(TEILE[t].n)} bei ${esc(ZELLEN[z].n)}: ${w||'offen'}">${w==='ja'?'ja':w==='nein'?'nein':'?'}</button></td>`}).join('')}</tr>`).join('');
+  const alle=TID.every(t=>ZID.every(z=>T[t+'-'+z])),fehler=TID.reduce((s,t)=>s+ZID.filter(z=>T[t+'-'+z]&&T[t+'-'+z]!==(ZELLEN[z].teile.includes(t)?'ja':'nein')).length,0);
+  $('vTabelle').innerHTML=`<h2>Vergleichstabelle</h2><p>Welche Bestandteile hat welche Zelle? Tippe auf ein Feld, um zwischen ja und nein zu wechseln. Schau dir dazu die drei Zellen oben an.</p>
+  <div style="overflow-x:auto"><table class="vtab"><tr><th>Bestandteil</th>${ZID.map(z=>`<th>${esc(ZELLEN[z].n)}</th>`).join('')}</tr>${zeilen}</table></div>
+  <div class="zeile"><button class="knopf" id="tPruefen">Tabelle prüfen</button><button class="knopf leise klein" id="tNeu">Leeren</button></div>
+  ${g?(alle&&!fehler?`<div class="rueck gut"><strong>Alles richtig!</strong></div><div class="merk"><strong>Merke:</strong> Pflanzen- und Tierzellen haben eine Zellmembran, Cytoplasma und einen Zellkern. Nur Pflanzenzellen haben eine Zellwand und eine große Vakuole. Chloroplasten gibt es nur in Pflanzenzellen, die Licht bekommen.</div>`:`<div class="rueck halb">${!alle?'Fülle zuerst alle Felder aus. ':''}${fehler?fehler+' Feld'+(fehler>1?'er sind':' ist')+' noch falsch. Tipp: Schau dir die Zelle noch einmal an und lies unter „Was fehlt hier?“.':''}</div>`):''}`;
+}
+$('tab-vergleich').addEventListener('click',e=>{const b=e.target.closest('button,[data-teil]');if(!b)return;
+  if(b.dataset.zelle){S.zelle=b.dataset.zelle;S.sel=null}
+  else if(b.dataset.teil){S.sel=S.sel===b.dataset.teil?null:b.dataset.teil}
+  else if(b.id==='selAus')S.sel=null;
+  else if(b.dataset.tz){const k=b.dataset.tz,w=S.tab_[k];S.tab_[k]=w==='ja'?'nein':w==='nein'?undefined:'ja';if(!S.tab_[k])delete S.tab_[k];S.gepr=false;save();tabelle();return}
+  else if(b.id==='tPruefen'){S.gepr=true;save();tabelle();return}
+  else if(b.id==='tNeu'){S.tab_={};S.gepr=false;save();tabelle();return}
+  else return;save();vergleich()});
+$('zelle').addEventListener('keydown',e=>{const g=e.target.closest('[data-teil]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();S.sel=S.sel===g.dataset.teil?null:g.dataset.teil;save();vergleich()}});
+
+/* ===== Bereich 2: Modell und Original ===== */
+const MODELLE={
+schema:{n:'Schemazeichnung',u:'aus dem Schulbuch',text:'Eine vereinfachte Zeichnung einer Pflanzenzelle mit beschrifteten Bestandteilen.',
+ teile:[],
+ aus:[['Sie zeigt, welche Bestandteile eine Zelle hat.','gut'],['Die Bestandteile sind beschriftet und gut zu unterscheiden.','gut'],['Sie zeigt, wo die Bestandteile ungefähr liegen.','gut'],['Sie ist flach. Die echte Zelle ist räumlich.','grenze'],['Die Farben sind ausgedacht. Viele Bestandteile sind im Original farblos.','grenze'],['Sie zeigt nicht, dass sich das Cytoplasma bewegt.','grenze']]},
+pudding:{n:'Wackelpudding-Modell',u:'Modell einer Tierzelle',text:'Grüne Götterspeise in einem Gefrierbeutel, darin eine Pflaume.',
+ teile:[['Gefrierbeutel','membran'],['Götterspeise','cyto'],['Pflaume','kern']],
+ aus:[['Das Modell ist räumlich wie eine echte Zelle.','gut'],['Das Cytoplasma ist zähflüssig wie Götterspeise.','gut'],['Der Zellkern liegt im Cytoplasma.','gut'],['Der Gefrierbeutel lässt keine Stoffe durch. Die Zellmembran schon.','grenze'],['Das Modell ist riesig. Eine echte Zelle ist mikroskopisch klein.','grenze'],['Das Modell lebt nicht und kann sich nicht teilen.','grenze']]},
+karton:{n:'Schuhkarton-Modell',u:'Modell einer Pflanzenzelle',text:'Ein Schuhkarton, innen mit Frischhaltefolie ausgekleidet, gefüllt mit Tapetenkleister. Darin liegen ein mit Wasser gefüllter Luftballon, eine Murmel und grüne Erbsen.',
+ teile:[['Schuhkarton','wand'],['Frischhaltefolie','membran'],['Tapetenkleister','cyto'],['Wasserballon','vakuole'],['Murmel','kern'],['grüne Erbsen','chloro']],
+ aus:[['Der feste Karton zeigt, dass die Zellwand der Zelle Form gibt.','gut'],['Der große Wasserballon drückt die anderen Teile an den Rand.','gut'],['Die Erbsen liegen im Kleister wie die Chloroplasten im Cytoplasma.','gut'],['Der Karton ist eckig und undurchlässig. Die Zellwand lässt Wasser und Stoffe durch.','grenze'],['Erbsen können keine Fotosynthese betreiben.','grenze'],['Die Größenverhältnisse stimmen nicht mit einer echten Zelle überein.','grenze']]}};
+const MID=['schema','pudding','karton'];
+function modellBild(id,klein){
+  if(id==='schema')return `<rect x="70" y="40" width="380" height="250" rx="28" fill="#eef4dc" stroke="#9cb077" stroke-width="11"/><rect x="112" y="80" width="296" height="170" rx="30" fill="#f8fbf1" stroke="#b9c99a" stroke-width="2"/>${[0,1,2,3,4,5,6,7].map(i=>`<ellipse cx="${115+i*42}" cy="60" rx="12" ry="7" fill="#4f9a3f"/><ellipse cx="${130+i*40}" cy="270" rx="12" ry="7" fill="#4f9a3f"/>`).join('')}<ellipse cx="92" cy="165" rx="16" ry="22" fill="#b9add0" stroke="#7d6f9a" stroke-width="2"/>${klein?'':'<text x="260" y="172" text-anchor="middle" font-size="18" fill="#8a9a6a" font-family="var(--schrift)">Vakuole</text><text x="260" y="318" text-anchor="middle" font-size="15" fill="var(--text-2)" font-family="var(--schrift)">Schemazeichnung einer Pflanzenzelle</text>'}`;
+  if(id==='pudding')return `<path d="M120 70Q100 40 150 50L380 48Q420 45 410 80L420 250Q425 295 370 295L150 296Q95 298 100 250Z" fill="#9ed36f" fill-opacity=".75" stroke="#c9d6d8" stroke-width="5"/><path d="M150 50Q260 30 380 48" stroke="#e2eaec" stroke-width="10" fill="none"/><ellipse cx="270" cy="180" rx="42" ry="38" fill="#5a2a5e"/><ellipse cx="258" cy="168" rx="12" ry="9" fill="#8a5590" opacity=".7"/><ellipse cx="200" cy="120" rx="40" ry="14" fill="#fff" opacity=".35"/>${klein?'':'<text x="260" y="320" text-anchor="middle" font-size="15" fill="var(--text-2)" font-family="var(--schrift)">Götterspeise im Gefrierbeutel mit einer Pflaume</text>'}`;
+  return `<polygon points="60,110 380,110 460,60 140,60" fill="#d6b07a"/><polygon points="380,110 460,60 460,240 380,290" fill="#a9824e"/><rect x="60" y="110" width="320" height="180" fill="#c39a62"/><polygon points="76,120 370,120 440,76 150,76" fill="#f4f1e6" stroke="#cfd9db" stroke-width="3"/><ellipse cx="250" cy="100" rx="96" ry="22" fill="#7fb7e6" stroke="#5a92c4" stroke-width="2"/>${[0,1,2,3,4,5,6,7,8,9].map(i=>`<circle cx="${100+i*30+(i%2)*8}" cy="${i%2?82:114}" r="7" fill="#5fa045" stroke="#3d7a2c"/>`).join('')}<circle cx="135" cy="98" r="11" fill="#c64a3a" stroke="#8a2a20"/>${klein?'':'<text x="260" y="320" text-anchor="middle" font-size="15" fill="var(--text-2)" font-family="var(--schrift)">Schuhkarton-Modell, von oben geöffnet</text>'}`;
+}
+function M(){if(!S.m[S.modell])S.m[S.modell]={tz:{},tGepr:false,z:{},sel:null,gepr:false,reih:mische(MODELLE[S.modell].aus.map((_,i)=>i))};return S.m[S.modell]}
+function modell(){
+  const md=MODELLE[S.modell],m=M();
+  $('mWahl').innerHTML=MID.map(id=>`<button data-modell="${id}" aria-pressed="${S.modell===id}"><svg viewBox="40 30 440 280" aria-hidden="true">${modellBild(id,true)}</svg><span><b>${esc(MODELLE[id].n)}</b><span>${esc(MODELLE[id].u)}</span></span></button>`).join('');
+  $('modellBild').innerHTML=modellBild(S.modell);$('modellBild').setAttribute('aria-label',md.n);
+  $('mInfo').innerHTML=`<h2>${esc(md.n)}</h2><p>${esc(md.text)}</p><div class="merk"><strong>Modelle</strong> stellen etwas vereinfacht dar, das zu klein, zu groß oder zu kompliziert ist. Jedes Modell zeigt bestimmte Eigenschaften gut und hat Grenzen.</div>`;
+  let h='';
+  if(md.teile.length){
+    const alle=md.teile.every((_,i)=>m.tz[i]),richtig=md.teile.every(([_,t],i)=>m.tz[i]===t);
+    h+=`<h2>1. Was steht wofür?</h2><p>Ordne jedem Teil des Modells den Zellbestandteil zu, den es darstellt.</p><div class="zuord">${md.teile.map(([t,soll],i)=>`<label><span>${esc(t)}</span><select data-tz="${i}" class="${m.tGepr&&m.tz[i]?(m.tz[i]===soll?'ok':'x'):''}"><option value="">…</option>${TID.map(k=>`<option value="${k}" ${m.tz[i]===k?'selected':''}>${esc(TEILE[k].n)}</option>`).join('')}</select></label>`).join('')}</div>
+    <div class="zeile"><button class="knopf zweit" id="tzPruefen">Zuordnung prüfen</button></div>${m.tGepr?(richtig?'<div class="rueck gut">Alles richtig zugeordnet.</div>':`<div class="rueck halb">${alle?'Noch nicht ganz.':'Ordne zuerst alle Teile zu.'}</div>`):''}<h2 style="margin-top:1.4rem">2. Was zeigt das Modell?</h2>`;
+  }else h+='<h2>Was zeigt das Modell?</h2>';
+  const karte=i=>{const z=m.z[i];let c='';if(m.gepr&&z)c=z===md.aus[i][1]?'richtig':'falsch';return `<button class="aussage ${c}" data-ma="${i}" aria-pressed="${m.sel===i}">${esc(md.aus[i][0])}</button>`};
+  const offen=m.reih.filter(i=>!m.z[i]),alle=md.aus.every((_,i)=>m.z[i]),falsch=md.aus.filter((a,i)=>m.z[i]&&m.z[i]!==a[1]).length;
+  h+=`<p>Tippe auf eine Aussage und dann auf den passenden Bereich.</p><div class="stapel">${offen.length?offen.map(karte).join(''):'<span class="klein">Alle Aussagen sind zugeordnet.</span>'}</div>
+  <div class="zonen">${[['gut','Stimmt mit dem Original überein','Das zeigt das Modell gut.'],['grenze','Grenze des Modells','Hier unterscheidet sich das Modell vom Original.']].map(([z,t,u])=>`<div class="zone ${m.sel!=null?'ziel':''}" data-z="${z}"><button data-mz="${z}"><b>${t}</b><span>${u}</span></button><div class="stapel">${m.reih.filter(i=>m.z[i]===z).map(karte).join('')}</div></div>`).join('')}</div>
+  <div class="zeile"><button class="knopf" id="maPruefen">Prüfen</button><button class="knopf leise" id="maNeu">Neu beginnen</button></div>
+  ${m.gepr?(alle&&!falsch?'<div class="rueck gut"><strong>Alles richtig!</strong> Überlege: Welches der drei Modelle eignet sich am besten, um zu zeigen, dass Pflanzenzellen eine feste Form haben? Und welches, um die Namen der Bestandteile zu lernen?</div>':`<div class="rueck halb">${!alle?'Ordne zuerst alle Aussagen zu. ':''}${falsch?falsch+' Aussage'+(falsch>1?'n stehen':' steht')+' noch im falschen Bereich.':''}</div>`):''}`;
+  $('mAufgaben').innerHTML=h;
+}
+$('tab-modell').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const m=S.m[S.modell];
+  if(b.dataset.modell){S.modell=b.dataset.modell}
+  else if(b.id==='tzPruefen'){m.tGepr=true}
+  else if(b.dataset.ma!=null){const i=+b.dataset.ma;m.sel=m.sel===i?null:i}
+  else if(b.dataset.mz){if(m.sel==null)return;m.z[m.sel]=b.dataset.mz;m.sel=null;m.gepr=false}
+  else if(b.id==='maPruefen'){m.gepr=true;m.sel=null}
+  else if(b.id==='maNeu'){delete S.m[S.modell]}
+  else return;save();modell()});
+$('tab-modell').addEventListener('change',e=>{const t=e.target;if(t.dataset.tz==null)return;const m=M();m.tz[+t.dataset.tz]=t.value;m.tGepr=false;save();modell()});
+
+/* ===== Bereich 3: Oberfläche ===== */
+function wuerfel(){
+  const k=S.wuerfel,kante=6/k,n=k**3,O=6*kante*kante*n,svg=$('wuerfel');
+  const s=150/k,gap=k>1?Math.max(3,14-k*2):0,ox=150,oy=250;
+  const iso=(x,y,z)=>[ox+(x-y)*0.87,oy+(x+y)*0.5-z];
+  let teile=[];
+  for(let x=0;x<k;x++)for(let y=0;y<k;y++)for(let z=0;z<k;z++)teile.push([x,y,z]);
+  teile.sort((a,b)=>(a[0]+a[1]+a[2])-(b[0]+b[1]+b[2])||a[2]-b[2]);
+  let h='',minX=1e9,minY=1e9,maxX=-1e9,maxY=-1e9;
+  const P=(X,Y,Z)=>{const [px,py]=iso(X,Y,Z);minX=Math.min(minX,px);maxX=Math.max(maxX,px);minY=Math.min(minY,py);maxY=Math.max(maxY,py);return px.toFixed(1)+','+py.toFixed(1)};
+  teile.forEach(([x,y,z])=>{const X=x*(s+gap),Y=y*(s+gap),Z=z*(s+gap),p=(a,b,c)=>P(X+a,Y+b,Z+c);
+    h+=`<polygon points="${p(0,0,s)} ${p(s,0,s)} ${p(s,s,s)} ${p(0,s,s)}" fill="#a6dba2" stroke="#2d6a2f" stroke-width="1"/><polygon points="${p(s,0,0)} ${p(s,s,0)} ${p(s,s,s)} ${p(s,0,s)}" fill="#6fae6a" stroke="#2d6a2f" stroke-width="1"/><polygon points="${p(0,s,0)} ${p(s,s,0)} ${p(s,s,s)} ${p(0,s,s)}" fill="#4f8f4b" stroke="#2d6a2f" stroke-width="1"/>`});
+  const bw=maxX-minX,bh=maxY-minY,sc=Math.min(380/bw,270/bh);
+  svg.innerHTML=`<g transform="translate(${f(210-(minX+bw/2)*sc)} ${f(150-(minY+bh/2)*sc)}) scale(${f(sc)})">${h}</g>`;
+  $('schnitte').value=k;$('schnittWert').textContent=k===1?'ungeteilt':k;
+  $('wWerte').innerHTML=`<div><b>${fmt(n)}</b><span>Würfel mit ${fmt(Math.round(kante*100)/100)} cm Kante</span></div><div><b>216 cm³</b><span>Volumen insgesamt</span></div><div class="gross"><b>${fmt(Math.round(O))} cm²</b><span>Oberfläche, ${k}-mal so groß</span></div>`;
+}
+function falten(){
+  const n=S.falt,W=340,x0=40,yM=150,amp=n?90:0,pts=[];
+  if(!n)pts.push([x0,yM],[x0+W,yM]);else{const seg=W/(2*n);for(let i=0;i<=2*n;i++)pts.push([x0+i*seg,yM+(i%2?-amp:amp)*(i===0||i===2*n?0:1)])}
+  let L=0;for(let i=1;i<pts.length;i++)L+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);
+  const fakt=L/W;
+  $('falten').innerHTML=`<rect x="${x0}" y="40" width="${W}" height="220" fill="var(--flaeche-2)" rx="10"/><polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#c4291f" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><polyline points="${pts.map(p=>p[0]+','+(p[1]+8)).join(' ')}" fill="none" stroke="#f2b7a8" stroke-width="5" stroke-linejoin="round" opacity=".8"/><path d="M${x0} 28H${x0+W}" stroke="var(--text-2)" stroke-width="2"/><path d="M${x0} 22v12M${x0+W} 22v12" stroke="var(--text-2)" stroke-width="2"/><text x="${x0+W/2}" y="20" text-anchor="middle" font-size="14" fill="var(--text-2)" font-family="var(--schrift)">gleiche Breite</text>`;
+  $('falt').value=n;$('faltWert').textContent=n;
+  $('fWerte').innerHTML=`<div><b>${fmt(Math.round(W/10))} cm</b><span>Breite des Raums</span></div><div><b>${fmt(Math.round(L/10))} cm</b><span>Länge der Fläche</span></div><div class="gross"><b>${fmt(Math.round(fakt*10)/10)}×</b><span>so viel Fläche</span></div>`;
+}
+const BSP=[['Wurzelhaare','Feine Ausstülpungen an der Wurzelspitze, oft Tausende an einer Pflanze.','wasser'],['Laubblatt','Flach und breit gebaut, mit großer Fläche zur Sonne.','licht'],['Interzellularräume im Blatt','Viele Lücken zwischen den Zellen des Schwammgewebes.','gas'],['Kiemen eines Fisches','Viele dünne, gefaltete Kiemenblättchen.','o2wasser'],['Lungenbläschen','Millionen winziger Bläschen am Ende der Bronchien.','o2luft'],['Darmzotten','Unzählige fingerförmige Ausstülpungen der Darmwand.','naehr'],['Heizkörper mit Rippen','Ein Gegenstand aus dem Alltag: viele dünne Bleche statt einer glatten Fläche.','waerme'],['Frotteehandtuch','Ein Gegenstand aus dem Alltag: viele kleine Schlingen statt glattem Stoff.','trocknen']];
+const FUNK={wasser:'Wasser und Mineralstoffe aus dem Boden aufnehmen',licht:'Möglichst viel Licht einfangen',gas:'Gase im Blatt verteilen',o2wasser:'Sauerstoff aus dem Wasser aufnehmen',o2luft:'Sauerstoff aus der Luft aufnehmen',naehr:'Nährstoffe aus der Nahrung aufnehmen',waerme:'Viel Wärme an die Luft abgeben',trocknen:'Viel Wasser aufsaugen'};
+function beispiele(){
+  const B=S.bsp,g=S.bspGepr,alle=BSP.every((_,i)=>B[i]),fehler=BSP.filter((b,i)=>B[i]&&B[i]!==b[2]).length,opt=mischeFest(Object.keys(FUNK));
+  $('bspPanel').innerHTML=`<span class="chip">Struktur und Funktion</span><h2>Oberflächenvergrößerung in Natur und Alltag</h2><p>Ordne jeder Struktur die Aufgabe zu, für die ihre große Oberfläche wichtig ist.</p>
+  <div class="beispiele">${BSP.map(([n,t,soll],i)=>`<div class="bsp"><b>${esc(n)}</b><p>${esc(t)}</p><select data-bsp="${i}" class="${g&&B[i]?(B[i]===soll?'ok':'x'):''}" aria-label="Aufgabe von ${esc(n)}"><option value="">Aufgabe wählen …</option>${opt.map(k=>`<option value="${k}" ${B[i]===k?'selected':''}>${esc(FUNK[k])}</option>`).join('')}</select></div>`).join('')}</div>
+  <div class="zeile"><button class="knopf" id="bspPruefen">Prüfen</button><button class="knopf leise klein" id="bspNeu">Leeren</button></div>
+  ${g?(alle&&!fehler?'<div class="rueck gut"><strong>Alles richtig!</strong></div>':`<div class="rueck halb">${!alle?'Wähle zuerst für jede Struktur eine Aufgabe. ':''}${fehler?fehler+' Zuordnung'+(fehler>1?'en sind':' ist')+' noch falsch.':''}</div>`):''}
+  <div class="merk"><strong>Merke:</strong> Lebewesen tauschen über ihre Oberfläche Stoffe und Energie mit der Umgebung aus. Je größer die Oberfläche, desto mehr kann gleichzeitig ausgetauscht werden. Deshalb vergrößern viele Strukturen ihre Oberfläche: durch Falten, Ausstülpungen oder viele kleine Teile.</div>`;
+}
+let _ord=null;function mischeFest(a){if(!_ord)_ord=mische(a);return _ord}
+function oberflaeche(){wuerfel();falten();beispiele()}
+$('schnitte').addEventListener('input',()=>{S.wuerfel=+$('schnitte').value;save();wuerfel()});
+$('falt').addEventListener('input',()=>{S.falt=+$('falt').value;save();falten()});
+$('bspPanel').addEventListener('change',e=>{const t=e.target;if(t.dataset.bsp==null)return;S.bsp[+t.dataset.bsp]=t.value;S.bspGepr=false;save();beispiele()});
+$('bspPanel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='bspPruefen')S.bspGepr=true;else if(b.id==='bspNeu'){S.bsp={};S.bspGepr=false}else return;save();beispiele()});
+
+if(!ZID.includes(S.zelle))S.zelle='wasserpest';if(!MID.includes(S.modell))S.modell='schema';
+zeigeTab(location.hash.slice(1)||S.tab);
+}
+</script>
+</body>
+</html>
