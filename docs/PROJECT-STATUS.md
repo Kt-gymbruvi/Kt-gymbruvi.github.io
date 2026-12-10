@@ -3,10 +3,10 @@
 Stand: 21.11.2026 · live unter https://kt-gymbruvi.github.io/ (`main` = `origin/main`). Zweig `sofort-paket` (Fehler aus dem Audit vom 21.11.2026) wartet auf Zustimmung. Die neue Startseite „Lehrraum“ ist damit die Startseite der Plattform; der Zweig `lehrraum-phase-1` ist in `main` aufgegangen.
 Plan und Hintergrund: `docs/PROJECT_AUDIT.md`, `FEATURE_INVENTORY.md`, `ARCHITECTURE.md`, `IMPLEMENTATION_ROADMAP.md`.
 
-## Sport-Angebote: Doppelstunden-Planer und Sportspiel-Assistent (10.12.2026, Zweig `claude/sweet-hamilton-jy383p`, nicht veröffentlicht)
+## Sport-Angebote: Doppelstunden-Planer, Sportspiel-Assistent, Kraftwerk Fitness (veröffentlicht am 10.12.2026, Zweig `claude/sweet-hamilton-jy383p`)
 - Zwei Claude-Artefakte als Lernangebote Sport (alle Jahrgänge): `doppelstunden-planer` (Stunde aus Bausteinen, Hallenplan) und `sportspiel-assistent` (Spielesammlung mit Filtern, Favoriten, Druck). Entfernt: `window.claude` (Planer: Speichern im Claude-Konto → nur `localStorage`; „Drucken“ lädt jetzt die Druckdatei direkt herunter statt über Claude; Assistent: Druckdatei über Claude → Browser-Druck, der schon vorhanden war). Fremde Adressen sind nur Quellenlinks, nichts wird nachgeladen.
 - Planer: `lang="de"` und `data-theme="light"` von Hand gesetzt (die Skripte fanden ein `<html lang>` in der Druckvorlage im JavaScript und übersprangen die Seite).
-- Nicht übernommen: „Kraftwerk Fitness“ (Heimtraining mit Kettlebell/Boxsack, kein Unterrichtsmaterial) – Rückfrage an die Lehrkraft.
+- Auf Wunsch der Lehrkraft auch `kraftwerk-fitness` (Fitnesstraining mit Timer und Protokoll): Sicherung im Claude-Konto entfernt (nur `localStorage`), Sprachansage über Claude entfernt (es bleibt die Sprachausgabe des Browsers).
 - Geprüft: `pruefen.mjs` ohne Befund, `darstellung.mjs` ohne Fehler (Planer: Kontrast-Hinweis Chips 4,3:1); Playwright: Stunde speichern (localStorage), Druckdatei-Download, Assistent ohne Konsolenfehler. Inhalte nicht fachlich durchgespielt.
 
 ## Klasse-8-Angebote und zwei aktualisierte Artefakte (veröffentlicht am 10.12.2026, Zweig `claude/sweet-hamilton-jy383p`)

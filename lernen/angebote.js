@@ -205,6 +205,14 @@ window.ANGEBOTE = [
     datum: '2026-11-30',
   },
   {
+    ordner: 'kraftwerk-fitness',
+    titel: 'Kraftwerk Fitness',
+    fach: 'sport',
+    stufen: [],
+    text: 'Fitnesstrainings, Programme, CrossFit-WODs und eine Kettlebell-Schule mit Kurzhanteln, Kettlebell, Boxsack oder Körpergewicht – mit vorgeturnten Übungen, Timer und Trainingsprotokoll. Gespeichert wird nur auf diesem Gerät.',
+    datum: '2026-12-09',
+  },
+  {
     ordner: 'doppelstunden-planer',
     titel: 'Doppelstunden-Planer Sportspiele',
     fach: 'sport',
