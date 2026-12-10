@@ -51,6 +51,14 @@ window.ANGEBOTE = [
     datum: '2026-12-07',
   },
   {
+    ordner: 'berufe-tier-list',
+    titel: 'Berufe-Tier-List: Zukunft der Arbeit',
+    fach: 'sonstige',
+    stufen: ['9', '10', '11'],
+    text: 'Berufsorientierung: Rund 70 Berufe den Stufen S (boomt) bis F (stirbt aus) zuordnen, jede Einordnung begründen, eigene Berufe ergänzen und das Ergebnis als Bild speichern.',
+    datum: '2026-12-10',
+  },
+  {
     ordner: 'skelett',
     titel: 'Das Skelett des Menschen',
     fach: 'bio',

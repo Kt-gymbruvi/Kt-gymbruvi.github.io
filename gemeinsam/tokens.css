@@ -48,6 +48,7 @@
   --gewaehlt-text: #ffffff;
   --fokus: #d96d00;
   --fehler: #c4291f;
+  --fehler-hell: #fde8e6; /* Fläche zu Fehler (z. B. Stufe F in der Berufe-Tier-List) */
   --schatten: 0 1px 2px rgb(15 92 71 / 0.06), 0 8px 28px rgb(15 92 71 / 0.1);
   --schatten-hoch: 0 2px 6px rgb(15 92 71 / 0.08), 0 18px 48px rgb(15 92 71 / 0.18);
   --schatten-klein: 0 1px 2px rgb(15 92 71 / 0.06), 0 2px 8px rgb(15 92 71 / 0.05);
@@ -125,6 +126,7 @@
     --gewaehlt-text: #2b1500;
     --fokus: #ffb067;
     --fehler: #ffb4ab;
+    --fehler-hell: #4a1714;
     --schatten: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 28px rgb(0 0 0 / 0.35);
     --schatten-hoch: 0 2px 6px rgb(0 0 0 / 0.35), 0 18px 48px rgb(0 0 0 / 0.5);
     --schatten-klein: 0 1px 2px rgb(0 0 0 / 0.3), 0 2px 8px rgb(0 0 0 / 0.2);
@@ -166,6 +168,7 @@
   --gewaehlt-text: #2b1500;
   --fokus: #ffb067;
   --fehler: #ffb4ab;
+  --fehler-hell: #4a1714;
   --schatten: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 28px rgb(0 0 0 / 0.35);
   --schatten-hoch: 0 2px 6px rgb(0 0 0 / 0.35), 0 18px 48px rgb(0 0 0 / 0.5);
   --schatten-klein: 0 1px 2px rgb(0 0 0 / 0.3), 0 2px 8px rgb(0 0 0 / 0.2);

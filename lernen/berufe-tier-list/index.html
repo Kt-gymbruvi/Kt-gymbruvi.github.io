@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Berufe-Tier-List: Zukunft der Arbeit</title>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<script src="../../gemeinsam/design.js"></script>
+<link rel="stylesheet" href="../../gemeinsam/tokens.css">
+<style>
+/* Ruhiges Schulwerkzeug: Tier-List als Sortierwand. Farben aus gemeinsam/tokens.css, Stufen in Bereichsfarben. */
+
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:var(--seite);color:var(--text);font:1.0625rem/1.5 var(--schrift);letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-weight:700;letter-spacing:-.02em;margin:0}
+:focus-visible{outline:3px solid var(--fokus);outline-offset:2px}
+.huelle{width:min(var(--breite),100% - 2rem);margin-inline:auto}
+button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+.knopf{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:3rem;padding:.5rem 1.25rem;border:0;border-radius:999px;background:var(--akzent);color:var(--akzent-text);font-weight:600;cursor:pointer;transition:transform var(--schnell),background var(--schnell)}
+.knopf:hover{background:var(--akzent-schwebe)}.knopf:active{transform:scale(.96)}
+.knopf.zweit{background:var(--flaeche-2);color:var(--text)}.knopf.zweit:hover{background:var(--druecken)}
+.knopf.leise{background:transparent;color:var(--verweis)}.knopf.leise:hover{background:var(--schwebe)}
+.knopf.gefahr{background:transparent;color:var(--fehler)}.knopf.gefahr:hover{background:var(--schwebe)}
+[hidden]{display:none!important}
+.knopf svg{width:1.15rem;height:1.15rem}
+.feld{width:100%;min-height:3rem;padding:.6rem 1rem;border:0;border-radius:var(--radius);background:var(--flaeche-2);font-size:1rem}
+.feld:focus{outline:none;background:var(--flaeche);box-shadow:0 0 0 1px var(--haarlinie),0 0 0 4px color-mix(in srgb,var(--fokus) 35%,transparent)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="../schriften/schriften.css">
+</head>
+<body>
+
+<nav class="lernangebot-leiste" aria-label="Zurück"><style>.lernangebot-leiste{all:initial!important;display:flex!important;align-items:center!important;box-sizing:border-box!important;width:100%!important;min-height:44px!important;padding:0 8px!important;background:#eef2f7!important;border-bottom:1px solid rgba(10,45,83,.1)!important;font:500 16px/1.3 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI Variable Text","Segoe UI",Roboto,Arial,sans-serif!important;letter-spacing:-.01em!important}.lernangebot-leiste a{all:initial!important;display:inline-flex!important;align-items:center!important;gap:2px!important;box-sizing:border-box!important;min-height:36px!important;padding:0 12px 0 6px!important;border-radius:999px!important;color:#0f6f8f!important;font:inherit!important;cursor:pointer!important}.lernangebot-leiste a:hover{background:rgba(10,45,83,.07)!important}.lernangebot-leiste a:focus-visible{outline:3px solid #0f7f6c!important;outline-offset:2px!important}.lernangebot-leiste svg{display:block!important;width:20px!important;height:20px!important;flex:none!important}@media (prefers-color-scheme:dark){.lernangebot-leiste{background:#061a33!important;border-bottom-color:rgba(255,255,255,.1)!important}.lernangebot-leiste a{color:#6fd3bf!important}.lernangebot-leiste a:hover{background:rgba(255,255,255,.08)!important}.lernangebot-leiste a:focus-visible{outline-color:#6fd3bf!important}}@media print{.lernangebot-leiste{display:none!important}}</style><a href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>Lernangebote</a></nav>
+<style>
+.nav{position:sticky;top:0;z-index:30;padding:var(--rand)}
+.nav-in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:3.25rem;padding:.25rem;border:1px solid var(--haarlinie);border-radius:999px;background:var(--glas);box-shadow:var(--schatten);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%)}
+.fortschritt{justify-self:start;margin-left:.5rem;padding:.3rem .8rem;border-radius:999px;background:var(--flaeche-2);color:var(--text-2);font-size:.8125rem;font-weight:500;white-space:nowrap}
+.nav-titel{font-size:.95rem;font-weight:600;opacity:0;transition:opacity var(--schnell);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav-titel.an{opacity:1}
+.rund{justify-self:end;width:2.75rem;height:2.75rem;border:0;border-radius:50%;background:transparent;color:var(--verweis);display:grid;place-items:center;cursor:pointer}
+.rund:hover{background:var(--schwebe)}.rund svg{width:1.3rem;height:1.3rem}
+.kopf{padding:1.25rem 0 1rem}
+.pfad{font-size:.9375rem;color:var(--text-2)}
+.kopf h1{font-size:clamp(1.9rem,4vw,2.5rem);line-height:1.1;margin:.2rem 0 .5rem;text-wrap:balance}
+.kopf p{margin:0;color:var(--text-2);max-width:62ch}
+@media(max-width:600px){.nav-titel{display:none}.nav-in{grid-template-columns:1fr auto}}
+</style>
+<nav class="nav"><div class="nav-in">
+  <span class="fortschritt" id="fortschritt">0 von 0 eingeordnet</span>
+  <span class="nav-titel" id="navTitel">Berufe-Tier-List</span>
+  <button class="rund" id="modus" aria-label="Hell oder dunkel umschalten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div></nav>
+
+<header class="huelle kopf" id="kopf">
+  <div class="pfad">Berufsorientierung · KI und Arbeitswelt</div>
+  <h1>Welche Berufe haben Zukunft?</h1>
+  <p>Ordne jeden Beruf einer Stufe zu. Ziehe ihn in eine Reihe (am Handy: kurz gedrückt halten) oder tippe ihn an, um Stufe und Begründung zu wählen.</p>
+</header>
+
+<style>
+.wand{border:1px solid var(--haarlinie);border-radius:var(--radius-gross);background:var(--flaeche);box-shadow:var(--schatten-klein);overflow:hidden}
+.reihe{display:grid;grid-template-columns:6.5rem minmax(0,1fr);border-top:1px solid var(--haarlinie)}
+.reihe:first-child{border-top:0}
+.marke{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:.6rem .3rem;background:var(--f-hell);color:var(--f);text-align:center}
+.marke b{font-size:1.9rem;line-height:1}
+.marke span{color:var(--text);font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.03em;margin-top:.2rem}
+.zone{display:flex;flex-wrap:wrap;align-content:flex-start;gap:.4rem;padding:.55rem;min-height:4.25rem;transition:background var(--schnell)}
+.zone.ueber{background:var(--schwebe);box-shadow:inset 0 0 0 2px var(--fokus)}
+.zone .leer{align-self:center;color:var(--text-2);font-size:.875rem;padding-left:.3rem}
+@media(max-width:600px){.reihe{grid-template-columns:4.2rem minmax(0,1fr)}.marke b{font-size:1.5rem}.marke span{font-size:.62rem}}
+.s{--f:var(--bibliothek);--f-hell:var(--bibliothek-hell)}.a{--f:var(--tafel);--f-hell:var(--tafel-hell)}.b{--f:var(--unterrichten);--f-hell:var(--unterrichten-hell)}.c{--f:var(--lernen);--f-hell:var(--lernen-hell)}.d{--f:var(--interaktion);--f-hell:var(--interaktion-hell)}.f{--f:var(--fehler);--f-hell:var(--fehler-hell)}
+.job{position:relative;display:inline-flex;align-items:center;gap:.35rem;min-height:2.75rem;padding:.45rem .85rem;border:1px solid var(--haarlinie);border-radius:999px;background:var(--flaeche);box-shadow:var(--schatten-klein);font-size:.9375rem;font-weight:600;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:transform var(--schnell),box-shadow var(--schnell)}
+.job:hover{box-shadow:var(--schatten);transform:translateY(-1px)}
+.job:active{transform:scale(.985)}
+.job.weg{opacity:.3}
+.job .notiz{width:.5rem;height:.5rem;border-radius:50%;background:var(--tuerkis);flex:none}
+.job .eigen{font-size:.7rem;font-weight:500;color:var(--text-2)}
+.geist{position:fixed;z-index:50;pointer-events:none;box-shadow:var(--schatten-hoch);transform:rotate(-2deg) scale(1.05)}
+</style>
+<main class="huelle">
+  <section class="wand" id="wand" aria-label="Stufen"></section>
+
+<style>
+.ablage{margin-top:1.75rem}
+.klein-titel{display:flex;align-items:center;gap:.5rem;font-size:.8125rem;font-weight:600;text-transform:uppercase;letter-spacing:.02em;color:var(--text-2);margin:0 0 .5rem .25rem}
+.zahl{padding:.05rem .5rem;border-radius:999px;background:var(--flaeche-2);font-size:.75rem}
+.werkzeug{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.6rem;margin-bottom:.75rem}
+.suche{position:relative}.suche svg{position:absolute;left:.9rem;top:50%;transform:translateY(-50%);width:1.1rem;height:1.1rem;color:var(--text-2)}
+.suche .feld{border-radius:999px;padding-left:2.5rem}
+.neu{display:flex;gap:.4rem}.neu .feld{border-radius:999px}
+.pool{border:1px dashed var(--linie-stark);border-radius:var(--radius-gross);background:var(--flaeche-2);min-height:6rem}
+.pool .leer{width:100%;text-align:center;padding:1.5rem 1rem}
+@media(max-width:600px){.werkzeug{grid-template-columns:1fr}}
+.aktionen{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.5rem}
+.hinweis{font-size:.8125rem;color:var(--text-2);margin:.6rem .25rem 0}
+footer{margin-top:3rem;padding:1.25rem 0 2rem;border-top:1px solid var(--linie);font-size:.95rem;color:var(--text-2)}
+</style>
+  <section class="ablage">
+    <h2 class="klein-titel">Unsortiert <span class="zahl" id="poolZahl">0</span></h2>
+    <div class="werkzeug">
+      <label class="suche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="feld" id="suche" type="search" placeholder="Beruf suchen …" aria-label="Beruf suchen"></label>
+      <form class="neu" id="neuForm"><input class="feld" id="neuName" maxlength="40" placeholder="Eigenen Beruf ergänzen" aria-label="Eigenen Beruf ergänzen"><button class="knopf" type="submit" aria-label="Hinzufügen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></form>
+    </div>
+    <div class="pool zone" id="pool" data-stufe=""></div>
+    <div class="aktionen">
+      <button class="knopf" id="bildKnopf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>Als Bild speichern</button>
+      <button class="knopf gefahr" id="resetKnopf">Alles zurücksetzen</button>
+    </div>
+    <p class="hinweis">Deine Einordnung bleibt nur in diesem Browser gespeichert, nichts wird gesendet. Der orange Punkt zeigt: Hier steht schon eine Begründung.</p>
+  </section>
+  <footer>Gymnasium Bruchhausen-Vilsen · Berufe-Tier-List</footer>
+</main>
+
+<style>
+dialog{width:min(30rem,100% - 2rem);border:1px solid var(--haarlinie);border-radius:calc(var(--rund) + .5rem);padding:1.5rem;background:var(--flaeche);color:var(--text);box-shadow:var(--schatten-hoch)}
+dialog::backdrop{background:var(--abdunkeln);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+dialog h3{font-size:1.35rem;margin-bottom:.9rem}
+.stufen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem;margin-bottom:1rem}
+.stufe{min-height:3rem;border:0;border-radius:var(--radius);background:var(--f-hell,var(--flaeche-2));color:var(--f,var(--text));font-weight:600;font-size:.875rem;cursor:pointer;line-height:1.15;padding:.35rem}
+.stufe b{display:block;font-size:1.1rem}
+.stufe[aria-pressed=true]{background:var(--f,var(--gewaehlt));color:var(--flaeche)}
+.stufe.ohne{grid-column:1/-1;min-height:2.6rem}
+dialog label{display:block;font-size:.8125rem;font-weight:600;color:var(--text-2);margin:0 0 .35rem .2rem}
+dialog textarea.feld{min-height:6.5rem;resize:vertical;line-height:1.45}
+.fuss{display:flex;justify-content:space-between;gap:.5rem;margin-top:1rem;flex-wrap:wrap}
+.vorschau{width:100%;border-radius:var(--radius);border:1px solid var(--haarlinie);display:block;margin-bottom:.6rem}
+#bildDialog{width:min(44rem,100% - 2rem)}
+#bildDialog p{margin:.4rem 0 0;font-size:.875rem;color:var(--text-2)}
+</style>
+<dialog id="jobDialog">
+  <h3 id="dTitel">Beruf</h3>
+  <div class="stufen" id="dStufen"></div>
+  <label for="dWarum">Begründung: Warum diese Stufe?</label>
+  <textarea class="feld" id="dWarum" maxlength="400" placeholder="z. B. Viele Aufgaben lassen sich automatisieren, aber …"></textarea>
+  <div class="fuss"><button class="knopf gefahr" id="dLoeschen">Beruf löschen</button><button class="knopf" id="dFertig">Fertig</button></div>
+</dialog>
+<dialog id="resetDialog">
+  <h3>Alles zurücksetzen?</h3>
+  <p style="margin:0;color:var(--text-2)">Alle Einordnungen, Begründungen und eigenen Berufe werden gelöscht.</p>
+  <div class="fuss"><button class="knopf zweit" id="rNein">Abbrechen</button><button class="knopf" id="rJa">Zurücksetzen</button></div>
+</dialog>
+<dialog id="bildDialog">
+  <h3>Dein Ergebnis als Bild</h3>
+  <img class="vorschau" id="bild" alt="Tier-List als Bild">
+  <div class="fuss" style="margin-top:.4rem"><button class="knopf zweit" id="bZu">Schließen</button><a class="knopf" id="bLaden" download="berufe-tier-list.png" href="#">Herunterladen</a></div>
+  <p id="bInfo">Falls kein Download möglich ist: Bild lange drücken (Tablet/Handy) bzw. Rechtsklick → „Bild sichern“.</p>
+</dialog>
+
+<script>
+{
+const STUFEN=[
+ {k:'S',c:'s',n:'boomt'},{k:'A',c:'a',n:'sicher'},{k:'B',c:'b',n:'im Wandel'},
+ {k:'C',c:'c',n:'schrumpft'},{k:'D',c:'d',n:'gefährdet'},{k:'F',c:'f',n:'stirbt aus'}];
+const BERUFE=['Gründer','Rechenzentrumstechniker','Freileitungsmonteur','Klima- & Kältetechniker','Solar- & Windtechniker','Psychotherapeut','Chirurg','Pflegekraft','YouTuber','AI Consultant','Flugbegleiter','TikTok-Influencer','Politiker','Physiotherapeut','Handwerker','Profisportler','Zahnarzt','Notfallsanitäter','Feuerwehrmann','Polizist','Richter','Tätowierer','Sozialarbeiter','Erzieher','Koch','Kfz-Mechatroniker','Accountability Coach','Kellner','Verkehrspilot','Vertriebler','KI-/ML-Engineer','Cybersecurity-Experte','Rechtsanwalt','Hausarzt','Fernfahrer','Eventfotograf','Schauspieler','Lehrer','Personal Trainer','Bauingenieur','Marketingmanager','Architekt','Schriftsteller','Taxi- & Uber-Fahrer','Data Scientist','Faceless Creator','Video Editor','Projektmanager','Product Manager','Apotheker','Unternehmensberater','Journalist','IT-Helpdesk','Bürokaufmann','Rechtsanwaltsfachangestellter','Synchronsprecher','Professor','Product-/UX-Designer','Steuerberater','Schadenregulierer','Finanzberater','Werbetexter','Softwareentwickler','Kundenservice','Prompt Engineer','Stockfotograf','Dolmetscher','Radiologe','Grafikdesigner','Buchhalter','Mittleres Management','Immobilienmakler'];
+const KEY='berufe-tier-v1';
+const leer=()=>({stufe:{},warum:{},eigene:[],reihe:[]});
+let st=leer();
+try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&r.stufe)st=Object.assign(leer(),r)}catch(e){}
+const sichern=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const alle=()=>[...BERUFE.map((n,i)=>({id:'b'+i,name:n})),...st.eigene.map(e=>({...e,eigen:true}))];
+const finde=id=>alle().find(j=>j.id===id);
+const $=id=>document.getElementById(id);
+const wand=$('wand'),pool=$('pool');
+
+const chip=j=>`<div class="job" tabindex="0" role="button" data-id="${j.id}">${esc(j.name)}${j.eigen?'<span class="eigen">eigen</span>':''}${st.warum[j.id]?'<span class="notiz" title="Begründung vorhanden"></span>':''}</div>`;
+
+function zeichne(){
+  const jobs=alle(),reih=id=>{const i=st.reihe.indexOf(id);return i<0?1e9:i};
+  wand.innerHTML=STUFEN.map(s=>{
+    const drin=jobs.filter(j=>st.stufe[j.id]===s.k).sort((a,b)=>reih(a.id)-reih(b.id));
+    return `<div class="reihe ${s.c}"><div class="marke"><b>${s.k}</b><span>${s.n}</span></div><div class="zone" data-stufe="${s.k}" aria-label="Stufe ${s.k}: ${s.n}">${drin.length?drin.map(chip).join(''):'<span class="leer">Hierher ziehen</span>'}</div></div>`}).join('');
+  const q=$('suche').value.trim().toLowerCase();
+  const offen=jobs.filter(j=>!st.stufe[j.id]).sort((a,b)=>a.name.localeCompare(b.name,'de'));
+  const sicht=offen.filter(j=>!q||j.name.toLowerCase().includes(q));
+  pool.innerHTML=sicht.length?sicht.map(chip).join(''):`<span class="leer">${offen.length?'Kein Treffer.':'Alles eingeordnet. Stark! Jetzt Begründungen prüfen oder als Bild speichern.'}</span>`;
+  $('poolZahl').textContent=offen.length;
+  $('fortschritt').textContent=`${jobs.length-offen.length} von ${jobs.length} eingeordnet`;
+}
+
+function setze(id,k){
+  if(k){st.stufe[id]=k;st.reihe=st.reihe.filter(x=>x!==id);st.reihe.push(id)}
+  else{delete st.stufe[id];st.reihe=st.reihe.filter(x=>x!==id)}
+  sichern();zeichne();
+}
+
+/* Dialog */
+const dlg=$('jobDialog');let aktiv=null;
+function oeffne(id){
+  const j=finde(id);if(!j)return;aktiv=id;
+  $('dTitel').textContent=j.name;
+  const cur=st.stufe[id]||'';
+  $('dStufen').innerHTML=STUFEN.map(s=>`<button class="stufe ${s.c}" data-k="${s.k}" aria-pressed="${cur===s.k}"><b>${s.k}</b>${s.n}</button>`).join('')+`<button class="stufe ohne" data-k="" aria-pressed="${!cur}">Unsortiert</button>`;
+  $('dWarum').value=st.warum[id]||'';
+  $('dLoeschen').hidden=!j.eigen;
+  dlg.showModal();
+}
+$('dStufen').addEventListener('click',e=>{const b=e.target.closest('.stufe');if(!b)return;
+  for(const x of $('dStufen').children)x.setAttribute('aria-pressed',x===b);setze(aktiv,b.dataset.k)});
+$('dWarum').addEventListener('input',e=>{const v=e.target.value;if(v.trim())st.warum[aktiv]=v;else delete st.warum[aktiv];sichern()});
+dlg.addEventListener('close',zeichne);
+$('dFertig').addEventListener('click',()=>dlg.close());
+$('dLoeschen').addEventListener('click',()=>{st.eigene=st.eigene.filter(e=>e.id!==aktiv);delete st.warum[aktiv];setze(aktiv,'');dlg.close()});
+
+/* Ziehen: Maus sofort, Touch nach kurzem Halten */
+let druck=null,ziehen=null,ignoriereKlick=false,raf=0,lastY=0;
+document.addEventListener('pointerdown',e=>{
+  const el=e.target.closest('.job');if(!el||e.button>0)return;
+  druck={el,id:el.dataset.id,x:e.clientX,y:e.clientY,maus:e.pointerType==='mouse',t:null};
+  if(!druck.maus)druck.t=setTimeout(()=>starte(e.clientX,e.clientY),230);
+});
+function starte(x,y){
+  if(!druck)return;const r=druck.el.getBoundingClientRect();
+  const g=druck.el.cloneNode(true);g.classList.add('geist');g.style.width=r.width+'px';document.body.appendChild(g);
+  ziehen={g,id:druck.id,dx:x-r.left,dy:y-r.top,el:druck.el};druck.el.classList.add('weg');
+  try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}
+  bewege(x,y);raf=requestAnimationFrame(rolle);
+}
+function zoneBei(x,y){const t=document.elementFromPoint(x,y);return t&&t.closest('.zone')}
+function bewege(x,y){
+  lastY=y;ziehen.g.style.left=(x-ziehen.dx)+'px';ziehen.g.style.top=(y-ziehen.dy)+'px';
+  const z=zoneBei(x,y);document.querySelectorAll('.zone.ueber').forEach(n=>n!==z&&n.classList.remove('ueber'));z&&z.classList.add('ueber');
+}
+function rolle(){if(!ziehen)return;if(lastY<70)scrollBy(0,-10);else if(lastY>innerHeight-70)scrollBy(0,10);raf=requestAnimationFrame(rolle)}
+document.addEventListener('pointermove',e=>{
+  if(ziehen){bewege(e.clientX,e.clientY);return}
+  if(!druck)return;const d=Math.hypot(e.clientX-druck.x,e.clientY-druck.y);
+  if(druck.maus&&d>6)starte(e.clientX,e.clientY);else if(!druck.maus&&d>8){clearTimeout(druck.t);druck=null}
+});
+function ende(e,abbruch){
+  if(druck&&druck.t)clearTimeout(druck.t);
+  if(ziehen){
+    const z=!abbruch&&zoneBei(e.clientX,e.clientY);cancelAnimationFrame(raf);
+    ziehen.g.remove();ziehen.el.classList.remove('weg');document.querySelectorAll('.zone.ueber').forEach(n=>n.classList.remove('ueber'));
+    const id=ziehen.id;ziehen=null;ignoriereKlick=true;setTimeout(()=>ignoriereKlick=false,50);
+    if(z)setze(id,z.dataset.stufe);
+  }
+  druck=null;
+}
+document.addEventListener('pointerup',e=>ende(e,false));
+document.addEventListener('pointercancel',e=>ende(e,true));
+document.addEventListener('touchmove',e=>{if(ziehen)e.preventDefault()},{passive:false});
+document.addEventListener('contextmenu',e=>{if(e.target.closest('.job'))e.preventDefault()});
+document.addEventListener('click',e=>{const el=e.target.closest('.job');if(el&&!ignoriereKlick)oeffne(el.dataset.id)});
+document.addEventListener('keydown',e=>{const el=e.target.closest&&e.target.closest('.job');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();oeffne(el.dataset.id)}});
+
+/* Suche, eigene Berufe, Zurücksetzen */
+$('suche').addEventListener('input',zeichne);
+$('neuForm').addEventListener('submit',e=>{e.preventDefault();const n=$('neuName').value.trim();if(!n)return;
+  if(alle().some(j=>j.name.toLowerCase()===n.toLowerCase())){$('neuName').value='';$('suche').value=n;zeichne();return}
+  st.eigene.push({id:'e'+Date.now().toString(36),name:n});$('neuName').value='';sichern();zeichne()});
+$('resetKnopf').addEventListener('click',()=>$('resetDialog').showModal());
+$('rNein').addEventListener('click',()=>$('resetDialog').close());
+$('rJa').addEventListener('click',()=>{st=leer();sichern();$('resetDialog').close();zeichne()});
+
+/* Hell/Dunkel: gemeinsamer Umschalter der Plattform (gemeinsam/design.js) */
+$('modus').addEventListener('click',()=>{const L=window.LehrraumDesign;if(L)L.umschalten()});
+
+/* Kleiner Titel in der Leiste */
+const io=new IntersectionObserver(([en])=>$('navTitel').classList.toggle('an',!en.isIntersecting));io.observe(document.querySelector('.kopf h1'));
+
+/* Bild erzeugen (immer helles Schullayout; Farben wie gemeinsam/tokens.css, hell) */
+const FARBE={S:['#2d6a2f','#e6f4e3'],A:['#0f5c47','#e3f1ec'],B:['#1d4fc4','#e6eefc'],C:['#b25a00','#fff0dc'],D:['#6a3fb8','#efe9fb'],F:['#c4291f','#fde8e6']};
+const FONT="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif";
+function umbruch(ctx,txt,w){const out=[];let z='';for(const wd of txt.split(/\s+/)){const t=z?z+' '+wd:wd;if(ctx.measureText(t).width>w&&z){out.push(z);z=wd}else z=t}if(z)out.push(z);return out}
+function bildMalen(){
+  const W=1200,P=40,LW=130,jobs=alle(),cv=document.createElement('canvas'),c=cv.getContext('2d');
+  const reih=id=>{const i=st.reihe.indexOf(id);return i<0?1e9:i};
+  const plan=(ctx)=>{ctx.font=`600 20px ${FONT}`;return STUFEN.map(s=>{
+    const drin=jobs.filter(j=>st.stufe[j.id]===s.k).sort((a,b)=>reih(a.id)-reih(b.id));
+    let x=0,y=0;const pos=drin.map(j=>{const w=ctx.measureText(j.name).width+32;if(x+w>W-2*P-LW-24&&x>0){x=0;y+=50}const p={j,x,y,w};x+=w+10;return p});
+    return {s,pos,h:Math.max(90,y+50+24)}})};
+  c.font=`600 20px ${FONT}`;const reihen=plan(c);
+  c.font=`17px ${FONT}`;
+  const gruende=jobs.filter(j=>st.warum[j.id]&&st.stufe[j.id]).sort((a,b)=>STUFEN.findIndex(s=>s.k===st.stufe[a.id])-STUFEN.findIndex(s=>s.k===st.stufe[b.id]));
+  const gz=gruende.map(j=>umbruch(c,`${j.name} (${st.stufe[j.id]}): ${st.warum[j.id].replace(/\s+/g,' ')}`,W-2*P));
+  const H=P+90+reihen.reduce((a,r)=>a+r.h,0)+(gz.length?60+gz.reduce((a,l)=>a+l.length*25+10,0):0)+80;
+  const s=2;cv.width=W*s;cv.height=H*s;c.scale(s,s);
+  c.fillStyle='#f3f6f2';c.fillRect(0,0,W,H);
+  c.fillStyle='#0c3d31';c.font=`700 34px ${FONT}`;c.fillText('Welche Berufe haben Zukunft?',P,P+34);
+  c.fillStyle='#5b6f68';c.font=`17px ${FONT}`;c.fillText('Meine Berufe-Tier-List · '+new Date().toLocaleDateString('de-DE'),P,P+66);
+  let y=P+90;
+  c.save();c.beginPath();c.roundRect(P,y,W-2*P,reihen.reduce((a,r)=>a+r.h,0),20);c.clip();
+  for(const r of reihen){const [f,fh]=FARBE[r.s.k];
+    c.fillStyle='#fff';c.fillRect(P,y,W-2*P,r.h);c.fillStyle=fh;c.fillRect(P,y,LW,r.h);
+    c.fillStyle=f;c.textAlign='center';c.font=`700 40px ${FONT}`;c.fillText(r.s.k,P+LW/2,y+r.h/2+6);
+    c.font=`600 13px ${FONT}`;c.fillText(r.s.n.toUpperCase(),P+LW/2,y+r.h/2+28);c.textAlign='left';
+    c.font=`600 20px ${FONT}`;
+    for(const p of r.pos){const x=P+LW+16+p.x,yy=y+12+p.y;c.fillStyle=fh;c.beginPath();c.roundRect(x,yy,p.w,40,20);c.fill();c.fillStyle='#0c3d31';c.fillText(p.j.name,x+16,yy+27)}
+    if(!r.pos.length){c.fillStyle='#a3b8ae';c.font=`17px ${FONT}`;c.fillText('–',P+LW+20,y+r.h/2+6)}
+    y+=r.h;c.fillStyle='rgba(15,92,71,.1)';c.fillRect(P,y-1,W-2*P,1)}
+  c.restore();
+  if(gz.length){y+=48;c.fillStyle='#0c3d31';c.font=`700 22px ${FONT}`;c.fillText('Begründungen',P,y);y+=14;c.font=`17px ${FONT}`;
+    for(const lines of gz){for(const l of lines){y+=25;c.fillStyle='#0c3d31';c.fillText(l,P,y)}y+=10}}
+  c.fillStyle='#5b6f68';c.font=`15px ${FONT}`;c.fillText('Gymnasium Bruchhausen-Vilsen',P,H-32);
+  return cv;
+}
+$('bildKnopf').addEventListener('click',()=>{const url=bildMalen().toDataURL('image/png');$('bild').src=url;$('bLaden').href=url;$('bildDialog').showModal()});
+$('bZu').addEventListener('click',()=>$('bildDialog').close());
+
+zeichne();
+}
+</script>
+</body>
+</html>
