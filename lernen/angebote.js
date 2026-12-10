@@ -205,6 +205,22 @@ window.ANGEBOTE = [
     datum: '2026-11-30',
   },
   {
+    ordner: 'doppelstunden-planer',
+    titel: 'Doppelstunden-Planer Sportspiele',
+    fach: 'sport',
+    stufen: [],
+    text: 'Erwärmung, Übungen und Spielformen für Fußball, Basketball, Handball und Volleyball zu einer Doppelstunde zusammenstellen – der Hallenplan mit Feldern, Gruppen und Material entsteht aus Schülerzahl und Hallenfläche. Gespeichert wird nur auf diesem Gerät.',
+    datum: '2026-11-25',
+  },
+  {
+    ordner: 'sportspiel-assistent',
+    titel: 'Sportspiel-Assistent',
+    fach: 'sport',
+    stufen: [],
+    text: 'Spielesammlung zum Filtern nach Ziel, Gruppengröße und Material: Ablauf, Regeln, Variationen, Differenzierung und Sicherheit, mit Quellen. Favoriten bleiben auf diesem Gerät, Spielkarten lassen sich drucken.',
+    datum: '2026-11-14',
+  },
+  {
     ordner: 'taktikboard',
     titel: 'Taktikboard',
     fach: 'sport',

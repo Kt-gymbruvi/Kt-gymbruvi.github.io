@@ -3,7 +3,13 @@
 Stand: 21.11.2026 · live unter https://kt-gymbruvi.github.io/ (`main` = `origin/main`). Zweig `sofort-paket` (Fehler aus dem Audit vom 21.11.2026) wartet auf Zustimmung. Die neue Startseite „Lehrraum“ ist damit die Startseite der Plattform; der Zweig `lehrraum-phase-1` ist in `main` aufgegangen.
 Plan und Hintergrund: `docs/PROJECT_AUDIT.md`, `FEATURE_INVENTORY.md`, `ARCHITECTURE.md`, `IMPLEMENTATION_ROADMAP.md`.
 
-## Klasse-8-Angebote und zwei aktualisierte Artefakte (10.12.2026, Zweig `claude/sweet-hamilton-jy383p`, nicht veröffentlicht)
+## Sport-Angebote: Doppelstunden-Planer und Sportspiel-Assistent (10.12.2026, Zweig `claude/sweet-hamilton-jy383p`, nicht veröffentlicht)
+- Zwei Claude-Artefakte als Lernangebote Sport (alle Jahrgänge): `doppelstunden-planer` (Stunde aus Bausteinen, Hallenplan) und `sportspiel-assistent` (Spielesammlung mit Filtern, Favoriten, Druck). Entfernt: `window.claude` (Planer: Speichern im Claude-Konto → nur `localStorage`; „Drucken“ lädt jetzt die Druckdatei direkt herunter statt über Claude; Assistent: Druckdatei über Claude → Browser-Druck, der schon vorhanden war). Fremde Adressen sind nur Quellenlinks, nichts wird nachgeladen.
+- Planer: `lang="de"` und `data-theme="light"` von Hand gesetzt (die Skripte fanden ein `<html lang>` in der Druckvorlage im JavaScript und übersprangen die Seite).
+- Nicht übernommen: „Kraftwerk Fitness“ (Heimtraining mit Kettlebell/Boxsack, kein Unterrichtsmaterial) – Rückfrage an die Lehrkraft.
+- Geprüft: `pruefen.mjs` ohne Befund, `darstellung.mjs` ohne Fehler (Planer: Kontrast-Hinweis Chips 4,3:1); Playwright: Stunde speichern (localStorage), Druckdatei-Download, Assistent ohne Konsolenfehler. Inhalte nicht fachlich durchgespielt.
+
+## Klasse-8-Angebote und zwei aktualisierte Artefakte (veröffentlicht am 10.12.2026, Zweig `claude/sweet-hamilton-jy383p`)
 - Acht Claude-Artefakte für Biologie Klasse 8 übernommen (`stufen: ['8']`): `lernbegleiter-bio-8`, `mikroskopier-werkstatt`, `zellen-werkstatt`, `blatt-querschnitt`, `versuch-planen`, `versuch-auswerten` (Thema Fotosynthese), `oekosystem-wald`, `exkursion-wald` (Ökologie). Sie hatten schon das Lehrraum-Aussehen und eine eigene Kopfzeile; deshalb ohne zusätzliche Leiste aus `leiste.mjs` (wie Evidenzlabor), ihr Rückweg „‹ Lehrraum“ (absolute Adresse) wurde zu „‹ Lernangebote“ (`../`). Keine KI-Aufrufe, keine fremden Server; `localStorage` nur für Fortschritt/Eingaben auf dem Gerät (Exkursion: nur Gruppenkürzel, Weitergabe an die Lehrkraft per Kopieren).
 - Leichtathletik-Rechner auf den Stand des Artefakts vom 27.11.: Auswahl „Jahrgangsstufe“ (LK = Originaltabelle, Klasse 5–11 = hochgerechnete Vorschläge, nicht amtlich). Nicht übernommen: Speichern über `window.claude` und jsPDF von cdnjs (bleibt lokal).
 - Mystery Fischsterben: Unterschied zum Artefakt vom 22.11. war fast nur Gestaltung (im Repo schon über `stil.mjs` gelöst); übernommen nur der Text „Schulzentrum Bruchhausen-Vilsen“ in Kopf und Wortmarke.

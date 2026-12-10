@@ -1,0 +1,1192 @@
+<!doctype html><html lang="de" data-theme="light"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="stylesheet" href="../schriften/schriften.css">
+<link rel="stylesheet" href="../lernstil.css">
+<script src="../lehrkraft.js"></script>
+</head><body>
+<nav class="lernangebot-leiste" aria-label="Zurück"><style>.lernangebot-leiste{all:initial!important;display:flex!important;align-items:center!important;box-sizing:border-box!important;width:100%!important;min-height:44px!important;padding:0 8px!important;background:#eef2f7!important;border-bottom:1px solid rgba(10,45,83,.1)!important;font:500 16px/1.3 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI Variable Text","Segoe UI",Roboto,Arial,sans-serif!important;letter-spacing:-.01em!important}.lernangebot-leiste a{all:initial!important;display:inline-flex!important;align-items:center!important;gap:2px!important;box-sizing:border-box!important;min-height:36px!important;padding:0 12px 0 6px!important;border-radius:999px!important;color:#0f6f8f!important;font:inherit!important;cursor:pointer!important}.lernangebot-leiste a:hover{background:rgba(10,45,83,.07)!important}.lernangebot-leiste a:focus-visible{outline:3px solid #0f7f6c!important;outline-offset:2px!important}.lernangebot-leiste svg{display:block!important;width:20px!important;height:20px!important;flex:none!important}@media (prefers-color-scheme:dark){.lernangebot-leiste{background:#061a33!important;border-bottom-color:rgba(255,255,255,.1)!important}.lernangebot-leiste a{color:#6fd3bf!important}.lernangebot-leiste a:hover{background:rgba(255,255,255,.08)!important}.lernangebot-leiste a:focus-visible{outline-color:#6fd3bf!important}}@media print{.lernangebot-leiste{display:none!important}}</style><a href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>Lernangebote</a></nav>
+<title>Doppelstunden-Planer Sportspiele</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style id="seitenstil">
+/* Layout: Glas-Navleiste, Einstellungsleiste, zweispaltig Fundus | Stunde, darunter Hallenplan */
+:root{color-scheme:light;
+--navy:#0f5c47;--navy-hell:#16745a;--navy-dunkel:#0a3d30;
+--tuerkis:#ff8a14;--tuerkis-hell:#ffb067;--tuerkis-kraeftig:#0f5c47;
+--seite:#f3f6f2;--flaeche:#fff;--flaeche-2:#e8efeb;--flaeche-hoch:#fff;
+--glas:rgb(255 255 255/.78);--schwebe:rgb(15 92 71/.07);--druecken:rgb(15 92 71/.12);
+--text:#0c3d31;--text-2:#5b6f68;--haarlinie:rgb(15 92 71/.1);--linie:#d9e4de;--linie-stark:#a3b8ae;
+--verweis:#0f5c47;--akzent:#0f5c47;--akzent-schwebe:#0a4636;--akzent-text:#fff;--akzent-hell:#fff1e0;
+--gewaehlt:#0f5c47;--gewaehlt-text:#fff;--fokus:#d96d00;--fehler:#c4291f;
+--schatten:0 1px 2px rgb(15 92 71/.06),0 8px 28px rgb(15 92 71/.1);
+--schatten-hoch:0 2px 6px rgb(15 92 71/.08),0 18px 48px rgb(15 92 71/.18);
+--schatten-klein:0 1px 2px rgb(15 92 71/.06),0 2px 8px rgb(15 92 71/.05);
+--abdunkeln:rgb(5 30 24/.45);--kopf:#0f5c47;--kopf-text:#fff;--kopf-text-2:#b6d3c7;
+--tafel:#0f5c47;--tafel-hell:#e3f1ec;--unterrichten:#1d4fc4;--unterrichten-hell:#e6eefc;
+--interaktion:#6a3fb8;--interaktion-hell:#efe9fb;--lernen:#b25a00;--lernen-hell:#fff0dc;
+--bibliothek:#2d6a2f;--bibliothek-hell:#e6f4e3;
+--signal-rot:#ff3b30;--signal-gelb:#ffcc00;--signal-gruen:#34c759;
+--schrift:-apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,'Segoe UI Variable Text','Segoe UI',Roboto,Arial,sans-serif;
+--radius:.75rem;--radius-gross:1.25rem;--rund:1.375rem;--tippflaeche:3rem;--breite:84rem;--rand:.5rem;
+--schnell:160ms cubic-bezier(.25,.1,.25,1);--sanft:280ms cubic-bezier(.2,.8,.2,1);
+/* Hallenplan */
+--boden:#fbf6ec;--team-a:var(--unterrichten);--team-b:var(--interaktion);--joker:var(--lernen);--team-c:var(--bibliothek);--kegel:var(--tuerkis);
+--phase-w:var(--lernen);--phase-w-hell:var(--lernen-hell);--phase-u:var(--unterrichten);--phase-u-hell:var(--unterrichten-hell);--phase-s:var(--tafel);--phase-s-hell:var(--tafel-hell)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+--seite:#07241c;--flaeche:#0d3329;--flaeche-2:#144536;--flaeche-hoch:#1d5a47;--glas:rgb(13 51 41/.92);
+--schwebe:rgb(255 255 255/.08);--druecken:rgb(255 255 255/.14);--text:#fff;--text-2:#b6d3c7;
+--haarlinie:rgb(255 255 255/.1);--linie:#215545;--linie-stark:#3f7d68;--verweis:#ffb067;
+--akzent:#ff8a14;--akzent-schwebe:#ffb067;--akzent-text:#2b1500;--akzent-hell:#3a2410;
+--gewaehlt:#ff8a14;--gewaehlt-text:#2b1500;--fokus:#ffb067;--fehler:#ffb4ab;--kopf:#05281f;
+--schatten:0 1px 2px rgb(0 0 0/.3),0 8px 28px rgb(0 0 0/.35);--schatten-hoch:0 2px 6px rgb(0 0 0/.35),0 18px 48px rgb(0 0 0/.5);
+--schatten-klein:0 1px 2px rgb(0 0 0/.3),0 2px 8px rgb(0 0 0/.2);--abdunkeln:rgb(0 0 0/.6);
+--tafel:#ffb067;--tafel-hell:#3a2410;--unterrichten:#a9c5ff;--unterrichten-hell:#17357a;
+--interaktion:#cdbbff;--interaktion-hell:#36257a;--lernen:#ffc980;--lernen-hell:#4d3105;
+--bibliothek:#a6dba2;--bibliothek-hell:#1c4320;--boden:#123d31}}
+:root[data-theme="dark"]{color-scheme:dark;
+--seite:#07241c;--flaeche:#0d3329;--flaeche-2:#144536;--flaeche-hoch:#1d5a47;--glas:rgb(13 51 41/.92);
+--schwebe:rgb(255 255 255/.08);--druecken:rgb(255 255 255/.14);--text:#fff;--text-2:#b6d3c7;
+--haarlinie:rgb(255 255 255/.1);--linie:#215545;--linie-stark:#3f7d68;--verweis:#ffb067;
+--akzent:#ff8a14;--akzent-schwebe:#ffb067;--akzent-text:#2b1500;--akzent-hell:#3a2410;
+--gewaehlt:#ff8a14;--gewaehlt-text:#2b1500;--fokus:#ffb067;--fehler:#ffb4ab;--kopf:#05281f;
+--schatten:0 1px 2px rgb(0 0 0/.3),0 8px 28px rgb(0 0 0/.35);--schatten-hoch:0 2px 6px rgb(0 0 0/.35),0 18px 48px rgb(0 0 0/.5);
+--schatten-klein:0 1px 2px rgb(0 0 0/.3),0 2px 8px rgb(0 0 0/.2);--abdunkeln:rgb(0 0 0/.6);
+--tafel:#ffb067;--tafel-hell:#3a2410;--unterrichten:#a9c5ff;--unterrichten-hell:#17357a;
+--interaktion:#cdbbff;--interaktion-hell:#36257a;--lernen:#ffc980;--lernen-hell:#4d3105;
+--bibliothek:#a6dba2;--bibliothek-hell:#1c4320;--boden:#123d31}
+
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--seite);color:var(--text);font:1.0625rem/1.5 var(--schrift);letter-spacing:-.01em;-webkit-font-smoothing:antialiased;
+padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 5rem}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--seite)}
+h1,h2,h3{font-weight:700;letter-spacing:-.02em;text-wrap:balance;margin:0}
+a{color:var(--verweis)}
+:focus-visible{outline:3px solid var(--fokus);outline-offset:2px}
+.weite{width:min(var(--breite),100%);margin-inline:auto}
+button,select,input{font:inherit;color:inherit}
+
+/* Navleiste */
+.leiste{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;padding-block:var(--rand)}
+.leiste-innen{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:3.25rem;padding:.25rem;border:1px solid var(--haarlinie);border-radius:999px;background:var(--glas);box-shadow:var(--schatten);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%)}
+.leiste-marke{display:flex;align-items:center;gap:.5rem;padding-left:.75rem;font-weight:600;color:var(--verweis);font-size:.95rem;min-width:0}
+.leiste-titel{font-weight:600;font-size:.95rem;opacity:0;transition:opacity var(--schnell);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40vw}
+.leiste-titel.sichtbar{opacity:1}
+.leiste-rechts{display:flex;justify-content:flex-end;gap:.25rem}
+.rundknopf{width:2.75rem;height:2.75rem;border-radius:50%;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;color:var(--verweis)}
+.rundknopf:hover{background:var(--schwebe)}
+.rundknopf svg,.sym{width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* Kopf */
+.kopf{padding:1.5rem 0 1rem}
+.pfad{font-size:.9375rem;color:var(--text-2);margin:0 0 .25rem}
+.kopf h1{font-size:clamp(1.9rem,4vw,2.5rem);line-height:1.1}
+.kopf p.unter{color:var(--text-2);margin:.5rem 0 0;max-width:65ch}
+
+/* Karten, Knöpfe, Felder */
+.karte{border:1px solid var(--haarlinie);border-radius:var(--radius-gross);background:var(--flaeche);box-shadow:var(--schatten-klein)}
+.knopf{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:3rem;padding:.5rem 1.25rem;border-radius:999px;border:0;font-weight:600;cursor:pointer;background:var(--akzent);color:var(--akzent-text);transition:transform var(--schnell),background var(--schnell);text-decoration:none;white-space:nowrap}
+.knopf:hover{background:var(--akzent-schwebe)}
+.knopf:active{transform:scale(.96)}
+.knopf.zweit{background:var(--flaeche-2);color:var(--text)}
+.knopf.zweit:hover{background:var(--druecken)}
+.knopf.leise{background:transparent;color:var(--verweis)}
+.knopf.leise:hover{background:var(--schwebe)}
+.knopf.klein{min-height:2.25rem;padding:.25rem .9rem;font-size:.9rem}
+.knopf:disabled{opacity:.5;cursor:default}
+.kleintitel{font-size:.8125rem;font-weight:600;text-transform:uppercase;letter-spacing:.02em;color:var(--text-2);margin:0 0 .4rem}
+.eingabe{background:var(--flaeche-2);border:0;border-radius:var(--radius);min-height:2.75rem;padding:.4rem .75rem;width:100%}
+.eingabe:focus{outline:none;background:var(--flaeche);box-shadow:0 0 0 1px var(--haarlinie),0 0 0 4px color-mix(in srgb,var(--fokus) 35%,transparent)}
+.segment{display:flex;background:var(--flaeche-2);border-radius:999px;padding:.2rem;gap:.15rem;flex-wrap:wrap}
+#sportWahl{display:grid;grid-template-columns:repeat(auto-fit,minmax(6.2rem,1fr));border-radius:1.4rem}
+.segment button{flex:1 1 auto;border:0;background:transparent;border-radius:999px;min-height:2.5rem;padding:.25rem .8rem;font-weight:500;cursor:pointer;color:var(--text-2);white-space:nowrap}
+.segment button[aria-pressed="true"]{background:var(--flaeche-hoch);color:var(--text);font-weight:600;box-shadow:var(--schatten-klein)}
+.chip{display:inline-flex;align-items:center;border-radius:999px;background:var(--flaeche-2);color:var(--text-2);font-size:.8125rem;font-weight:500;padding:.15rem .6rem;border:0;line-height:1.5}
+button.chip{cursor:pointer;min-height:2.25rem;padding:.2rem .85rem}
+button.chip[aria-pressed="true"]{background:var(--gewaehlt);color:var(--gewaehlt-text)}
+.chip.warn{background:var(--lernen-hell);color:var(--lernen)}
+.chip.ph-w{background:var(--phase-w-hell);color:var(--phase-w)}
+.chip.ph-u{background:var(--phase-u-hell);color:var(--phase-u)}
+.chip.ph-s{background:var(--phase-s-hell);color:var(--phase-s)}
+
+/* Einstellungen */
+.einstellungen{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.25rem;padding:1.25rem}
+.einstellungen>div{min-width:0}
+.zeile{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.stepper{display:flex;align-items:center;gap:.25rem;background:var(--flaeche-2);border-radius:999px;padding:.2rem}
+.stepper button{width:2.5rem;height:2.5rem;border-radius:50%;border:0;background:var(--flaeche-hoch);cursor:pointer;font-size:1.25rem;font-weight:600;box-shadow:var(--schatten-klein)}
+.stepper output{min-width:3.2rem;text-align:center;font-weight:700;font-size:1.25rem;font-variant-numeric:tabular-nums}
+.masse{display:grid;grid-template-columns:1fr auto 1fr;gap:.4rem;align-items:center;margin-top:.5rem}
+.masse span{color:var(--text-2);font-size:.9rem}
+.hinweis{font-size:.85rem;color:var(--text-2);margin:.4rem 0 0}
+
+/* Arbeitsbereich */
+.arbeit{display:grid;grid-template-columns:minmax(0,1fr) 24rem;gap:1.5rem;margin-top:1.5rem;align-items:start}
+.fundus-kopf{display:flex;flex-direction:column;gap:.75rem;margin-bottom:1rem}
+.suche{position:relative;flex:1 1 14rem}
+.suche svg{position:absolute;left:.85rem;top:50%;transform:translateY(-50%);width:1.1rem;height:1.1rem;color:var(--text-2)}
+.suche input{border-radius:999px;padding-left:2.5rem}
+.filter{display:flex;gap:.4rem;flex-wrap:wrap}
+.raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(15.5rem,1fr));gap:1rem}
+.kachel{display:flex;flex-direction:column;overflow:hidden;cursor:pointer;transition:box-shadow var(--schnell),transform var(--schnell);text-align:left;padding:0;font:inherit;color:inherit}
+.kachel:hover{box-shadow:var(--schatten);transform:translateY(-1px)}
+.kachel:active{transform:scale(.985)}
+.kachel .bild{background:var(--flaeche-2);padding:.5rem;border-bottom:1px solid var(--haarlinie)}
+.kachel .bild svg{display:block;width:100%;height:auto}
+.kachel .text{padding:.75rem .9rem .9rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
+.kachel h3{font-size:1rem;line-height:1.25}
+.kachel p{margin:0;font-size:.875rem;color:var(--text-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.kachel .fuss{display:flex;gap:.3rem;flex-wrap:wrap;align-items:center;margin-top:auto;padding-top:.35rem}
+.kachel .plus{margin-left:auto;width:2.25rem;height:2.25rem;border-radius:50%;border:0;background:var(--akzent);color:var(--akzent-text);display:grid;place-items:center;cursor:pointer;flex:none}
+.kachel .plus.drin{background:var(--flaeche-2);color:var(--verweis)}
+.kachel .plus svg{width:1.1rem;height:1.1rem}
+.leer{border-radius:var(--radius-gross);background:var(--flaeche-2);color:var(--text-2);text-align:center;padding:3rem 1rem}
+
+/* Stunde */
+.stunde{position:sticky;top:calc(env(safe-area-inset-top,0px) + 4.5rem);padding:1.1rem;display:flex;flex-direction:column;gap:.9rem;max-height:calc(100vh - 6rem);overflow:auto}
+.stunde h2{font-size:1.25rem}
+.zeitbalken{display:flex;height:.75rem;border-radius:999px;background:var(--flaeche-2);overflow:hidden}
+.zeitbalken i{display:block;height:100%}
+.zeitbalken .w{background:var(--phase-w)} .zeitbalken .u{background:var(--phase-u)} .zeitbalken .s{background:var(--phase-s)}
+.zeitinfo{display:flex;justify-content:space-between;font-size:.875rem;color:var(--text-2);font-variant-numeric:tabular-nums;margin-top:.35rem}
+.zeitinfo b{color:var(--text)} .zeitinfo .ueber{color:var(--fehler)}
+.phase{display:flex;flex-direction:column;gap:.35rem}
+.phase-kopf{display:flex;align-items:center;gap:.5rem;font-size:.8125rem;font-weight:600;text-transform:uppercase;letter-spacing:.02em;color:var(--text-2)}
+.phase-kopf .punkt{width:.6rem;height:.6rem;border-radius:50%}
+.phase-kopf .summe{margin-left:auto;font-variant-numeric:tabular-nums;text-transform:none}
+.baustein{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:'uhr name' 'werk werk';gap:.2rem .5rem;align-items:center;background:var(--flaeche-2);border-radius:var(--radius);padding:.45rem .5rem .45rem .7rem}
+.baustein .werkzeug{grid-area:werk;justify-content:flex-end} .baustein .name{grid-area:name;overflow-wrap:anywhere;hyphens:auto} .baustein .uhr{grid-area:uhr;font-size:.78rem;color:var(--text-2);font-variant-numeric:tabular-nums;width:2.7rem}
+.baustein .name{font-weight:600;font-size:.92rem;line-height:1.25;cursor:pointer;min-width:0;background:none;border:0;text-align:left;padding:0}
+.baustein .werkzeug{display:flex;align-items:center;gap:.1rem}
+#gespeichert .baustein{grid-template-areas:'name werk';grid-template-columns:minmax(0,1fr) auto}
+.baustein .min{display:flex;align-items:center;background:var(--flaeche);border-radius:999px}
+.baustein .min button,.baustein .werkzeug>button{width:1.9rem;height:1.9rem;border-radius:50%;border:0;background:transparent;cursor:pointer;color:var(--text-2);display:grid;place-items:center}
+.baustein .min button:hover,.baustein .werkzeug>button:hover{background:var(--schwebe);color:var(--text)}
+.baustein .min span{min-width:2.2rem;text-align:center;font-size:.85rem;font-variant-numeric:tabular-nums;font-weight:600}
+.baustein svg{width:.95rem;height:.95rem}
+.phase .leerzeile{font-size:.85rem;color:var(--text-2);padding:.4rem .7rem;border:1px dashed var(--linie);border-radius:var(--radius)}
+.knopfreihe{display:flex;gap:.5rem;flex-wrap:wrap}
+.knopfreihe .knopf{flex:1 1 auto}
+
+/* Hallenplan */
+.abschnitt{margin-top:3rem}
+.abschnitt-kopf{display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+.abschnitt-kopf h2{font-size:1.6rem}
+.abschnitt-kopf p{margin:.25rem 0 0;color:var(--text-2)}
+.hp-liste{display:flex;flex-direction:column;gap:1.25rem}
+.hp{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:0;overflow:hidden}
+.hp .bild{padding:1rem;background:var(--flaeche-2);border-right:1px solid var(--haarlinie);min-width:0}
+.hp .bild svg{width:100%;height:auto;display:block}
+.hp .info{padding:1.1rem 1.25rem;display:flex;flex-direction:column;gap:.6rem;min-width:0}
+.hp .info h3{font-size:1.15rem}
+.hp .zeit{font-size:.875rem;color:var(--text-2);font-variant-numeric:tabular-nums}
+.hp .org{font-weight:600;font-size:.92rem;background:var(--flaeche-2);border-radius:var(--radius);padding:.5rem .7rem}
+.hp ol{margin:0;padding-left:1.2rem;font-size:.92rem} .hp li{margin:.15rem 0}
+.mat{display:flex;flex-wrap:wrap;gap:.3rem}
+.mat .chip{font-variant-numeric:tabular-nums}
+.umbau{font-size:.85rem;color:var(--text-2)} .umbau b{color:var(--text)}
+.legende{display:flex;flex-wrap:wrap;gap:.9rem;font-size:.85rem;color:var(--text-2);margin:.25rem 0 1rem}
+.legende span{display:inline-flex;align-items:center;gap:.35rem}
+.legende svg{width:1.4rem;height:1rem}
+table.gesamt{width:100%;border-collapse:collapse;font-size:.95rem}
+table.gesamt td,table.gesamt th{padding:.55rem 1rem;border-bottom:1px solid var(--haarlinie);text-align:left}
+table.gesamt td:last-child,table.gesamt th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+table.gesamt tr:last-child td{border-bottom:0}
+.quellen{padding:1.25rem 1.25rem;font-size:.92rem} .quellen ul{margin:.5rem 0 0;padding-left:1.1rem} .quellen li{margin:.3rem 0}
+
+/* SVG Halle */
+svg.halle .boden{fill:var(--boden)}
+svg.halle .hallenrand{fill:none;stroke:var(--linie-stark);stroke-width:.25}
+svg.halle .hallenlinie{fill:none;stroke:var(--linie);stroke-width:.12}
+svg.halle .hallenlinie.trenn{stroke-dasharray:.6 .6}
+svg.halle .gesperrt{fill:url(#schraffur)}
+svg.halle .schraffur{stroke:var(--linie);stroke-width:.3}
+svg.halle .hallen-t{fill:var(--text-2);font-size:1.6px;text-anchor:middle;font-weight:600;font-family:var(--schrift)}
+svg.halle .nr-t{fill:var(--text-2);font-size:1.25px;font-weight:700;font-family:var(--schrift)}
+svg.halle .feldrand{fill:none;stroke:var(--linie-stark);stroke-width:.12;stroke-dasharray:.5 .35}
+svg.halle .zone{fill:color-mix(in srgb,var(--tuerkis) 14%,transparent);stroke:var(--tuerkis);stroke-width:.08;stroke-dasharray:.3 .25}
+svg.halle .hilfslinie{stroke:var(--linie-stark);stroke-width:.1;stroke-dasharray:.4 .3}
+svg.halle .ziellinie{stroke:var(--tuerkis);stroke-width:.35}
+svg.halle .hindernis{stroke:var(--joker);stroke-width:.3}
+svg.halle .kreis-l{fill:none;stroke:var(--linie-stark);stroke-width:.12}
+svg.halle .tor{fill:var(--flaeche);stroke:var(--text);stroke-width:.16}
+svg.halle .tor2{fill:var(--flaeche);stroke:var(--team-b);stroke-width:.16}
+svg.halle .kasten{fill:var(--lernen-hell);stroke:var(--lernen);stroke-width:.12}
+svg.halle .matte{fill:var(--unterrichten-hell);stroke:var(--unterrichten);stroke-width:.1}
+svg.halle .wand{fill:var(--linie-stark)}
+svg.halle .netz{stroke:var(--text);stroke-width:.22;stroke-dasharray:.25 .12}
+svg.halle .pfosten{fill:var(--text)}
+svg.halle .brett{stroke:var(--text);stroke-width:.2}
+svg.halle .ring{fill:none;stroke:var(--tuerkis);stroke-width:.14}
+svg.halle .reifen{fill:none;stroke:var(--interaktion);stroke-width:.12}
+svg.halle .kegel{fill:var(--kegel)} svg.halle .kegel.ka{fill:var(--team-a)} svg.halle .kegel.kb{fill:var(--team-b)} svg.halle .kegel.kj{fill:var(--team-c)}
+svg.halle .sp{stroke:var(--flaeche);stroke-width:.12}
+svg.halle .sa{fill:var(--team-a)} svg.halle .sb{fill:var(--team-b)} svg.halle .sj{fill:var(--joker)} svg.halle .sc{fill:var(--team-c)}
+svg.halle .sw{fill:var(--flaeche);stroke:var(--linie-stark);stroke-width:.12}
+svg.halle .ball{fill:var(--flaeche);stroke:var(--text);stroke-width:.1}
+svg.halle .pf{fill:none;stroke:var(--text);stroke-width:.13;stroke-linecap:round;stroke-linejoin:round}
+svg.halle .pf-pass{stroke-dasharray:.4 .28}
+svg.halle .spitze{fill:var(--text)}
+
+/* Dialog */
+dialog{border:0;padding:0;border-radius:calc(var(--rund) + .5rem);box-shadow:var(--schatten-hoch);background:var(--flaeche);color:var(--text);width:min(54rem,calc(100% - 2rem));max-height:calc(100vh - 2rem)}
+dialog::backdrop{background:var(--abdunkeln);backdrop-filter:blur(8px)}
+.dlg{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.dlg .bild{background:var(--flaeche-2);padding:1rem;min-width:0}
+.dlg .bild svg{width:100%;height:auto;display:block}
+.dlg .text{padding:1.5rem 1.5rem 1.25rem;display:flex;flex-direction:column;gap:.7rem;min-width:0}
+.dlg h2{font-size:1.4rem;line-height:1.15;padding-right:2.5rem}
+.dlg p{margin:0} .dlg ol{margin:0;padding-left:1.2rem} .dlg li{margin:.2rem 0}
+.dlg .zu{position:absolute;top:.75rem;right:.75rem;background:var(--flaeche-2)}
+.dlg dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.3rem .8rem;font-size:.92rem}
+.dlg dt{color:var(--text-2)} .dlg dd{margin:0}
+.dlg .quelle{font-size:.85rem;color:var(--text-2)}
+.toast{position:fixed;left:50%;bottom:calc(1.25rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(1rem);background:var(--text);color:var(--seite);padding:.65rem 1.1rem;border-radius:999px;font-weight:600;font-size:.92rem;opacity:0;pointer-events:none;transition:all var(--sanft);z-index:60;max-width:calc(100% - 2rem)}
+.toast.an{opacity:1;transform:translateX(-50%) translateY(0)}
+.mobilbalken{display:none}
+footer{margin-top:3rem;padding:1.25rem 0 2rem;border-top:1px solid var(--linie);font-size:.95rem;color:var(--text-2);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+@media (max-width:64rem){
+ .arbeit{grid-template-columns:minmax(0,1fr)}
+ .stunde{position:static;max-height:none}
+ .toast{bottom:calc(5rem + env(safe-area-inset-bottom,0px))}
+ .mobilbalken{display:flex;position:fixed;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));bottom:calc(.75rem + env(safe-area-inset-bottom,0px));z-index:35;align-items:center;gap:.75rem;padding:.4rem .4rem .4rem 1rem;border-radius:999px;background:var(--glas);border:1px solid var(--haarlinie);box-shadow:var(--schatten-hoch);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%)}
+ .mobilbalken span{flex:1;font-size:.9rem;font-weight:600;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .hp{grid-template-columns:minmax(0,1fr)} .hp .bild{border-right:0;border-bottom:1px solid var(--haarlinie)}
+}
+@media (max-width:40rem){ .dlg{grid-template-columns:minmax(0,1fr)} .leiste-titel{display:none} .leiste-innen{grid-template-columns:1fr auto} }
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<nav class="leiste" aria-label="Navigation"><div class="leiste-innen">
+  <div class="leiste-marke"><svg class="sym" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>Sportspiele</span></div>
+  <div class="leiste-titel" id="leisteTitel">Doppelstunden-Planer</div>
+  <div class="leiste-rechts"><button class="rundknopf" id="designKnopf" type="button" aria-label="Hell- oder Dunkelmodus umschalten"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></div>
+</div></nav>
+
+<div class="weite">
+<header class="kopf" id="kopf">
+  <p class="pfad">Sport · Sportspiele · Doppelstunde planen</p>
+  <h1>Doppelstunden-Planer</h1>
+  <p class="unter">Erwärmung, Übungen und Spielformen für Fußball, Basketball, Handball und Volleyball auswählen. Der Hallenplan mit Feldaufteilung, Gruppen und Material entsteht automatisch aus Schülerzahl und Hallenfläche.</p>
+</header>
+
+<section class="karte einstellungen" aria-label="Einstellungen">
+  <div>
+    <p class="kleintitel">Sportart</p>
+    <div class="segment" id="sportWahl" role="group" aria-label="Sportart"></div>
+    <p class="kleintitel" style="margin-top:.9rem">Niveau</p>
+    <div class="segment" id="niveauWahl" role="group" aria-label="Niveau"></div>
+  </div>
+  <div>
+    <p class="kleintitel">Schülerinnen und Schüler</p>
+    <div class="zeile">
+      <div class="stepper"><button type="button" id="nMinus" aria-label="Eine Person weniger">−</button><output id="nWert" aria-live="polite">24</output><button type="button" id="nPlus" aria-label="Eine Person mehr">+</button></div>
+      <input type="range" id="nRegler" min="6" max="36" value="24" aria-label="Anzahl SuS" style="flex:1;min-width:6rem;accent-color:var(--akzent)">
+    </div>
+    <p class="kleintitel" style="margin-top:.9rem">Doppelstunde</p>
+    <div class="zeile"><select class="eingabe" id="slotWahl" style="flex:2" aria-label="Doppelstunde"></select>
+    <label style="flex:1;display:flex;align-items:center;gap:.35rem"><input class="eingabe" id="netto" type="number" min="30" max="95" value="75" aria-label="Bewegungszeit in Minuten" style="width:4.5rem"><span class="hinweis" style="margin:0">min netto</span></label></div>
+  </div>
+  <div>
+    <p class="kleintitel">Halle</p>
+    <select class="eingabe" id="hallenWahl" aria-label="Hallentyp"></select>
+    <div class="masse"><input class="eingabe" type="number" id="hallenL" min="10" max="60" step="0.5" aria-label="Länge in Metern"><span>×</span><input class="eingabe" type="number" id="hallenB" min="8" max="40" step="0.5" aria-label="Breite in Metern"></div>
+    <div class="segment" id="flaecheWahl" role="group" aria-label="Nutzung" style="margin-top:.6rem">
+      <button type="button" data-halb="0" aria-pressed="true">Ganze Halle</button><button type="button" data-halb="1" aria-pressed="false">Halbe Halle</button>
+    </div>
+    <p class="hinweis" id="flaecheInfo"></p>
+  </div>
+</section>
+
+<div class="arbeit">
+  <section aria-label="Fundus">
+    <div class="fundus-kopf">
+      <div class="segment" id="phasenWahl" role="tablist" aria-label="Teil der Stunde"></div>
+      <div class="zeile">
+        <label class="suche"><svg class="sym" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="eingabe" id="suche" type="search" placeholder="Suchen, z. B. Korbleger, Überzahl, Netz" aria-label="Fundus durchsuchen"></label>
+        <button class="knopf zweit klein" id="zufallKnopf" type="button"><svg class="sym" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1"/><circle cx="15.5" cy="15.5" r="1"/><circle cx="15.5" cy="8.5" r="1"/><circle cx="8.5" cy="15.5" r="1"/></svg>Zufall</button>
+      </div>
+      <div class="filter" id="fokusFilter" aria-label="Schwerpunkt"></div>
+      <label class="hinweis" style="display:flex;gap:.5rem;align-items:center;margin:0"><input type="checkbox" id="nurPassend" checked style="width:1.1rem;height:1.1rem;accent-color:var(--akzent)"> Nur passend zu Niveau und Hallenfläche</label>
+    </div>
+    <div class="raster" id="raster"></div>
+  </section>
+
+  <aside class="karte stunde" id="stunde" aria-label="Deine Doppelstunde">
+    <div>
+      <h2>Deine Doppelstunde</h2>
+      <div style="margin-top:.6rem"><div class="zeitbalken" id="zeitbalken"></div><div class="zeitinfo" id="zeitinfo"></div></div>
+    </div>
+    <div id="phasenListe" style="display:flex;flex-direction:column;gap:.9rem"></div>
+    <div>
+      <p class="kleintitel">Vorschlag nach Schwerpunkt</p>
+      <div class="zeile"><select class="eingabe" id="schwerpunkt" style="flex:1" aria-label="Schwerpunkt für den Vorschlag"></select><button class="knopf klein" id="vorschlagKnopf" type="button">Vorschlag</button></div>
+    </div>
+    <div class="knopfreihe">
+      <a class="knopf" href="#hallenplan">Hallenplan ansehen</a>
+      <button class="knopf zweit klein" id="leerenKnopf" type="button">Leeren</button>
+    </div>
+    <div>
+      <p class="kleintitel">Gespeicherte Stunden</p>
+      <div class="zeile"><input class="eingabe" id="stundenName" placeholder="Name, z. B. 9b Handball Gegenstoß" aria-label="Name der Stunde" style="flex:1"><button class="knopf zweit klein" id="speichernKnopf" type="button">Speichern</button></div>
+      <div id="gespeichert" style="display:flex;flex-direction:column;gap:.3rem;margin-top:.5rem"></div>
+      <p class="hinweis" id="speicherOrt"></p>
+    </div>
+  </aside>
+</div>
+
+<section class="abschnitt" id="hallenplan" aria-label="Hallenplan">
+  <div class="abschnitt-kopf">
+    <div><h2>Hallenplan</h2><p id="hpUnter">Wird aus deiner Auswahl erstellt.</p></div>
+    <div class="knopfreihe">
+      <button class="knopf" id="druckKnopf" type="button"><svg class="sym" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>Druckfassung speichern</button>
+      <button class="knopf zweit" id="kopierKnopf" type="button">Als Text kopieren</button>
+    </div>
+  </div>
+  <div class="legende" id="legende"></div>
+  <div class="hp-liste" id="hpListe"></div>
+  <h3 style="margin:2rem 0 .75rem;font-size:1.2rem">Material für die ganze Stunde</h3>
+  <div class="karte" style="overflow-x:auto"><table class="gesamt" id="gesamtMaterial"></table></div>
+  <p class="hinweis">Gezählt wird der höchste gleichzeitige Bedarf. Die Umbau-Hinweise bei jedem Baustein zeigen, was dazukommt oder weggeräumt wird.</p>
+</section>
+
+<section class="abschnitt" id="quellen" aria-label="Quellen">
+  <div class="abschnitt-kopf"><div><h2>Quellen</h2><p>Herkunft der Übungs- und Spielformen</p></div></div>
+  <div class="karte quellen">
+    <p style="margin:0">Die Beschreibungen sind eigene Kurzfassungen. Jede Form nennt die Verbands- oder Fachquelle, aus der sie stammt oder an deren Konzeption sie angelehnt ist. Ist eine Form dort unter eigenem Namen beschrieben, steht dieser Name dabei.</p>
+    <ul id="quellenListe"></ul>
+  </div>
+</section>
+
+<footer><span>Schulzentrum Bruchhausen-Vilsen · Fachbereich Sport</span><span id="zaehler"></span></footer>
+</div>
+
+<div class="mobilbalken" id="mobilbalken"><span id="mobilText">Noch keine Bausteine</span><a class="knopf klein" href="#stunde">Zur Stunde</a></div>
+<dialog id="detail" aria-labelledby="dTitel"><div class="dlg" id="dInhalt"></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* Übungsdatenbank Doppelstunden-Planer
+   p: w = Erwärmung, u = Übung/Technik, s = Spielform/Abschluss
+   lv: 1 Einsteiger (Kl. 5–7), 2 Fortgeschritten (Kl. 8–10), 3 Oberstufe/LK
+   g: Hallenplan-Bauplan (u = Einheit, per = SuS pro Einheit, fw × fl = Mindestgröße in m)
+   m: Material [Name, Menge, Modus]  p = pro SuS, u = pro Einheit, f = fest
+   q: Quellenschlüssel (siehe QUELLEN), qn: benannte Form in der Quelle */
+const QUELLEN = {
+  dfb: { n: 'DFB – Training & Wissen online (Trainingseinheiten „Mein Fußball“) und DFB-Trainingsphilosophie Kinder- und Jugendtraining', u: 'https://www.dfb.de/mehr-fussball/dfb-akademie/trainingsphilosophie-deutschland' },
+  dfbsf: { n: 'DFB – Spielformen für Kinder- und Jugendtraining (Wolf/Hermann)', u: 'https://www.dfb.de/news/spielformen-fuer-kinder-und-jugendtraining' },
+  dhb: { n: 'Deutscher Handballbund – Rahmentrainingskonzeption (DHB-Trainercenter)', u: 'https://www.dhb-trainercenter.de/dhb-rahmentrainingskonzeption/' },
+  hbch: { n: 'Swiss Handball / J+S – Manual Handball Kinder', u: 'https://www.handball.ch/media/fdzjbl5q/manual-handball-kinder_final_de.pdf' },
+  dbb: { n: 'Deutscher Basketball Bund – Leitfaden Minibasketball (Maaßmann/Mayer)', u: 'https://basketball-bund.de/wp-content/uploads/sites/2/2022/07/DBB_Jugend_Minileitfaden.pdf' },
+  dbb3: { n: 'Deutscher Basketball Bund – Stundenbilder 3x3 Basketball', u: 'https://dbb-cms-04.basketball-bund.net/content/uploads/2021/10/3x3-Stundenbilder_web_19.pdf' },
+  dbbsf: { n: 'Praxishilfe Basketball (LSB NRW/VIBSS) – Basketballverwandte Spielformen', u: 'https://hsb.vibss.de/fileadmin/Medienablage/Sportpraxis/PH_Basketball/PH_Basketball_-_Basketballverwandete_Spielformen.pdf' },
+  vibbb: { n: 'VIBSS (LSB NRW) – Basketball üben und trainieren (DBB-Übungseinheiten)', u: 'https://www.vibss.de/sportpraxis/praxishilfen/basketball/ueben-und-trainieren' },
+  dvv: { n: 'Deutsche Volleyball-Jugend/DVV – Volley meets School: Vom Volley-Spielen zum Volleyball, Kl. 5–10', u: 'https://www.volleyball-verband.de/storage/files/01/9b/0e/15-4800-70a0-b09a-b6ff770bd2ca.pdf' },
+  wvv: { n: 'WVV Schulsportportal – Vermittlungskonzept Volleyball (Reihung 2:2 → 4:4)', u: 'https://www.volleyball.nrw/schulsportportal/upload/1385894792_Vermittlungskonzept%20Neubearbeitung.pdf' },
+  msvb: { n: 'mobilesport.ch (BASPO) – Monatsthema Minivolleyball 05/2017', u: 'https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2017/05/Minivolleyball_d_def.pdf' },
+  msbb: { n: 'mobilesport.ch (BASPO) – Basketball für Schulen 11/2018', u: 'https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2018/11/MT_11_18_Basketball_d.pdf' },
+  msball: { n: 'mobilesport.ch (BASPO) – Kleine Ballspiele', u: 'https://www.mobilesport.ch/wp-content/uploads/2011/03/04_11_themenheft_Baelle_d_DEF.pdf' },
+  mskomb: { n: 'mobilesport.ch (BASPO) – Spielsport-Kombinationen 12/2011', u: 'https://www.mobilesport.ch/wp-content/uploads/2011/12/12_11_Spielsport_Kombinationen_d.pdf' },
+  mslm: { n: 'BASPO – Lehrmittel Sporterziehung, Band 5, Broschüre 5 „Spielen“', u: 'https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2012/11/Band_5_Broschuere_5.pdf' },
+  gr: { n: 'Sportdatenbank Graubünden – Übungssammlung Spielbeurteilung (Torspiele)', u: 'https://sportdatenbank.gr.ch/sport_video/pdf_de/Uebungssammlung%20Spielbeurteilung.pdf' },
+  bbb: { n: 'Bildungsserver Berlin-Brandenburg – Handreichung Bewegungsfeld „Spielen“ (2025)', u: 'https://bildungsserver.berlin-brandenburg.de/fileadmin/bbb/unterricht/faecher/sport/Handreichung/Spiele_formatiert_2025.pdf' },
+  swv: { n: 'Swiss Volley – Volleyball in der Schule: Ideen und Tipps (K. Schäfer)', u: 'https://lernarchiv.bildung.hessen.de/sek/sport/art/sportspiel/volleyball/swissvolley_schulvolley_de.pdf' }
+};
+
+const UEBUNGEN = [
+/* ===================== SPORTARTÜBERGREIFENDE ERWÄRMUNG ===================== */
+{id:'al-w1',s:'all',p:'w',n:'Lauf-ABC über die Hallenbreite',k:'Laufschule in Bahnen: Skippings, Anfersen, Hopserlauf, Seitgalopp, Überkreuzlauf, Steigerungslauf.',a:['SuS stehen in Reihen an der Seitenlinie, je Bahn 4–5 SuS.','Auf Ansage eine Laufform bis zur anderen Seite, locker zurücktraben.','Pro Form 2 Durchgänge, zum Schluss 2 Steigerungsläufe.'],v:'Mit Ball der Sportart: prellen, dribbeln, Ball um die Hüfte kreisen.',c:'Aufrechter Oberkörper, aktiver Armeinsatz, Fußballen.',t:8,lv:[1,2,3],f:['Laufen','Mobilisation'],g:{u:'reihe',per:5,fw:3,fl:20,ziel:'keins',weg:'gerade'},m:[['Hütchen',2,'u']],q:'mslm'},
+{id:'al-w2',s:'all',p:'w',n:'Kettenfangen',k:'Ein Fänger beginnt; wer gefangen wird, fasst an und fängt mit. Ab vier teilt sich die Kette.',a:['Feld mit Hütchen begrenzen.','Die Kette darf nur fangen, solange sie geschlossen ist.','Ab 4 Fängern teilt sich die Kette in zwei Zweierketten.'],v:'Zwei Startfänger; nur auf Linien laufen.',c:'Gefangene sofort anfassen lassen, Abstand zu Wänden halten.',t:6,lv:[1,2],f:['Laufen','Reaktion'],g:{u:'frei',per:40,fw:14,fl:20,fang:1,ball:0},m:[['Hütchen',4,'f']],q:'msball'},
+{id:'al-w3',s:'all',p:'w',n:'Schwänzchenfangen',k:'Alle stecken ein Leibchen hinten in den Hosenbund. Jeder versucht, möglichst viele Schwänzchen zu erobern und das eigene zu schützen.',a:['Leibchen sichtbar zu mindestens 2/3 heraushängen lassen.','Erobertes Leibchen selbst einstecken, weiterspielen.','Runde 60–90 s, dann zählen.'],v:'Teamwertung (zwei Farben) oder mit Prellen/Dribbeln.',c:'Kein Festhalten, nur ziehen.',t:6,lv:[1,2],f:['Reaktion','Laufen'],g:{u:'frei',per:40,fw:14,fl:20,fang:0,ball:0},m:[['Leibchen',1,'p'],['Hütchen',4,'f']],q:'msball'},
+{id:'al-w4',s:'all',p:'w',n:'Versteinern mit Befreien',k:'Fänger (Leibchen) versteinern durch Abschlagen. Versteinerte grätschen die Beine und werden durch Durchkriechen befreit.',a:['2–3 Fänger je 20 SuS.','Versteinerte stehen im Grätschstand.','Fängerwechsel alle 60 s.'],v:'Befreien nur durch Zupassen eines Balls.',c:'Schnelle Richtungswechsel, Blick hoch.',t:6,lv:[1],f:['Laufen','Kooperation'],g:{u:'frei',per:40,fw:14,fl:20,fang:3,ball:0},m:[['Leibchen',3,'f'],['Hütchen',4,'f']],q:'msball'},
+{id:'al-w5',s:'all',p:'w',n:'Atomspiel',k:'Freies Laufen zu Musik; auf Zuruf einer Zahl finden sich entsprechend große Gruppen.',a:['Laufformen vorgeben (rückwärts, Seitgalopp, Hopserlauf).','Zahl rufen – Gruppen bilden – kurze Aufgabe (z. B. 5 Kniebeugen).','Übrige SuS laufen eine Hallenrunde.'],v:'Zur Gruppenbildung für die nächste Phase nutzen.',c:'Ohne Ausscheiden spielen.',t:5,lv:[1,2],f:['Laufen','Kooperation'],g:{u:'frei',per:40,fw:14,fl:20,fang:0,ball:0},m:[['Musikbox',1,'f']],q:'bbb'},
+{id:'al-w6',s:'all',p:'w',n:'Schatzräuber (Ball-Raub)',k:'Vier Teams in den Hallenecken. In der Mitte liegen Bälle; auf Kommando holt je ein Spieler einen Ball. Sind die Mitte leer, darf bei den anderen geraubt werden.',a:['Jedes Team hat ein Eckfeld (Hütchen-Quadrat).','Pro Lauf nur ein Ball, keine Verteidigung des eigenen Feldes.','Sieger: zuerst 4 Bälle im eigenen Feld.'],v:'Ball muss mit der Sporttechnik transportiert werden (prellen, dribbeln).',c:'Zusammenstöße vermeiden, Kopf hoch.',t:7,lv:[1,2],f:['Reaktion','Laufen'],g:{u:'ecken',per:40,fw:14,fl:20},m:[['Bälle',8,'f'],['Hütchen',16,'f']],q:'dfb',qn:'„Ball-Raub“ (J. Daniel)'},
+{id:'al-w7',s:'all',p:'w',n:'Schattenlaufen',k:'Paare: Vordermann läuft, wechselt Tempo und Richtung, der Schatten folgt mit 2 m Abstand.',a:['Paare frei in der Halle.','Auf Pfiff Rollentausch.','Nach 3 Runden: Spiegellauf frontal (seitlich verschieben).'],v:'Mit Ball: der Schatten prellt/dribbelt.',c:'Beinarbeit in Verteidigungsposition beim Spiegeln.',t:5,lv:[1,2,3],f:['Reaktion','Laufen'],g:{u:'paar',per:2,fw:3,fl:6,ball:0,form:'schatten'},m:[],q:'bbb'},
+{id:'al-w8',s:'all',p:'w',n:'Farb-Reaktionssprint',k:'Hütchen in vier Farben verteilt. Lehrkraft ruft eine Farbe, alle sprinten zu einem Hütchen dieser Farbe und zurück in die Mitte.',a:['Joggen in der Mitte.','Farbruf: Hütchen berühren, zurück.','Zusatz: Zahl + Farbe (z. B. „2 × Blau“).'],v:'Farbkarten statt Zuruf (optischer Reiz); Ball dabei.',c:'Tiefe Körperhaltung beim Abbremsen.',t:5,lv:[1,2,3],f:['Reaktion','Laufen'],g:{u:'frei',per:40,fw:14,fl:20,fang:0,ball:0,huetchen:12},m:[['Hütchen (4 Farben)',12,'f']],q:'dfb'},
+{id:'al-w9',s:'all',p:'w',n:'Dynamische Mobilisation im Kreis',k:'Kreisaufstellung, Lehrkraft oder SuS leiten dynamische Dehn- und Mobilisationsübungen an.',a:['Ausfallschritt mit Rumpfrotation, Beinpendel, Armkreisen.','Schulterkreisen, Hüftöffner, Sprunggelenk.','Je 8–10 Wiederholungen, SuS übernehmen die Anleitung.'],v:'Mit Ball: Ball um Hüfte/Knie kreisen, Achten durch die Beine.',c:'Dynamisch, nicht wippend; vor Sprints keine langen statischen Dehnungen.',t:6,lv:[1,2,3],f:['Mobilisation'],g:{u:'kreis',per:16,fw:10,fl:10,mitte:1},m:[],q:'mslm'},
+{id:'al-w10',s:'all',p:'w',n:'Partner-Kräftigung',k:'Kurze Kraftserie in Paaren: Liegestütz-Abklatschen, Unterarmstütz mit Ballrollen, Rücken-an-Rücken-Kniebeuge.',a:['3 Übungen à 30 s, 15 s Pause.','Partner zählt bzw. rollt den Ball.','2 Durchgänge.'],v:'Oberstufe: Copenhagen Plank, Nordic Curl mit Partner (verletzungsvorbeugend).',c:'Rumpf stabil, keine Hohlkreuzposition.',t:6,lv:[2,3],f:['Kräftigung'],g:{u:'paar',per:2,fw:3,fl:4,ball:1,form:'kraft'},m:[['Bälle',0.5,'p'],['Matten',0.5,'p']],q:'mslm'},
+{id:'al-w11',s:'all',p:'w',n:'Linienfangen mit Ball',k:'Alle bewegen sich nur auf den Hallenlinien und führen einen Ball. Drei Fänger tupfen mit einem Leibchen ab.',a:['Gefangene tauschen mit dem Fänger.','Bei Ballverlust 3 Strafsekunden.','Ballführung je nach Sportart: prellen, dribbeln, Ball tragen.'],v:'Ohne Ball für Einstieg; Fänger ebenfalls mit Ball.',c:'Blick vom Ball lösen.',t:6,lv:[1,2],f:['Reaktion','Ballkontrolle'],g:{u:'frei',per:40,fw:14,fl:20,fang:3,ball:1,linien:1},m:[['Bälle',1,'p'],['Leibchen',3,'f']],q:'gr',qn:'„Linienfangis“'},
+{id:'al-w12',s:'all',p:'w',n:'Zehnerball',k:'Zwei Teams; das ballbesitzende Team versucht, 10 Pässe in Folge zu spielen. Ohne Laufen mit Ball.',a:['Pässe zählt das Team laut.','Kein Rückpass zum Passgeber.','Bei Ballverlust beginnt das andere Team bei null.'],v:'Mit Fuß (Fußball), Bodenpässe (Basketball), Pritschen erlaubt (Volleyball).',c:'Freilaufen in den freien Raum.',t:7,lv:[1,2],f:['Zusammenspiel','Passen'],g:{u:'feld',per:12,fw:12,fl:18,ziel:'keins'},m:[['Bälle',1,'u'],['Leibchen',0.5,'p'],['Hütchen',4,'u']],q:'msball'},
+
+/* ===================== FUSSBALL ===================== */
+{id:'fb-w1',s:'fb',p:'w',n:'Dribbelfeld',k:'Alle dribbeln im Feld. Auf Signal: Sohle stoppen, Richtungswechsel, Tempo steigern, Hütchen umdribbeln.',a:['Jeder hat einen Ball, Feld ca. 20 × 20 m.','Kommandos: „Stopp“, „Wende“, „Tempo“, „Farbe“.','Innen- und Außenseite, beide Füße.'],v:'Lehrkraft zeigt Zahl mit den Fingern: Blick vom Ball lösen.',c:'Ball eng am Fuß, kleine Schritte.',t:6,lv:[1,2],f:['Dribbling','Koordination'],g:{u:'frei',per:40,fw:16,fl:20,fang:0,ball:1,huetchen:8},m:[['Fußbälle',1,'p'],['Hütchen',8,'f']],q:'dfb',qn:'„Dribbelfeld“ (P. Schomann)'},
+{id:'fb-w2',s:'fb',p:'w',n:'Dribbler-Jagd',k:'Jäger dribbeln mit Ball und versuchen, den Ball der Gejagten aus dem Feld zu spielen. Wer den Ball verliert, wird Jäger.',a:['2 Jäger pro 12 SuS.','Durchgang max. 30 s, dann neue Jäger.','Gejagte schirmen den Ball mit dem Körper ab.'],v:'Ballverlust: Aufgabe außerhalb (5 Jonglierversuche) und zurück.',c:'Körper zwischen Gegner und Ball.',t:6,lv:[1,2],f:['Dribbling','1 gegen 1'],g:{u:'frei',per:40,fw:16,fl:20,fang:3,ball:1},m:[['Fußbälle',1,'p'],['Leibchen',3,'f'],['Hütchen',4,'f']],q:'dfb',qn:'„Dribbler-Jagd“ (P. Schomann)'},
+{id:'fb-w3',s:'fb',p:'w',n:'Kleinkasten-Staffel',k:'Staffel mit Ball: Slalom um Hütchen, Pass gegen einen Kleinkasten, Ball zurückdribbeln, abklatschen.',a:['Teams à 4–5 an der Startlinie.','Dribbling durch den Slalom, Pass auf das Ziel.','Wer trifft, holt einen Zusatzpunkt.'],v:'Nur schwacher Fuß; Rückweg mit Sohle.',c:'Blick zwischen Hütchen und Ball wechseln.',t:7,lv:[1,2],f:['Dribbling','Passen'],g:{u:'staffel',per:5,fw:3.5,fl:16,ziel:'kasten'},m:[['Fußbälle',1,'u'],['Hütchen',5,'u'],['Kleinkästen',1,'u']],q:'dfb',qn:'„Kleinkasten-Staffel“ (K. Pabst)'},
+{id:'fb-w4',s:'fb',p:'w',n:'Banden-Flipper',k:'Paare passen sich frei zu, der Ball muss vorher von einer Langbank oder Hallenwand abprallen.',a:['Langbänke kippen und verteilt aufstellen.','Pass über Bande, Partner nimmt in die Bewegung an.','Wechsel nach 60 s: Direktpass.'],v:'Team-Flipper: zwei Bänke vor jedem Zuspiel.',c:'Einfallswinkel = Ausfallswinkel erklären.',t:7,lv:[1,2,3],f:['Passen','Ballannahme'],g:{u:'paar',per:2,fw:4,fl:8,ball:1,form:'bande'},m:[['Fußbälle',0.5,'p'],['Langbänke',4,'f']],q:'dfb',qn:'„Flipper-Variation“ (M. Vossen)'},
+{id:'fb-w5',s:'fb',p:'w',n:'Namen rufen',k:'Gruppen à 6 passen sich den Ball zu; vor jedem Pass wird der Name des Empfängers gerufen.',a:['Freies Laufen im Feld, 1 Ball pro Gruppe.','Rufen, passen, neu anbieten.','Nach 2 min: zweiter Ball dazu.'],v:'Nur Direktpass; Pass nur an Spieler, von dem man nicht angespielt wurde.',c:'Ankündigen, Blickkontakt, flacher Pass.',t:6,lv:[1,2],f:['Passen','Zusammenspiel'],g:{u:'kreis',per:6,fw:10,fl:10,mitte:0},m:[['Fußbälle',1,'u']],q:'dfb',qn:'„Namen rufen“ (J. Daniel)'},
+{id:'fb-w6',s:'fb',p:'w',n:'Nummern-Finten',k:'Zwei Teams nummeriert. Ruft die Lehrkraft eine Nummer, dribbeln die beiden ins Feld und versuchen per Finte über die gegnerische Linie zu dribbeln.',a:['Teams an gegenüberliegenden Linien.','Nummer rufen, Duell max. 20 s.','Gelernte Finten (Übersteiger, Schere) bewusst einsetzen.'],v:'Zwei Nummern gleichzeitig: 2 gegen 2.',c:'Tempowechsel nach der Finte.',t:7,lv:[1,2],f:['1 gegen 1','Dribbling'],g:{u:'feld',per:12,fw:10,fl:16,ziel:'linie'},m:[['Fußbälle',2,'u'],['Hütchen',4,'u'],['Leibchen',0.5,'p']],q:'dfb',qn:'„Nummern-Finten“ (F. Engel)'},
+{id:'fb-w7',s:'fb',p:'w',n:'Wechsel-Spiel Hand/Fuß',k:'4 gegen 4 auf zwei Kleintore; auf Zuruf wechselt die Spielform: Handball (Tor nur per Kopf), Fußball, Rollball.',a:['Hallenwände als Bande.','Kommandos „Hand“, „Fuß“, „Kopf“.','Lehrkraft spielt neutral ein.'],v:'Kapitän zählt Tore, Kommando auch durch SuS.',c:'Bei „Hand“ kein Laufen mit Ball.',t:8,lv:[1,2],f:['Zusammenspiel','Koordination'],g:{u:'feld',per:8,fw:12,fl:18,ziel:'mini'},m:[['Fußbälle',1,'u'],['Minitore',2,'u'],['Leibchen',0.5,'p']],q:'dfb',qn:'„Wechsel-Spiel“ (P. Schomann)'},
+{id:'fb-w8',s:'fb',p:'w',n:'Passquadrat mit Nachlaufen',k:'Vier Hütchen als Quadrat; Pass zum nächsten Hütchen, dem Ball nachlaufen.',a:['Pro Quadrat 5–6 SuS, an einem Hütchen zwei.','Pass flach, nachlaufen, an die Position des Empfängers.','Richtung wechseln nach 2 min.'],v:'Zweiter Ball; Annahme mit dem vom Ball entfernten Fuß.',c:'Offene Stellung beim Annehmen.',t:7,lv:[1,2,3],f:['Passen','Ballannahme'],g:{u:'form',per:5,fw:9,fl:9,form:'viereck'},m:[['Fußbälle',1,'u'],['Hütchen',4,'u']],q:'dfb'},
+{id:'fb-w9',s:'fb',p:'w',n:'Jonglierkreis',k:'Jeder jongliert den Ball; Zählwettbewerb und Jongliertricks in Kleingruppen.',a:['Fuß, Oberschenkel, Kopf.','Einsteiger: Ball darf einmal aufspringen.','In Paaren: zuspielen durch Jonglieren.'],v:'Gruppenrekord im Kreis (Ball weitergeben ohne Bodenkontakt).',c:'Fußspitze leicht angezogen, Ball mit Spann treffen.',t:5,lv:[1,2,3],f:['Ballkontrolle','Koordination'],g:{u:'frei',per:40,fw:16,fl:20,fang:0,ball:1},m:[['Fußbälle',1,'p']],q:'mslm'},
+
+{id:'fb-u1',s:'fb',p:'u',n:'Innenseitpass in Paaren',k:'Paare auf 8–10 m: Innenseitpass flach, Annahme mit Innenseite und Vorlegen.',a:['Standbein neben dem Ball, Fußspitze zum Partner.','Annahme „weich“, Ball 1 m vorlegen, Pass.','Nach 2 min nur Direktspiel, dann schwacher Fuß.'],v:'Tor aus zwei Hütchen zwischen den Partnern: Pass durchs Tor.',c:'Sprunggelenk fest, Fußspitze hoch.',t:8,lv:[1,2],f:['Passen','Ballannahme'],g:{u:'paar',per:2,fw:3,fl:10,ball:1,form:'tor'},m:[['Fußbälle',0.5,'p'],['Hütchen',1,'p']],q:'dfb'},
+{id:'fb-u2',s:'fb',p:'u',n:'Passdreieck mit Aufdrehen',k:'Drei Hütchen im Dreieck; Annahme mit Aufdrehen und Pass zum nächsten Hütchen, dem Pass folgen.',a:['Gruppen à 4.','Annehmen in Laufrichtung (offene Stellung).','Richtung wechseln.'],v:'Mit Doppelpass zum Mittelspieler.',c:'Vor der Annahme Schulterblick.',t:8,lv:[2,3],f:['Passen','Ballannahme'],g:{u:'form',per:4,fw:9,fl:9,form:'dreieck'},m:[['Fußbälle',1,'u'],['Hütchen',3,'u']],q:'dfb'},
+{id:'fb-u3',s:'fb',p:'u',n:'Finten-Slalom mit Abschluss',k:'Slalom durch Stangen/Hütchen, vor dem letzten Hütchen Finte (Übersteiger, Schere), Torschuss.',a:['Reihen à 4 vor je einem Tor.','Torwart wechselt nach jedem 4. Schuss.','Finte ankündigen, dann frei wählen.'],v:'Passiver Gegenspieler statt letztem Hütchen.',c:'Nach der Finte Tempo- und Richtungswechsel.',t:10,lv:[1,2],f:['Dribbling','Torschuss'],g:{u:'reihe',per:5,fw:5,fl:16,ziel:'tor',weg:'slalom'},m:[['Fußbälle',1,'p'],['Hütchen',5,'u'],['Kleintore',1,'u']],q:'dfb'},
+{id:'fb-u4',s:'fb',p:'u',n:'Doppelpass und Torschuss',k:'Spieler A passt zur Wand-/Mittelspielerposition B, erhält den Ball zurück in den Lauf und schließt ab.',a:['A dribbelt an, Pass zu B, Sprint in den Raum.','B spielt direkt in den Lauf.','A schließt ab, Positionswechsel A→B→A-Reihe.'],v:'Mit Langbank statt Mitspieler; Verteidiger passiv.',c:'Pass mit Tempo, Lauf sofort nach dem Pass.',t:10,lv:[2,3],f:['Zusammenspiel','Torschuss'],g:{u:'reihe',per:5,fw:6,fl:16,ziel:'tor',weg:'doppelpass'},m:[['Fußbälle',1,'p'],['Kleintore',1,'u'],['Hütchen',2,'u']],q:'dfb'},
+{id:'fb-u5',s:'fb',p:'u',n:'1 gegen 1 auf zwei Linien',k:'Angreifer dribbelt über die Grundlinie des Verteidigers und stoppt den Ball hinter der Linie. Bei Ballgewinn kontert der Verteidiger.',a:['Felder 10 × 15 m, Paare am Feldrand.','Lehrkraft spielt Ball zu, Duell max. 15 s.','Rollentausch nach jedem Duell.'],v:'Kleintore statt Linie; Verteidiger startet von hinten.',c:'Verteidiger: seitlich stellen, nicht anspringen.',t:10,lv:[1,2,3],f:['1 gegen 1','Verteidigen'],g:{u:'feld',per:4,fw:8,fl:12,ziel:'linie'},m:[['Fußbälle',2,'u'],['Hütchen',4,'u']],q:'gr',qn:'Grundidee „1 gegen 1“ (Dribbling über die Grundlinie)'},
+{id:'fb-u6',s:'fb',p:'u',n:'Fighten oder Kneifen',k:'Zwei Teams passen sich in ihren Hälften zu; die Lehrkraft ruft zwei Spieler auf, die im Hütchenquadrat in der Mitte 1 gegen 1 spielen.',a:['Teams passen frei in den Feldern.','Aufgerufene dribbeln in das Mittelquadrat.','Duell max. 20 s, Treffer über die Linie oder ins Minitor.'],v:'Verlierer-Team erhält eine Zusatzaufgabe.',c:'Mut zum Dribbling.',t:10,lv:[2,3],f:['1 gegen 1','Dribbling'],g:{u:'feld',per:12,fw:14,fl:22,ziel:'mini',z:'mitte'},m:[['Fußbälle',2,'u'],['Hütchen',8,'u'],['Minitore',2,'u']],q:'dfb',qn:'„Fighten oder Kneifen“ (F. Engel)'},
+{id:'fb-u7',s:'fb',p:'u',n:'2 gegen 1 auf Tor',k:'Zwei Angreifer spielen gegen einen Verteidiger auf ein Tor mit Torwart. Ziel: Überzahl ausspielen.',a:['Angreifer starten mit Ball an der Mittellinie.','Verteidiger startet frontal.','Nach Abschluss: Verteidiger wird Angreifer.'],v:'Zwei Zonen: Verteidiger darf nur in Zone 2 stören.',c:'Ballführender zieht den Verteidiger an, dann Pass.',t:10,lv:[2,3],f:['Zusammenspiel','Torschuss'],g:{u:'bahn',per:4,fw:8,fl:18,ziel:'tor',an:2,ve:1},m:[['Fußbälle',2,'u'],['Kleintore',1,'u'],['Leibchen',0.25,'p']],q:'gr',qn:'„Ausspielen“'},
+{id:'fb-u8',s:'fb',p:'u',n:'Rondo 4 gegen 1',k:'Vier Spieler im Quadrat halten den Ball gegen einen Verteidiger in der Mitte.',a:['Quadrat 8 × 8 m.','Max. 2 Kontakte.','Ballgewinn oder Fehlpass: Wechsel in die Mitte.'],v:'5 gegen 2 auf größerem Quadrat; Pass durch die Mitte zählt doppelt.',c:'Anbieten in Dreiecken, offene Körperstellung.',t:10,lv:[2,3],f:['Passen','Zusammenspiel'],g:{u:'kreis',per:5,fw:8,fl:8,mitte:1,eckig:1},m:[['Fußbälle',1,'u'],['Hütchen',4,'u'],['Leibchen',1,'u']],q:'dfb'},
+{id:'fb-u9',s:'fb',p:'u',n:'Torschuss nach Zuspiel',k:'Pass von der Seite in den Lauf, Annahme in Richtung Tor, Abschluss mit Spann.',a:['Zuspieler an der Seite, Schützen in der Reihe.','Annahme mit erstem Kontakt aufs Tor zu.','Zuspieler rotiert in die Reihe.'],v:'Direktabnahme (Oberstufe); Schuss in markierte Torecke.',c:'Standbein neben den Ball, Oberkörper über dem Ball.',t:10,lv:[1,2,3],f:['Torschuss','Ballannahme'],g:{u:'reihe',per:5,fw:6,fl:16,ziel:'tor',weg:'zuspiel'},m:[['Fußbälle',1,'p'],['Kleintore',1,'u']],q:'dfb'},
+{id:'fb-u10',s:'fb',p:'u',n:'Kopfball in Paaren',k:'Partner wirft aus 3 m an, Kopfball mit der Stirn zurück in die Hände.',a:['Weicher Ball (Softball) für Einsteiger.','Aus dem Stand, dann mit Absprung.','Partnerwechsel nach 10 Bällen.'],v:'Kopfball auf ein Kleintor mit Torwart.',c:'Augen offen, Stirn trifft, Nacken fest.',t:6,lv:[2,3],f:['Koordination','Ballkontrolle'],g:{u:'paar',per:2,fw:3,fl:4,ball:1,form:'wurf'},m:[['Softbälle',0.5,'p']],q:'dfb'},
+{id:'fb-u11',s:'fb',p:'u',n:'Abwehrverhalten 1 gegen 1 frontal',k:'Verteidiger läuft dem Angreifer entgegen, bremst ab, stellt seitlich und lenkt ihn nach außen.',a:['Angreifer startet mit Ball an der Linie, Verteidiger passt zu ihm.','Verteidiger presst, Angreifer will durchs Hütchentor.','10 Durchgänge, dann tauschen.'],v:'Zwei Hütchentore: Verteidiger lenkt auf das schwierigere.',c:'Kurze Schritte, seitliche Stellung, Körperschwerpunkt tief.',t:8,lv:[2,3],f:['Verteidigen','1 gegen 1'],g:{u:'bahn',per:2,fw:6,fl:12,ziel:'linie',an:1,ve:1},m:[['Fußbälle',1,'u'],['Hütchen',4,'u']],q:'dfb'},
+{id:'fb-u12',s:'fb',p:'u',n:'Torwart-Grundlagen',k:'Einstieg ins Torwartspiel: Grundstellung, Fangen von flachen und halbhohen Bällen, Abrollen.',a:['Paare: Rollen, Werfen, leichte Schüsse.','Fangen mit Händen in „W“-Form.','Auf Matte: seitliches Abrollen.'],v:'Torwart-Rotation in der späteren Spielform.',c:'Gewicht auf den Fußballen, Hände vor dem Körper.',t:8,lv:[1,2],f:['Torwart'],g:{u:'paar',per:2,fw:3,fl:6,ball:1,form:'wurf'},m:[['Fußbälle',0.5,'p'],['Matten',0.25,'p']],q:'dfb'},
+
+{id:'fb-s1',s:'fb',p:'s',n:'Funino 3 gegen 3 auf 4 Minitore',k:'Jedes Team verteidigt zwei Minitore an seiner Grundlinie und greift zwei an. Viele Ballaktionen, ständige Entscheidungen.',a:['Felder ca. 16 × 12 m.','Tore nur aus der Schusszone (ca. 5 m vor den Toren).','Nach Tor: Einspielen von der Grundlinie durch Eindribbeln.'],v:'Wechselspieler rotieren nach jedem Tor ins Feld.',c:'Breite halten, auf das freie Tor verlagern.',t:15,lv:[1,2,3],f:['Zusammenspiel','Torschuss'],g:{u:'feld',per:6,fw:11,fl:16,ziel:'mini4',z:'schuss'},m:[['Fußbälle',1,'u'],['Minitore',4,'u'],['Hütchen',6,'u'],['Leibchen',0.5,'p']],q:'dfbsf',qn:'„Funino“ / kleine Spielformen'},
+{id:'fb-s2',s:'fb',p:'s',n:'2 gegen 2 auf Dribbellinie',k:'Punkt durch Stoppen des Balls hinter der gegnerischen Grundlinie. Sehr hohe Ballkontaktzahl.',a:['Felder 10 × 15 m.','Spieldauer 2 min, dann Gegnerwechsel.','Kein Torwart.'],v:'Zwei Hütchentore auf jeder Linie statt ganzer Linie.',c:'Gegner fixieren, Pass zum freien Partner.',t:12,lv:[1,2],f:['1 gegen 1','Zusammenspiel'],g:{u:'feld',per:4,fw:9,fl:14,ziel:'linie'},m:[['Fußbälle',1,'u'],['Hütchen',4,'u'],['Leibchen',0.5,'p']],q:'dfbsf'},
+{id:'fb-s3',s:'fb',p:'s',n:'4 gegen 4 mit zwei Jokern',k:'Zwei neutrale Spieler spielen immer mit der ballbesitzenden Mannschaft (6 gegen 4 Überzahl).',a:['Kleintore oder Kleinkästen.','Joker mit max. 2 Kontakten.','Joker nach 3 min wechseln.'],v:'Joker nur an der Seitenlinie (Bandenspieler).',c:'Überzahl nutzen, Ball schnell verlagern.',t:12,lv:[2,3],f:['Zusammenspiel','Passen'],g:{u:'feld',per:10,fw:14,fl:22,ziel:'mini',j:2},m:[['Fußbälle',1,'u'],['Kleintore',2,'u'],['Leibchen',0.5,'p'],['Leibchen Joker',2,'u']],q:'dfb'},
+{id:'fb-s4',s:'fb',p:'s',n:'Paar-Fußball',k:'Spielerpaare fassen sich an der Hand und spielen 3 Paare gegen 3 Paare. Fördert Kommunikation und Kooperation.',a:['Loslassen = Freistoß für den Gegner.','Kleintore, Sperrzone vor dem Tor.','Kurze Spielzeiten (3 min).'],v:'Paare wechseln jede Runde.',c:'Absprechen, wer zum Ball geht.',t:10,lv:[1,2],f:['Zusammenspiel','Koordination'],g:{u:'feld',per:12,fw:14,fl:20,ziel:'mini'},m:[['Fußbälle',1,'u'],['Kleintore',2,'u'],['Leibchen',0.5,'p']],q:'dfb',qn:'„Paar-Fußball“ (F. Engel)'},
+{id:'fb-s5',s:'fb',p:'s',n:'Hallenfußball-Turnier 4+1',k:'Mehrere Teams à 5 im Turniermodus: „Gewinner bleibt drin“ oder Kurzturnier mit Tabelle.',a:['Spielzeit 4–5 min.','Hallenwände als Bande, Torwart darf nur im Kreis greifen.','Wartende Teams: Schiedsrichter- und Zählaufgaben.'],v:'Futsal-Regeln: Einkick statt Bande, kein Kopfball über Schulterhöhe.',c:'Fair Play: SuS pfeifen selbst.',t:20,lv:[1,2,3],f:['Abschlussspiel','Zusammenspiel'],g:{u:'feld',per:10,fw:15,fl:24,ziel:'tor'},m:[['Fußbälle (Futsal)',1,'u'],['Tore',2,'u'],['Leibchen',0.5,'p']],q:'dfb'},
+{id:'fb-s6',s:'fb',p:'s',n:'Endzonen-Fußball',k:'Punkt, wenn ein Mitspieler den Ball in der gegnerischen Endzone (3 m) annimmt und stoppt.',a:['Endzonen mit Hütchen markieren.','In der Endzone darf nicht verteidigt werden.','Max. 3 Kontakte pro Spieler.'],v:'Nur durch Flachpass in die Zone; Oberstufe: Steilpass hinter die Abwehr.',c:'Tiefe Läufe in die Zone timen.',t:12,lv:[2,3],f:['Zusammenspiel','Passen'],g:{u:'feld',per:10,fw:14,fl:24,ziel:'endzone'},m:[['Fußbälle',1,'u'],['Hütchen',8,'u'],['Leibchen',0.5,'p']],q:'mslm'},
+{id:'fb-s7',s:'fb',p:'s',n:'Vier-Tore-Spiel',k:'Jedes Team verteidigt zwei Tore auf gegenüberliegenden Seiten (Ecken). Fördert Spielverlagerung.',a:['Vier Kleintore in den Feldecken, diagonal zugeordnet.','Treffer in beide gegnerischen Tore möglich.','Spielzeit 4 min.'],v:'Nur Treffer nach Seitenwechsel zählen doppelt.',c:'Kopf heben, freie Seite erkennen.',t:12,lv:[2,3],f:['Zusammenspiel','Spielverlagerung'],g:{u:'feld',per:10,fw:16,fl:24,ziel:'ecken'},m:[['Fußbälle',1,'u'],['Kleintore',4,'u'],['Leibchen',0.5,'p']],q:'dfb'},
+{id:'fb-s8',s:'fb',p:'s',n:'Überzahlspiel 4 gegen 3 + Torwart',k:'Vier Angreifer auf ein Tor gegen drei Verteidiger; Verteidiger kontern bei Ballgewinn auf zwei Minitore.',a:['Halbe Spielfeldbreite, großes Tor.','Angriffszeit max. 30 s.','Rollentausch nach 5 Angriffen.'],v:'3 gegen 2; Abseits ab Hütchenlinie.',c:'Überzahl durch Breite, schneller Abschluss.',t:12,lv:[2,3],f:['Zusammenspiel','Torschuss','Verteidigen'],g:{u:'feld',per:8,fw:14,fl:20,ziel:'tor-mini'},m:[['Fußbälle',3,'u'],['Tore',1,'u'],['Minitore',2,'u'],['Leibchen',0.5,'p']],q:'dfb'},
+{id:'fb-s9',s:'fb',p:'s',n:'Bankfußball',k:'Umgedrehte Langbänke als Tore: Treffer, wenn der Ball die Bank-Sitzfläche trifft.',a:['Je eine Bank an jeder Stirnseite.','Kein Torwart, Sperrzone 3 m vor der Bank.','Teams à 4–5.'],v:'Bank von beiden Seiten treffbar (in der Feldmitte).',c:'Flache, harte Pässe.',t:12,lv:[1,2],f:['Torschuss','Zusammenspiel'],g:{u:'feld',per:10,fw:14,fl:22,ziel:'bank'},m:[['Fußbälle',1,'u'],['Langbänke',2,'u'],['Leibchen',0.5,'p']],q:'mskomb'},
+{id:'fb-s10',s:'fb',p:'s',n:'Fußballtennis',k:'Zwei gegen zwei über eine Langbank oder Zauberschnur; Ball darf einmal aufspringen, max. 3 Kontakte im Team.',a:['Felder 6 × 10 m, Netz/Bank in der Mitte.','Aufschlag per Dropkick.','Satz bis 11.'],v:'Oberstufe: ohne Bodenkontakt.',c:'Ball weich annehmen, Partner einbinden.',t:12,lv:[2,3],f:['Ballkontrolle','Koordination'],g:{u:'feld',per:4,fw:6,fl:10,ziel:'netz'},m:[['Fußbälle',1,'u'],['Langbänke',1,'u'],['Hütchen',4,'u']],q:'mslm'},
+{id:'fb-s11',s:'fb',p:'s',n:'Abschlussspiel 5 gegen 5 (Futsal-nah)',k:'Abschlussspiel auf Handballtore mit Torwart, Futsal-Regeln für einen ruhigen Ball am Boden.',a:['Einkick statt Einwurf.','4-Sekunden-Regel bei Standards.','Wechsel fliegend.'],v:'Thema der Stunde als Zusatzregel (z. B. Tor nach Doppelpass zählt doppelt).',c:'Raumaufteilung: Raute.',t:20,lv:[2,3],f:['Abschlussspiel','Zusammenspiel'],g:{u:'feld',per:12,fw:15,fl:26,ziel:'tor'},m:[['Futsalbälle',1,'u'],['Tore',2,'u'],['Leibchen',0.5,'p']],q:'dfb'},
+{id:'fb-s12',s:'fb',p:'s',n:'Ballbesitzspiel 5 gegen 5 auf Kästen',k:'Nach 5 Pässen in Folge darf auf das Ziel (Kleinkasten, flach) geschossen werden.',a:['Je ein Kleinkasten an den Stirnseiten.','Zählen laut.','Nach Ballgewinn neu zählen.'],v:'Nach 3 Pässen (Einsteiger) oder 8 (Oberstufe).',c:'Ruhe am Ball, Anbieten in die Lücke.',t:12,lv:[1,2,3],f:['Passen','Zusammenspiel'],g:{u:'feld',per:10,fw:14,fl:22,ziel:'kasten'},m:[['Fußbälle',1,'u'],['Kleinkästen',2,'u'],['Leibchen',0.5,'p']],q:'dfb'},
+
+/* ===================== HANDBALL ===================== */
+{id:'hb-w1',s:'hb',p:'w',n:'Tigerball',k:'Kreis aus 5–6 SuS passt sich den Ball zu, ein „Tiger“ in der Mitte versucht ihn zu berühren.',a:['Kreis ca. 6 m Durchmesser.','Nicht zum direkten Nachbarn passen.','Ballberührung: Passgeber wird Tiger.'],v:'Nur Bodenpässe; zwei Tiger, zwei Bälle.',c:'Schnell passen, Pass täuschen.',t:6,lv:[1,2],f:['Passen/Fangen','Täuschen'],g:{u:'kreis',per:6,fw:8,fl:8,mitte:1},m:[['Handbälle',1,'u']],q:'dhb'},
+{id:'hb-w2',s:'hb',p:'w',n:'Ballhüter-Fangen',k:'Fänger versuchen abzuschlagen; wer einen Ball in der Hand hält, ist sicher. Die Gejagten passen sich die Bälle zu.',a:['2 Fänger, 2–3 Bälle für die Gejagten.','Mit Ball max. 3 s stehen bleiben.','Fängerwechsel nach 60 s.'],v:'Ball nur prellend sicher; weniger Bälle.',c:'Zum Bedrängten passen.',t:6,lv:[1,2],f:['Passen/Fangen','Laufen'],g:{u:'frei',per:40,fw:14,fl:20,fang:2,ball:3},m:[['Handbälle',3,'f'],['Leibchen',2,'f']],q:'hbch'},
+{id:'hb-w3',s:'hb',p:'w',n:'Prellfangen',k:'Alle prellen einen Ball, Fänger (ebenfalls prellend) schlagen ab.',a:['Feld begrenzen.','Gefangene prellen eine Runde mit der schwachen Hand.','Fängerwechsel nach 45 s.'],v:'Bälle wegschlagen statt abschlagen.',c:'Ball seitlich prellen, Körper schützt.',t:6,lv:[1,2],f:['Prellen'],g:{u:'frei',per:40,fw:14,fl:20,fang:2,ball:1},m:[['Handbälle',1,'p'],['Leibchen',2,'f']],q:'hbch'},
+{id:'hb-w4',s:'hb',p:'w',n:'Passstern',k:'Vier bis fünf Reihen sternförmig um ein Hütchen; Pass zur gegenüberliegenden Reihe, nachlaufen.',a:['Abstand der Reihen ca. 8 m.','Pass, Lauf zur Zielreihe hinten anstellen.','Zweiter Ball nach 1 min.'],v:'Pass im Laufen annehmen (Fangen in der Bewegung).',c:'Fangen mit „Ballnest“, Daumen hinter dem Ball.',t:7,lv:[1,2],f:['Passen/Fangen'],g:{u:'form',per:8,fw:10,fl:10,form:'stern'},m:[['Handbälle',2,'u'],['Hütchen',5,'u']],q:'dhb'},
+{id:'hb-w5',s:'hb',p:'w',n:'Wandwurf-ABC',k:'Paare an der Hallenwand: Schlagwürfe aus dem Stand, nach Anlauf, gegen Ziele (Klebeband-Kreuze).',a:['Abstand 5–6 m zur Wand.','Partner fängt den Rückpraller.','10 Würfe pro Person, dann Wechsel.'],v:'Schwache Hand; Sprungwurf.',c:'Ellbogen auf Schulterhöhe, Gegenschritt.',t:7,lv:[1,2,3],f:['Werfen'],g:{u:'reihe',per:2,fw:3,fl:6,ziel:'wand',weg:'gerade'},m:[['Handbälle',0.5,'p'],['Klebeband',1,'f']],q:'dhb'},
+{id:'hb-w6',s:'hb',p:'w',n:'Linienwechsel-Lauf mit Passen',k:'Laufen in Paaren auf der Hallenbreite mit Pässen im Laufen; Dreischrittregel einhalten.',a:['Paare nebeneinander, Abstand 4 m.','Pass, Lauf, Pass bis zur Linie.','Zurück: Wechsel der Seiten.'],v:'Dreiergruppen mit Kreuzen.',c:'Fangen und Werfen im Rhythmus 1–2–3.',t:6,lv:[1,2],f:['Passen/Fangen','Laufen'],g:{u:'bahn',per:2,fw:6,fl:18,ziel:'keins',an:2,ve:0},m:[['Handbälle',0.5,'p']],q:'dhb'},
+{id:'hb-w7',s:'hb',p:'w',n:'Zonen-Parteiball',k:'Zwei Teams spielen Parteiball; Punkt, wenn ein Pass in einer der vier Eckzonen gefangen wird.',a:['Eckzonen 3 × 3 m.','In der Zone darf nur ein Angreifer stehen.','Max. 3 s Ballhalten.'],v:'Nur Bodenpass in die Zone.',c:'Freilaufen und sofort anbieten.',t:8,lv:[1,2],f:['Zusammenspiel','Passen/Fangen'],g:{u:'feld',per:12,fw:14,fl:20,ziel:'eckzonen'},m:[['Handbälle',1,'u'],['Hütchen',16,'u'],['Leibchen',0.5,'p']],q:'hbch'},
+
+{id:'hb-u1',s:'hb',p:'u',n:'Schlagwurf in Paaren',k:'Grundform des Schlagwurfs: Gegenschritt, Ausholbewegung, Ellbogen hoch, Wurf zum Partner.',a:['Paare auf 8–10 m.','Aus dem Stand, dann mit Dreierrhythmus.','Partner beobachtet einen Knotenpunkt (Ellbogen).'],v:'Zielwurf in eine Reifenfläche an der Wand.',c:'Linkes Bein vorn (Rechtshänder), Ball weit hinten.',t:8,lv:[1,2],f:['Werfen'],g:{u:'paar',per:2,fw:3,fl:10,ball:1,form:'wurf'},m:[['Handbälle',0.5,'p']],q:'dhb'},
+{id:'hb-u2',s:'hb',p:'u',n:'Sprungwurf über Hindernis',k:'Anlauf mit drei Schritten, Absprung vor einer Zauberschnur/einem Kastenteil, Wurf aufs Tor.',a:['Reihen vor je einem Tor.','Absprung vom Gegenbein.','Torwart rotiert.'],v:'Wurf in markierte Torecken; Höhe der Schnur variieren.',c:'Hoch statt weit springen, Wurf am höchsten Punkt.',t:10,lv:[1,2,3],f:['Werfen'],g:{u:'reihe',per:6,fw:6,fl:14,ziel:'hbtor',weg:'sprung'},m:[['Handbälle',1,'p'],['Kastenteile',1,'u'],['Tore',1,'u']],q:'dhb'},
+{id:'hb-u3',s:'hb',p:'u',n:'Gegenstoß in Paaren',k:'Torwart wirft zu einem von zwei Läufern, Pässe in hohem Tempo zum anderen Tor, Abschluss.',a:['Start auf Höhe der 9-m-Linie.','Max. 3 Pässe bis zum Abschluss.','Zurück außen locker.'],v:'Verfolger startet 2 m hinter dem Paar.',c:'Pass in den Lauf, nicht auf den Körper.',t:10,lv:[2,3],f:['Gegenstoß','Passen/Fangen'],g:{u:'bahn',per:4,fw:8,fl:24,ziel:'hbtor',an:2,ve:0},m:[['Handbälle',1,'p'],['Tore',1,'u']],q:'dhb'},
+{id:'hb-u4',s:'hb',p:'u',n:'Körpertäuschung 1 gegen 1',k:'Angreifer täuscht nach einer Seite an und geht zur anderen durch, Verteidiger zunächst halbaktiv.',a:['Feld 6 × 8 m vor dem Kreis.','Angreifer bekommt Pass, Täuschung, Durchbruch.','Abschluss aufs Tor oder Ablegen in einen Reifen.'],v:'Verteidiger voll aktiv; Wahl der Seite frei.',c:'Ausfallschritt deutlich, Gewicht verlagern.',t:10,lv:[2,3],f:['Täuschen','1 gegen 1'],g:{u:'bahn',per:3,fw:6,fl:10,ziel:'hbtor',an:1,ve:1},m:[['Handbälle',1,'u'],['Tore',1,'u'],['Hütchen',2,'u']],q:'dhb'},
+{id:'hb-u5',s:'hb',p:'u',n:'Abwehrarbeit: Heraustreten und Verschieben',k:'Abwehrspieler verschieben seitlich und treten dem ballbesitzenden Angreifer entgegen.',a:['3 Angreifer passen langsam an der 9-m-Linie.','3 Verteidiger treten jeweils zum Ballbesitzer heraus.','Ohne Wurf, nur Beinarbeit.'],v:'Angreifer dürfen werfen; Kreisläufer dazu.',c:'Arme hoch, seitliche Schritte, nicht überkreuzen.',t:8,lv:[2,3],f:['Abwehr'],g:{u:'feld',per:6,fw:10,fl:12,ziel:'hbtor1'},m:[['Handbälle',1,'u'],['Tore',1,'u'],['Leibchen',0.5,'p']],q:'dhb'},
+{id:'hb-u6',s:'hb',p:'u',n:'2 gegen 1 Überzahl',k:'Zwei Angreifer gegen einen Abwehrspieler: Abwehr binden, abspielen, Torwurf.',a:['Gasse ca. 8 m breit.','Angreifer mit Ball läuft den Abwehrspieler an.','Abwehrspieler entscheidet frei.'],v:'3 gegen 2 auf breiterer Gasse.',c:'Ballführer muss den Abwehrspieler zum Herauskommen zwingen.',t:10,lv:[1,2,3],f:['Zusammenspiel','Werfen'],g:{u:'bahn',per:4,fw:8,fl:14,ziel:'hbtor',an:2,ve:1},m:[['Handbälle',1,'u'],['Tore',1,'u'],['Leibchen',0.25,'p']],q:'gr',qn:'„Ausspielen“, 2:1'},
+{id:'hb-u7',s:'hb',p:'u',n:'Passen im Dreieck mit Positionswechsel',k:'Drei Spieler passen im Dreieck in der Bewegung und laufen dem Pass hinterher.',a:['Hütchen-Dreieck, Seiten 8 m.','Pass im Sprungwurf-Rhythmus.','Richtungswechsel auf Signal.'],v:'Zwei Bälle; Pässe nur indirekt.',c:'Hände zum Ball, Ball im Laufen fangen.',t:8,lv:[1,2],f:['Passen/Fangen'],g:{u:'form',per:4,fw:9,fl:9,form:'dreieck'},m:[['Handbälle',1,'u'],['Hütchen',3,'u']],q:'dhb'},
+{id:'hb-u8',s:'hb',p:'u',n:'Kreuzen im Rückraum',k:'Zwei Rückraumspieler kreuzen: Ballführer läuft diagonal, Partner läuft hinter ihm durch und erhält den Ball.',a:['Ohne Abwehr, dann mit passiver Abwehr.','Wurf aus 9 m.','Seitenwechsel.'],v:'Mit Kreisläufer-Sperre (Oberstufe).',c:'Ballführer verdeckt den Pass mit dem Körper.',t:10,lv:[3],f:['Zusammenspiel','Täuschen'],g:{u:'bahn',per:4,fw:10,fl:12,ziel:'hbtor',an:2,ve:1},m:[['Handbälle',1,'u'],['Tore',1,'u']],q:'dhb'},
+{id:'hb-u9',s:'hb',p:'u',n:'Zielwurf auf Torecken',k:'Würfe auf Zielflächen in den Torecken (Reifen, Leibchen, Kegel).',a:['Ziele in die oberen/unteren Ecken hängen.','Aus 7 m, dann aus dem Lauf.','Punkte zählen.'],v:'Torwart dazu, der eine Ecke ansagt.',c:'Wurfhand nach dem Wurf zum Ziel zeigen.',t:8,lv:[1,2,3],f:['Werfen'],g:{u:'reihe',per:5,fw:5,fl:10,ziel:'hbtor',weg:'gerade'},m:[['Handbälle',1,'p'],['Reifen',2,'u'],['Tore',1,'u']],q:'hbch'},
+{id:'hb-u10',s:'hb',p:'u',n:'Torhüter einwerfen',k:'Torhüter wird systematisch eingeworfen: erst Ecken nach Ansage, dann frei.',a:['Werfer in Reihe, 7–9 m.','Reihenfolge: unten rechts, unten links, oben, Mitte.','Jede/r SuS einmal Torhüter.'],v:'Torhüter-Abwurf zum Gegenstoß anschließen.',c:'Torhüter: Grundstellung, Arme seitlich hoch.',t:8,lv:[1,2],f:['Werfen','Torwart'],g:{u:'reihe',per:6,fw:6,fl:10,ziel:'hbtor',weg:'gerade'},m:[['Handbälle',1,'p'],['Tore',1,'u']],q:'dhb'},
+{id:'hb-u11',s:'hb',p:'u',n:'Kreisanspiel',k:'Rückraumspieler spielt den Kreisläufer an, der sich vom Abwehrspieler löst und wirft.',a:['Kreisläufer gegen passiven Abwehrspieler.','Anspiel als Bodenpass oder Bogenpass.','Wurf aus der Drehung.'],v:'Kreisläufer stellt Sperre für Rückraum.',c:'Kreisläufer: Hände als Ziel zeigen.',t:10,lv:[3],f:['Zusammenspiel','Werfen'],g:{u:'bahn',per:3,fw:8,fl:10,ziel:'hbtor',an:2,ve:1},m:[['Handbälle',1,'u'],['Tore',1,'u']],q:'dhb'},
+
+{id:'hb-s1',s:'hb',p:'s',n:'Mattenball',k:'Punkt, wenn ein Spieler den Ball auf der gegnerischen Weichbodenmatte fängt oder ablegt.',a:['Matte an jeder Stirnseite, Schutzzone davor.','Ohne Laufen mit Ball (oder 3 Schritte).','Bei Punkt: Ball an das andere Team.'],v:'Matte nur im Sprung erreichbar (Kastenteil davor).',c:'Freilaufen in Richtung Matte.',t:12,lv:[1,2],f:['Zusammenspiel','Passen/Fangen'],g:{u:'feld',per:12,fw:12,fl:20,ziel:'matte'},m:[['Handbälle',1,'u'],['Weichbodenmatten',2,'u'],['Leibchen',0.5,'p']],q:'hbch'},
+{id:'hb-s2',s:'hb',p:'s',n:'Kastenhandball',k:'Tore sind Kastenoberteile hochkant; Torraum als Kreis davor, kein Torwart.',a:['Teams à 4–5.','Torraum darf nicht betreten werden.','3-Schritt-Regel, Prellen erlaubt.'],v:'Zwei Kästen pro Team.',c:'Abwehr: Mann-gegen-Mann, offensiv.',t:12,lv:[1,2],f:['Werfen','Zusammenspiel'],g:{u:'feld',per:10,fw:12,fl:20,ziel:'kasten',z:'kreis'},m:[['Handbälle',1,'u'],['Kastenoberteile',2,'u'],['Leibchen',0.5,'p']],q:'hbch'},
+{id:'hb-s3',s:'hb',p:'s',n:'Handball 3+1 gegen 3+1 im Querfeld',k:'Kleinfeld-Handball mit Torhütern, vereinfachte Regeln: kein Zeitspiel, Anwurf vom Torwart.',a:['Querfeld ca. 15 × 20 m.','Torraum 5 m.','Manndeckung, ganzes Feld.'],v:'Torwart darf mitspielen (7. Feldspieler).',c:'Laufen in die Tiefe nach dem Pass.',t:15,lv:[1,2],f:['Zusammenspiel','Abwehr'],g:{u:'feld',per:8,fw:13,fl:20,ziel:'hbtor'},m:[['Handbälle',1,'u'],['Tore',2,'u'],['Leibchen',0.5,'p']],q:'dhb'},
+{id:'hb-s4',s:'hb',p:'s',n:'Offene Manndeckung „Jeder nimmt seinen“',k:'Jeder verteidigt einen festen Gegenspieler über das ganze Feld. Fördert das offensive Verteidigen (DHB-Leitlinie im Kinder- und Jugendbereich).',a:['Paare bilden (gleich stark).','Verteidiger bleibt immer am Gegenspieler.','Tor nur nach Ballgewinn im Angriffsdrittel doppelt.'],v:'Wechsel der Gegenspieler alle 3 min.',c:'Zwischen Ball und Gegner stehen.',t:15,lv:[1,2,3],f:['Abwehr','Zusammenspiel'],g:{u:'feld',per:10,fw:13,fl:22,ziel:'hbtor'},m:[['Handbälle',1,'u'],['Tore',2,'u'],['Leibchen',0.5,'p']],q:'dhb'},
+{id:'hb-s5',s:'hb',p:'s',n:'Turmball',k:'In jedem Torraum steht ein Turmwächter auf einem Kasten; Punkt, wenn er einen Pass fängt.',a:['Torraum (Kreis) darf niemand betreten.','Turmwächter wechselt nach jedem Punkt.','3-Schritt-Regel.'],v:'Turmwächter auf Kasten mit Verteidiger-Torwart daneben.',c:'Schnell umschalten nach Ballverlust.',t:12,lv:[1,2],f:['Passen/Fangen','Zusammenspiel'],g:{u:'feld',per:12,fw:12,fl:20,ziel:'turm',z:'kreis'},m:[['Handbälle',1,'u'],['Kästen',2,'u'],['Leibchen',0.5,'p']],q:'msball'},
+{id:'hb-s6',s:'hb',p:'s',n:'Linienhandball',k:'Punkt, wenn der Ball hinter der gegnerischen Grundlinie gefangen wird. Kein Torwart, viel Raum.',a:['Breites Feld.','Pass über die Linie muss gefangen werden.','Max. 3 s Ballhalten.'],v:'Nur Bodenpässe; zwei Bälle.',c:'Breite nutzen, Lücken im Riegel suchen.',t:10,lv:[1],f:['Zusammenspiel'],g:{u:'feld',per:12,fw:12,fl:18,ziel:'linie'},m:[['Handbälle',1,'u'],['Hütchen',4,'u'],['Leibchen',0.5,'p']],q:'msball'},
+{id:'hb-s7',s:'hb',p:'s',n:'Zonenhandball 4 gegen 3',k:'Feld in drei Zonen; in der Angriffszone spielen 4 Angreifer gegen 3 Abwehrspieler. Schulung des Überzahlspiels.',a:['Spieler bleiben in ihrer Zone.','Ball muss über die Mittelzone gepasst werden.','Rotation nach 4 Angriffen.'],v:'Abwehrspieler dürfen nach Ballgewinn nachrücken.',c:'Lücke zwischen zwei Abwehrspielern angreifen.',t:12,lv:[2,3],f:['Zusammenspiel','Abwehr'],g:{u:'feld',per:14,fw:14,fl:26,ziel:'hbtor',z:'drittel'},m:[['Handbälle',1,'u'],['Tore',2,'u'],['Hütchen',8,'u'],['Leibchen',0.5,'p']],q:'dhb'},
+{id:'hb-s8',s:'hb',p:'s',n:'Wandball',k:'Treffer auf eine abgeklebte Wandfläche hinter einer Wurflinie (3–4 m). Ideal, wenn wenige Tore vorhanden sind.',a:['Wandzielfläche ca. 3 × 2 m.','Wurflinie mit Klebeband.','Rebound vom Gegner aufnehmen.'],v:'Zwei Zielflächen pro Team.',c:'Wurf aus dem Sprung über die Abwehr.',t:12,lv:[1,2],f:['Werfen','Zusammenspiel'],g:{u:'feld',per:10,fw:12,fl:18,ziel:'wand'},m:[['Handbälle',1,'u'],['Klebeband',1,'f'],['Leibchen',0.5,'p']],q:'mslm'},
+{id:'hb-s9',s:'hb',p:'s',n:'Handball 6+1 Abschlussspiel',k:'Wettkampfnahes Abschlussspiel mit Torhüter, 3-Schritt- und 3-Sekunden-Regel, Torraum 6 m.',a:['Teams à 6+1, Wechsel fliegend.','SuS pfeifen abwechselnd.','Thema der Stunde als Zusatzpunkt.'],v:'Querfeld 5+1 bei großen Gruppen.',c:'Rückzug nach Ballverlust.',t:20,lv:[2,3],f:['Abschlussspiel','Zusammenspiel'],g:{u:'feld',per:14,fw:15,fl:27,ziel:'hbtor'},m:[['Handbälle',1,'u'],['Tore',2,'u'],['Leibchen',0.5,'p']],q:'dhb'},
+{id:'hb-s10',s:'hb',p:'s',n:'Gegenstoßspiel „Welle“',k:'3 gegen 2 auf ein Tor; die Abwehr startet nach Ballgewinn sofort einen 2-gegen-1-Gegenstoß.',a:['Angreifer in drei Reihen an der Mittellinie.','Nach Abschluss/Ballgewinn sofort Gegenrichtung.','Neue Welle beginnt.'],v:'Mit Zeitlimit 6 s pro Angriff.',c:'Erster Pass schnell nach vorn.',t:12,lv:[2,3],f:['Gegenstoß','Zusammenspiel'],g:{u:'feld',per:10,fw:14,fl:26,ziel:'hbtor'},m:[['Handbälle',2,'u'],['Tore',2,'u'],['Leibchen',0.5,'p']],q:'dhb'},
+{id:'hb-s11',s:'hb',p:'s',n:'Reifenhandball',k:'Tor, wenn der Ball in einem am Boden liegenden Reifen hinter einer Schutzzone aufprallt.',a:['Zwei Reifen pro Seite.','Schutzzone 3 m.','Wurf als Aufsetzer.'],v:'Reifen an der Wand (Zielwurf).',c:'Genauigkeit vor Wucht.',t:10,lv:[1],f:['Werfen'],g:{u:'feld',per:10,fw:12,fl:18,ziel:'reifen'},m:[['Handbälle',1,'u'],['Reifen',4,'u'],['Leibchen',0.5,'p']],q:'hbch'},
+
+/* ===================== BASKETBALL ===================== */
+{id:'bb-w1',s:'bb',p:'w',n:'Ballhandling-Serie',k:'Jeder mit Ball: Ball um Kopf, Hüfte, Knie kreisen, Achten durch die Beine, Fingertipps.',a:['Je Übung 20 s.','Dann im Gehen: Prellen rechts/links, Crossover.','Abschluss: zwei Bälle gleichzeitig prellen (Fortgeschrittene).'],v:'Mit geschlossenen Augen prellen.',c:'Ball mit den Fingerkuppen, nicht der Handfläche.',t:6,lv:[1,2,3],f:['Dribbling','Ballkontrolle'],g:{u:'frei',per:40,fw:14,fl:20,fang:0,ball:1},m:[['Basketbälle',1,'p']],q:'dbb'},
+{id:'bb-w2',s:'bb',p:'w',n:'Dribbelfangen',k:'Alle dribbeln. Fänger (Leibchen, auch dribbelnd) versuchen abzuschlagen.',a:['2 Fänger pro 12 SuS.','Gefangene tauschen mit dem Fänger.','Doppeltes Dribbling = gefangen.'],v:'Bälle wegtippen statt abschlagen.',c:'Kopf hoch, Ball auf der vom Gegner abgewandten Seite.',t:6,lv:[1,2],f:['Dribbling'],g:{u:'frei',per:40,fw:14,fl:20,fang:2,ball:1},m:[['Basketbälle',1,'p'],['Leibchen',2,'f']],q:'msbb'},
+{id:'bb-w3',s:'bb',p:'w',n:'Bienenschwarm',k:'Alle dribbeln frei; auf Signal Stopp im Sprungstopp (beide Füße), Wurfstellung einnehmen.',a:['Freies Dribbling.','Pfiff: Sprungstopp, Ball in „Wurftasche“.','Zweiter Pfiff: weiter dribbeln.'],v:'Schrittstopp; nach Stopp Sternschritt.',c:'Knie gebeugt, Ball vor der Brust.',t:6,lv:[1,2],f:['Dribbling','Stoppen'],g:{u:'frei',per:40,fw:14,fl:20,fang:0,ball:1},m:[['Basketbälle',1,'p']],q:'msbb',qn:'„Bienenschwarm“'},
+{id:'bb-w4',s:'bb',p:'w',n:'Guten Tag',k:'Dribbelnde SuS begrüßen sich auf Zuruf: mit der freien Hand abklatschen, Ball tauschen, Sternschritt drehen.',a:['Freies Dribbling.','Kommandos: „High five“, „Tausch“, „Drehung“.','Nur Kontakt mit Personen, die man noch nicht begrüßt hat.'],v:'Tausch durch Bodenpass.',c:'Blick über den Ball hinweg.',t:5,lv:[1],f:['Dribbling','Passen'],g:{u:'frei',per:40,fw:14,fl:20,fang:0,ball:1},m:[['Basketbälle',1,'p']],q:'msbb',qn:'„Guten Tag“'},
+{id:'bb-w5',s:'bb',p:'w',n:'Prellkreis',k:'Kreis aus 6–8 SuS mit je einem Ball; auf Kommando prellt jede/r den eigenen Ball hoch und wechselt zum Ball des Nachbarn.',a:['Ball einmal kräftig prellen.','Nach rechts weiterlaufen, Ball übernehmen.','Wie viele Wechsel ohne Fehler?'],v:'Zwei Plätze weiter; Richtungswechsel.',c:'Ball senkrecht prellen.',t:5,lv:[1,2],f:['Ballkontrolle','Reaktion'],g:{u:'kreis',per:8,fw:8,fl:8,mitte:0},m:[['Basketbälle',1,'p']],q:'msball',qn:'„Prellkreis“'},
+{id:'bb-w6',s:'bb',p:'w',n:'Dribbelstafette',k:'Staffel mit Dribbling: Slalom rechts hin, links zurück, Ballübergabe per Bodenpass.',a:['Teams à 4–5.','Hin mit starker, zurück mit schwacher Hand.','Übergabe nur hinter der Linie.'],v:'Crossover an jedem Hütchen; Korbleger am Wendepunkt.',c:'Ball nah am Körper beim Richtungswechsel.',t:7,lv:[1,2],f:['Dribbling'],g:{u:'staffel',per:5,fw:3.5,fl:16,ziel:'keins'},m:[['Basketbälle',1,'u'],['Hütchen',4,'u']],q:'msbb',qn:'„Dribbelstafette“'},
+{id:'bb-w7',s:'bb',p:'w',n:'Spiegeldribbeln',k:'Paare frontal: Führender dribbelt seitlich, vor und zurück, der Partner spiegelt alle Bewegungen dribbelnd.',a:['Abstand 2 m.','30 s, dann Rollenwechsel.','Ohne Ball: Verteidigungs-Slides spiegeln.'],v:'Führender wechselt die Hand – Partner auch.',c:'Tiefe Position, Füße nicht kreuzen.',t:5,lv:[1,2,3],f:['Dribbling','Verteidigen'],g:{u:'paar',per:2,fw:3,fl:4,ball:2,form:'schatten'},m:[['Basketbälle',1,'p']],q:'dbb'},
+
+{id:'bb-u1',s:'bb',p:'u',n:'Stoppen und Sternschritt',k:'Dribbling, Sprungstopp an der Linie, Sternschritt vorwärts/rückwärts, Pass zum Partner.',a:['Paare, Abstand 6 m.','Standbein bleibt am Boden (Schrittfehler erklären).','Je 5 Wiederholungen pro Richtung.'],v:'Verteidiger dazu, der die Passlinie stört.',c:'Ball schützen, Ellbogen raus.',t:8,lv:[1,2],f:['Stoppen','Passen'],g:{u:'paar',per:2,fw:3,fl:8,ball:1,form:'pass'},m:[['Basketbälle',0.5,'p']],q:'vibbb',qn:'DBB-UE „Dribbling 2 – Technikanwendung“'},
+{id:'bb-u2',s:'bb',p:'u',n:'Druck- und Bodenpass in Paaren',k:'Beidhändiger Druckpass auf Brusthöhe und Bodenpass (Aufsprung bei 2/3 der Strecke).',a:['Paare auf 4–5 m.','Je 10 Druckpässe, 10 Bodenpässe.','Dann im seitlichen Laufen über die Hallenbreite.'],v:'Mit Verteidiger in der Mitte (Pass vorbei).',c:'Daumen nach unten ausdrehen, Schritt zum Partner.',t:8,lv:[1,2],f:['Passen'],g:{u:'paar',per:2,fw:3,fl:6,ball:1,form:'pass'},m:[['Basketbälle',0.5,'p']],q:'vibbb',qn:'DBB-UE „Passen und Fangen“'},
+{id:'bb-u3',s:'bb',p:'u',n:'Korbleger im Zweier-Rhythmus',k:'Korbleger rechts: Ball aufnehmen, rechts–links-Schritt, Absprung links, Ball mit rechts ans Brett.',a:['Erst ohne Dribbling aus 2 Schritten.','Dann mit einem Dribbling, dann aus dem Lauf.','Rebound selbst holen, auf der anderen Seite anstellen.'],v:'Linke Seite spiegelbildlich; Korbleger nach Pass.',c:'„Knie hoch“ beim Absprung, Ball zum Brettviereck.',t:10,lv:[1,2],f:['Korbleger'],g:{u:'reihe',per:6,fw:6,fl:10,ziel:'korb',weg:'korbleger'},m:[['Basketbälle',0.5,'p']],q:'vibbb',qn:'DBB-UE „Korbleger 1 – Technikerwerb“'},
+{id:'bb-u4',s:'bb',p:'u',n:'Korbleger nach Pass (Zwei Reihen)',k:'Reihe A passt zum Läufer aus Reihe B, der aus dem Lauf zum Korbleger geht. A holt den Rebound.',a:['Reihen an der Mittellinie und am Flügel.','Pass in den Lauf, Korbleger, Reihen wechseln.','Seite nach 3 min tauschen.'],v:'Verteidiger läuft von hinten nach.',c:'Ball mit beiden Händen fangen, dann Schritte.',t:10,lv:[2,3],f:['Korbleger','Passen'],g:{u:'reihe',per:8,fw:8,fl:12,ziel:'korb',weg:'zuspiel'},m:[['Basketbälle',3,'u']],q:'vibbb',qn:'DBB-UE „Korbleger 2/3“'},
+{id:'bb-u5',s:'bb',p:'u',n:'Wurf nach dem BEEF-Prinzip',k:'Standwurf nahe am Korb: Balance, Eyes, Elbow, Follow-through. Distanz nur bei Erfolg vergrößern.',a:['Paare an einem Korb, ein Werfer, ein Rebounder.','Aus 2 m, 5 Treffer, dann 1 m zurück.','Wechsel nach 10 Würfen.'],v:'Wurf nach Pass/Catch; Freiwurfwettbewerb.',c:'Wurfhand unter dem Ball, Ellbogen unter dem Ball, „Hand in den Korb“.',t:10,lv:[1,2,3],f:['Wurf'],g:{u:'reihe',per:4,fw:5,fl:6,ziel:'korb',weg:'gerade'},m:[['Basketbälle',0.5,'p']],q:'vibbb',qn:'DBB-UE „Korbwurf“'},
+{id:'bb-u6',s:'bb',p:'u',n:'Dreierlauf (Weave)',k:'Drei Spieler laufen über das Feld, passen sich zu und laufen jeweils hinter dem Passempfänger vorbei. Abschluss Korbleger.',a:['Ball startet in der Mitte.','Pass und hinter dem Empfänger herumlaufen.','Kein Dribbling.'],v:'Mit Rückweg 2 gegen 1.',c:'Pass in den Lauf, Bahnen breit halten.',t:10,lv:[2,3],f:['Passen','Fastbreak'],g:{u:'bahn',per:3,fw:9,fl:24,ziel:'korb',an:3,ve:0},m:[['Basketbälle',1,'u']],q:'dbb'},
+{id:'bb-u7',s:'bb',p:'u',n:'Verteidigungs-Slides',k:'Beinarbeit Mann-Mann-Verteidigung: Grundstellung, Gleitschritte, Drop-Step, Angreifer im Zickzack begleiten.',a:['Paare: Angreifer dribbelt Zickzack, Verteidiger begleitet.','Ohne Hände (hinter dem Rücken).','Über die Hallenlänge, zurück Rollentausch.'],v:'Mit Ballklau-Versuch erlaubt.',c:'Füße nicht kreuzen, Kopf zwischen den Füßen.',t:8,lv:[2,3],f:['Verteidigen'],g:{u:'bahn',per:2,fw:6,fl:18,ziel:'keins',an:1,ve:1},m:[['Basketbälle',0.5,'p']],q:'vibbb',qn:'DBB-UE „Mann-Mann-Verteidigung 1“'},
+{id:'bb-u8',s:'bb',p:'u',n:'1 gegen 1 vom Flügel',k:'Angreifer fängt am Flügel, Triple-Threat-Position, Jab-Step, Durchbruch oder Wurf.',a:['Zuspieler an der Spitze.','Verteidiger startet beim Zuspieler (Close-out).','Max. 3 Dribblings.'],v:'Wurftäuschung zuerst (DBB-UE „Wurftäuschung“).',c:'Ballschutz in Triple Threat, erster Schritt am Verteidiger vorbei.',t:10,lv:[2,3],f:['1 gegen 1','Täuschen'],g:{u:'bahn',per:3,fw:7,fl:10,ziel:'korb',an:1,ve:1},m:[['Basketbälle',1,'u']],q:'vibbb',qn:'DBB-UE „Täuschungen Wurf“'},
+{id:'bb-u9',s:'bb',p:'u',n:'2 gegen 1 Fastbreak',k:'Zwei Angreifer gegen einen Verteidiger über das halbe oder ganze Feld; der Verteidiger startet an der Freiwurflinie.',a:['Angreifer passen, kein Dribbling auf der Hälfte (Einsteiger).','Verteidiger muss sich entscheiden.','Rotation: Werfer wird Verteidiger.'],v:'3 gegen 2 mit Rückweg 2 gegen 1.',c:'Ballführer greift die Mitte an.',t:10,lv:[2,3],f:['Fastbreak','Zusammenspiel'],g:{u:'bahn',per:3,fw:9,fl:18,ziel:'korb',an:2,ve:1},m:[['Basketbälle',1,'u']],q:'dbb'},
+{id:'bb-u10',s:'bb',p:'u',n:'Give and Go',k:'Pass zum Mitspieler, Schneiden zum Korb, Rückpass, Korbleger.',a:['Zuspieler an der Spitze, Läufer am Flügel.','Täuschung weg vom Korb, dann Schnitt.','Positionswechsel.'],v:'Mit passivem, dann aktivem Verteidiger.',c:'Hand als Ziel zeigen beim Schnitt.',t:10,lv:[2,3],f:['Zusammenspiel','Korbleger'],g:{u:'reihe',per:6,fw:7,fl:10,ziel:'korb',weg:'doppelpass'},m:[['Basketbälle',2,'u']],q:'dbb3'},
+{id:'bb-u11',s:'bb',p:'u',n:'Ausblocken und Rebound',k:'Werfer wirft, Verteidiger blockt den Angreifer aus (Sternschritt rückwärts, Kontakt), holt den Rebound.',a:['Gruppen à 3 an einem Korb.','Rebound mit beiden Händen, Ball schützen.','Outletpass zur Seite.'],v:'2 gegen 2 Rebound-Battle.',c:'Hintern raus, Arme breit, dann zum Ball.',t:8,lv:[2,3],f:['Rebound','Verteidigen'],g:{u:'reihe',per:3,fw:5,fl:6,ziel:'korb',weg:'gerade'},m:[['Basketbälle',1,'u']],q:'vibbb',qn:'DBB-UE „Rebound“'},
+
+{id:'bb-s1',s:'bb',p:'s',n:'Korblegerball',k:'Basketballverwandte Spielform: Punkt durch Korbleger auf eine Matte/ins Ziel; ohne Dribbling, Ball wird gepasst.',a:['Kein Laufen mit Ball.','Kontaktlos verteidigen.','Punkt nur durch korrekten Zweier-Rhythmus.'],v:'Mit einem erlaubten Dribbling.',c:'Anbieten und Freilaufen.',t:12,lv:[1,2],f:['Korbleger','Zusammenspiel'],g:{u:'feld',per:10,fw:12,fl:18,ziel:'korb'},m:[['Basketbälle',1,'u'],['Leibchen',0.5,'p']],q:'dbbsf',qn:'„Korblegerball“'},
+{id:'bb-s2',s:'bb',p:'s',n:'Basketball-Rugby',k:'Punkt, wenn der Ball auf der gegnerischen Grundlinie abgelegt wird. Laufen mit Ball nur im Dribbling.',a:['Kontaktlos verteidigen, Ball darf nicht aus der Hand geschlagen werden.','Schrittregel beachten.','Teams à 4–5.'],v:'Ablegen nur in einem Reifen.',c:'Zusammenspiel: Anbieten, Vorteil herausspielen.',t:10,lv:[1,2],f:['Dribbling','Zusammenspiel'],g:{u:'feld',per:10,fw:12,fl:18,ziel:'linie'},m:[['Basketbälle',1,'u'],['Hütchen',4,'u'],['Leibchen',0.5,'p']],q:'dbbsf',qn:'„Basketball-Rugby“'},
+{id:'bb-s3',s:'bb',p:'s',n:'3x3 auf einen Korb',k:'3x3-Basketball: ein Korb, Ball nach Korberfolg/Rebound erst hinter die „2-Punkt-Linie“ bringen.',a:['Spielzeit 5 min oder bis 11 Punkte.','Korb 1 Punkt, Distanz 2 Punkte.','SuS pfeifen selbst („Make it, take it“ vermeiden).'],v:'Schulregel: Ball nach jedem Wechsel zur Linie „checken“.',c:'Spacing, Give-and-Go, Pick (Oberstufe).',t:15,lv:[1,2,3],f:['Zusammenspiel','Wurf'],g:{u:'feld',per:6,fw:10,fl:11,ziel:'korb1'},m:[['Basketbälle',1,'u'],['Leibchen',0.5,'p']],q:'dbb3',qn:'„Regeln für 3x3 in der Schule“'},
+{id:'bb-s4',s:'bb',p:'s',n:'King of the Court (3x3)',k:'Turnierform 3x3: Gewinner bleibt am Korb, Verlierer wandert einen Korb weiter.',a:['Spiele bis 5 Punkte oder 4 min.','Wartende Teams: Freiwurf-Challenge.','Am Ende: Siegerkorb.'],v:'Auf- und Abstieg wie beim Kaiserturnier.',c:'Selbstständiges Schiedsrichtern.',t:20,lv:[2,3],f:['Abschlussspiel','Zusammenspiel'],g:{u:'feld',per:6,fw:10,fl:11,ziel:'korb1'},m:[['Basketbälle',1,'u'],['Leibchen',0.5,'p']],q:'dbb3'},
+{id:'bb-s5',s:'bb',p:'s',n:'Mattenbasketball',k:'Punkt durch Fangen des Balls auf der gegnerischen Weichbodenmatte (im Sprung). Dribbling erlaubt.',a:['Matte an der Stirnseite.','Sprungwurf-Rhythmus zur Matte.','Kein Verteidiger auf der Matte.'],v:'Nur nach Korbleger-Rhythmus.',c:'Freilaufen Richtung Matte.',t:10,lv:[1],f:['Zusammenspiel','Korbleger'],g:{u:'feld',per:10,fw:12,fl:18,ziel:'matte'},m:[['Basketbälle',1,'u'],['Weichbodenmatten',2,'u'],['Leibchen',0.5,'p']],q:'dbbsf'},
+{id:'bb-s6',s:'bb',p:'s',n:'Knockout',k:'Wurfwettkampf am Korb: Zwei Bälle in der Reihe; wer vom Nachfolger überholt (vorher getroffen) wird, scheidet aus.',a:['Start an der Freiwurflinie.','Nach Fehlwurf: Rebound und nachwerfen.','Ausgeschiedene starten Nebenspiel am anderen Korb.'],v:'Kein Ausscheiden: Punktesammeln.',c:'Ruhige Wurfbewegung trotz Druck.',t:10,lv:[1,2,3],f:['Wurf'],g:{u:'reihe',per:8,fw:6,fl:8,ziel:'korb',weg:'gerade'},m:[['Basketbälle',2,'u']],q:'dbb'},
+{id:'bb-s7',s:'bb',p:'s',n:'4 gegen 4 Querfeld',k:'Kleinfeld-Basketball quer an Seitenkörben mit vollständigen Grundregeln.',a:['Seitenkörbe nutzen.','Manndeckung, Fouls selbst anzeigen.','Wechsel nach 4 min.'],v:'Tor zählt nur nach mind. 3 Pässen.',c:'Raum aufteilen, nicht alle zum Ball.',t:15,lv:[1,2,3],f:['Zusammenspiel','Abschlussspiel'],g:{u:'feld',per:8,fw:13,fl:22,ziel:'korb'},m:[['Basketbälle',1,'u'],['Leibchen',0.5,'p']],q:'dbb'},
+{id:'bb-s8',s:'bb',p:'s',n:'Zehnerball mit Korbwurf',k:'Nach 5 Pässen in Folge darf auf den Korb geworfen werden. Dribbling verboten.',a:['Pässe laut zählen.','Nach Ballverlust neu zählen.','Treffer nach 10 Pässen zählt doppelt.'],v:'Nur Bodenpässe erlaubt.',c:'Sternschritt zum Schutz des Balls.',t:10,lv:[1,2],f:['Passen','Zusammenspiel'],g:{u:'feld',per:10,fw:12,fl:18,ziel:'korb'},m:[['Basketbälle',1,'u'],['Leibchen',0.5,'p']],q:'msbb'},
+{id:'bb-s9',s:'bb',p:'s',n:'Easybasket 2 gegen 2',k:'Einfaches Spiel auf zwei Körbe mit kleinen Teams, viele Ballkontakte, vereinfachte Regeln.',a:['Feld ca. 8 × 12 m.','Doppeldribbling toleriert, Schritte streng.','Korberfolg: Ballbesitz wechselt.'],v:'Niedrige Körbe/Kästen als Ziel für Einsteiger.',c:'Pass und Bewegung.',t:12,lv:[1],f:['Zusammenspiel'],g:{u:'feld',per:4,fw:8,fl:12,ziel:'kasten'},m:[['Basketbälle',1,'u'],['Kästen',2,'u'],['Leibchen',0.5,'p']],q:'dbb',qn:'Easybasket-Handbuch'},
+{id:'bb-s10',s:'bb',p:'s',n:'5 gegen 5 Abschlussspiel',k:'Basketball über das ganze Feld mit Hauptkörben, Thema der Stunde als Zusatzregel.',a:['Spielzeit 2 × 6 min.','Mann-Mann-Verteidigung.','Wechselteams als Kampfgericht.'],v:'Zone für Einsteiger verboten.',c:'Rückzug nach Ballverlust, Fastbreak suchen.',t:20,lv:[2,3],f:['Abschlussspiel','Zusammenspiel'],g:{u:'feld',per:10,fw:15,fl:28,ziel:'korb'},m:[['Basketbälle',1,'u'],['Leibchen',0.5,'p']],q:'dbb'},
+{id:'bb-s11',s:'bb',p:'s',n:'Überzahl 3 gegen 2 + 2 gegen 1 (Welle)',k:'Drei greifen gegen zwei an; der Werfer und Rebounder bilden mit dem nächsten Paar ein 2 gegen 1 zurück.',a:['Drei Reihen an der Grundlinie.','Kontinuierlicher Ablauf.','Max. 2 Dribblings pro Spieler.'],v:'4 gegen 3 für Oberstufe.',c:'Spacing, schnelle Entscheidung.',t:12,lv:[2,3],f:['Fastbreak','Zusammenspiel'],g:{u:'feld',per:10,fw:14,fl:26,ziel:'korb'},m:[['Basketbälle',2,'u'],['Leibchen',0.5,'p']],q:'dbb'},
+
+/* ===================== VOLLEYBALL ===================== */
+{id:'vb-w1',s:'vb',p:'w',n:'Ball über die Schnur',k:'Werfen und Fangen über eine Schnur/ein Netz: Ball in Stirnhöhe fangen, sofort zurückwerfen.',a:['Teams à 3–4 auf kleinen Feldern.','Fangen über dem Kopf (Pritsch-Haltung).','Punkt, wenn der Ball im Feld aufkommt.'],v:'Nur nach Zuspiel im eigenen Team werfen.',c:'Fangen an der Stirn = spätere Pritschposition.',t:8,lv:[1,2],f:['Pritschen','Laufarbeit'],g:{u:'feld',per:6,fw:6,fl:12,ziel:'netz'},m:[['Volleybälle (soft)',1,'u'],['Zauberschnur/Netz',1,'u']],q:'msvb',qn:'„Ball über die Schnur (Werfen–Fangen)“'},
+{id:'vb-w2',s:'vb',p:'w',n:'Pritsch-Jonglage',k:'Jeder spielt den Ball sich selbst hoch: pritschen, baggern, im Wechsel, im Gehen.',a:['Je 30 s eine Aufgabe.','Ball 1 m über Stirn.','Zählen: Wie viele ohne Fehler?'],v:'Zwischendurch hinsetzen und aufstehen.',c:'Finger als Körbchen, Ball über der Stirn.',t:6,lv:[1,2,3],f:['Pritschen','Baggern'],g:{u:'frei',per:40,fw:14,fl:20,fang:0,ball:1},m:[['Volleybälle',1,'p']],q:'dvv'},
+{id:'vb-w3',s:'vb',p:'w',n:'Partner-Einspielen',k:'Paare: Zuwerfen–Pritschen, dann frei Pritschen und Baggern im Wechsel.',a:['Abstand 3–4 m.','Partner wirft hoch an.','Wechsel nach 10 Ballkontakten.'],v:'Nach jedem Kontakt den Boden berühren.',c:'Unter den Ball laufen, nicht strecken.',t:7,lv:[1,2,3],f:['Pritschen','Baggern'],g:{u:'paar',per:2,fw:3,fl:5,ball:1,form:'pass'},m:[['Volleybälle',0.5,'p']],q:'dvv'},
+{id:'vb-w4',s:'vb',p:'w',n:'Volleyball-Fangen',k:'Fänger versuchen abzuschlagen; sicher ist, wer den Ball gerade pritschend hochspielt.',a:['2–3 Fänger.','Bälle werden durch Pritschen (oder Werfen) weitergegeben.','Wechsel nach 60 s.'],v:'Nur sicher mit dem Ball in Pritschhaltung über dem Kopf.',c:'Ball hoch spielen, damit der Partner Zeit hat.',t:6,lv:[1,2],f:['Pritschen','Laufarbeit'],g:{u:'frei',per:40,fw:14,fl:20,fang:2,ball:3},m:[['Volleybälle (soft)',3,'f'],['Leibchen',2,'f']],q:'swv'},
+{id:'vb-w5',s:'vb',p:'w',n:'Beinarbeit-Schattenlauf am Netz',k:'Volleyballspezifische Laufformen: Sidesteps entlang des Netzes, Rückwärtslaufen, Blocksprung, Ausfallschritt zum tiefen Ball.',a:['Paare: einer führt, einer spiegelt auf der anderen Netzseite.','Blocksprung gemeinsam am Netz.','30 s Belastung, 30 s Pause.'],v:'Mit Ball: Spiegelpartner wirft kurz/lang.',c:'Tiefe Bereitschaftsstellung, Gewicht auf den Ballen.',t:6,lv:[2,3],f:['Laufarbeit','Block'],g:{u:'feld',per:4,fw:5,fl:9,ziel:'netz'},m:[['Netz/Zauberschnur',1,'u']],q:'msvb',qn:'„Block: Blocksprung, Shuffle, Kreuzschritt“'},
+{id:'vb-w6',s:'vb',p:'w',n:'Kreis-Pritschen',k:'5–6 SuS im Kreis halten den Ball gemeinsam in der Luft; Name rufen vor jedem Zuspiel.',a:['Kreis ca. 5 m Durchmesser.','Rekord zählen.','Fänger-Variante für Einsteiger erlaubt (fangen–pritschen).'],v:'Ein Spieler in der Mitte (Zuspieler).',c:'Zuspiel hoch und genau.',t:6,lv:[1,2,3],f:['Pritschen','Baggern'],g:{u:'kreis',per:6,fw:7,fl:7,mitte:0},m:[['Volleybälle',1,'u']],q:'dvv'},
+{id:'vb-w7',s:'vb',p:'w',n:'Kidsvolley',k:'Einstiegsspiel 2 gegen 2: Ball fangen, sich selbst hochwerfen und zum Partner pritschen, der zurück über das Netz spielt.',a:['Kleinfeld 4,5 × 9 m.','Max. 3 Kontakte im Team.','Spiel bis 7.'],v:'Nur noch pritschen ohne Fangen.',c:'Bewegung zum Ball.',t:8,lv:[1],f:['Pritschen','Spielaufbau'],g:{u:'feld',per:4,fw:5,fl:9,ziel:'netz'},m:[['Volleybälle (soft)',1,'u'],['Netz/Zauberschnur',1,'u']],q:'msvb',qn:'„Kidsvolley“'},
+
+{id:'vb-u1',s:'vb',p:'u',n:'Oberes Zuspiel (Pritschen) in Paaren',k:'Pritschen nach Zuwurf: Ball über der Stirn annehmen, aus den Beinen hochdrücken.',a:['Partner wirft hoch zu.','Fangen–pritschen, dann direkt pritschen.','10 Kontakte, Rollenwechsel.'],v:'Pritschen mit Drehung um 90°.',c:'Ballkontakt vor der Stirn, Ganzkörperstreckung.',t:10,lv:[1,2],f:['Pritschen'],g:{u:'paar',per:2,fw:3,fl:5,ball:1,form:'pass'},m:[['Volleybälle',0.5,'p']],q:'dvv'},
+{id:'vb-u2',s:'vb',p:'u',n:'Pritschen an die Wand',k:'Pritschen gegen die Wand über eine Markierung, Ziel 20 Kontakte ohne Fehler.',a:['Markierung in 3 m Höhe.','Abstand 1,5–2 m.','Zwischendurch selbst hochspielen.'],v:'Abwechselnd Pritschen und Baggern.',c:'Hände formen ein Körbchen, Daumen zur Stirn.',t:8,lv:[1,2,3],f:['Pritschen'],g:{u:'reihe',per:2,fw:3,fl:4,ziel:'wand',weg:'gerade'},m:[['Volleybälle',1,'p'],['Klebeband',1,'f']],q:'swv'},
+{id:'vb-u3',s:'vb',p:'u',n:'Unteres Zuspiel (Baggern) in Paaren',k:'Baggern nach Zuwurf: Arme gestreckt, Spielfläche Unterarme, Bewegung aus den Beinen.',a:['Partner wirft auf Bauchhöhe zu.','Bagger zurück in die Hände.','10 Kontakte, Wechsel.'],v:'Zuwurf seitlich: Plattform drehen.',c:'Arme nicht schwingen, Ellbogen gestreckt.',t:10,lv:[1,2],f:['Baggern'],g:{u:'paar',per:2,fw:3,fl:6,ball:1,form:'pass'},m:[['Volleybälle',0.5,'p']],q:'dvv'},
+{id:'vb-u4',s:'vb',p:'u',n:'Dreieckspiel: Annahme–Zuspiel–Angriff',k:'Drei SuS am Netz: A wirft/schlägt auf, B baggert zu C (Zuspieler), C pritscht hoch, B greift an (Wurf/Schlag).',a:['Positionen im Uhrzeigersinn wechseln.','Einsteiger: Angriff als Wurf über das Netz.','Fortgeschritten: Angriff als Schlag.'],v:'Gegenüber ein Annahmespieler.',c:'Annahme zur Netzmitte, Zuspiel hoch und netznah.',t:12,lv:[2,3],f:['Spielaufbau','Baggern','Angriff'],g:{u:'form',per:3,fw:6,fl:9,form:'dreieck',netz:1},m:[['Volleybälle',1,'u'],['Netz',1,'f']],q:'msvb',qn:'„Spielaufbau mit drei Ballkontakten“'},
+{id:'vb-u5',s:'vb',p:'u',n:'Aufschlag von unten',k:'Unterhandaufschlag aus verkürzter Distanz über das Netz in Zielzonen.',a:['Start 4–5 m vor dem Netz.','Ball aus der Hand, nicht hochwerfen.','Bei 3 Treffern in Folge einen Schritt zurück.'],v:'Zielzonen mit Reifen oder Matten.',c:'Schwungarm gestreckt, Schritt nach vorn.',t:10,lv:[1,2],f:['Aufschlag'],g:{u:'reihe',per:4,fw:5,fl:12,ziel:'netz',weg:'aufschlag'},m:[['Volleybälle',1,'p'],['Netz',1,'f'],['Reifen',2,'u']],q:'msvb',qn:'„Service“'},
+{id:'vb-u6',s:'vb',p:'u',n:'Aufschlag von oben (Tennisaufschlag)',k:'Aufschlag von oben: Ball vor der Schlagschulter anwerfen, Treffpunkt mit fester Handfläche hoch vor dem Körper.',a:['Erst gegen die Wand, dann über das Netz.','Anwurf üben: Ball fällt auf die Fußspitze.','Aufschlagserien à 10.'],v:'Flatteraufschlag für Fortgeschrittene.',c:'Ellbogen hoch, Handgelenk fest.',t:10,lv:[2,3],f:['Aufschlag'],g:{u:'reihe',per:4,fw:5,fl:14,ziel:'netz',weg:'aufschlag'},m:[['Volleybälle',1,'p'],['Netz',1,'f']],q:'msvb'},
+{id:'vb-u7',s:'vb',p:'u',n:'Angriffsschlag aus Zuwurf',k:'Angreifer läuft an (links–rechts–links bei Rechtshändern), springt ab und schlägt einen hoch zugeworfenen Ball über das Netz.',a:['Lehrkraft/Zuspieler wirft hoch am Netz.','Erst Standschlag, dann mit Anlauf.','Netz anfangs niedriger.'],v:'Ball vom Kasten aus gehalten (Ballhalter).',c:'Absprung beidbeinig, Schlagarm „Bogen spannen“.',t:12,lv:[2,3],f:['Angriff'],g:{u:'reihe',per:6,fw:6,fl:9,ziel:'netz',weg:'angriff'},m:[['Volleybälle',1,'p'],['Netz',1,'f']],q:'msvb',qn:'„Angriff“'},
+{id:'vb-u8',s:'vb',p:'u',n:'Block-Beinarbeit',k:'Blocksprung aus der Grundstellung, Verschieben mit Shuffle- und Kreuzschritt, Hände über das Netz.',a:['Paare auf beiden Netzseiten, Hände klatschen über dem Netz.','Shuffle 2 Schritte, Blocksprung.','Kreuzschritt über 3 m.'],v:'Blocken eines vom Kasten geschlagenen Balls.',c:'Hände nah am Netz, nicht wegschlagen.',t:8,lv:[3],f:['Block'],g:{u:'feld',per:4,fw:4,fl:9,ziel:'netz'},m:[['Netz',1,'f']],q:'msvb',qn:'„Block“'},
+{id:'vb-u9',s:'vb',p:'u',n:'Pritschen über das Netz mit Laufweg',k:'Gruppen à 4: Pritschen über das Netz und dem eigenen Ball hinterherlaufen (an der Gegenseite anstellen).',a:['Je zwei SuS auf jeder Netzseite.','Nach dem Pritschen unter dem Netz durch auf die andere Seite.','Zählen: Kontakte in 2 min.'],v:'Erst eigenes Hochspielen, dann über das Netz.',c:'Hoch und genau spielen.',t:8,lv:[1,2],f:['Pritschen','Laufarbeit'],g:{u:'feld',per:4,fw:4,fl:9,ziel:'netz'},m:[['Volleybälle',1,'u'],['Netz',1,'f']],q:'dvv'},
+{id:'vb-u10',s:'vb',p:'u',n:'Annahme nach Aufschlag',k:'Aufschläger serviert, Annahmespieler baggert zur Zielperson (Zuspieler) am Netz.',a:['Aufschlag von unten, 6 m.','Zielperson fängt den Ball.','10 Annahmen, dann Rotation.'],v:'Zwei Annehmer teilen sich das Feld (Absprache „Ich!“).',c:'Plattform zur Zielperson ausrichten, früh unter den Ball.',t:10,lv:[2,3],f:['Baggern','Spielaufbau'],g:{u:'feld',per:3,fw:5,fl:9,ziel:'netz'},m:[['Volleybälle',1,'u'],['Netz',1,'f']],q:'dvv'},
+
+{id:'vb-s1',s:'vb',p:'s',n:'1 mit 1 – 1 gegen 1 am Netz',k:'Einfachste Kleinfeldform: Zwei SuS halten den Ball über die Leine im Spiel (miteinander), dann gegeneinander.',a:['Feld 3 × 6 m.','Zwischenfangen erlaubt (Einsteiger).','Erst kooperativ, dann Punktspiel.'],v:'Fangen nicht mehr erlaubt.',c:'Miteinander-Phase: Ball spielbar zuspielen.',t:10,lv:[1,2],f:['Pritschen','Spielaufbau'],g:{u:'feld',per:2,fw:3,fl:6,ziel:'netz'},m:[['Volleybälle',1,'u'],['Zauberschnur',1,'f']],q:'wvv',qn:'Einstieg durch Kleinfeldvolleyball 1:1'},
+{id:'vb-s2',s:'vb',p:'s',n:'Minivolleyball 2 gegen 2',k:'2 gegen 2 auf Kleinfeld, Pritschen und Baggern, Fangen-Werfen für Einsteiger erlaubt.',a:['Feld 4,5 × 9 m.','Max. 3 Kontakte im Team.','Aufschlag von unten oder Einwurf.'],v:'Pflicht: zweiter Kontakt ist Pritschen.',c:'Partner einbinden, Raum aufteilen.',t:15,lv:[1,2,3],f:['Spielaufbau','Pritschen'],g:{u:'feld',per:4,fw:5,fl:9,ziel:'netz'},m:[['Volleybälle',1,'u'],['Netz/Zauberschnur',1,'u'],['Hütchen',4,'u']],q:'msvb'},
+{id:'vb-s3',s:'vb',p:'s',n:'Schmetterlingsknoten 4 gegen 4',k:'4:4-Spielform mit Rotationsprinzip: Nach dem Ballkontakt rotieren die Spieler auf festgelegten Laufwegen (Schmetterlingsform).',a:['Feld ca. 6 × 12 m.','Nach eigenem Kontakt Position wechseln.','Spielaufbau über Zuspieler am Netz.'],v:'Mit festem Zuspieler je Team.',c:'Laufwege sofort nach dem Kontakt.',t:15,lv:[2,3],f:['Spielaufbau','Laufarbeit'],g:{u:'feld',per:8,fw:6,fl:12,ziel:'netz'},m:[['Volleybälle',1,'u'],['Netz',1,'u']],q:'msvb',qn:'„Schmetterlingsknoten 4:4“'},
+{id:'vb-s4',s:'vb',p:'s',n:'Spielaufbau mit drei Ballkontakten',k:'Punkt zählt doppelt, wenn das Team den Ball mit drei Kontakten (Annahme–Zuspiel–Angriff) zurückspielt.',a:['3 gegen 3 auf Kleinfeld.','Fangen beim zweiten Kontakt für Einsteiger erlaubt.','Satz bis 15.'],v:'Nur Punkte nach drei Kontakten.',c:'Zuspieler steht am Netz.',t:15,lv:[2,3],f:['Spielaufbau'],g:{u:'feld',per:6,fw:6,fl:12,ziel:'netz'},m:[['Volleybälle',1,'u'],['Netz',1,'u']],q:'msvb',qn:'„Spielaufbau mit drei Ballkontakten“'},
+{id:'vb-s5',s:'vb',p:'s',n:'Meister am Ball (Kaiserturnier)',k:'Auf- und Abstiegsturnier auf mehreren Kleinfeldern: Gewinner steigen ein Feld auf, Verlierer ab. Motiviert alle Niveaus.',a:['Felder nummerieren (Kaiserfeld = 1).','Spielzeit 3–4 min.','Gewinner auf, Verlierer ab.'],v:'Paare werden nach jeder Runde neu gemischt.',c:'Respekt bei Ab- und Aufstieg.',t:20,lv:[1,2,3],f:['Spielaufbau','Abschlussspiel'],g:{u:'feld',per:4,fw:5,fl:9,ziel:'netz',nr:1},m:[['Volleybälle',1,'u'],['Netze/Zauberschnüre',1,'u']],q:'dvv',qn:'„Meister am Ball“'},
+{id:'vb-s6',s:'vb',p:'s',n:'Prellvolleyball',k:'Ball darf vor jedem Kontakt einmal aufspringen. Ermöglicht lange Ballwechsel für Einsteiger.',a:['3 gegen 3, Feld 6 × 12 m.','Ein Bodenkontakt pro Teamseite.','Pritschen/Baggern nach dem Aufspringen.'],v:'Bodenkontakt nur beim ersten Kontakt erlaubt.',c:'Unter den Ball kommen.',t:12,lv:[1],f:['Pritschen','Baggern'],g:{u:'feld',per:6,fw:6,fl:12,ziel:'netz'},m:[['Volleybälle (soft)',1,'u'],['Netz',1,'u']],q:'swv'},
+{id:'vb-s7',s:'vb',p:'s',n:'3 gegen 3 Kleinfeld',k:'3 gegen 3 nach Regeln mit Aufschlag und Rotation; Annahme–Zuspiel–Angriff als Ziel.',a:['Feld 6 × 12 m.','Rotation nach Aufschlagwechsel.','Satz bis 15.'],v:'Angriff nur aus dem Sprung zählt doppelt.',c:'Kommunikation: „Ich!“',t:15,lv:[2,3],f:['Spielaufbau','Abschlussspiel'],g:{u:'feld',per:6,fw:6,fl:12,ziel:'netz'},m:[['Volleybälle',1,'u'],['Netz',1,'u']],q:'wvv'},
+{id:'vb-s8',s:'vb',p:'s',n:'4 gegen 4 Midi-Volleyball',k:'4:4 auf größerem Feld als Brücke zum 6:6. Feste Positionen: Zuspieler am Netz, drei Annahmespieler.',a:['Feld ca. 7 × 14 m.','Aufschlag von unten oder oben.','Rotation im Uhrzeigersinn.'],v:'Zuspieler läuft aus dem Hinterfeld ein (Oberstufe).',c:'Annahmeriegel im Halbkreis.',t:15,lv:[2,3],f:['Spielaufbau','Abschlussspiel'],g:{u:'feld',per:8,fw:7,fl:14,ziel:'netz'},m:[['Volleybälle',1,'u'],['Netz',1,'u']],q:'wvv',qn:'Reihung 2:2 → 4:4'},
+{id:'vb-s9',s:'vb',p:'s',n:'6 gegen 6 Abschlussspiel',k:'Volleyball nach offiziellen Grundregeln auf dem Großfeld, Rotation, Aufschlag von hinten.',a:['Feld 9 × 18 m.','Wechselspieler rotieren beim Aufschlagwechsel ein.','Satz bis 15 oder 25.'],v:'Erleichterung: Aufschlag von der 6-m-Linie.',c:'Stellung bei Annahme und Angriff besprechen.',t:20,lv:[2,3],f:['Abschlussspiel'],g:{u:'feld',per:12,fw:9,fl:18,ziel:'netz'},m:[['Volleybälle',1,'u'],['Netz + Pfosten',1,'u']],q:'dvv'},
+{id:'vb-s10',s:'vb',p:'s',n:'Rotationsvolleyball „Rundlauf“',k:'Alle Spieler eines großen Felds rotieren nach jedem eigenen Kontakt auf die andere Seite, ähnlich Rundlauf im Tischtennis.',a:['Zwei Reihen hinter den Grundlinien.','Ball über das Netz spielen, Seite wechseln.','Fehler: kurze Zusatzaufgabe, nicht ausscheiden.'],v:'Nur Pritschen erlaubt.',c:'Hoch spielen, damit der Nächste Zeit hat.',t:10,lv:[1,2],f:['Pritschen','Laufarbeit'],g:{u:'feld',per:12,fw:6,fl:12,ziel:'netz'},m:[['Volleybälle',1,'u'],['Netz',1,'u']],q:'msball'}
+];
+
+/* ===== Hallenplan-Grafik: alles in Metern, SVG-Klassen färben über Tokens ===== */
+const EINHEIT = { feld:'Feld', frei:'Gesamtgruppe', ecken:'Eckteams', reihe:'Reihe', paar:'Paar', kreis:'Kreis', form:'Gruppe', bahn:'Bahn', staffel:'Staffelteam' };
+const EINHEIT_PL = { feld:'Felder', frei:'Gesamtgruppe', ecken:'Eckteams', reihe:'Reihen', paar:'Paare', kreis:'Kreise', form:'Gruppen', bahn:'Bahnen', staffel:'Staffelteams' };
+
+function zufall(seed){ let a = 0; for (const ch of String(seed)) a = (a * 31 + ch.charCodeAt(0)) >>> 0; return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const r1 = v => Math.round(v * 100) / 100;
+
+function kacheln(fw, fl, need, innenW, innenH, gap){
+  let best = null;
+  for (const lang of [true, false]) {
+    const cw = lang ? fl : fw, ch = lang ? fw : fl;
+    const maxC = Math.floor(innenW / (cw + gap)), maxR = Math.floor(innenH / (ch + gap));
+    const cap = maxC * maxR;
+    if (!cap) continue;
+    const k = Math.min(need, cap);
+    for (let c = 1; c <= maxC; c++) {
+      const r = Math.ceil(k / c);
+      if (r > maxR) continue;
+      const zellW = innenW / c - gap, zellH = innenH / r - gap;
+      const zielAsp = Math.max(fw, fl) / Math.min(fw, fl);
+      const asp = Math.max(zellW, zellH) / Math.min(zellW, zellH);
+      const leer = c * r - k;
+      const score = k * 100 - leer * 8 - Math.abs(Math.log(asp / zielAsp)) * 10;
+      if (!best || score > best.score) best = { score, c, r, k };
+    }
+  }
+  return best;
+}
+/* Verteilt eine Übung auf die verfügbare Fläche */
+function hallenAufteilung(item, aw, ah, n){
+  const g = item.g, rand = 1;
+  if (g.u === 'frei' || g.u === 'ecken') {
+    return { k:1, zellen:[{x:rand, y:rand, w:aw - 2*rand, h:ah - 2*rand}], fw:aw-2, fl:ah-2, eng:false, need:1, spieler:[n] };
+  }
+  const per = g.per || 4;
+  const need = Math.max(1, Math.ceil(n / per));
+  const gap = 1, innenW = aw - 2*rand + gap, innenH = ah - 2*rand + gap;
+  let wahl = null;
+  for (const f of [1, .85, .72]) {
+    const v = kacheln(g.fw * f, g.fl * f, need, innenW, innenH, gap);
+    if (v && (!wahl || v.k > wahl.best.k)) wahl = { best: v, f };
+    if (v && v.k >= need) break;
+  }
+  const best0 = wahl ? wahl.best : null, faktor = wahl ? wahl.f : 1;
+  const fw = g.fw * faktor, fl = g.fl * faktor;
+  let best = best0;
+  let eng = false;
+  if (!best) { best = { c:1, r:1, k:1 }; eng = true; }
+  const { c, r, k } = best;
+  const zw = innenW / c - gap, zh = innenH / r - gap;
+  const zellen = [];
+  for (let i = 0; i < k; i++) {
+    const ci = i % c, ri = Math.floor(i / c);
+    const x0 = rand + ci * (zw + gap), y0 = rand + ri * (zh + gap);
+    // Einheit nicht über 1,6 × Mindestgröße strecken
+    const lang = zw >= zh;
+    const maxL = Math.max(fw, fl) * 1.6, maxB = Math.min(fw, fl) * 1.6;
+    const w = Math.min(zw, lang ? maxL : maxB), h = Math.min(zh, lang ? maxB : maxL);
+    zellen.push({ x: x0 + (zw - w) / 2, y: y0 + (zh - h) / 2, w, h });
+  }
+  const spieler = [];
+  for (let i = 0; i < k; i++) spieler.push(Math.floor(n / k) + (i < n % k ? 1 : 0));
+  return { k, zellen, eng, need, spieler, per, fw: zw, fl: zh, klein: faktor < 1 };
+}
+
+/* ---------- SVG-Bausteine ---------- */
+const S = {
+  p(x, y, cls, txt){ return `<circle class="sp ${cls}" cx="${r1(x)}" cy="${r1(y)}" r=".5"/>` + (txt ? `<text class="sp-t" x="${r1(x)}" y="${r1(y + .27)}">${txt}</text>` : ''); },
+  ball(x, y){ return `<circle class="ball" cx="${r1(x)}" cy="${r1(y)}" r=".27"/>`; },
+  kegel(x, y, cls){ return `<path class="kegel ${cls || ''}" d="M${r1(x)} ${r1(y - .38)}L${r1(x + .34)} ${r1(y + .26)}L${r1(x - .34)} ${r1(y + .26)}Z"/>`; },
+  pfeil(pts, art){ // art: lauf | pass | dribbel
+    let d;
+    if (art === 'dribbel' && pts.length === 2) {
+      const [a, b] = pts, dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy), nx = -dy / len, ny = dx / len, sch = Math.max(2, Math.round(len / .8));
+      d = `M${r1(a[0])} ${r1(a[1])}`;
+      for (let i = 1; i <= sch; i++) { const t = i / sch, off = (i === sch ? 0 : (i % 2 ? .3 : -.3)); d += `L${r1(a[0] + dx * t + nx * off)} ${r1(a[1] + dy * t + ny * off)}`; }
+    } else if (pts.length === 3) {
+      d = `M${r1(pts[0][0])} ${r1(pts[0][1])}Q${r1(pts[1][0])} ${r1(pts[1][1])} ${r1(pts[2][0])} ${r1(pts[2][1])}`;
+    } else d = 'M' + pts.map(p => `${r1(p[0])} ${r1(p[1])}`).join('L');
+    return `<path class="pf pf-${art}" d="${d}" marker-end="url(#spitze)"/>`;
+  },
+  rect(x, y, w, h, cls){ return `<rect class="${cls}" x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}"/>`; },
+  linie(x1, y1, x2, y2, cls){ return `<line class="${cls}" x1="${r1(x1)}" y1="${r1(y1)}" x2="${r1(x2)}" y2="${r1(y2)}"/>`; }
+};
+
+/* Ziele an einem Feldende. seite: 0 = links, 1 = rechts */
+function ziel(art, l, w, seite){
+  const x = seite ? l : 0, dir = seite ? 1 : -1, m = w / 2;
+  switch (art) {
+    case 'mini': return S.rect(seite ? l : -.7, m - .8, .7, 1.6, 'tor');
+    case 'tor': { const b = Math.min(3, w * .3); return S.rect(seite ? l : -.9, m - b/2, .9, b, 'tor'); }
+    case 'hbtor': { const b = Math.min(3, w * .28), rad = Math.min(6, w * .36, l * .26);
+      return S.rect(seite ? l : -.9, m - b/2, .9, b, 'tor') + `<path class="kreis-l" d="M${r1(x)} ${r1(m - rad)}A${r1(rad)} ${r1(rad)} 0 0 ${seite ? 0 : 1} ${r1(x)} ${r1(m + rad)}"/>`; }
+    case 'korb': { const bx = x - dir * 1.2;
+      return S.linie(bx, m - .9, bx, m + .9, 'brett') + `<circle class="ring" cx="${r1(bx - dir * .45)}" cy="${r1(m)}" r=".45"/>` + `<path class="kreis-l" d="M${r1(x)} ${r1(m - Math.min(4.5, w*.4))}A${r1(Math.min(4.5, w*.4))} ${r1(Math.min(4.5, w*.4))} 0 0 ${seite ? 0 : 1} ${r1(x)} ${r1(m + Math.min(4.5, w*.4))}"/>`; }
+    case 'kasten': return S.rect(seite ? l - .2 : -.8, m - .6, 1, 1.2, 'kasten');
+    case 'bank': return S.rect(seite ? l : -.4, m - 1.6, .4, 3.2, 'kasten');
+    case 'matte': return S.rect(seite ? l - .6 : -1.4, m - 1.5, 2, 3, 'matte');
+    case 'reifen': return `<circle class="reifen" cx="${r1(x - dir*1.2)}" cy="${r1(m - w*.22)}" r=".55"/><circle class="reifen" cx="${r1(x - dir*1.2)}" cy="${r1(m + w*.22)}" r=".55"/>`;
+    case 'wand': return S.rect(seite ? l : -.35, 0, .35, w, 'wand') + S.linie(x - dir * 3, .4, x - dir * 3, w - .4, 'hilfslinie');
+    case 'linie': return S.linie(x, 0, x, w, 'ziellinie');
+    case 'turm': return S.rect(seite ? l - 1.4 : .2, m - .6, 1.2, 1.2, 'kasten') + S.p(seite ? l - .8 : .8, m, 'sj') + `<path class="kreis-l" d="M${r1(x)} ${r1(m - 3.5)}A3.5 3.5 0 0 ${seite ? 0 : 1} ${r1(x)} ${r1(m + 3.5)}"/>`;
+  }
+  return '';
+}
+
+/* Spieler in einem Rechteck aufstellen */
+function aufstellen(n, x0, y0, w, h, cls, rnd){
+  let s = '';
+  const cols = Math.max(1, Math.round(Math.sqrt(n * w / h))), rows = Math.ceil(n / cols);
+  for (let i = 0; i < n; i++) {
+    const c = i % cols, r = Math.floor(i / cols);
+    const jx = (rnd() - .5) * w / cols * .35, jy = (rnd() - .5) * h / rows * .35;
+    s += S.p(x0 + (c + .5) * w / cols + jx, y0 + (r + .5) * h / rows + jy, cls);
+  }
+  return s;
+}
+function wechsler(anz, l, w){ let s = ''; for (let i = 0; i < anz; i++) s += S.p(1 + i * 1.3, w + .9, 'sw'); return s; }
+
+/* ---------- Einheiten-Renderer in lokalen Koordinaten (l = Länge, w = Breite) ---------- */
+const EINHEITEN = {
+  feld(l, w, n, g, rnd, idx){
+    let s = S.rect(0, 0, l, w, 'feldrand');
+    const zl = g.ziel || 'keins';
+    [[0,0],[l,0],[0,w],[l,w]].forEach(([x,y]) => s += S.kegel(x, y));
+    if (g.z === 'mitte') s += S.rect(l/2 - 1.5, w/2 - 1.5, 3, 3, 'zone');
+    if (g.z === 'schuss' || zl === 'mini4') { const d = Math.min(5, l * .3); s += S.linie(d, 0, d, w, 'hilfslinie') + S.linie(l - d, 0, l - d, w, 'hilfslinie'); }
+    if (g.z === 'drittel') s += S.linie(l/3, 0, l/3, w, 'hilfslinie') + S.linie(2*l/3, 0, 2*l/3, w, 'hilfslinie');
+    if (zl === 'endzone') { const d = Math.min(3, l * .15); s += S.rect(0, 0, d, w, 'zone') + S.rect(l - d, 0, d, w, 'zone'); }
+    if (zl === 'eckzonen') { const d = Math.min(3, w * .25); [[0,0],[l-d,0],[0,w-d],[l-d,w-d]].forEach(([x,y]) => s += S.rect(x, y, d, d, 'zone')); }
+    if (g.z === 'kreis' && zl !== 'hbtor') { const rad = Math.min(3.5, w * .3); s += `<path class="kreis-l" d="M0 ${r1(w/2 - rad)}A${rad} ${rad} 0 0 1 0 ${r1(w/2 + rad)}"/><path class="kreis-l" d="M${r1(l)} ${r1(w/2 - rad)}A${rad} ${rad} 0 0 0 ${r1(l)} ${r1(w/2 + rad)}"/>`; }
+    // Ziele
+    if (zl === 'netz') s += S.linie(l/2, -.6, l/2, w + .6, 'netz') + `<circle class="pfosten" cx="${r1(l/2)}" cy="-.6" r=".22"/><circle class="pfosten" cx="${r1(l/2)}" cy="${r1(w + .6)}" r=".22"/>`;
+    else if (zl === 'mini4') s += S.rect(-.7, w*.2 - .8, .7, 1.6, 'tor') + S.rect(-.7, w*.8 - .8, .7, 1.6, 'tor') + S.rect(l, w*.2 - .8, .7, 1.6, 'tor') + S.rect(l, w*.8 - .8, .7, 1.6, 'tor');
+    else if (zl === 'ecken') s += S.rect(-.5, .3, .6, 1.4, 'tor') + S.rect(l - .1, w - 1.7, .6, 1.4, 'tor') + S.rect(-.5, w - 1.7, .6, 1.4, 'tor2') + S.rect(l - .1, .3, .6, 1.4, 'tor2');
+    else if (zl === 'tor-mini') s += ziel('tor', l, w, 1) + S.rect(-.7, w*.25 - .8, .7, 1.6, 'tor') + S.rect(-.7, w*.75 - .8, .7, 1.6, 'tor');
+    else if (zl === 'hbtor1') s += ziel('hbtor', l, w, 1);
+    else if (zl === 'korb1') s += ziel('korb', l, w, 1);
+    else if (zl !== 'keins' && zl !== 'endzone' && zl !== 'eckzonen') s += ziel(zl, l, w, 0) + ziel(zl, l, w, 1);
+    // Spieler
+    const per = g.per || n, imFeld = Math.min(n, per), extra = n - imFeld;
+    const j = Math.min(g.j || 0, imFeld), rest = imFeld - j, a = Math.ceil(rest / 2), b = rest - a;
+    const einseitig = zl === 'hbtor1' || zl === 'korb1' || zl === 'tor-mini';
+    if (zl === 'netz') {
+      s += aufstellen(a, .6, .6, l/2 - 1.6, w - 1.2, 'sa', rnd) + aufstellen(b, l/2 + 1, .6, l/2 - 1.6, w - 1.2, 'sb', rnd);
+      s += S.ball(l/4, w/2 - .9) + S.pfeil([[l/4, w/2 - .9], [l/2, -w*.25], [l*.75, w/2]], 'pass');
+    } else if (einseitig) {
+      s += aufstellen(a, l*.3, w*.12, l*.42, w*.76, 'sa', rnd) + aufstellen(b, l*.62, w*.18, l*.25, w*.64, 'sb', rnd);
+      s += S.ball(l*.36, w/2) + S.pfeil([[l*.4, w/2], [l*.85, w/2]], 'lauf');
+    } else {
+      s += aufstellen(a, .9, .6, l/2 - 1.4, w - 1.2, 'sa', rnd) + aufstellen(b, l/2 + .5, .6, l/2 - 1.4, w - 1.2, 'sb', rnd);
+      s += S.ball(l/2 - .2, w/2) + S.pfeil([[l/2 - .4, w/2], [l*.72, w*.3]], 'dribbel') + S.pfeil([[l*.3, w*.75], [l*.22, w*.25]], 'pass');
+    }
+    for (let i = 0; i < j; i++) s += S.p(l/2 + (i ? 2 : -2) * 0, i % 2 ? w + .2 : -.2, 'sj');
+    s += wechsler(extra, l, w);
+    return s;
+  },
+  frei(l, w, n, g, rnd){
+    let s = S.rect(0, 0, l, w, 'feldrand');
+    [[0,0],[l,0],[0,w],[l,w],[l/2,0],[l/2,w]].forEach(([x,y]) => s += S.kegel(x, y));
+    if (g.linien) for (let i = 1; i < 4; i++) s += S.linie(l*i/4, 0, l*i/4, w, 'hilfslinie') + S.linie(0, w*i/4, l, w*i/4, 'hilfslinie');
+    const farben = ['', 'ka', 'kb', 'kj'];
+    for (let i = 0; i < (g.huetchen || 0); i++) s += S.kegel(1 + rnd() * (l - 2), 1 + rnd() * (w - 2), farben[i % 4]);
+    const fang = g.fang || 0, pos = [];
+    for (let i = 0; i < n; i++) {
+      let x, y, t = 0;
+      do { x = 1 + rnd() * (l - 2); y = 1 + rnd() * (w - 2); t++; } while (t < 30 && pos.some(p => Math.hypot(p[0] - x, p[1] - y) < 1.8));
+      pos.push([x, y]);
+    }
+    const baelle = g.ball === 1 ? n : (g.ball || 0);
+    pos.forEach((p, i) => { s += S.p(p[0], p[1], i < fang ? 'sb' : 'sa'); if (i >= fang && i - fang < baelle) s += S.ball(p[0] + .55, p[1] + .45); });
+    if (g.ball === 1 && fang) pos.slice(0, fang).forEach(p => s += S.ball(p[0] + .55, p[1] + .45));
+    pos.slice(0, Math.max(fang, 2)).forEach((p, i) => { const q = pos[(i + fang + 1) % pos.length]; if (q) s += S.pfeil([p, [p[0] + (q[0] - p[0]) * .7, p[1] + (q[1] - p[1]) * .7]], g.ball ? 'dribbel' : 'lauf'); });
+    return s;
+  },
+  ecken(l, w, n, g, rnd){
+    let s = S.rect(0, 0, l, w, 'feldrand');
+    const d = Math.min(4, w * .25), cls = ['sa', 'sb', 'sj', 'sc'];
+    const ecken = [[0,0],[l-d,0],[0,w-d],[l-d,w-d]];
+    ecken.forEach(([x,y], i) => { s += S.rect(x, y, d, d, 'zone'); [[x,y],[x+d,y],[x,y+d],[x+d,y+d]].forEach(([a,b]) => s += S.kegel(a, b)); });
+    for (let i = 0; i < 8; i++) s += S.ball(l/2 - 1 + (i % 4) * .7, w/2 - .4 + Math.floor(i / 4) * .8);
+    ecken.forEach(([x,y], t) => {
+      const anz = Math.floor(n / 4) + (t < n % 4 ? 1 : 0);
+      const lx = t % 2 ? x - 0.8 : x + d + .8, ly = t < 2 ? y + d + .8 : y - .8;
+      for (let i = 0; i < anz; i++) s += S.p(t % 2 ? lx - (i % 3) * 1.2 : lx + (i % 3) * 1.2, t < 2 ? ly + Math.floor(i / 3) * 1.2 : ly - Math.floor(i / 3) * 1.2, cls[t]);
+    });
+    s += S.pfeil([[d + 1, d + 1], [l/2 - 1.4, w/2 - .8]], 'lauf') + S.pfeil([[l/2 + 1.6, w/2 + .4], [l - d - 1, w - d - 1]], 'dribbel');
+    return s;
+  },
+  reihe(l, w, n, g, rnd){
+    let s = '';
+    const m = w / 2, zl = g.ziel, weg = g.weg;
+    const lauf = Math.min(n, 6);
+    // Ziel rechts
+    if (zl === 'tor') s += S.rect(l - .2, m - 1.2, .8, 2.4, 'tor');
+    else if (zl === 'hbtor') s += ziel('hbtor', l, w, 1);
+    else if (zl === 'korb') s += S.linie(l - .6, m - .9, l - .6, m + .9, 'brett') + `<circle class="ring" cx="${r1(l - 1.05)}" cy="${r1(m)}" r=".45"/>`;
+    else if (zl === 'wand') s += S.rect(l, -.3, .35, w + .6, 'wand');
+    else if (zl === 'netz') s += S.linie(l * .62, -.6, l * .62, w + .6, 'netz');
+    else s += S.kegel(l - .4, m);
+    // Reihe: bei Wand-Paaren nebeneinander, sonst hintereinander in der Bahn
+    const start = weg === 'korbleger' ? [l * .2, w - .4] : [.6, m];
+    let q = 1.6;
+    if (weg === 'korbleger') for (let i = 0; i < n; i++) s += S.p(start[0] - i * .75, start[1] + i * .15, 'sa');
+    else if (zl === 'wand' && n <= 2) for (let i = 0; i < n; i++) s += S.p(.6, m + (i ? .8 : -.8), 'sa');
+    else { const sp = Math.min(.85, (l * .3) / Math.max(1, n)); for (let i = 0; i < n; i++) s += S.p(.6 + i * sp, m, 'sa'); q = .6 + (n - 1) * sp + 1; }
+    s += S.ball(q - .3, m + .55);
+    if (weg === 'slalom') { const k = 5; for (let i = 0; i < k; i++) s += S.kegel(q + .9 + i * (l * .55) / k, m + (i % 2 ? .9 : -.9)); s += S.pfeil([[q, m], [l * .65, m]], 'dribbel') + S.pfeil([[l * .67, m], [l - 1, m]], 'pass'); }
+    else if (weg === 'doppelpass') { s += S.p(l * .45, m - w * .32, 'sj') + S.pfeil([[q, m], [l * .43, m - w * .25]], 'pass') + S.pfeil([[q, m + .4], [l * .55, m + .3]], 'lauf') + S.pfeil([[l * .47, m - w * .25], [l * .58, m]], 'pass') + S.pfeil([[l * .62, m], [l - 1, m]], 'pass'); }
+    else if (weg === 'zuspiel') { s += S.p(l * .55, w - .5, 'sj') + S.pfeil([[q, m], [l * .5, m]], 'lauf') + S.pfeil([[l * .55, w - 1], [l * .52, m + .4]], 'pass') + S.pfeil([[l * .58, m], [l - 1.2, m]], 'pass'); }
+    else if (weg === 'korbleger') s += S.pfeil([[start[0] + .6, start[1]], [l * .7, w * .7], [l - 1.4, m + .3]], 'dribbel');
+    else if (weg === 'sprung') s += S.linie(l * .58, m - 1.2, l * .58, m + 1.2, 'hindernis') + S.pfeil([[q, m], [l * .55, m]], 'lauf') + S.pfeil([[l * .6, m], [l - 1, m - .6]], 'pass');
+    else if (weg === 'aufschlag') s += S.pfeil([[q, m], [l * .62, -w * .5], [l * .86, m]], 'pass') + `<circle class="reifen" cx="${r1(l * .86)}" cy="${r1(m)}" r=".7"/>`;
+    else if (weg === 'angriff') s += S.p(l * .55, m + 1.4, 'sj') + S.pfeil([[q, m], [l * .5, m - .5]], 'lauf') + S.pfeil([[l * .55, m + 1], [l * .55, m - .6]], 'pass') + S.pfeil([[l * .56, m - .6], [l * .85, m - .2]], 'pass');
+    else if (zl === 'wand') s += S.pfeil([[q, m - .3], [l - .3, m - .3]], 'pass') + S.pfeil([[l - .3, m + .3], [2.4, m + .4]], 'pass');
+    else s += S.pfeil([[q, m], [l - 1.2, m]], zl === 'keins' ? 'lauf' : 'pass');
+    return s;
+  },
+  staffel(l, w, n, g){
+    let s = '', m = w / 2;
+    for (let i = 0; i < n; i++) s += S.p(.7 + i * .0, .6 + i * Math.min(1.1, (w - 1.2) / Math.max(1, n - 1)), 'sa');
+    const k = 4; for (let i = 0; i < k; i++) s += S.kegel(3 + i * (l - 5) / k, m);
+    if (g.ziel === 'kasten') s += S.rect(l - 1.2, m - .5, 1, 1, 'kasten'); else s += S.kegel(l - .6, m, 'ka');
+    s += S.ball(1.5, m) + S.pfeil([[1.8, m - .4], [l - 1.5, m - .4]], 'dribbel') + S.pfeil([[l - 1.5, m + .6], [1.8, m + .6]], 'lauf');
+    return s;
+  },
+  paar(l, w, n, g){
+    let s = '', m = w / 2;
+    const form = g.form;
+    if (form === 'schatten') { s += S.p(l * .3, m, 'sa') + S.p(l * .65, m, 'sb') + S.pfeil([[l * .3 + .7, m], [l * .3 + 2.2, m - 1]], 'lauf') + S.pfeil([[l * .65 + .7, m], [l * .65 + 2.2, m - 1]], 'lauf'); if (g.ball) s += S.ball(l*.3 - .4, m + .6) + S.ball(l*.65 - .4, m + .6); return s; }
+    if (form === 'kraft') { s += S.rect(l * .1, m - .9, l * .8, 1.8, 'matte') + S.p(l * .3, m, 'sa') + S.p(l * .7, m, 'sb') + S.ball(l/2, m); return s; }
+    s += S.p(.6, m, 'sa') + S.p(l - .6, m, n > 1 ? 'sa' : 'sw') + S.ball(1.2, m + .35);
+    if (form === 'tor') s += S.kegel(l/2, m - .8) + S.kegel(l/2, m + .8);
+    if (form === 'bande') { s += S.rect(l * .3, -.3, l * .4, .35, 'kasten'); s += S.pfeil([[1.2, m - .2], [l/2, .2]], 'pass') + S.pfeil([[l/2, .2], [l - 1.2, m - .2]], 'pass'); return s; }
+    s += S.pfeil([[1.3, m - .25], [l - 1.3, m - .25]], 'pass') + S.pfeil([[l - 1.3, m + .35], [1.3, m + .35]], 'pass');
+    return s;
+  },
+  kreis(l, w, n, g){
+    let s = '', cx = l / 2, cy = w / 2, rad = Math.min(l, w) / 2 - .7;
+    const mitte = g.mitte || 0, rund = n - mitte;
+    if (g.eckig) [[cx - rad, cy - rad],[cx + rad, cy - rad],[cx - rad, cy + rad],[cx + rad, cy + rad]].forEach(([x,y]) => s += S.kegel(x, y));
+    else s += `<circle class="kreis-l" cx="${r1(cx)}" cy="${r1(cy)}" r="${r1(rad)}"/>`;
+    const pts = [];
+    for (let i = 0; i < rund; i++) { const a = i / rund * Math.PI * 2 - Math.PI / 2; const k = g.eckig ? 1.15 : 1; let x = cx + Math.cos(a) * rad * k, y = cy + Math.sin(a) * rad * k; if (g.eckig) { x = Math.max(cx - rad, Math.min(cx + rad, x)); y = Math.max(cy - rad, Math.min(cy + rad, y)); } pts.push([x, y]); s += S.p(x, y, 'sa'); }
+    for (let i = 0; i < mitte; i++) s += S.p(cx + (i ? 1 : 0), cy, 'sb');
+    if (pts.length > 2) { s += S.ball(pts[0][0] + .6, pts[0][1] + .3); s += S.pfeil([pts[0], [pts[Math.floor(rund / 2)][0] * .85 + cx * .15, pts[Math.floor(rund / 2)][1] * .85 + cy * .15]], 'pass'); s += S.pfeil([pts[1], [pts[rund - 1][0] * .85 + cx * .15, pts[rund - 1][1] * .85 + cy * .15]], 'pass'); }
+    return s;
+  },
+  form(l, w, n, g){
+    let s = '', cx = l / 2, cy = w / 2, rad = Math.min(l, w) / 2 - .8;
+    const ecken = g.form === 'dreieck' ? 3 : g.form === 'stern' ? 5 : 4, pts = [];
+    for (let i = 0; i < ecken; i++) { const a = i / ecken * Math.PI * 2 - Math.PI / 2 + (ecken === 4 ? Math.PI / 4 : 0); pts.push([cx + Math.cos(a) * rad, cy + Math.sin(a) * rad]); }
+    if (g.netz) s += S.linie(l - .3, -.4, l - .3, w + .4, 'netz');
+    if (g.form === 'stern') s += S.kegel(cx, cy, 'ka');
+    pts.forEach(p => s += S.kegel(p[0], p[1]));
+    for (let i = 0; i < n; i++) { const p = pts[i % ecken], dup = Math.floor(i / ecken); s += S.p(p[0] + (cx - p[0]) * .12 * dup - dup * .5, p[1] + (cy - p[1]) * .12 * dup + .7 * dup, 'sa'); }
+    s += S.ball(pts[0][0] + .6, pts[0][1] + .4);
+    for (let i = 0; i < ecken; i++) { const a = pts[i], b = g.form === 'stern' ? pts[(i + 2) % ecken] : pts[(i + 1) % ecken]; s += S.pfeil([[a[0] + (b[0] - a[0]) * .12, a[1] + (b[1] - a[1]) * .12], [a[0] + (b[0] - a[0]) * .86, a[1] + (b[1] - a[1]) * .86]], i % 2 && g.form !== 'stern' ? 'lauf' : 'pass'); if (i >= 2 && g.form !== 'stern') break; }
+    return s;
+  },
+  bahn(l, w, n, g){
+    let s = S.rect(0, 0, l, w, 'feldrand'), m = w / 2;
+    const zl = g.ziel;
+    if (zl === 'tor') s += S.rect(l, m - 1.2, .8, 2.4, 'tor');
+    else if (zl === 'hbtor') s += ziel('hbtor', l, w, 1);
+    else if (zl === 'korb') s += ziel('korb', l, w, 1);
+    else if (zl === 'linie') s += S.linie(l, 0, l, w, 'ziellinie');
+    const an = Math.min(g.an || 1, n), ve = Math.min(g.ve || 0, n - an), rest = n - an - ve;
+    const ys = an === 1 ? [m] : an === 2 ? [w * .28, w * .72] : [w * .2, m, w * .8];
+    ys.slice(0, an).forEach(y => s += S.p(1.2, y, 'sa'));
+    for (let i = 0; i < ve; i++) s += S.p(l * .55, m + (i - (ve - 1) / 2) * 1.6, 'sb');
+    for (let i = 0; i < rest; i++) s += S.p(-.9, .6 + i * 1.1, 'sw');
+    s += S.ball(1.8, ys[0] + .3);
+    if (an >= 2) s += S.pfeil([[1.8, ys[0]], [l * .4, ys[1]]], 'pass') + S.pfeil([[1.8, ys[1] + .2], [l * .75, ys[1]]], 'lauf') + S.pfeil([[1.8, ys[0] - .2], [l * .8, ys[0]]], 'lauf');
+    else s += S.pfeil([[1.9, ys[0]], [l * .45, ys[0] - .9], [l - 1.5, ys[0]]], 'dribbel');
+    if (ve) s += S.pfeil([[l * .55 - .6, m], [l * .38, m]], 'lauf');
+    return s;
+  }
+};
+
+/* Komplette Halle mit Einheiten zeichnen */
+function hallenSVG(item, set, opt){
+  opt = opt || {};
+  const L = set.L, B = set.B, halb = set.half;
+  const aw = halb ? L / 2 : L, ah = B;
+  const auf = hallenAufteilung(item, aw, ah, set.n);
+  const pad = 2.2;
+  const sichtL = opt.zuschnitt && halb ? L / 2 : L;
+  let s = `<svg class="halle" viewBox="${-pad} ${-pad} ${r1(sichtL + 2 * pad)} ${r1(B + 2 * pad)}" role="img" aria-label="Hallenplan: ${item.n.replace(/"/g, '')}">`;
+  s += `<defs><marker id="spitze" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="spitze" d="M0 0L10 5L0 10Z"/></marker><pattern id="schraffur" width="1.6" height="1.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="schraffur" x1="0" y1="0" x2="0" y2="1.6"/></pattern></defs>`;
+  s += S.rect(0, 0, L, B, 'boden');
+  s += S.linie(L / 2, 0, L / 2, B, 'hallenlinie') + `<circle class="hallenlinie" cx="${r1(L/2)}" cy="${r1(B/2)}" r="1.8"/>`;
+  if (L >= 40) s += S.linie(L / 3, 0, L / 3, B, 'hallenlinie trenn') + S.linie(2 * L / 3, 0, 2 * L / 3, B, 'hallenlinie trenn');
+  if (halb) s += S.rect(L / 2, 0, L / 2, B, 'gesperrt') + `<text class="hallen-t" x="${r1(L * .75)}" y="${r1(B / 2)}">andere Gruppe</text>`;
+  const rnd = zufall(item.id + set.n + L + B + (halb ? 'h' : 'g'));
+  auf.zellen.forEach((z, i) => {
+    const lang = z.w >= z.h, l = lang ? z.w : z.h, w = lang ? z.h : z.w;
+    const tf = lang ? `translate(${r1(z.x)} ${r1(z.y)})` : `translate(${r1(z.x + z.w)} ${r1(z.y)}) rotate(90)`;
+    s += `<g transform="${tf}">${EINHEITEN[item.g.u](l, w, auf.spieler[i], item.g, rnd, i)}</g>`;
+    if (auf.k > 1 && opt.nummern !== false) s += `<text class="nr-t" x="${r1(z.x + .5)}" y="${r1(z.y - .35)}">${item.g.nr ? 'Feld ' : ''}${i + 1}</text>`;
+  });
+  s += S.rect(0, 0, L, B, 'hallenrand') + '</svg>';
+  return { svg: s, auf };
+}
+
+/* Kurzer Organisationstext */
+function organisation(item, set){
+  const aw = set.half ? set.L / 2 : set.L;
+  const auf = hallenAufteilung(item, aw, set.B, set.n), g = item.g, u = g.u;
+  const fmt = m => String(Math.round(m * 2) / 2).replace('.', ',');
+  if (u === 'frei') return `Alle ${set.n} SuS auf ${fmt(aw - 2)} × ${fmt(set.B - 2)} m` + (g.fang ? `, ${g.fang} Fänger` : '');
+  if (u === 'ecken') return `4 Teams à ${Math.floor(set.n / 4)}–${Math.ceil(set.n / 4)} SuS in den Ecken`;
+  const maxS = Math.max(...auf.spieler), minS = Math.min(...auf.spieler);
+  const groesse = `${fmt(Math.max(auf.zellen[0].w, auf.zellen[0].h))} × ${fmt(Math.min(auf.zellen[0].w, auf.zellen[0].h))} m`;
+  let t = `${auf.k} ${auf.k === 1 ? EINHEIT[u] : EINHEIT_PL[u]}`;
+  if (u === 'feld') {
+    const imFeld = Math.min(g.per, maxS), j = g.j || 0, team = Math.floor((imFeld - j) / 2);
+    t += ` · ${team} gegen ${team}${j ? ` + ${j} Joker` : ''} · je ca. ${groesse}`;
+    const wechsel = maxS - g.per, wMin = Math.max(0, minS - g.per);
+    if (wechsel > 0) {
+      const anz = wMin === wechsel ? `${wechsel}` : `${wMin}–${wechsel}`;
+      t += auf.k === 1 ? ` · ${anz} SuS warten: Wechsel nach jeder Runde` : ` · je Feld ${anz} Wechsler`;
+      if (wechsel >= g.per / 2 && auf.k === 1) t += ' oder ganze Halle nutzen';
+    }
+  } else {
+    t += ` à ${minS === maxS ? minS : minS + '–' + maxS} SuS`;
+    if (u !== 'paar') t += ` · je ca. ${groesse}`;
+  }
+  if (auf.eng) t += ' · Platz knapp: Feld kleiner als empfohlen';
+  else if (auf.klein) t += ' · Felder etwas kleiner als empfohlen';
+  else if (auf.need > auf.k && u !== 'feld') t += ` · Platz für ${auf.k} statt ${auf.need}: größere Gruppen`;
+  return t;
+}
+
+/* Material für eine Übung bei aktueller Aufteilung */
+function materialListe(item, set){
+  const aw = set.half ? set.L / 2 : set.L, auf = hallenAufteilung(item, aw, set.B, set.n);
+  return item.m.map(([name, menge, modus]) => {
+    let anz = modus === 'p' ? Math.ceil(set.n * menge) : modus === 'u' ? Math.ceil(menge * auf.k) : menge;
+    return { name, anz };
+  });
+}
+function passtInHalle(item, set){ const aw = set.half ? set.L / 2 : set.L; return !hallenAufteilung(item, aw, set.B, set.n).eng; }
+
+const SPORT = { fb:'Fußball', bb:'Basketball', hb:'Handball', vb:'Volleyball' };
+const PHASE = { w:'Erwärmung', u:'Übungen & Technik', s:'Spielformen & Abschluss' };
+const PHASE_KURZ = { w:'Erwärmung', u:'Übung', s:'Spielform' };
+const NIVEAU = { 1:'Kl. 5–7', 2:'Kl. 8–10', 3:'Oberstufe' };
+const HALLEN = { einfeld:['Einfeldhalle', 27, 15], zweifeld:['Zweifeldhalle', 44, 22], dreifeld:['Dreifeldhalle', 45, 27], eigen:['Eigene Maße', null, null] };
+const SLOTS = [['1./2. Stunde','7:45','9:15'],['3./4. Stunde','9:40','11:10'],['5./6. Stunde','11:30','13:05'],['7./8. Stunde','14:00','15:30'],['9./10. Stunde','15:40','17:05']];
+const UMZIEHEN = 5;
+const ICON = {
+  plus:'<svg class="sym" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
+  haken:'<svg class="sym" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>',
+  hoch:'<svg class="sym" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg>',
+  runter:'<svg class="sym" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>',
+  weg:'<svg class="sym" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>'
+};
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const NACH_ID = Object.fromEntries(UEBUNGEN.map(u => [u.id, u]));
+
+let set = { sport:'hb', lv:2, n:24, halle:'dreifeld', L:45, B:27, half:false, slot:0, netto:75 };
+let plan = [];
+let plaene = {};
+let ui = { phase:'w', suche:'', fokus:'', passend:true };
+try { const z = JSON.parse(localStorage.getItem('dsp-zustand') || 'null'); if (z) { Object.assign(set, z.set || {}); plan = (z.plan || []).filter(p => NACH_ID[p.id]); plaene = z.plaene || {}; Object.assign(ui, z.ui || {}); } } catch (e) {}
+function merken(){ try { localStorage.setItem('dsp-zustand', JSON.stringify({ set, plan, ui, plaene })); } catch (e) {} }
+
+/* ---------- Hilfen ---------- */
+function minuten(hhmm){ const [h, m] = hhmm.split(':').map(Number); return h * 60 + m; }
+function uhr(min){ return Math.floor(min / 60) + ':' + String(min % 60).padStart(2, '0'); }
+function geordnet(){ return ['w','u','s'].flatMap(p => plan.filter(b => NACH_ID[b.id].p === p)); }
+function zeiten(){ let t = minuten(SLOTS[set.slot][1]) + UMZIEHEN; return geordnet().map(b => { const a = t; t += b.t; return { ...b, von:a, bis:t }; }); }
+function summe(){ return plan.reduce((a, b) => a + b.t, 0); }
+function imPlan(id){ return plan.some(b => b.id === id); }
+function fundus(phase){ return UEBUNGEN.filter(u => (u.s === set.sport || u.s === 'all') && u.p === phase); }
+function passt(u){ return u.lv.includes(set.lv) && passtInHalle(u, set); }
+function fokusListe(){ const f = new Set(); UEBUNGEN.filter(u => u.s === set.sport).forEach(u => u.f.forEach(x => f.add(x))); return [...f]; }
+function toast(t){ const el = $('#toast'); el.textContent = t; el.classList.add('an'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('an'), 2600); }
+
+/* ---------- Einstellungen ---------- */
+function renderEinstellungen(){
+  $('#sportWahl').innerHTML = Object.entries(SPORT).map(([k, v]) => `<button type="button" data-sport="${k}" aria-pressed="${set.sport === k}">${v}</button>`).join('');
+  $('#niveauWahl').innerHTML = Object.entries(NIVEAU).map(([k, v]) => `<button type="button" data-lv="${k}" aria-pressed="${set.lv == k}">${v}</button>`).join('');
+  $('#nWert').textContent = set.n; $('#nRegler').value = set.n;
+  $('#slotWahl').innerHTML = SLOTS.map((s, i) => `<option value="${i}" ${i == set.slot ? 'selected' : ''}>${s[0]} · ${s[1]}–${s[2]}</option>`).join('');
+  $('#netto').value = set.netto;
+  $('#hallenWahl').innerHTML = Object.entries(HALLEN).map(([k, v]) => `<option value="${k}" ${set.halle === k ? 'selected' : ''}>${v[0]}${v[1] ? ` (${v[1]} × ${v[2]} m)` : ''}</option>`).join('');
+  $('#hallenL').value = set.L; $('#hallenB').value = set.B;
+  document.querySelectorAll('#flaecheWahl button').forEach(b => b.setAttribute('aria-pressed', String(!!+b.dataset.halb === set.half)));
+  const fmt = v => String(v).replace('.', ',');
+  $('#flaecheInfo').textContent = `Nutzbare Fläche: ${fmt(set.half ? set.L / 2 : set.L)} × ${fmt(set.B)} m`;
+}
+
+/* ---------- Fundus ---------- */
+function renderFundus(){
+  $('#phasenWahl').innerHTML = Object.entries(PHASE).map(([k, v]) => `<button type="button" role="tab" data-phase="${k}" aria-pressed="${ui.phase === k}" aria-selected="${ui.phase === k}">${v} <span style="opacity:.6">${fundus(k).length}</span></button>`).join('');
+  const fl = fokusListe();
+  if (ui.fokus && !fl.includes(ui.fokus) && !['Laufen','Reaktion','Mobilisation','Kräftigung','Kooperation'].includes(ui.fokus)) ui.fokus = '';
+  const alleF = ui.phase === 'w' ? [...new Set([...fl, 'Laufen', 'Reaktion', 'Mobilisation'])] : fl;
+  $('#fokusFilter').innerHTML = `<button type="button" class="chip" data-fokus="" aria-pressed="${!ui.fokus}">Alle</button>` + alleF.map(f => `<button type="button" class="chip" data-fokus="${esc(f)}" aria-pressed="${ui.fokus === f}">${esc(f)}</button>`).join('');
+  $('#nurPassend').checked = ui.passend;
+  const q = ui.suche.trim().toLowerCase();
+  let liste = fundus(ui.phase).filter(u => (!ui.fokus || u.f.includes(ui.fokus)) && (!q || (u.n + ' ' + u.k + ' ' + u.f.join(' ')).toLowerCase().includes(q)) && (!ui.passend || passt(u)));
+  liste.sort((a, b) => (a.s === 'all') - (b.s === 'all'));
+  if (!liste.length) { $('#raster').innerHTML = `<div class="leer" style="grid-column:1/-1">Keine passende Form gefunden. Filter lockern oder „Nur passend“ ausschalten.</div>`; return; }
+  $('#raster').innerHTML = liste.map(u => {
+    const drin = imPlan(u.id), eng = !passtInHalle(u, set), lvOk = u.lv.includes(set.lv);
+    return `<article class="karte kachel" tabindex="0" data-detail="${u.id}" aria-label="${esc(u.n)}">
+      <div class="bild">${hallenSVG(u, set, { nummern:false, zuschnitt:true }).svg}</div>
+      <div class="text"><h3>${esc(u.n)}</h3><p>${esc(u.k)}</p>
+      <div class="fuss"><span class="chip">${u.t} min</span>${u.s === 'all' ? '<span class="chip">alle Sportarten</span>' : `<span class="chip">${esc(u.f[0])}</span>`}${eng ? '<span class="chip warn">Platz knapp</span>' : ''}${!lvOk ? '<span class="chip warn">anderes Niveau</span>' : ''}
+      <button type="button" class="plus ${drin ? 'drin' : ''}" data-toggle="${u.id}" aria-label="${drin ? 'Aus der Stunde entfernen' : 'Zur Stunde hinzufügen'}">${drin ? ICON.haken : ICON.plus}</button></div></div></article>`;
+  }).join('');
+}
+
+/* ---------- Stunde ---------- */
+function renderStunde(){
+  const z = zeiten(), sum = summe(), basis = Math.max(set.netto, sum);
+  $('#zeitbalken').innerHTML = ['w','u','s'].map(p => { const m = plan.filter(b => NACH_ID[b.id].p === p).reduce((a, b) => a + b.t, 0); return `<i class="${p}" style="width:${m / basis * 100}%"></i>`; }).join('');
+  const rest = set.netto - sum;
+  $('#zeitinfo').innerHTML = `<span><b>${sum}</b> von ${set.netto} min</span><span class="${rest < 0 ? 'ueber' : ''}">${rest >= 0 ? rest + ' min frei' : -rest + ' min zu viel'}</span>`;
+  $('#phasenListe').innerHTML = ['w','u','s'].map(p => {
+    const eintraege = z.filter(b => NACH_ID[b.id].p === p), m = eintraege.reduce((a, b) => a + b.t, 0);
+    return `<div class="phase"><div class="phase-kopf"><span class="punkt" style="background:var(--phase-${p})"></span>${PHASE[p]}<span class="summe">${m} min</span></div>` +
+      (eintraege.length ? eintraege.map(b => { const u = NACH_ID[b.id]; return `<div class="baustein"><span class="uhr">${uhr(b.von)}</span><button type="button" class="name" data-detail="${u.id}" lang="de">${esc(u.n)}</button>
+        <div class="werkzeug"><div class="min"><button type="button" data-zeit="${u.id}" data-d="-1" aria-label="Eine Minute weniger">−</button><span>${b.t}′</span><button type="button" data-zeit="${u.id}" data-d="1" aria-label="Eine Minute mehr">+</button></div>
+        <button type="button" data-schieb="${u.id}" data-d="-1" aria-label="Nach oben">${ICON.hoch}</button><button type="button" data-schieb="${u.id}" data-d="1" aria-label="Nach unten">${ICON.runter}</button><button type="button" data-toggle="${u.id}" aria-label="Entfernen">${ICON.weg}</button></div></div>`; }).join('')
+      : `<div class="leerzeile">Noch nichts gewählt – im Fundus „${PHASE[p]}“ auf + tippen.</div>`) + '</div>';
+  }).join('');
+  const fl = fokusListe();
+  const alt = $('#schwerpunkt').value;
+  $('#schwerpunkt').innerHTML = `<option value="">Gemischt</option>` + fl.map(f => `<option ${alt === f ? 'selected' : ''}>${esc(f)}</option>`).join('');
+  $('#mobilText').textContent = plan.length ? `${plan.length} Bausteine · ${sum}/${set.netto} min` : 'Noch keine Bausteine';
+}
+
+/* ---------- Hallenplan ---------- */
+const LEGENDE = [
+  ['Team A','<circle class="sp sa" cx="10" cy="7" r="5"/>'],['Team B / Fänger','<circle class="sp sb" cx="10" cy="7" r="5"/>'],['Joker / Zuspieler','<circle class="sp sj" cx="10" cy="7" r="5"/>'],['Wechsler / Wartende','<circle class="sw" cx="10" cy="7" r="4.5" style="stroke-width:1.2"/>'],
+  ['Ball','<circle class="ball" cx="10" cy="7" r="3" style="stroke-width:1"/>'],['Hütchen','<path class="kegel" d="M10 2 14 12H6Z"/>'],
+  ['Laufweg','<path class="pf" d="M2 7h14" style="stroke-width:1.3" marker-end="url(#spitzeL)"/>'],['Pass / Wurf','<path class="pf pf-pass" d="M2 7h14" style="stroke-width:1.3;stroke-dasharray:3 2" marker-end="url(#spitzeL)"/>'],['Dribbling / Prellen','<path class="pf" d="M2 7l3-2 3 4 3-4 3 4 2-2" style="stroke-width:1.3" marker-end="url(#spitzeL)"/>']
+];
+function renderLegende(){
+  $('#legende').innerHTML = `<svg width="0" height="0" style="position:absolute"><defs><marker id="spitzeL" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path class="spitze" d="M0 0L10 5L0 10Z" style="fill:var(--text)"/></marker></defs></svg>` +
+    LEGENDE.map(([t, s]) => `<span><svg class="halle" viewBox="0 0 20 14" aria-hidden="true">${s}</svg>${t}</span>`).join('');
+}
+function materialDiff(alt, neu){
+  const a = Object.fromEntries(alt.map(m => [m.name, m.anz])), b = Object.fromEntries(neu.map(m => [m.name, m.anz]));
+  const dazu = neu.filter(m => (a[m.name] || 0) < m.anz).map(m => `${m.anz - (a[m.name] || 0)} ${m.name}`);
+  const weg = alt.filter(m => !(m.name in b)).map(m => m.name);
+  return { dazu, weg };
+}
+function gesamtMaterial(){
+  const g = {};
+  plan.forEach(b => materialListe(NACH_ID[b.id], set).forEach(m => g[m.name] = Math.max(g[m.name] || 0, m.anz)));
+  return Object.entries(g).sort((a, b) => a[0].localeCompare(b[0], 'de'));
+}
+function hpBausteine(){
+  const z = zeiten(); let vorher = [];
+  return z.map((b, i) => {
+    const u = NACH_ID[b.id], mat = materialListe(u, set), { dazu, weg } = materialDiff(vorher, mat);
+    vorher = mat;
+    return { u, b, mat, dazu, weg, i, org: organisation(u, set), svg: hallenSVG(u, set).svg };
+  });
+}
+function renderHallenplan(){
+  const hb = hpBausteine();
+  const f = set.half ? 'halbe' : 'ganze';
+  $('#hpUnter').textContent = hb.length ? `${SPORT[set.sport]} · ${set.n} SuS · ${f} ${HALLEN[set.halle][0]} (${String(set.half ? set.L / 2 : set.L).replace('.', ',')} × ${set.B} m) · ${SLOTS[set.slot][0]}` : 'Wird aus deiner Auswahl erstellt.';
+  $('#druckKnopf').disabled = $('#kopierKnopf').disabled = !hb.length;
+  if (!hb.length) { $('#hpListe').innerHTML = `<div class="leer">Sobald du Bausteine wählst oder einen Vorschlag erstellst, erscheint hier für jede Phase der Hallenaufbau mit Feldern, Gruppen und Material.</div>`; $('#gesamtMaterial').innerHTML = ''; return; }
+  $('#hpListe').innerHTML = hb.map(({ u, b, mat, dazu, weg, i, org, svg }) => `<article class="karte hp">
+    <div class="bild">${svg}</div>
+    <div class="info"><div class="zeile"><span class="chip ph-${u.p}">${PHASE_KURZ[u.p]}</span><span class="zeit">${uhr(b.von)}–${uhr(b.bis)} · ${b.t} min</span></div>
+    <h3>${esc(u.n)}</h3><div class="org">${esc(org)}</div><p style="margin:0;font-size:.92rem">${esc(u.k)}</p>
+    <ol>${u.a.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
+    ${mat.length ? `<div class="mat">${mat.map(m => `<span class="chip">${m.anz} × ${esc(m.name)}</span>`).join('')}</div>` : ''}
+    <p class="umbau" style="margin:0">${i === 0 ? '<b>Aufbau vor Stundenbeginn.</b>' : (dazu.length || weg.length ? `<b>Umbau:</b> ${dazu.length ? 'dazu ' + esc(dazu.join(', ')) : ''}${dazu.length && weg.length ? ' · ' : ''}${weg.length ? 'wegräumen: ' + esc(weg.join(', ')) : ''}` : '<b>Kein Umbau nötig.</b>')}</p>
+    </div></article>`).join('');
+  $('#gesamtMaterial').innerHTML = `<thead><tr><th>Material</th><th>Anzahl</th></tr></thead><tbody>${gesamtMaterial().map(([n, a]) => `<tr><td>${esc(n)}</td><td>${a}</td></tr>`).join('') || '<tr><td>Kein Material nötig</td><td></td></tr>'}</tbody>`;
+}
+function renderQuellen(){
+  $('#quellenListe').innerHTML = Object.values(QUELLEN).map(q => `<li><a href="${q.u}" target="_blank" rel="noopener">${esc(q.n)}</a></li>`).join('');
+  $('#zaehler').textContent = `${UEBUNGEN.length} Übungs- und Spielformen`;
+}
+
+/* ---------- Detail ---------- */
+function oeffneDetail(id){
+  const u = NACH_ID[id], q = QUELLEN[u.q], drin = imPlan(id), mat = materialListe(u, set);
+  $('#dInhalt').innerHTML = `<div class="bild">${hallenSVG(u, set).svg}</div>
+  <div class="text"><button type="button" class="rundknopf zu" data-schliessen aria-label="Schließen">${ICON.weg}</button>
+    <div class="zeile"><span class="chip ph-${u.p}">${PHASE[u.p]}</span><span class="chip">${u.s === 'all' ? 'alle Sportarten' : SPORT[u.s]}</span></div>
+    <h2 id="dTitel">${esc(u.n)}</h2><p>${esc(u.k)}</p>
+    <div><p class="kleintitel">Ablauf</p><ol>${u.a.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>
+    <dl><dt>Dauer</dt><dd>${u.t} min</dd><dt>Niveau</dt><dd>${u.lv.map(l => NIVEAU[l]).join(', ')}</dd><dt>Schwerpunkt</dt><dd>${esc(u.f.join(', '))}</dd><dt>Organisation</dt><dd>${esc(organisation(u, set))}</dd>${mat.length ? `<dt>Material</dt><dd>${esc(mat.map(m => m.anz + ' × ' + m.name).join(', '))}</dd>` : ''}${u.v ? `<dt>Variation</dt><dd>${esc(u.v)}</dd>` : ''}${u.c ? `<dt>Achten auf</dt><dd>${esc(u.c)}</dd>` : ''}</dl>
+    <p class="quelle">Quelle: <a href="${q.u}" target="_blank" rel="noopener">${esc(q.n)}</a>${u.qn ? ` – ${esc(u.qn)}` : ''}</p>
+    <div class="knopfreihe"><button type="button" class="knopf ${drin ? 'zweit' : ''}" data-toggle="${u.id}" data-schliessen>${drin ? 'Aus der Stunde entfernen' : 'Zur Stunde hinzufügen'}</button></div>
+  </div>`;
+  const d = $('#detail'); if (!d.open) d.showModal();
+}
+
+/* ---------- Aktionen ---------- */
+function umschalten(id){
+  if (imPlan(id)) plan = plan.filter(b => b.id !== id);
+  else { plan.push({ id, t: NACH_ID[id].t }); toast(`„${NACH_ID[id].n}“ hinzugefügt`); }
+  plan = geordnet(); alles();
+}
+function vorschlag(){
+  const sp = $('#schwerpunkt').value, r = () => Math.random();
+  const pool = p => UEBUNGEN.filter(u => (u.s === set.sport || u.s === 'all') && u.p === p && passt(u));
+  const wahl = (liste, anz, bevorzugt) => {
+    const a = liste.filter(bevorzugt).sort(() => r() - .5), b = liste.filter(u => !bevorzugt(u)).sort(() => r() - .5);
+    return [...a, ...b].slice(0, anz);
+  };
+  const fok = u => !sp || u.f.includes(sp);
+  const w = [...wahl(pool('w').filter(u => u.s === 'all'), 1, () => true), ...wahl(pool('w').filter(u => u.s !== 'all'), 1, fok)];
+  const ue = wahl(pool('u'), 2, fok);
+  const sPool = pool('s'), abschluss = sPool.filter(u => u.f.includes('Abschlussspiel'));
+  const s1 = wahl(sPool.filter(u => !u.f.includes('Abschlussspiel')), 1, fok);
+  const s2 = abschluss.length ? wahl(abschluss, 1, () => true) : wahl(sPool.filter(u => !s1.includes(u)), 1, fok);
+  let neu = [...w, ...ue, ...s1, ...s2].map(u => ({ id: u.id, t: u.t }));
+  const sum = neu.reduce((a, b) => a + b.t, 0), f = set.netto / sum;
+  neu = neu.map(b => ({ ...b, t: Math.max(4, Math.round(b.t * f)) }));
+  let diff = set.netto - neu.reduce((a, b) => a + b.t, 0);
+  neu[neu.length - 1].t = Math.max(4, neu[neu.length - 1].t + diff);
+  plan = neu; alles();
+  toast(sp ? `Vorschlag mit Schwerpunkt „${sp}“` : 'Vorschlag erstellt');
+}
+
+/* ---------- Druckfassung & Text ---------- */
+function druckHTML(){
+  const hb = hpBausteine(), css = document.getElementById('seitenstil').textContent;
+  const kopf = `${SPORT[set.sport]} · ${NIVEAU[set.lv]} · ${set.n} SuS`;
+  const datum = new Date().toLocaleDateString('de-DE');
+  const genutzt = [...new Set(hb.map(x => x.u.q))].map(k => QUELLEN[k]);
+  return `<!doctype html><html lang="de" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Doppelstunde ${esc(SPORT[set.sport])} ${datum}</title><style>${css}
+  body{padding:1.5rem;max-width:60rem;margin:0 auto;background:#fff}
+  .druck-kopf{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--navy);padding-bottom:.6rem;margin-bottom:1rem;gap:1rem;flex-wrap:wrap}
+  .druck-kopf h1{font-size:1.6rem} .druck-kopf p{margin:0;color:var(--text-2)}
+  table.verlauf{width:100%;border-collapse:collapse;font-size:.92rem;margin-bottom:1.25rem} table.verlauf td,table.verlauf th{border-bottom:1px solid var(--linie);padding:.4rem .5rem;text-align:left;vertical-align:top}
+  .hp{box-shadow:none;break-inside:avoid;page-break-inside:avoid;margin-bottom:1rem}
+  @page{size:A4;margin:12mm} @media print{body{padding:0}.hp{grid-template-columns:1.4fr 1fr}.hinweis-druck{display:none}}
+  </style></head><body>
+  <div class="druck-kopf"><div><p>Schulzentrum Bruchhausen-Vilsen · Sport</p><h1>Doppelstunde ${esc(SPORT[set.sport])}</h1><p>${esc(kopf)} · ${SLOTS[set.slot][0]} (${SLOTS[set.slot][1]}–${SLOTS[set.slot][2]}) · ${set.half ? 'halbe' : 'ganze'} ${HALLEN[set.halle][0]} ${String(set.half ? set.L / 2 : set.L).replace('.', ',')} × ${set.B} m</p></div><p>Lerngruppe: ________ &nbsp; Datum: ________</p></div>
+  <p class="hinweis hinweis-druck">Zum Drucken oder als PDF: Strg/Cmd + P.</p>
+  <table class="verlauf"><thead><tr><th>Zeit</th><th>Phase</th><th>Inhalt</th><th>Organisation</th></tr></thead><tbody>
+  ${hb.map(({ u, b, org }) => `<tr><td>${uhr(b.von)}–${uhr(b.bis)}</td><td>${PHASE_KURZ[u.p]}</td><td><b>${esc(u.n)}</b></td><td>${esc(org)}</td></tr>`).join('')}</tbody></table>
+  <div class="legende">${$('#legende').innerHTML}</div>
+  ${hb.map(({ u, b, mat, dazu, weg, i, org, svg }) => `<article class="karte hp"><div class="bild">${svg}</div><div class="info"><div class="zeile"><span class="chip ph-${u.p}">${PHASE_KURZ[u.p]}</span><span class="zeit">${uhr(b.von)}–${uhr(b.bis)} · ${b.t} min</span></div><h3>${esc(u.n)}</h3><div class="org">${esc(org)}</div><p style="margin:0;font-size:.9rem">${esc(u.k)}</p><ol>${u.a.map(x => `<li>${esc(x)}</li>`).join('')}</ol>${u.c ? `<p style="margin:0;font-size:.85rem"><b>Achten auf:</b> ${esc(u.c)}</p>` : ''}${mat.length ? `<div class="mat">${mat.map(m => `<span class="chip">${m.anz} × ${esc(m.name)}</span>`).join('')}</div>` : ''}<p class="umbau" style="margin:0">${i === 0 ? '<b>Aufbau vor Stundenbeginn.</b>' : (dazu.length || weg.length ? `<b>Umbau:</b> ${dazu.length ? 'dazu ' + esc(dazu.join(', ')) : ''}${dazu.length && weg.length ? ' · ' : ''}${weg.length ? 'wegräumen: ' + esc(weg.join(', ')) : ''}` : '<b>Kein Umbau nötig.</b>')}</p></div></article>`).join('')}
+  <h3 style="margin:1rem 0 .5rem">Material gesamt</h3><table class="gesamt">${gesamtMaterial().map(([n, a]) => `<tr><td>${esc(n)}</td><td>${a}</td></tr>`).join('')}</table>
+  <p class="hinweis" style="margin-top:1rem">Quellen: ${genutzt.map(q => esc(q.n)).join('; ')}</p>
+  </body></html>`;
+}
+function textFassung(){
+  const z = zeiten(), zeilen = [`Doppelstunde ${SPORT[set.sport]} – ${NIVEAU[set.lv]}, ${set.n} SuS, ${SLOTS[set.slot][0]}`, ''];
+  z.forEach(b => { const u = NACH_ID[b.id]; zeilen.push(`${uhr(b.von)}–${uhr(b.bis)}  ${PHASE_KURZ[u.p]}: ${u.n} (${b.t} min)`, `   ${organisation(u, set)}`, `   ${u.k}`); });
+  zeilen.push('', 'Material: ' + gesamtMaterial().map(([n, a]) => `${a} × ${n}`).join(', '));
+  return zeilen.join('\n');
+}
+
+/* ---------- Speichern (nur in diesem Browser) ---------- */
+let db = null, uid = null, gespeichert = [];
+async function speicherStart(){
+  $('#speicherOrt').textContent = db ? 'Gespeichert in deinem Konto – auf iPad und Handy verfügbar.' : 'Gespeichert in diesem Browser.';
+  ladeListe();
+}
+async function ladeListe(){
+  if (db) { try { const snap = await db.collection('data/users/' + uid).get(); gespeichert = snap.docs.map(d => ({ id: d.id, ...d.data() })); } catch (e) { gespeichert = []; } }
+  else { try { gespeichert = JSON.parse(localStorage.getItem('dsp-stunden') || '[]'); } catch (e) { gespeichert = []; } }
+  gespeichert.sort((a, b) => (b.zeit || 0) - (a.zeit || 0));
+  $('#gespeichert').innerHTML = gespeichert.map(s => `<div class="baustein" style="grid-template-columns:1fr auto"><button type="button" class="name" data-laden="${esc(s.id)}">${esc(s.name)} <span class="hinweis" style="font-weight:400">· ${esc(SPORT[s.set?.sport] || '')}</span></button><div class="werkzeug"><button type="button" data-loeschen="${esc(s.id)}" aria-label="Löschen">${ICON.weg}</button></div></div>`).join('');
+}
+async function speichern(){
+  if (!plan.length) { toast('Erst Bausteine wählen'); return; }
+  const name = $('#stundenName').value.trim() || `${SPORT[set.sport]} ${new Date().toLocaleDateString('de-DE')}`;
+  const eintrag = { name: name.slice(0, 80), set: { ...set }, plan: plan.map(b => ({ id: b.id, t: b.t })), zeit: Date.now() };
+  const id = 's' + Date.now().toString(36);
+  try {
+    if (db) await db.collection('data/users/' + uid).doc(id).set(eintrag);
+    else { const l = JSON.parse(localStorage.getItem('dsp-stunden') || '[]'); l.push({ id, ...eintrag }); localStorage.setItem('dsp-stunden', JSON.stringify(l)); }
+    $('#stundenName').value = ''; toast('Stunde gespeichert'); ladeListe();
+  } catch (e) { toast('Speichern hat nicht geklappt'); }
+}
+async function loeschen(id){
+  try { if (db) await db.collection('data/users/' + uid).doc(id).delete(); else localStorage.setItem('dsp-stunden', JSON.stringify(gespeichert.filter(s => s.id !== id))); } catch (e) {}
+  ladeListe();
+}
+
+/* ---------- Ereignisse ---------- */
+document.addEventListener('click', async e => {
+  const t = e.target.closest('button,article,a'); if (!t) return;
+  const d = t.dataset;
+  if (d.sport) { if (d.sport !== set.sport) { plaene[set.sport] = plan; plan = (plaene[d.sport] || []).filter(b => NACH_ID[b.id]); set.sport = d.sport; ui.fokus = ''; } alles(); }
+  else if (d.lv) { set.lv = +d.lv; alles(); }
+  else if (d.halb !== undefined) { set.half = d.halb === '1'; alles(); }
+  else if (d.phase) { ui.phase = d.phase; renderFundus(); merken(); }
+  else if (d.fokus !== undefined) { ui.fokus = d.fokus; renderFundus(); merken(); }
+  else if (d.toggle) { e.stopPropagation(); umschalten(d.toggle); if (d.schliessen !== undefined) $('#detail').close(); }
+  else if (d.schliessen !== undefined) $('#detail').close();
+  else if (d.detail) oeffneDetail(d.detail);
+  else if (d.zeit) { const b = plan.find(x => x.id === d.zeit); b.t = Math.max(1, Math.min(60, b.t + +d.d)); alles(); }
+  else if (d.schieb) { const g = geordnet(), i = g.findIndex(x => x.id === d.schieb), j = i + +d.d; if (j >= 0 && j < g.length && NACH_ID[g[j].id].p === NACH_ID[g[i].id].p) { [g[i], g[j]] = [g[j], g[i]]; plan = g; alles(); } }
+  else if (d.laden) { const s = gespeichert.find(x => x.id === d.laden); if (s) { plaene[set.sport] = plan; Object.assign(set, s.set); plan = (s.plan || []).filter(b => NACH_ID[b.id]); alles(); toast(`„${s.name}“ geladen`); } }
+  else if (d.loeschen) loeschen(d.loeschen);
+});
+$('#raster').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset.detail) { e.preventDefault(); oeffneDetail(e.target.dataset.detail); } });
+$('#detail').addEventListener('click', e => { if (e.target === $('#detail')) $('#detail').close(); });
+const setN = v => { set.n = Math.max(6, Math.min(36, v)); alles(); };
+$('#nMinus').onclick = () => setN(set.n - 1); $('#nPlus').onclick = () => setN(set.n + 1);
+$('#nRegler').oninput = e => { set.n = +e.target.value; $('#nWert').textContent = set.n; clearTimeout(setN.t); setN.t = setTimeout(() => setN(set.n), 120); };
+$('#slotWahl').onchange = e => { set.slot = +e.target.value; alles(); };
+$('#netto').onchange = e => { set.netto = Math.max(30, Math.min(95, +e.target.value || 75)); alles(); };
+$('#hallenWahl').onchange = e => { set.halle = e.target.value; const h = HALLEN[set.halle]; if (h[1]) { set.L = h[1]; set.B = h[2]; } alles(); };
+const masse = () => { const L = +$('#hallenL').value, B = +$('#hallenB').value; if (L >= 10 && B >= 8) { set.L = Math.min(60, L); set.B = Math.min(40, B); set.halle = Object.keys(HALLEN).find(k => HALLEN[k][1] === set.L && HALLEN[k][2] === set.B) || 'eigen'; alles(); } };
+$('#hallenL').onchange = masse; $('#hallenB').onchange = masse;
+$('#suche').oninput = e => { ui.suche = e.target.value; renderFundus(); };
+$('#nurPassend').onchange = e => { ui.passend = e.target.checked; renderFundus(); merken(); };
+$('#zufallKnopf').onclick = () => { const k = [...document.querySelectorAll('#raster [data-detail]')]; if (k.length) oeffneDetail(k[Math.floor(Math.random() * k.length)].dataset.detail); };
+$('#vorschlagKnopf').onclick = vorschlag;
+$('#leerenKnopf').onclick = () => { plan = []; alles(); toast('Stunde geleert'); };
+$('#speichernKnopf').onclick = speichern;
+$('#kopierKnopf').onclick = async () => { const t = textFassung(); try { await navigator.clipboard.writeText(t); toast('Text kopiert'); } catch (e) { const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); toast('Text kopiert'); } catch (x) { toast('Kopieren nicht möglich'); } ta.remove(); } };
+$('#druckKnopf').onclick = async () => {
+  const html = druckHTML(), name = `Doppelstunde_${SPORT[set.sport]}_${new Date().toISOString().slice(0, 10)}.html`;
+  try {
+    const url = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+    const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+    toast('Gespeichert – Datei öffnen und drucken');
+  } catch (e) { toast('Speichern nicht möglich – „Als Text kopieren“ nutzen'); }
+};
+/* Hell/Dunkel */
+function design(m){ const r = document.documentElement; if (m) { r.dataset.theme = m; r.dataset.design = m === 'dark' ? 'dunkel' : 'hell'; } }
+try { design(localStorage.getItem('dsp-design')); } catch (e) {}
+$('#designKnopf').onclick = () => { const dunkel = document.documentElement.dataset.theme ? document.documentElement.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; const m = dunkel ? 'light' : 'dark'; design(m); try { localStorage.setItem('dsp-design', m); } catch (e) {} };
+new IntersectionObserver(([e]) => $('#leisteTitel').classList.toggle('sichtbar', !e.isIntersecting)).observe($('#kopf h1'));
+
+function alles(){ renderEinstellungen(); renderFundus(); renderStunde(); renderHallenplan(); merken(); }
+/* Beispielstunde beim ersten Öffnen, damit der Hallenplan sofort sichtbar ist */
+let gesehen = false; try { gesehen = !!localStorage.getItem('dsp-gesehen'); } catch (e) {}
+if (!plan.length && !gesehen) {
+  plan = [{ id:'al-w9', t:6 }, { id:'hb-w1', t:8 }, { id:'hb-u1', t:10 }, { id:'hb-u6', t:14 }, { id:'hb-s1', t:15 }, { id:'hb-s3', t:22 }];
+  try { localStorage.setItem('dsp-gesehen', '1'); } catch (e) {}
+}
+renderLegende(); renderQuellen(); alles(); speicherStart();
+
+</script>
+
+</body></html>
