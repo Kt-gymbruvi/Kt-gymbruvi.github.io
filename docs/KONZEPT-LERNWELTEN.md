@@ -328,7 +328,8 @@ Gebaut und im Browser durchgespielt (alle 11 Orte über die Oberfläche gelöst,
 - **Spieler** `lernen/welt/spieler.js` + `welt.css`: Karte (SVG, auf dem Handy als Liste), Rucksack, Sperren mit
   Hinweis „gibt es: …“, Fortschritt im `localStorage`, Fortschrittscode (`SPUR-…`), Forschertagebuch mit
   Druckansicht, Lehrkraft-Leiste (nur angemeldet: Lösungen zeigen, alle Orte öffnen), Förderort-Hinweis nach zwei
-  Fehlversuchen.
+  Fehlversuchen. Seit 10.12.2026: „Neu beginnen“ (alles zurücksetzen, Tagebuch wahlweise behalten) und
+  „Ort wiederholen“ (einen erledigten Ort neu durchlaufen; andere Orte und Tagebuch bleiben).
 - **Aufgabentypen:** `text`, `auswahl` (eine oder mehrere richtig, Erklärung je Antwort), `zahl` (Toleranz,
   typische Fehler mit eigener Rückmeldung), `code`, `reihenfolge`, `zuordnung`, `streit` (Argumente können eine
   Fähigkeit verlangen), `labor` (Lernangebot eingebettet, Leiste darin ausgeblendet), `tagebuch` (Kriterien zur

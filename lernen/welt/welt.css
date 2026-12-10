@@ -85,6 +85,13 @@
 .w-knopf.leise:hover {
   background: var(--schwebe);
 }
+.w-knopf.gefahr {
+  background: var(--flaeche-2);
+  color: var(--fehler);
+}
+.w-knopf.gefahr:hover {
+  background: var(--druecken);
+}
 .w-knopf.klein {
   min-height: 2.25rem;
   padding: 0.25rem 0.9rem;

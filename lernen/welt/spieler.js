@@ -48,6 +48,7 @@
     stift: '<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>',
     drucken: '<path d="M7 9V3h10v6"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v7H7z"/>',
     rede: '<path d="M4 5h16v11H9l-5 4z"/>',
+    neu: '<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/>',
     'w-sonne': '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
     'w-haus': '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
     'w-netz': '<circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><circle cx="12" cy="13" r="2"/><path d="M12 7.5V11M10.5 14.5l-4 2M13.5 14.5l4 2M7.5 18h9"/>',
@@ -243,7 +244,8 @@
               'div',
               { class: 'w-knopfzeile' },
               el('a', { class: 'w-knopf zweit klein', href: '#gutachten' }, sym('stift'), 'Tagebuch ansehen'),
-              el('button', { class: 'w-knopf leise klein', type: 'button', onclick: fortschrittFenster, text: 'Fortschrittscode' })
+              el('button', { class: 'w-knopf leise klein', type: 'button', onclick: fortschrittFenster, text: 'Fortschrittscode' }),
+              el('button', { class: 'w-knopf leise klein', type: 'button', onclick: neuBeginnenFenster }, sym('neu'), 'Neu beginnen')
             )
           )
         )
@@ -391,6 +393,93 @@
     d.showModal()
   }
 
+  /* ----- Fortschritt zurücksetzen ----- */
+  /** Kleines Bestätigungsfenster; knoepfe: [{ text, klasse, aktion }] – „Abbrechen“ kommt immer dazu */
+  function bestaetigen(titel, absaetze, knoepfe) {
+    const d = el(
+      'dialog',
+      { class: 'w-fenster', 'aria-label': titel },
+      el('h2', { text: titel }),
+      ...absaetze.map((t) => el('p', { html: t })),
+      el(
+        'div',
+        { class: 'w-knopfzeile' },
+        ...knoepfe.map((k) =>
+          el('button', {
+            class: 'w-knopf ' + (k.klasse || ''),
+            type: 'button',
+            text: k.text,
+            onclick: () => {
+              d.close()
+              k.aktion()
+            },
+          })
+        ),
+        el('button', { class: 'w-knopf leise', type: 'button', text: 'Abbrechen', onclick: () => d.close() })
+      )
+    )
+    d.addEventListener('close', () => d.remove())
+    document.body.append(d)
+    d.showModal()
+  }
+
+  function neuBeginnenFenster() {
+    const eintraege = Object.values(zustand.tagebuch).filter((t) => String(t).trim()).length
+    bestaetigen(
+      'Neu beginnen',
+      [
+        'Alle Orte werden wieder verschlossen bzw. unerledigt, der Rucksack wird geleert. Du startest am Anfang der Karte.',
+        eintraege
+          ? `Dein Forschertagebuch hat <strong>${eintraege} ${eintraege === 1 ? 'Eintrag' : 'Einträge'}</strong>. Du kannst es behalten (deine Texte stehen dann schon in den Feldern) oder mitlöschen – zum Beispiel, wenn nach dir jemand anderes an diesem Gerät arbeitet. Sichere es vorher über „Tagebuch ansehen“ als PDF, wenn du es noch brauchst.`
+          : 'Dein Forschertagebuch ist noch leer.',
+        'Das lässt sich nicht rückgängig machen. Nur ein vorher notierter Fortschrittscode stellt die erledigten Orte wieder her.',
+      ],
+      [
+        eintraege ? { text: 'Neu beginnen, Tagebuch behalten', klasse: 'zweit', aktion: () => zuruecksetzen(false) } : null,
+        { text: eintraege ? 'Alles löschen, auch das Tagebuch' : 'Neu beginnen', klasse: 'gefahr', aktion: () => zuruecksetzen(true) },
+      ].filter(Boolean)
+    )
+  }
+
+  function zuruecksetzen(mitTagebuch) {
+    const tagebuch = mitTagebuch ? {} : zustand.tagebuch
+    zustand = leer()
+    zustand.tagebuch = tagebuch
+    if (mitTagebuch) {
+      try {
+        localStorage.removeItem(SPEICHER)
+      } catch {
+        /* gesperrter Speicher: nichts zu löschen */
+      }
+    } else speichern()
+    geheZu('')
+    window.scrollTo(0, 0)
+  }
+
+  /** Einen erledigten Ort noch einmal durchlaufen; Tagebuch und andere Orte bleiben */
+  function ortNeuFenster(o) {
+    bestaetigen(
+      o.name + ' wiederholen',
+      [
+        'Du durchläufst diesen Ort noch einmal von vorn. Deine Tagebuch-Einträge bleiben erhalten, ebenso alle anderen erledigten Orte.',
+        (o.gibt || []).length ? 'Bis du den Ort erneut schaffst, fehlt die Fähigkeit von hier im Rucksack. Orte, die du damit schon erledigt hast, bleiben erledigt.' : '',
+      ].filter(Boolean),
+      [
+        {
+          text: 'Ort wiederholen',
+          aktion: () => {
+            delete zustand.fertig[o.id]
+            delete zustand.schritt[o.id]
+            for (const k of Object.keys(zustand.fehler)) if (k.startsWith(o.id + ':')) delete zustand.fehler[k]
+            speichern()
+            zeigeOrt(o)
+            window.scrollTo(0, 0)
+          },
+        },
+      ]
+    )
+  }
+
   /* ----- Ein Ort ----- */
   function zeigeOrt(o) {
     document.title = o.name + ' – ' + W.titel
@@ -485,7 +574,8 @@
         'div',
         { class: 'w-knopfzeile' },
         o.art === 'finale' ? el('a', { class: 'w-knopf', href: '#gutachten' }, sym('drucken'), 'Gutachten ansehen') : el('a', { class: 'w-knopf', href: '#' }, sym('karte'), 'Zur Karte'),
-        o.art === 'finale' ? el('a', { class: 'w-knopf zweit', href: '#' }, 'Zur Karte') : null
+        o.art === 'finale' ? el('a', { class: 'w-knopf zweit', href: '#' }, 'Zur Karte') : null,
+        el('button', { class: 'w-knopf leise', type: 'button', onclick: () => ortNeuFenster(o) }, sym('neu'), 'Ort wiederholen')
       )
     )
     return k
