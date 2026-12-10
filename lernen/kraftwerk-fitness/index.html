@@ -318,7 +318,7 @@ const FOC={ganz:'Ganzkörper',oben:'Oberkörper',unten:'Unterkörper',core:'Rump
 const LV=['Einsteiger','Fortgeschritten','Profi'];
 
 /* ============ ÜBUNGEN ============ */
-/* Flags: c Grundübung, t auf Zeit, u einseitig, w Aufwärmen, d Cool-down, n ohne Sack, 1 ein Gewicht, x explosiv */
+/* Flags: f Bewegung zur Seite (Hinweis an der Figur), c Grundübung, t auf Zeit, u einseitig, w Aufwärmen, d Cool-down, n ohne Sack, 1 ein Gewicht, x explosiv */
 const EX=[];
 const slug=s=>s.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 function X(n,eq,slot,mu,ty,lv,an,fl,how,tip){EX.push({id:slug(n),n,eq,slot,mu:mu.split(' '),ty,lv,an,fl:fl||'',how,tip})}
@@ -338,17 +338,17 @@ X('Ausfallschritt vorwärts','kg','knee','beine po','kraft',1,'lunge','cu','Gro�
 X('Ausfallschritt rückwärts','kg','knee','beine po','kraft',1,'lunge','cuw','Großer Schritt nach hinten, beide Knie etwa 90°. Zurück in den Stand.','Knieschonender als vorwärts – gut für Einsteiger.');
 X('Bulgarian Split Squat','kg','knee','beine po','kraft',2,'lunge','cu','Hinteren Fuß auf Stuhl oder Sofa legen. Vorderes Bein beugen, bis der Oberschenkel waagrecht ist, dann hochdrücken.','Vorderen Fuß weit genug vorn aufsetzen, damit das Knie stabil bleibt.');
 X('Sprung-Ausfallschritte','kg','knee','beine po cardio','explo',3,'jlunge','x','Aus dem Ausfallschritt hochspringen, in der Luft die Beine wechseln und weich landen.','Sehr intensiv – lieber weniger, dafür saubere Wiederholungen.');
-X('Seitlicher Ausfallschritt','kg','knee','beine po','kraft',1,'squat','uw','Breiter Stand, Gewicht auf ein Bein verlagern und dieses beugen, das andere bleibt gestreckt. Seite wechseln.','Dehnt gleichzeitig die Innenseite der Oberschenkel.');
+X('Seitlicher Ausfallschritt','kg','knee','beine po','kraft',1,'squat','uwf','Breiter Stand, Gewicht auf ein Bein verlagern und dieses beugen, das andere bleibt gestreckt. Seite wechseln.','Dehnt gleichzeitig die Innenseite der Oberschenkel.');
 X('Wandsitzen','kg','knee','beine','kraft',1,'wallsit','t','Rücken an die Wand, Knie im 90°-Winkel. Position halten.','Gleichmäßig weiteratmen, Gewicht auf den Fersen.');
 X('Pistol Squat (assistiert)','kg','knee','beine po core','kraft',3,'pistol','cu','Auf einem Bein stehen, das freie Bein nach vorn strecken und tief beugen. Bei Bedarf am Türrahmen festhalten.','Langsam absenken – gerade die Abwärtsphase baut Kraft auf.');
 X('Step-up auf Stuhl','kg','knee','beine po','kraft',1,'stepup','u','Einen Fuß komplett auf einen stabilen Stuhl stellen und über dieses Bein hochdrücken, ohne mit dem hinteren Fuß abzustoßen.','Der Stuhl muss rutschfest stehen.');
 X('Glute Bridge','kg','hinge','po core','kraft',1,'bridge','w','Rückenlage, Füße hüftbreit aufgestellt. Hüfte hochdrücken, bis Schultern, Hüfte und Knie eine Linie bilden, oben 1 s halten.','Über die Fersen drücken und den Po aktiv anspannen.');
 X('Einbeinige Glute Bridge','kg','hinge','po core','kraft',2,'sbridge','u','Wie die Glute Bridge, ein Bein bleibt gestreckt in der Luft. Hüfte gerade halten.','Becken nicht zur Seite kippen lassen.');
 X('Superman','kg','pull','ruecken po','kraft',1,'superman','','Bauchlage, Arme nach vorn. Arme, Brust und Beine gleichzeitig anheben, 2 s halten, absenken.','Blick zum Boden, der Nacken bleibt lang.');
-X('Y-T-W-Raises','kg','pull','ruecken schulter','kraft',1,'superman','w','Bauchlage, Arme nacheinander in Y-, T- und W-Position anheben und kurz halten.','Schulterblätter bewusst nach hinten-unten ziehen.');
+X('Y-T-W-Raises','kg','pull','ruecken schulter','kraft',1,'superman','wf','Bauchlage, Arme nacheinander in Y-, T- und W-Position anheben und kurz halten.','Schulterblätter bewusst nach hinten-unten ziehen.');
 X('Rudern unter dem Tisch','kg','pull','ruecken bizeps','kraft',2,'invrow','c','Unter einen stabilen Tisch legen, Tischkante greifen, Körper gestreckt. Brust zur Kante ziehen und kontrolliert ablassen.','Tisch vorher auf Stabilität prüfen. Füße näher heranstellen = leichter.');
 X('Unterarmstütz (Plank)','kg','core','core schulter','core',1,'plank','tw','Unterarme unter den Schultern, Körper gerade wie ein Brett. Position halten.','Po anspannen und den Bauchnabel leicht einziehen.');
-X('Seitstütz','kg','core','core','core',1,'plank','tu','Seitlich auf einen Unterarm stützen, Körper gerade, Hüfte oben halten. Seite wechseln.','Ellbogen direkt unter der Schulter.');
+X('Seitstütz','kg','core','core','core',1,'plank','tuf','Seitlich auf einen Unterarm stützen, Körper gerade, Hüfte oben halten. Seite wechseln.','Ellbogen direkt unter der Schulter.');
 X('Crunches','kg','core','core','core',1,'crunch','','Rückenlage, Beine aufgestellt. Schultern vom Boden abheben und die Rippen Richtung Becken rollen.','Kinn nicht auf die Brust ziehen – Faustbreit Abstand.');
 X('Fahrrad-Crunch','kg','core','core','core',1,'bicycle','','Rückenlage, abwechselnd Ellbogen zum gegenüberliegenden Knie führen, das andere Bein strecken.','Langsam und kontrolliert ist wirkungsvoller als schnell.');
 X('Beinheben liegend','kg','core','core','core',1,'legraise','','Rückenlage, Beine gestreckt. Beine bis senkrecht anheben und langsam wieder senken, ohne den Boden zu berühren.','Unterer Rücken bleibt am Boden – Hände bei Bedarf unter das Becken.');
@@ -362,12 +362,12 @@ X('Plank Up-Downs','kg','core','core schulter trizeps','core',2,'updown','t','Vo
 X('Russian Twist','kg','core','core','core',1,'twist','','Sitzend zurücklehnen, Füße leicht anheben. Oberkörper abwechselnd nach links und rechts drehen.','Die Bewegung kommt aus dem Rumpf, nicht nur aus den Armen.');
 X('Mountain Climbers','kg','cardio','cardio core','cardio',1,'climber','tw','Hoher Liegestütz. Knie abwechselnd zügig Richtung Brust ziehen.','Schultern bleiben über den Händen.');
 X('Burpees','kg','cardio','cardio brust beine','cardio',2,'burpee','cx','In die Hocke, Hände auf den Boden, Füße nach hinten springen, zurück in die Hocke und hochspringen.','Einsteiger lassen den Sprung weg und steigen statt zu springen.');
-X('Hampelmann','kg','cardio','cardio','cardio',1,'jack','tw','Im Sprung Beine öffnen und Arme über den Kopf führen, im nächsten Sprung zurück.','Locker auf den Fußballen bleiben.');
+X('Hampelmann','kg','cardio','cardio','cardio',1,'jack','twf','Im Sprung Beine öffnen und Arme über den Kopf führen, im nächsten Sprung zurück.','Locker auf den Fußballen bleiben.');
 X('Skippings','kg','cardio','cardio beine','cardio',1,'run','tw','Auf der Stelle laufen und die Knie bis auf Hüfthöhe ziehen. Arme schwingen mit.','Aufrecht bleiben, schnell vom Boden lösen.');
 X('Anfersen','kg','cardio','cardio','cardio',1,'bkick','tw','Auf der Stelle laufen und die Fersen zum Po ziehen.','Knie zeigen nach unten.');
 X('Schattenboxen','kg','cardio','cardio schulter','cardio',1,'onetwo','tnw','Lockere Boxstellung, Schläge in die Luft – Geraden, Haken, Aufwärtshaken. Leichtfüßig bewegen.','Nach jedem Schlag sofort zurück in die Deckung.');
 X('Bear Crawl','kg','core','core schulter','cardio',2,'bear','t','Vierfüßlerstand, Knie knapp über dem Boden. Gegengleich Hand und Fuß vorwärts setzen.','Rücken flach halten, Knie bleiben in der Luft.');
-X('Skater Jumps','kg','cardio','beine cardio','explo',2,'jlunge','tx','Seitlich von einem Bein aufs andere springen und weich landen, das freie Bein kreuzt hinten.','Erst Stabilität, dann Weite.');
+X('Skater Jumps','kg','cardio','beine cardio','explo',2,'jlunge','txf','Seitlich von einem Bein aufs andere springen und weich landen, das freie Bein kreuzt hinten.','Erst Stabilität, dann Weite.');
 X('Inchworm','kg','mob','ruecken po schulter','mob',1,'inchworm','w','Aus dem Stand nach vorn beugen, Hände aufsetzen und in den Liegestütz laufen, dann zurück und aufrichten.','Beine so gestreckt wie möglich lassen.');
 X('Hüftkreisen','kg','mob','po core','mob',1,'hipcircle','tw','Hände an die Hüfte, große, ruhige Kreise mit dem Becken, nach einer Weile Richtung wechseln.','Oberkörper bleibt ruhig.');
 X('Armkreisen','kg','mob','schulter','mob',1,'armcircle','tw','Arme gestreckt in großen Kreisen vorwärts und rückwärts bewegen.','Von klein nach groß steigern.');
@@ -382,12 +382,12 @@ X('Kobra','kg','mob','core ruecken','mob',1,'cobra','td','Bauchlage, Hände nebe
 X('Wadenheben','kg','acc','beine','kraft',1,'calf','','Aufrecht stehen und langsam auf die Zehenspitzen drücken, oben kurz halten, langsam senken.','Auf einer Treppenstufe wird der Bewegungsweg größer.');
 // Kurzhanteln
 X('Bankdrücken am Boden','kh','push','brust trizeps','kraft',1,'floorpress','c','Rückenlage, Beine aufgestellt. Hanteln über der Brust hochdrücken, bis die Oberarme den Boden berühren absenken.','Schulterblätter zusammenziehen und in den Boden drücken.');
-X('Fliegende am Boden','kh','push','brust','kraft',1,'fly','','Rückenlage, Arme leicht gebeugt über der Brust. In einem Bogen seitlich absenken und zusammenführen.','Ellbogenwinkel bleibt die ganze Zeit gleich.');
+X('Fliegende am Boden','kh','push','brust','kraft',1,'fly','f','Rückenlage, Arme leicht gebeugt über der Brust. In einem Bogen seitlich absenken und zusammenführen.','Ellbogenwinkel bleibt die ganze Zeit gleich.');
 X('Schulterdrücken','kh','push','schulter trizeps','kraft',1,'press','c','Hanteln auf Schulterhöhe, Ellbogen leicht vor dem Körper. Über den Kopf drücken und kontrolliert senken.','Kein Hohlkreuz – Po und Bauch anspannen.');
 X('Arnold Press','kh','push','schulter','kraft',2,'press','','Handflächen zeigen am Start zum Körper. Beim Hochdrücken die Hanteln nach außen drehen.','Bewegung fließend, nicht ruckartig.');
-X('Seitheben','kh','acc','schulter','kraft',1,'raise','','Arme leicht gebeugt seitlich bis auf Schulterhöhe heben und langsam senken.','Leichtes Gewicht, kein Schwung aus dem Körper.');
+X('Seitheben','kh','acc','schulter','kraft',1,'raise','f','Arme leicht gebeugt seitlich bis auf Schulterhöhe heben und langsam senken.','Leichtes Gewicht, kein Schwung aus dem Körper.');
 X('Frontheben','kh','acc','schulter','kraft',1,'raise','','Arme gestreckt vor dem Körper bis Schulterhöhe heben, langsam senken.','Abwechselnd oder beidarmig möglich.');
-X('Reverse Flys','kh','pull','ruecken schulter','kraft',1,'rfly','','Vorgebeugt mit geradem Rücken, Arme leicht gebeugt seitlich anheben, Schulterblätter zusammenziehen.','Daumen zeigen nach vorn.');
+X('Reverse Flys','kh','pull','ruecken schulter','kraft',1,'rfly','f','Vorgebeugt mit geradem Rücken, Arme leicht gebeugt seitlich anheben, Schulterblätter zusammenziehen.','Daumen zeigen nach vorn.');
 X('Vorgebeugtes Rudern','kh','pull','ruecken bizeps','kraft',1,'row','c','Oberkörper etwa 45° vorgebeugt, Rücken gerade. Hanteln zum Bauchnabel ziehen.','Ellbogen eng am Körper, Schulterblätter am Ende zusammenziehen.');
 X('Einarmiges Rudern','kh','pull','ruecken bizeps','kraft',1,'row','cu1','Eine Hand auf Stuhl oder Knie abstützen, mit der anderen die Hantel zur Hüfte ziehen.','Oberkörper nicht verdrehen.');
 X('Renegade Row','kh','pull','ruecken core','kraft',3,'renegade','cu','Hoher Liegestütz auf den Hanteln. Abwechselnd eine Hantel zur Hüfte ziehen.','Füße breit, Hüfte bleibt parallel zum Boden.');
@@ -414,7 +414,7 @@ X('Kurzhantel-Snatch','kh','full','po schulter cardio','explo',3,'snatch','cxu1'
 X('Man Maker','kh','full','brust ruecken beine cardio','explo',3,'burpee','c','Liegestütz auf den Hanteln, beidseitig rudern, aufspringen und über den Kopf drücken.','Eine der härtesten Ganzkörperübungen – Tempo anpassen.');
 X("Farmer's Walk",'kh','carry','core ruecken','kraft',1,'carry','t','Schwere Hanteln seitlich halten und aufrecht gehen.','Schultern unten, kleine kontrollierte Schritte.');
 X('Shrugs','kh','acc','ruecken','kraft',1,'shrug','','Hanteln seitlich, Schultern gerade nach oben ziehen, kurz halten, senken.','Nicht kreisen.');
-X('Aufrechtes Rudern','kh','acc','schulter','kraft',2,'upright','','Hanteln vor dem Körper bis Brusthöhe ziehen, Ellbogen führen.','Nicht höher als Schulterhöhe ziehen.');
+X('Aufrechtes Rudern','kh','acc','schulter','kraft',2,'upright','f','Hanteln vor dem Körper bis Brusthöhe ziehen, Ellbogen führen.','Nicht höher als Schulterhöhe ziehen.');
 X('Wadenheben mit Kurzhanteln','kh','acc','beine','kraft',1,'calf','','Hanteln seitlich, auf die Zehenspitzen drücken, langsam senken.','Volle Bewegung, oben kurz halten.');
 X('Russian Twist mit Kurzhantel','kh','core','core','core',2,'twist','1','Sitzend zurücklehnen, Hantel vor der Brust von Seite zu Seite drehen.','Füße am Boden machen es leichter.');
 X('Holzhacker','kh','core','core schulter','core',2,'chop','u1','Hantel diagonal von oben außen nach unten zur gegenüberliegenden Hüfte ziehen.','Drehung aus dem Rumpf, Knie leicht beugen.');
@@ -433,12 +433,12 @@ X('Gorilla Row','kb','pull','ruecken core','kraft',2,'row','c','Zwei Kettlebells
 X('Kettlebell Schulterdrücken','kb','push','schulter trizeps','kraft',1,'press','cu1','Aus der Rack-Position die Kettlebell über den Kopf drücken.','Unterarm bleibt senkrecht.');
 X('Bottoms-up Press','kb','push','schulter core','kraft',3,'press','u1','Kettlebell kopfüber am Griff halten und balanciert über den Kopf drücken.','Fester Griff, ruhiges Tempo.');
 X('Kettlebell Floor Press','kb','push','brust trizeps','kraft',1,'floorpress','cu1','Rückenlage, Kettlebell über der Brust drücken, Oberarm berührt unten den Boden.','Handgelenk gerade halten.');
-X('Windmill','kb','core','core schulter po','core',3,'windmill','u1','Kettlebell über dem Kopf, Blick zur Glocke. Hüfte seitlich schieben und mit der freien Hand zum Fuß greifen.','Oberer Arm bleibt senkrecht.');
+X('Windmill','kb','core','core schulter po','core',3,'windmill','u1f','Kettlebell über dem Kopf, Blick zur Glocke. Hüfte seitlich schieben und mit der freien Hand zum Fuß greifen.','Oberer Arm bleibt senkrecht.');
 X('Front-Rack-Ausfallschritt','kb','knee','beine po core','kraft',2,'racklunge','cu1','Kettlebell in der Rack-Position, großer Schritt nach hinten, Knie Richtung Boden.','Oberkörper aufrecht, nicht zur Seite kippen.');
 X('Kettlebell Thruster','kb','full','beine schulter cardio','explo',2,'thruster','cx1','Kettlebell vor der Brust, Kniebeuge und aus dem Schwung über den Kopf drücken.','Fließender Übergang.');
 X('Around the World','kb','core','core schulter','core',1,'aroundw','w1','Kettlebell auf Hüfthöhe um den Körper reichen, Hände wechseln hinter dem Rücken.','Hüfte bleibt ruhig.');
 X('Suitcase Carry','kb','carry','core','core',1,'carry','tu1','Eine schwere Kettlebell einseitig tragen und aufrecht gehen.','Nicht zur Seite neigen – der Rumpf hält dagegen.');
-X('Sumo High Pull','kb','full','schulter po ruecken','explo',2,'highpull','cx1','Breiter Stand, Kettlebell aus der Hüftstreckung bis unter das Kinn ziehen.','Ellbogen über die Hände führen.');
+X('Sumo High Pull','kb','full','schulter po ruecken','explo',2,'highpull','cx1f','Breiter Stand, Kettlebell aus der Hüftstreckung bis unter das Kinn ziehen.','Ellbogen über die Hände führen.');
 X('Russian Twist mit Kettlebell','kb','core','core','core',2,'twist','1','Sitzend zurücklehnen, Kettlebell von Seite zu Seite führen.','Ruhig atmen.');
 X('Einbeiniges Kreuzheben mit Kettlebell','kb','hinge','po beine core','kraft',2,'sldl','u1','Kettlebell in der Hand gegenüber dem Standbein, nach vorn neigen, freies Bein nach hinten.','Standknie leicht gebeugt.');
 // Boxsack
@@ -488,7 +488,7 @@ X('Kettlebell Push Press','kb','push','schulter trizeps beine','explo',2,'pushpr
 X('Kettlebell Jerk','kb','push','schulter beine','explo',3,'pushpress1','xu1','Aus der Rack-Position: Dip, explosiver Stoß, zweiter Dip unter die Glocke, dann aufrichten.','Technisch anspruchsvoll – erst den Push Press sicher beherrschen.');
 X('Long Cycle (Clean & Jerk)','kb','full','schulter beine po cardio','explo',3,'cleanpress','cxu1','Clean aus dem Schwung in die Rack-Position und direkt Jerk über den Kopf. Wiederholung für Wiederholung.','Klassische Wettkampfübung im Kettlebell-Sport – gleichmäßige Atmung.');
 X('Front Squat (Kettlebell, Rack)','kb','knee','beine po core','kraft',2,'racksq','cu1','Kettlebell in der Rack-Position an der Schulter, tiefe Kniebeuge und aufrichten.','Einseitige Last trainiert den Rumpf zusätzlich – nicht zur Seite neigen.');
-X('Cossack Squat','kb','knee','beine po','kraft',2,'gsquat','u1','Sehr breiter Stand, Kettlebell vor der Brust. Tief auf ein Bein absenken, das andere bleibt gestreckt, Zehen zeigen nach oben.','Nur so tief, wie die Ferse am Boden bleibt.');
+X('Cossack Squat','kb','knee','beine po','kraft',2,'gsquat','u1f','Sehr breiter Stand, Kettlebell vor der Brust. Tief auf ein Bein absenken, das andere bleibt gestreckt, Zehen zeigen nach oben.','Nur so tief, wie die Ferse am Boden bleibt.');
 X("Waiter's Walk",'kb','carry','schulter core','core',2,'waiter','tu1','Kettlebell mit gestrecktem Arm über dem Kopf halten und langsam gehen.','Bizeps am Ohr, Rippen unten – kein Hohlkreuz.');
 X('Rack Walk','kb','carry','core schulter','core',1,'rackwalk','tu1','Kettlebell in der Rack-Position halten und aufrecht gehen.','Ellbogen am Körper, Handgelenk gerade.');
 X('Figure 8','kb','core','core po','core',2,'fig8','1','Breiter, gebeugter Stand. Kettlebell in einer Acht durch die Beine reichen und dabei die Hand wechseln.','Rücken gerade, das Tempo bestimmt die Kettlebell.');
@@ -702,6 +702,7 @@ function figMarkup(an,eq,fl,ms){
   s+=`<polyline class="fl" points="${pts([j.sh,j.e1,j.h1])}"/>`;
   if(eq==='kh')s+=dumbbell(j.h1,1);
   if(eq==='kb')s+=kettle(j.h1,j.fa1,1);
+  if(fl.includes('f'))s+=`<text x="214" y="14" text-anchor="end" font-size="10" font-weight="600" fill="var(--fig)">Seitenansicht – Bewegung geht zur Seite</text>`;
   if(eq==='bs'&&pt.bag)s+=`<circle cx="${j.h1[0].toFixed(1)}" cy="${j.h1[1].toFixed(1)}" r="6" fill="var(--fig)"/><circle cx="${j.h2[0].toFixed(1)}" cy="${j.h2[1].toFixed(1)}" r="6" fill="var(--figfar)"/>`;
   return s;
 }
@@ -715,7 +716,7 @@ function fig(an,eq,fl,cls){
   svg.innerHTML=figMarkup(an,eq,f.fl,f.off);
   FIGS.add(f);io.observe(svg);return svg;
 }
-function figFor(e,cls){const s=fig(e.an,e.eq,e.fl,cls);if(cls==='crop')s.setAttribute('viewBox','4 28 212 166');s.setAttribute('aria-label','Animation: '+e.n);return s}
+function figFor(e,cls){const s=fig(e.an,e.eq,e.fl,cls);if(cls==='crop')s.setAttribute('viewBox','4 28 212 166');s.setAttribute('aria-label','Animation: '+e.n+(e.fl.includes('f')?' (Seitenansicht, die Bewegung geht zur Seite)':''));return s}
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 let lastT=0;
 function loop(t){
