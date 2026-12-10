@@ -274,7 +274,53 @@ function score(d,g,v){
 // Notenpunkte: ganze Zahl = erreichte 5er-Stufe (77 Rohpunkte → 15 NP)
 function grade(points){return Math.floor(points/5);}
 function fmtNP(n){return Number.isInteger(n)?String(n):n.toFixed(1).replace(".",",");}
-if(typeof module!=="undefined") module.exports={DISCIPLINES,PTS,parseValue,score,grade,fmtValue,fmtNP};
+// ===== Jahrgangsstufen (Klasse 5–11): Vorschlagswerte, aus der LK-Tabelle hochgerechnet (nicht amtlich) =====
+// Faktoren je Gruppe, Index 0..6 = Klasse 5..11, LK = 1,00. Hier anpassen.
+// Zeiten: Faktor > 1 (langsamer). Weiten/Höhen/Bahnen: Faktor < 1 (kürzer).
+const GF={
+  sprint:{m:[1.27,1.24,1.19,1.15,1.11,1.07,1.04],w:[1.22,1.18,1.15,1.12,1.09,1.06,1.03]},
+  lauf:  {m:[1.39,1.33,1.27,1.21,1.16,1.10,1.05],w:[1.30,1.25,1.20,1.15,1.10,1.07,1.03]},
+  weit:  {m:[.61,.66,.72,.78,.84,.90,.95],w:[.68,.73,.78,.84,.89,.93,.97]},
+  hoch:  {m:[.70,.75,.80,.85,.89,.94,.97],w:[.74,.79,.83,.87,.92,.95,.98]},
+  wurf:  {m:[.56,.61,.67,.73,.79,.85,.94],w:[.66,.71,.76,.81,.86,.91,.96]},
+  sr:    {m:[.45,.52,.59,.66,.74,.83,.91],w:[.50,.57,.64,.71,.78,.85,.93]}
+};
+// Zuordnung Disziplin → Faktorgruppe (Annahme: 200/400/Hürden wie Sprint, Dreisprung wie Weitsprung, Stabhoch wie Hochsprung, Diskus/Speer/Schleuderball wie Kugel)
+const GKEY={"100 m":"sprint","200 m":"sprint","400 m":"sprint","Hürden":"sprint","800 m":"lauf","1000 m":"lauf","1500 m":"lauf","3000 m":"lauf","Weitsprung":"weit","Dreisprung":"weit","Hochsprung":"hoch","Stabhochsprung":"hoch","Kugelstoß":"wurf","Diskuswurf":"wurf","Speerwurf":"wurf","Schleuderball":"wurf","Shuttle-Run (20 m)":"sr"};
+// Nicht angebotene Disziplinen je Klasse (Ausdauerwettkämpfe nur ab Klasse 10)
+const GMISS={5:["Stabhochsprung","Dreisprung","Diskuswurf","Speerwurf","3000 m"],6:["Stabhochsprung","Dreisprung","Diskuswurf","Speerwurf","3000 m"],7:["Stabhochsprung","Dreisprung","Diskuswurf","Speerwurf","3000 m"],8:["Stabhochsprung","Dreisprung"],9:["Stabhochsprung","Dreisprung"]};
+function srFromTotal(n){n=Math.max(0,n);let l=1;while(l<SR_BAHNEN.length-1&&n>SR_BAHNEN[l]){n-=SR_BAHNEN[l];l++;}return [l,Math.min(n,SR_BAHNEN[l])];}
+function fmtRaw(x,d){
+  if(d.kind==="d") return x.toFixed(2);
+  if(d.unit==="min"){let m=Math.floor(x/60+1e-9),s=Math.round((x-60*m)*10)/10;if(s>=60){m++;s=0;}return m+":"+(s<10?"0":"")+s.toFixed(1);}
+  return x.toFixed(1);
+}
+function scaleDisc(d,grade){
+  const n=+grade; if(!(n>=5&&n<=11)||d.kind==="ew") return d;
+  const f=GF[GKEY[d.name]]; if(!f) return d;
+  const o={...d};
+  ["m","w"].forEach(g=>{
+    const k=f[g][n-5];
+    if(d.kind==="sr"){
+      const tt=d[g].map(([l,b])=>Math.round(srTotal(l,b)*k));
+      for(let i=1;i<tt.length;i++) if(tt[i]>=tt[i-1]) tt[i]=tt[i-1]-1;
+      o[g]=tt.map(srFromTotal); return;
+    }
+    const p=d.kind==="d"?0.01:0.1;
+    const t=d[g].map(s=>Math.round(parseValue(s)*k/p+1e-9));
+    for(let i=1;i<t.length;i++){
+      if(d.kind==="t"&&t[i]<=t[i-1]) t[i]=t[i-1]+1;
+      if(d.kind==="d"&&t[i]>=t[i-1]) t[i]=t[i-1]-1;
+    }
+    o[g]=t.map(x=>fmtRaw(x*p,d));
+  });
+  if(d.weight){
+    if(d.name==="Kugelstoß"){ o.weight={m:n<=7?"3 kg":n<=10?"4 kg":"5 kg",w:"3 kg"}; o.gnote=". Gerätegewicht ist ein Vorschlag, bitte nach Gerätebestand/Fachkonferenz prüfen."; }
+    else { o.weight={m:"altersgerechtes Gerät",w:"altersgerechtes Gerät"}; o.gnote=". Gewicht je Klasse festlegen; die Werte sind als Vorschlag für leichtere Geräte hochgerechnet."; }
+  }
+  return o;
+}
+if(typeof module!=="undefined") module.exports={DISCIPLINES,PTS,parseValue,score,grade,fmtValue,fmtNP,scaleDisc,GF,GKEY,GMISS};
 </script>
 
 <script>
@@ -285,19 +331,41 @@ if(typeof module!=="undefined") module.exports={DISCIPLINES,PTS,parseValue,score
   const G=["m","w"];
 
   function labelOf(d){return d.label?"Hürden (J: 110 m · M: 100 m)":d.name;}
-  function buildSelect(){
+  // Jahrgangsstufe: LK = Original, Klasse 5–11 = hochgerechneter Vorschlag
+  const gradeSel=(function(){
+    const s=document.createElement("select"); s.id="grade"; s.className=disc.className;
+    [["LK","Leistungskurs (Original-Tabelle)"]].concat([5,6,7,8,9,10,11].map(n=>[String(n),"Klasse "+n+" (Vorschlag)"])).forEach(a=>{const o=document.createElement("option");o.value=a[0];o.textContent=a[1];s.appendChild(o);});
+    const lab=document.createElement("label"); lab.htmlFor="grade"; lab.textContent="Jahrgangsstufe";
+    const ref=document.querySelector('label[for="disc"]')||disc, par=ref.parentNode;
+    par.insertBefore(lab,ref); par.insertBefore(s,ref);
+    return s;
+  })();
+  const gradeNote=document.createElement("p"); gradeNote.className="hint"; gradeNote.style.display="none";
+  gradeSel.parentNode.insertBefore(gradeNote,gradeSel.nextSibling);
+  function availableIn(d,gr){ if(gr==="LK") return true; const n=+gr; if(d.kind==="ew") return n>=10; return !(GMISS[n]||[]).includes(d.name); }
+  function gTag(){return gradeSel.value==="LK"?"":" · Kl. "+gradeSel.value;}
+  function updateGradeNote(){
+    const gr=gradeSel.value; if(gr==="LK"){gradeNote.style.display="none";return;}
+    const miss=DISCIPLINES.filter(d=>!availableIn(d,gr)).map(d=>d.name.split(" (")[0]);
+    gradeNote.textContent="Klasse "+gr+": Werte aus der LK-Tabelle hochgerechnet, Vorschlag und nicht amtlich (Faktoren im Quelltext unter GF anpassbar). Hürdenhöhen/-abstände und Geräte an die Altersstufe anpassen."+(+gr<10?" Ausdauerwettkämpfe erst ab Klasse 10.":" Ausdauerwettkämpfe: Richtwerte unverändert.")+(miss.length?" Nicht angeboten: "+miss.filter(x=>!/athlon|Swim/.test(x)).join(", ")+".":"");
+    gradeNote.style.display="block";
+  }
+  const _vc={};
+  function view(i){const gr=gradeSel.value; if(gr==="LK") return DISCIPLINES[i]; const k=i+"|"+gr; return _vc[k]||(_vc[k]=scaleDisc(DISCIPLINES[i],gr));}
+  function buildSelect(){ const keep=disc.value; disc.innerHTML=""; buildSelect0(); if([...disc.options].some(o=>o.value===keep)) disc.value=keep; }
+  function buildSelect0(){
     ["Lauf","Sprung","Wurf","Ausdauerwettkampf","Ausdauertest"].forEach(gr=>{
       const og=document.createElement("optgroup"); og.label=gr;
-      DISCIPLINES.forEach((d,i)=>{if(d.group===gr){const o=document.createElement("option");o.value=i;o.textContent=labelOf(d);og.appendChild(o);}});
-      disc.appendChild(og);
+      DISCIPLINES.forEach((d,i)=>{if(d.group===gr&&availableIn(d,gradeSel.value)){const o=document.createElement("option");o.value=i;o.textContent=labelOf(d);og.appendChild(o);}});
+      if(og.children.length) disc.appendChild(og);
     });
   }
-  function current(){return DISCIPLINES[+disc.value||0];}
+  function current(){return view(+disc.value||0);}
   function updateMeta(){
     const d=current();
-    $("weight").textContent=d.weight?"Gerät Jungen: "+d.weight.m+" · Mädchen: "+d.weight.w+". U18-Gewicht gilt, wenn der Prüfling jahrgangsmäßig noch zur U18 gehört.":"";
+    $("weight").textContent=d.weight?"Gerät Jungen: "+d.weight.m+" · Mädchen: "+d.weight.w+(d.gnote||". U18-Gewicht gilt, wenn der Prüfling jahrgangsmäßig noch zur U18 gehört."):"";
     $("weight").style.display=d.weight?"block":"none";
-    $("srmodewrap").style.display=d.kind==="sr"?"block":"none"; const srT=d.kind==="sr"&&$("srmode").value==="t"; $("srstep").style.display="none"; val.readOnly=srT; $("bahnwrap").style.display=(d.kind==="sr"&&$("srmode").value==="lb")?"block":"none"; $("opendoc").style.display=(d.kind==="sr"||d.kind==="ew")?"none":""; $("distwrap").style.display=d.kind==="ew"?"block":"none"; if(d.kind==="ew") buildDist(d);
+    $("srmodewrap").style.display=d.kind==="sr"?"block":"none"; const srT=d.kind==="sr"&&$("srmode").value==="t"; $("srstep").style.display="none"; val.readOnly=srT; $("bahnwrap").style.display=(d.kind==="sr"&&$("srmode").value==="lb")?"block":"none"; $("opendoc").style.display=(d.kind==="sr"||d.kind==="ew"||gradeSel.value!=="LK")?"none":""; $("distwrap").style.display=d.kind==="ew"?"block":"none"; if(d.kind==="ew") buildDist(d);
     if(d.kind==="sr"){ const tm=$("srmode").value==="t"; $("vallabel").textContent=tm?"Gesamtzeit (min:sek)":"Level"; val.placeholder=tm?"▲ drücken":"z. B. 10"; $("fmt").textContent=tm?"Mit ▲/▼ bahnweise einstellen, gedrückt halten läuft schnell durch. Gewertet wird die letzte vollständig gelaufene Bahn (Zeiten aus dem Protokoll berechnet).":"Level und Bahn eingeben, z. B. Level 10, Bahn 3. Bahn 0 = Level gerade erreicht. Die Gesamtzeit ist aus dem Protokoll berechnet, nicht gemessen."; $("weight").textContent="Eigene Vorschlagstabelle (Version A, anspruchsvoll), keine EB-Disziplin – Fachkonferenz-Beschluss nötig. Bahnen pro Level nach Standardprotokoll (L1: 7, L2–3: 8, L4–5: 9, L6–7: 10, L8–10: 11, L11–12: 12); mit eigener Audiodatei abgleichen."; $("weight").style.display="block"; }
     else if(d.kind==="ew"){ $("vallabel").textContent="Gesamtzeit (h:mm)"; val.placeholder="z. B. 1:23:40"; $("fmt").textContent="Gesamtzeit inkl. Wechselzeiten, Format h:mm oder h:mm:ss. Zwischen zwei Tabellenwerten gilt der niedrigere Punktwert."; $("weight").textContent="Richtwerte EB-Sport 2019 (Kap. 2.1.8). Der Fachprüfungsausschuss legt die Kriterien unter Berücksichtigung von Streckenprofil und Untergrund fest. Nicht bei extremer Witterung; Radfahren ohne Windschatten, mit Helm."; $("weight").style.display="block"; }
     else if(d.unit==="min"){ $("vallabel").textContent="Zeit (min:sek)"; val.placeholder="z. B. 3:05,4"; $("fmt").textContent="Format min:sek, Zehntel mit Komma."; }
@@ -308,7 +376,7 @@ if(typeof module!=="undefined") module.exports={DISCIPLINES,PTS,parseValue,score
   function clearHalves(){G.forEach(g=>{$("b-pts-"+g).textContent="–";$("b-note-"+g).textContent="–";$("b-next-"+g).textContent="";});}
   let last=null;
   function calc(){
-    const d=current(); $("b-disc").textContent=labelOf(d);
+    const d=current(); $("b-disc").textContent=labelOf(d)+gTag();
     document.querySelectorAll(".ptsbox").forEach(e=>e.style.display=(d.kind==="sr"||d.kind==="ew")?"none":"");
     if(d.kind==="sr"){ calcSR(d); return; }
     if(d.kind==="ew"){ calcEW(d); return; }
@@ -348,7 +416,7 @@ if(typeof module!=="undefined") module.exports={DISCIPLINES,PTS,parseValue,score
     const warn=d.parts.filter((p,i)=>Math.abs(dists[i]-p.d)>0.2*p.d+1e-9).map(p=>p.label);
     if(warn.length) msgs.push("Achtung: "+warn.join(", ")+" weicht um mehr als 20 % vom Standard ab.");
     $("b-msg").textContent=msgs.join(" ");
-    $("b-disc").textContent=labelOf(d)+" · Gesamtzeit "+fmtHM(v);
+    $("b-disc").textContent=labelOf(d)+gTag()+" · Gesamtzeit "+fmtHM(v);
     const out={};
     G.forEach(g=>{
       const r=ewScore(d,g,v,sh), np=String(r.np).padStart(2,"0"); out[g]=np+" NP";
@@ -368,7 +436,7 @@ if(typeof module!=="undefined") module.exports={DISCIPLINES,PTS,parseValue,score
     if(!(l>=1&&l<SR_BAHNEN.length)){ clearHalves(); $("b-msg").textContent="Level als ganze Zahl von 1 bis "+(SR_BAHNEN.length-1)+" eingeben."; return; }
     if(isNaN(b)||b<0||b>SR_BAHNEN[l]){ clearHalves(); $("b-msg").textContent="Level "+l+" hat "+SR_BAHNEN[l]+" Bahnen. Bahn 0 bis "+SR_BAHNEN[l]+" eingeben."; return; }
     $("b-msg").textContent=(!tm&&bs==="")?"Keine Bahn eingegeben – gerechnet mit Bahn 0.":"";
-    const zt=srFmt(srTime(l,b)); $("b-disc").textContent=labelOf(d)+(tm?" · eingegeben "+srFmt(parseValue(ls))+" →":" ·")+" Level "+l+", Bahn "+b+" · Gesamtzeit "+zt;
+    const zt=srFmt(srTime(l,b)); $("b-disc").textContent=labelOf(d)+gTag()+(tm?" · eingegeben "+srFmt(parseValue(ls))+" →":" ·")+" Level "+l+", Bahn "+b+" · Gesamtzeit "+zt;
     const out={};
     G.forEach(g=>{
       const r=srScore(d,g,l,b), np=String(r.np).padStart(2,"0"); out[g]=np+" NP";
@@ -445,7 +513,8 @@ if(typeof module!=="undefined") module.exports={DISCIPLINES,PTS,parseValue,score
   disc.onchange=()=>{updateMeta();calc();};
   $("srmode").onchange=()=>{val.value="";$("bahn").value="";srIdx=0;updateMeta();calc();val.focus();};
   val.oninput=calc; $("bahn").oninput=calc; $("who").oninput=calc;
-  $("add").onclick=()=>{calc(); if(!last){val.focus();return;} results.push(last); renderList(); val.value=""; $("bahn").value=""; srIdx=0; if(tp.cfg){tp.touched=false;tpRender();} $("who").value=""; calc(); $("who").focus();};
+  gradeSel.onchange=()=>{buildSelect();updateGradeNote();updateMeta();calc();};
+  $("add").onclick=()=>{calc(); if(!last){val.focus();return;} results.push(Object.assign({},last,{disc:last.disc+gTag()})); renderList(); val.value=""; $("bahn").value=""; srIdx=0; if(tp.cfg){tp.touched=false;tpRender();} $("who").value=""; calc(); $("who").focus();};
   $("clear").onclick=()=>{if(results.length&&confirm("Alle Ergebnisse aus der Liste entfernen?")){results.length=0;renderList();}};
   // PDF-Export der Ergebnisliste (jsPDF + AutoTable); Download als Datei
   function pdfSafe(s){return String(s==null?"":s).replace(/\u2192/g,"->").replace(/[\u2212\u2013\u2014]/g,"-").replace(/[^\x20-\x7E\u00A0-\u00FF]/g,"");}
@@ -479,7 +548,7 @@ if(typeof module!=="undefined") module.exports={DISCIPLINES,PTS,parseValue,score
   $("closedoc").onclick=closeDoc;
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&viewer.classList.contains("open"))closeDoc();});
   vbody.addEventListener("click",e=>{if(e.target.tagName==="IMG")vbody.classList.toggle("zoom");});
-  buildSelect(); updateMeta(); renderList(); calc();
+  buildSelect(); updateGradeNote(); updateMeta(); renderList(); calc();
 })();
 </script>
 </body>

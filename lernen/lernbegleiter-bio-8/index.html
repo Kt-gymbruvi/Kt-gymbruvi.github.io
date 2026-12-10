@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html data-theme="light" lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lernbegleiter Biologie 8</title>
+<style>
+/* Schul-Layout Lehrraum (Gymnasium Bruchhausen-Vilsen): hell, Dunkelgrün = gewählt, Orange = Fokus.
+   Lernbegleiter: Fachbegriffe, Selbsteinschätzung, Operatoren. */
+:root{color-scheme:light;
+--navy:#0f5c47;--navy-dunkel:#0a3d30;--tuerkis:#ff8a14;--tuerkis-hell:#ffb067;
+--seite:#f3f6f2;--flaeche:#fff;--flaeche-2:#e8efeb;--flaeche-hoch:#fff;--glas:rgb(255 255 255/.78);--schwebe:rgb(15 92 71/.07);--druecken:rgb(15 92 71/.12);
+--text:#0c3d31;--text-2:#5b6f68;--haarlinie:rgb(15 92 71/.1);--linie:#d9e4de;--linie-stark:#a3b8ae;--verweis:#0f5c47;
+--akzent:#0f5c47;--akzent-text:#fff;--akzent-hell:#fff1e0;--gewaehlt:#0f5c47;--gewaehlt-text:#fff;--fokus:#d96d00;--fehler:#c4291f;
+--schatten:0 1px 2px rgb(15 92 71/.06),0 8px 28px rgb(15 92 71/.1);--schatten-klein:0 1px 2px rgb(15 92 71/.06),0 2px 8px rgb(15 92 71/.05);
+--unterrichten:#1d4fc4;--unterrichten-hell:#e6eefc;--interaktion:#6a3fb8;--interaktion-hell:#efe9fb;--lernen:#b25a00;--lernen-hell:#fff0dc;--bibliothek:#2d6a2f;--bibliothek-hell:#e6f4e3;
+--schrift:-apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,'Segoe UI Variable Text','Segoe UI',Roboto,Arial,sans-serif;
+--radius:.75rem;--radius-gross:1.25rem;--breite:76rem;--rand:.5rem;--schnell:160ms cubic-bezier(.25,.1,.25,1)}
+:root[data-design=dunkel],:root[data-theme=dark]:not([data-design=hell]){color-scheme:dark;
+--seite:#07241c;--flaeche:#0d3329;--flaeche-2:#144536;--flaeche-hoch:#1d5a47;--glas:rgb(13 51 41/.92);--schwebe:rgb(255 255 255/.08);--druecken:rgb(255 255 255/.14);
+--text:#fff;--text-2:#b6d3c7;--haarlinie:rgb(255 255 255/.1);--linie:#215545;--linie-stark:#3f7d68;--verweis:#ffb067;
+--akzent:#ff8a14;--akzent-text:#2b1500;--akzent-hell:#3a2410;--gewaehlt:#ff8a14;--gewaehlt-text:#2b1500;--fokus:#ffb067;--fehler:#ffb4ab;
+--schatten:0 1px 2px rgb(0 0 0/.3),0 8px 28px rgb(0 0 0/.35);--schatten-klein:0 1px 2px rgb(0 0 0/.3),0 2px 8px rgb(0 0 0/.2);
+--unterrichten:#a9c5ff;--unterrichten-hell:#17357a;--interaktion:#cdbbff;--interaktion-hell:#36257a;--lernen:#ffc980;--lernen-hell:#4d3105;--bibliothek:#a6dba2;--bibliothek-hell:#1c4320}
+@media (prefers-color-scheme:dark){:root:not([data-design=hell]):not([data-theme=light]){color-scheme:dark;
+--seite:#07241c;--flaeche:#0d3329;--flaeche-2:#144536;--flaeche-hoch:#1d5a47;--glas:rgb(13 51 41/.92);--schwebe:rgb(255 255 255/.08);--druecken:rgb(255 255 255/.14);
+--text:#fff;--text-2:#b6d3c7;--haarlinie:rgb(255 255 255/.1);--linie:#215545;--linie-stark:#3f7d68;--verweis:#ffb067;
+--akzent:#ff8a14;--akzent-text:#2b1500;--akzent-hell:#3a2410;--gewaehlt:#ff8a14;--gewaehlt-text:#2b1500;--fokus:#ffb067;--fehler:#ffb4ab;
+--schatten:0 1px 2px rgb(0 0 0/.3),0 8px 28px rgb(0 0 0/.35);--schatten-klein:0 1px 2px rgb(0 0 0/.3),0 2px 8px rgb(0 0 0/.2);
+--unterrichten:#a9c5ff;--unterrichten-hell:#17357a;--interaktion:#cdbbff;--interaktion-hell:#36257a;--lernen:#ffc980;--lernen-hell:#4d3105;--bibliothek:#a6dba2;--bibliothek-hell:#1c4320}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:5rem}
+body{margin:0;min-height:100vh;background:var(--seite);color:var(--text);font:1.0625rem/1.5 var(--schrift);letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom,0px)}
+h1,h2,h3{font-weight:700;letter-spacing:-.02em;margin:0}
+a{color:var(--verweis)}
+:focus-visible{outline:3px solid var(--fokus);outline-offset:2px}
+button{font:inherit;color:inherit}
+.weite{width:min(var(--breite),100% - 2rem);margin-inline:auto}
+.karte{border:1px solid var(--haarlinie);border-radius:var(--radius-gross);background:var(--flaeche);box-shadow:var(--schatten-klein)}
+.knopf{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:3rem;padding:.5rem 1.25rem;border:0;border-radius:999px;background:var(--akzent);color:var(--akzent-text);font-weight:600;cursor:pointer;transition:transform var(--schnell)}
+.knopf:active{transform:scale(.96)}
+.knopf:disabled{opacity:.5;cursor:not-allowed}
+.knopf.zweit{background:var(--flaeche-2);color:var(--text-2)}
+.knopf.leise{background:transparent;color:var(--verweis)}
+.knopf.klein{min-height:2.25rem;padding:.25rem .9rem;font-size:.9375rem}
+.chip{display:inline-flex;align-items:center;gap:.35rem;border-radius:999px;background:var(--flaeche-2);color:var(--text-2);font-size:.8125rem;font-weight:500;padding:.15rem .7rem}
+.kleintitel{font-size:.8125rem;font-weight:600;text-transform:uppercase;letter-spacing:.02em;color:var(--text-2);margin:1.3rem 0 .45rem .25rem}
+.seg{display:inline-flex;flex-wrap:wrap;gap:.25rem;padding:.25rem;border-radius:999px;background:var(--flaeche-2);max-width:100%}
+.seg button{min-height:2.5rem;padding:.3rem 1rem;border:0;border-radius:999px;background:transparent;font-weight:500;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--flaeche-hoch);box-shadow:var(--schatten-klein);font-weight:600}
+.rueck{border-radius:var(--radius);padding:.75rem 1rem;margin-top:.9rem}
+.rueck.gut{background:var(--bibliothek-hell);box-shadow:inset 4px 0 0 var(--bibliothek)}
+.rueck.halb{background:var(--lernen-hell);box-shadow:inset 4px 0 0 var(--lernen)}
+.rueck ul,.panel ul{margin:.35rem 0 0;padding-left:1.2rem}
+.rueck li,.panel li{margin:.25rem 0}
+.merk{margin-top:.9rem;padding:.7rem .9rem;border-radius:var(--radius);background:var(--akzent-hell)}
+.klein{font-size:.9375rem;color:var(--text-2)}
+.zeile{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:1rem}
+.panel{padding:1.25rem}
+.panel h2{font-size:1.35rem;margin:.35rem 0 .4rem}
+.panel h3{font-size:1.1rem;margin:.9rem 0 .2rem}
+.panel p{margin:.45rem 0}
+.scroller{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.wisch{display:none;font-size:.875rem;color:var(--text-2);margin:.4rem .25rem 0}
+@media (max-width:720px){.wisch{display:block}}
+.zwei{display:grid;gap:1.25rem;margin-top:1rem;align-items:start}
+@media (min-width:960px){.zwei{grid-template-columns:minmax(0,1.45fr) minmax(0,.85fr);gap:2rem}}
+.stapel{display:flex;flex-wrap:wrap;gap:.5rem;min-height:2.75rem;margin-top:.5rem}
+.karte-v{min-height:2.75rem;padding:.35rem .95rem;border:1px solid var(--haarlinie);border-radius:999px;background:var(--flaeche);box-shadow:var(--schatten-klein);cursor:pointer;font-weight:500}
+.karte-v[aria-pressed=true]{background:var(--gewaehlt);color:var(--gewaehlt-text);border-color:transparent;font-weight:600}
+.karte-v.richtig{box-shadow:inset 0 0 0 2px var(--bibliothek);background:var(--bibliothek-hell)}
+.karte-v.falsch{box-shadow:inset 0 0 0 2px var(--fehler);background:color-mix(in srgb,var(--fehler) 10%,var(--flaeche))}
+.optionen{display:grid;gap:.5rem;margin-top:.6rem}
+.optionen button{min-height:3rem;padding:.6rem 1rem;border-radius:var(--radius);border:0;background:var(--flaeche-2);text-align:left;cursor:pointer;font-weight:500}
+.optionen button:disabled{cursor:default}
+.optionen .richtig{background:var(--bibliothek-hell);box-shadow:inset 0 0 0 2px var(--bibliothek)}
+.optionen .falsch{background:color-mix(in srgb,var(--fehler) 10%,var(--flaeche));box-shadow:inset 0 0 0 2px var(--fehler)}
+.schalter{display:flex;align-items:center;gap:.75rem;width:100%;min-height:3rem;padding:.45rem 1rem;border:0;background:transparent;text-align:left;cursor:pointer}
+.schalter:hover{background:var(--schwebe)}
+.sw{position:relative;width:2.9rem;height:1.75rem;border-radius:999px;background:var(--linie-stark);flex:none;transition:background var(--schnell)}
+.sw::after{content:"";position:absolute;top:.2rem;left:.2rem;width:1.35rem;height:1.35rem;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0/.25);transition:transform var(--schnell)}
+[aria-checked=true] .sw{background:var(--gewaehlt)}
+[aria-checked=true] .sw::after{transform:translateX(1.15rem)}
+</style>
+<link rel="stylesheet" href="../schriften/schriften.css">
+<link rel="stylesheet" href="../lernstil.css">
+<script src="../lehrkraft.js"></script>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:30;padding:var(--rand);padding-top:calc(var(--rand) + env(safe-area-inset-top,0px))}
+.nav-innen{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:3.25rem;padding:.25rem;border:1px solid var(--haarlinie);border-radius:999px;background:var(--glas);box-shadow:var(--schatten);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);width:min(var(--breite),100%);margin-inline:auto}
+.nav-zurueck{justify-self:start;display:inline-flex;align-items:center;min-height:2.75rem;padding:0 1rem;border-radius:999px;color:var(--verweis);text-decoration:none;font-weight:500;white-space:nowrap}
+.nav-zurueck:hover{background:var(--schwebe)}
+.nav-titel{font-weight:600;font-size:.9375rem;opacity:0;transition:opacity var(--schnell);white-space:nowrap}
+.nav-titel.sichtbar{opacity:1}
+@media (max-width:480px){.nav-titel{display:none}}
+.rundknopf{justify-self:end;width:2.75rem;height:2.75rem;border-radius:50%;border:0;background:transparent;display:grid;place-items:center;cursor:pointer}
+.rundknopf:hover{background:var(--schwebe)}
+.kopf{padding:1.1rem 0 .9rem}
+.pfad{font-size:.9375rem;color:var(--text-2);margin:0 0 .3rem}
+.kopf h1{font-size:clamp(1.9rem,4vw,2.5rem);line-height:1.1}
+.kopf p{max-width:66ch;color:var(--text-2);margin:.55rem 0 1rem}
+.hauptseg button{min-height:3rem;padding:.4rem 1.2rem;font-size:1rem}
+@media (max-width:560px){.hauptseg{display:flex;width:100%}.hauptseg button{flex:1 1 0;padding:.4rem .3rem;font-size:.9rem}}
+</style>
+<nav class="nav" aria-label="Navigation">
+  <div class="nav-innen">
+    <a class="nav-zurueck" href="../">‹ Lernangebote</a>
+    <span class="nav-titel" id="navTitel">Lernbegleiter Bio 8</span>
+    <button class="rundknopf" id="design" aria-label="Hell oder dunkel umschalten"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+</nav>
+<style>
+:root{--signal-rot:#ff3b30;--signal-gelb:#ffcc00;--signal-gruen:#34c759}
+.leer{border-radius:var(--radius-gross);background:var(--flaeche-2);color:var(--text-2);text-align:center;padding:1.5rem 1rem;margin-top:.7rem}
+.subseg{margin:.2rem 0 .5rem}
+.weg{margin:.5rem 0 0;padding-left:1.3rem}.weg li{margin:.3rem 0}
+textarea{width:100%;padding:.6rem .8rem;border:0;border-radius:var(--radius);background:var(--flaeche-2);font:.875rem ui-monospace,Menlo,Consolas,monospace;color:var(--text)}
+</style>
+<style>.fuss{margin-top:3rem;padding:1.25rem 0 2rem;border-top:1px solid var(--linie);font-size:.95rem;color:var(--text-2)}
+.fuss p{margin:.3rem 0;max-width:80ch}</style>
+
+<main class="weite">
+<header class="kopf">
+  <p class="pfad">Biologie › Klasse 8 › Lernbegleiter</p>
+  <h1 id="titel">Lernbegleiter Biologie 8</h1>
+  <p>Schlag Fachbegriffe nach, prüfe selbst, was du schon kannst, und übe die Operatoren, damit du weißt, was eine Aufgabe von dir verlangt.</p>
+  <div class="seg hauptseg" role="group" aria-label="Bereich wählen">
+    <button data-tab="begriffe">Fachbegriffe</button><button data-tab="ichkann">Ich kann …</button><button data-tab="operatoren">Operatoren</button>
+  </div>
+</header>
+
+<style>
+.werkzeug{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.4rem}
+.suche{position:relative;flex:1 1 16rem}
+.suche input{width:100%;min-height:3rem;padding:.5rem 1rem .5rem 2.6rem;border:0;border-radius:999px;background:var(--flaeche-2);font:inherit;color:var(--text)}
+.suche input:focus{outline:none;background:var(--flaeche);box-shadow:0 0 0 1px var(--haarlinie),0 0 0 4px color-mix(in srgb,var(--fokus) 35%,transparent)}
+.suche svg{position:absolute;left:.9rem;top:50%;transform:translateY(-50%);color:var(--text-2)}
+.liste{border:1px solid var(--haarlinie);border-radius:var(--radius-gross);background:var(--flaeche);box-shadow:var(--schatten-klein);overflow:hidden;margin-top:.5rem}
+.eintrag{padding:.8rem 1rem;border-top:1px solid var(--haarlinie)}
+.eintrag:first-child{border-top:0}
+.eintrag h3{font-size:1.05rem;margin:0;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.eintrag p{margin:.25rem 0 0}
+.eintrag .bsp{color:var(--text-2);font-size:.9375rem}
+.chip.m{background:var(--interaktion-hell);color:var(--interaktion)}
+.chip.f{background:var(--bibliothek-hell);color:var(--bibliothek)}
+.chip.o{background:var(--lernen-hell);color:var(--lernen)}
+.chip.a{background:var(--unterrichten-hell);color:var(--unterrichten)}
+mark{background:var(--akzent-hell);color:inherit;border-radius:.2rem;padding:0 .1rem}
+.lernkarte{min-height:15rem;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:1.5rem;border-radius:var(--radius-gross);background:var(--flaeche-2);margin-top:.8rem;cursor:pointer}
+.lernkarte .wort{font-size:clamp(1.5rem,4vw,2rem);font-weight:700;letter-spacing:-.02em}
+.lernkarte p{max-width:46ch;margin:.6rem 0 0}
+.fortschritt{height:.6rem;border-radius:999px;background:var(--flaeche-2);overflow:hidden;margin-top:.4rem}
+.fortschritt i{display:block;height:100%;background:var(--bibliothek);border-radius:999px}
+.thema{margin-top:1.2rem}
+.kann{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.4rem .8rem;align-items:center;padding:.75rem 1rem;border-top:1px solid var(--haarlinie)}
+.kann:first-child{border-top:0}
+.kann .txt small{display:block;color:var(--text-2);font-size:.8125rem;margin-top:.1rem}
+.ampel{display:inline-flex;gap:.3rem;padding:.25rem;border-radius:999px;background:var(--flaeche-2)}
+.ampel button{width:2.6rem;height:2.6rem;border-radius:50%;border:0;cursor:pointer;background:transparent;display:grid;place-items:center}
+.ampel button i{display:block;width:1.15rem;height:1.15rem;border-radius:50%;border:2px solid var(--linie-stark)}
+.ampel button.r i{border-color:var(--signal-rot)}.ampel button.g i{border-color:#e0b400}.ampel button.gr i{border-color:var(--signal-gruen)}
+.ampel button.r[aria-pressed=true] i{background:var(--signal-rot);border-color:var(--signal-rot)}
+.ampel button.g[aria-pressed=true] i{background:var(--signal-gelb);border-color:#c9a200}
+.ampel button.gr[aria-pressed=true] i{background:var(--signal-gruen);border-color:#26a148}
+.ampel button[aria-pressed=true]{background:var(--flaeche-hoch);box-shadow:var(--schatten-klein)}
+@media (max-width:520px){.kann{grid-template-columns:1fr}.ampel{justify-self:start}}
+.tipp{grid-column:1/-1;padding:.6rem .8rem;border-radius:var(--radius);background:var(--akzent-hell);font-size:.9375rem}
+.tipp .chips{margin:.35rem 0 0}
+.verweis{border:0;background:var(--flaeche);color:var(--verweis);border-radius:999px;padding:.15rem .7rem;font:inherit;font-size:.8125rem;font-weight:600;cursor:pointer;min-height:2rem}
+.balken3{display:flex;height:.7rem;border-radius:999px;overflow:hidden;background:var(--flaeche-2);margin-top:.35rem}
+.balken3 i{display:block;height:100%}
+.uebersicht{display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:.7rem;margin-top:.8rem}
+.uebersicht .karte{padding:.8rem 1rem}
+.legende{display:flex;flex-wrap:wrap;gap:.8rem;font-size:.875rem;color:var(--text-2);margin-top:.5rem}
+.legende span::before{content:"";display:inline-block;width:.75rem;height:.75rem;border-radius:50%;margin-right:.35rem;vertical-align:-.05rem;background:var(--c)}
+.ops{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:.75rem;margin-top:.8rem}
+.op{padding:1rem}
+.op h3{margin:0;font-size:1.15rem;display:flex;justify-content:space-between;gap:.5rem;align-items:baseline}
+.op p{margin:.35rem 0 0}
+.afb{font-size:.75rem;font-weight:700;padding:.1rem .5rem;border-radius:999px;background:var(--flaeche-2);color:var(--text-2);white-space:nowrap}
+.afb.I{background:var(--bibliothek-hell);color:var(--bibliothek)}
+.afb.II{background:var(--unterrichten-hell);color:var(--unterrichten)}
+.afb.III{background:var(--interaktion-hell);color:var(--interaktion)}
+.op .bsp{margin-top:.5rem;padding:.5rem .7rem;border-radius:var(--radius);background:var(--flaeche-2);font-size:.9375rem}
+.aufgabe{padding:.9rem 1rem;border-radius:var(--radius);background:var(--unterrichten-hell);font-weight:600;margin-top:.6rem}
+.aufgabe b{color:var(--unterrichten)}
+.optionen button{line-height:1.4}
+.optionen small{display:block;font-weight:400;margin-top:.3rem;font-size:.875rem}
+</style>
+
+<section id="tab-begriffe" class="tab" aria-label="Fachbegriffe" hidden>
+  <div class="seg subseg" role="group" aria-label="Ansicht"><button data-gm="liste">Nachschlagen</button><button data-gm="karten">Lernkarten</button></div>
+  <div id="gInhalt"></div>
+</section>
+<section id="tab-ichkann" class="tab" aria-label="Ich kann" hidden><div id="kInhalt"></div></section>
+<section id="tab-operatoren" class="tab" aria-label="Operatoren" hidden>
+  <div class="seg subseg" role="group" aria-label="Ansicht"><button data-om="liste">Übersicht</button><button data-om="passt">Welche Antwort passt?</button><button data-om="welcher">Welcher Operator?</button></div>
+  <div id="oInhalt"></div>
+</section>
+
+<footer class="fuss">
+  <p><strong>Gymnasium Bruchhausen-Vilsen</strong>, Biologie Klasse 8: Lernbegleiter zum schuleigenen Curriculum (Einführung ins Mikroskopieren, Fotosynthese, Ökologie)</p>
+  <p>Deine Einschätzungen und Lernkarten werden nur auf diesem Gerät gespeichert. Die Anforderungsbereiche der Operatoren sind eine Orientierung. Im Zweifel gilt die Operatorenliste, die eure Lehrkraft verwendet.</p>
+</footer>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mische=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const KEY='lernbegleiter-bio8-v1';
+let S={tab:'begriffe',gm:'liste',q:'',th:'alle',lk:{kann:[],idx:0,auf:false,nur:false,reihe:null},ampel:{},offen:null,om:'liste',pa:{i:0,w:{},reihe:null},wo:{f:null,w:null,richtig:0,gesamt:0}};
+try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d)S=Object.assign(S,d)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const THEMEN={m:'Mikroskopie und Zelle',f:'Fotosynthese',o:'Ökologie',a:'Arbeitsweisen'};
+
+/* ===== Fachbegriffe ===== */
+const G=[
+['Mikroskop','m','Gerät, mit dem man sehr kleine Dinge vergrößert sehen kann. Das Lichtmikroskop nutzt Licht und Linsen.'],
+['Okular','m','Die Linse, durch die du hineinschaust. Sie vergrößert meist 10-fach.','Gesamtvergrößerung = Okular × Objektiv'],
+['Objektiv','m','Die Linse direkt über dem Präparat. Am Objektivrevolver sitzen mehrere Objektive mit unterschiedlicher Vergrößerung (z. B. 4-, 10- und 40-fach).','Beginne immer mit dem kleinsten Objektiv.'],
+['Objekttisch','m','Die Fläche, auf die du den Objektträger legst. Klemmen halten ihn fest.'],
+['Blende','m','Regelt, wie viel Licht durch das Präparat fällt. Weniger Licht macht das Bild oft kontrastreicher.'],
+['Grobtrieb und Feintrieb','m','Drehknöpfe zum Scharfstellen. Mit dem Grobtrieb stellst du grob ein, mit dem Feintrieb fein nach.','Bei starken Objektiven nur noch den Feintrieb benutzen.'],
+['Präparat','m','Das, was du unter dem Mikroskop betrachtest, z. B. ein Stück Zwiebelhaut auf einem Objektträger.'],
+['Frischpräparat','m','Ein Präparat aus frischem Material, das du selbst herstellst: Objekt in einen Wassertropfen legen und mit einem Deckglas abdecken.'],
+['Objektträger','m','Glasplättchen, auf das das Objekt gelegt wird.'],
+['Deckglas','m','Sehr dünnes Glasplättchen, das das Objekt abdeckt. Schräg auflegen, damit keine Luftblasen entstehen.'],
+['Vergrößerung','m','Gibt an, wie viel größer etwas im Mikroskop erscheint. Gesamtvergrößerung = Vergrößerung des Okulars × Vergrößerung des Objektivs.','10 × 40 = 400-fach'],
+['Mikrometer (µm)','m','Längeneinheit für sehr kleine Dinge. 1 mm = 1000 µm. Viele Zellen sind 10 bis 100 µm groß.'],
+['Zelle','m','Die kleinste Einheit eines Lebewesens. Alle Lebewesen bestehen aus einer oder vielen Zellen.'],
+['Zellwand','m','Feste Hülle um Pflanzenzellen. Sie gibt der Zelle Form und Halt. Tierzellen haben keine Zellwand.'],
+['Zellmembran','m','Dünne Hülle um jede Zelle. Sie grenzt die Zelle ab und regelt, welche Stoffe hinein und hinaus gelangen. Im Lichtmikroskop ist sie nur als Grenzlinie zu erkennen.'],
+['Zellkern','m','Steuert die Vorgänge in der Zelle und enthält die Erbinformation.'],
+['Cytoplasma','m','Die flüssige bis zähe Grundsubstanz in der Zelle. In ihr liegen die Organellen.'],
+['Chloroplast','m','Grünes, linsenförmiges Organell in Pflanzenzellen. Hier findet die Fotosynthese statt.','Enthält den grünen Farbstoff Chlorophyll.'],
+['Vakuole','m','Großer, mit Zellsaft gefüllter Raum in Pflanzenzellen. Sie speichert Wasser und Stoffe und hält die Zelle prall.'],
+['Organell','m','Ein Teil der Zelle mit einer bestimmten Aufgabe, z. B. Zellkern oder Chloroplast. Wie ein kleines Organ der Zelle.'],
+['Gewebe','m','Viele gleichartige Zellen mit derselben Aufgabe, z. B. das Palisadengewebe im Blatt.'],
+['Organ','m','Teil eines Lebewesens aus verschiedenen Geweben mit einer bestimmten Aufgabe, z. B. das Blatt.','Ebenen: Zelle → Gewebe → Organ → Lebewesen'],
+['Modell','m','Eine vereinfachte Darstellung der Wirklichkeit. Ein Modell zeigt bestimmte Eigenschaften gut, andere gar nicht.','Ein Zellmodell aus Knete zeigt die Organellen, aber nicht, dass die Zelle lebt.'],
+['Oberflächenvergrößerung','m','Durch Falten, Verzweigen oder Ausstülpen wird die Oberfläche größer, ohne dass das Volumen stark wächst. Über eine große Oberfläche kann mehr ausgetauscht werden.','Beispiele: Wurzelhaare, viele dünne Blätter, Lungenbläschen'],
+['Färben','m','Präparate werden mit Farbstoffen (z. B. Iod-Kaliumiodid-Lösung oder Methylenblau) gefärbt, damit Zellbestandteile besser zu sehen sind.'],
+['Fotosynthese','f','Vorgang, bei dem Pflanzen mithilfe von Lichtenergie aus Kohlenstoffdioxid und Wasser Glukose herstellen. Dabei entsteht Sauerstoff.'],
+['Wortgleichung der Fotosynthese','f','Kohlenstoffdioxid + Wasser → Glukose + Sauerstoff. Die Lichtenergie wird über den Pfeil geschrieben.'],
+['Lichtenergie','f','Die Energie im Sonnenlicht. Pflanzen speichern sie bei der Fotosynthese in Glukose.'],
+['Kohlenstoffdioxid','f','Ein Gas aus der Luft (CO₂). Pflanzen nehmen es über die Spaltöffnungen auf und brauchen es für die Fotosynthese.'],
+['Sauerstoff','f','Ein Gas (O₂), das bei der Fotosynthese entsteht. Fast alle Lebewesen brauchen es zum Atmen.'],
+['Glukose','f','Traubenzucker. Ein energiereicher Nährstoff, den Pflanzen bei der Fotosynthese herstellen.'],
+['Stärke','f','Speicherstoff der Pflanzen. Sie wird aus vielen Glukose-Bausteinen aufgebaut.','Nachweis: Iod-Kaliumiodid-Lösung färbt Stärke blauschwarz.'],
+['Chlorophyll','f','Grüner Farbstoff in den Chloroplasten. Er fängt die Lichtenergie für die Fotosynthese ein.'],
+['Spaltöffnung','f','Winzige Öffnung meist auf der Blattunterseite. Durch sie gelangen Kohlenstoffdioxid hinein sowie Sauerstoff und Wasserdampf hinaus. Zwei Schließzellen öffnen und schließen sie.'],
+['Epidermis','f','Die äußere Zellschicht des Blattes, die es nach außen abschließt. Darüber liegt eine wachsartige Schicht gegen Austrocknung.'],
+['Palisadengewebe','f','Schicht aus langen, dicht stehenden Zellen unter der oberen Epidermis. Die Zellen enthalten besonders viele Chloroplasten. Hier läuft die meiste Fotosynthese ab.'],
+['Schwammgewebe','f','Lockeres Gewebe im Blatt mit großen Lufträumen (Interzellularen). Durch diese Räume verteilen sich die Gase.'],
+['Leitbündel','f','Die Blattadern. Sie transportieren Wasser und Mineralstoffe ins Blatt und Nährstoffe aus dem Blatt heraus.'],
+['Zellatmung','f','Vorgang in allen Lebewesen: Glukose wird mit Sauerstoff abgebaut, dabei wird Energie frei. Es entstehen Kohlenstoffdioxid und Wasser. Pflanzen atmen Tag und Nacht.'],
+['Glimmspanprobe','f','Nachweis für Sauerstoff: Ein glimmender Holzspan flammt in Sauerstoff hell auf.'],
+['Kalkwasserprobe','f','Nachweis für Kohlenstoffdioxid: Klares Kalkwasser wird milchig trüb.'],
+['Ökosystem','o','Ein Lebensraum zusammen mit allen Lebewesen, die darin leben, und ihren Beziehungen, z. B. ein Wald oder ein Bach.','Ökosystem = Biotop + Biozönose'],
+['Biotop','o','Der Lebensraum mit seinen nicht lebenden Bedingungen wie Boden, Licht und Wasser.'],
+['Biozönose','o','Die Lebensgemeinschaft: alle Lebewesen in einem Biotop.'],
+['Umweltfaktor','o','Eine Bedingung, die auf Lebewesen wirkt. Man unterscheidet abiotische und biotische Umweltfaktoren.'],
+['abiotisch','o','Nicht lebend. Abiotische Faktoren sind z. B. Licht, Temperatur, Wasser und Boden.'],
+['biotisch','o','Von Lebewesen ausgehend. Biotische Faktoren sind z. B. Fressfeinde, Nahrung und Konkurrenten.'],
+['Produzent','o','Erzeuger: Lebewesen, das durch Fotosynthese seine Nährstoffe selbst herstellt. Das sind die grünen Pflanzen.'],
+['Konsument','o','Verbraucher: Lebewesen, das sich von anderen Lebewesen ernährt, z. B. Reh, Fuchs oder Meise.'],
+['Destruent','o','Zersetzer: Lebewesen, die tote Stoffe zu Mineralstoffen abbauen, vor allem Pilze und Bakterien. Bodentiere wie Regenwürmer und Asseln zerkleinern das tote Material vorher.'],
+['Nahrungskette','o','Eine Reihe von Lebewesen, bei der jedes vom nächsten gefressen wird. Der Pfeil zeigt auf den Fresser.','Buche → Raupe → Meise → Habicht'],
+['Nahrungsnetz','o','Viele miteinander verknüpfte Nahrungsketten in einem Ökosystem. Die meisten Tiere fressen verschiedene Nahrung.'],
+['Stoffkreislauf','o','Stoffe werden in einem Ökosystem immer wieder genutzt: Produzenten bauen sie ein, Konsumenten fressen sie, Destruenten machen daraus wieder Mineralstoffe.'],
+['Mineralstoffe','o','Stoffe im Boden, die Pflanzen mit dem Wasser über die Wurzeln aufnehmen und zum Wachsen brauchen.'],
+['Art','o','Eine Gruppe von Lebewesen, die sich untereinander fortpflanzen und fruchtbare Nachkommen bekommen kann.'],
+['Artenvielfalt','o','Die Anzahl verschiedener Arten in einem Lebensraum. Ein Teil der Biodiversität.'],
+['Neobiota','o','Arten, die der Mensch in ein Gebiet gebracht hat, in dem sie vorher nicht vorkamen. Neophyten sind Pflanzen, Neozoen sind Tiere.','Beispiele: Spätblühende Traubenkirsche, Waschbär'],
+['Totholz','o','Abgestorbene Bäume und Äste im Wald. Es ist Lebensraum und Nahrung für viele Käfer, Pilze und Vögel.'],
+['Insektizid','o','Mittel, das Insekten tötet. Es trifft oft auch nützliche Insekten und damit die Nahrung anderer Tiere.'],
+['Koexistenz','o','Das Zusammenleben verschiedener Arten im selben Lebensraum. Es ist möglich, weil die Arten unterschiedliche Ansprüche haben, z. B. andere Nahrung oder andere Brutplätze.'],
+['Konkurrenz','o','Wettbewerb von Lebewesen um dieselben Dinge, z. B. Licht, Nahrung oder Platz.'],
+['Bestimmungsschlüssel','o','Hilfsmittel, um Lebewesen zu bestimmen. Bei jedem Schritt wählst du zwischen zwei Merkmalen, bis du zur Art kommst.'],
+['Stockwerke des Waldes','o','Der Wald ist in Schichten gegliedert: Baumschicht, Strauchschicht, Krautschicht, Moosschicht und Wurzelschicht.'],
+['Wirbeltiere','o','Tiere mit einer Wirbelsäule: Fische, Amphibien, Reptilien, Vögel und Säugetiere.'],
+['Wirbellose','o','Tiere ohne Wirbelsäule, z. B. Insekten, Spinnentiere, Schnecken und Regenwürmer.'],
+['Gliederfüßer','o','Wirbellose mit gegliederten Beinen und einem harten Außenskelett, z. B. Insekten, Spinnentiere, Krebstiere und Tausendfüßer.'],
+['Fragestellung','a','Eine naturwissenschaftliche Frage, die man mit einem Versuch beantworten kann.','Welchen Einfluss hat die Lichtstärke auf die Fotosynthese der Wasserpest?'],
+['Hypothese','a','Eine begründete Vermutung als Antwort auf eine Frage. Sie muss sich mit einem Versuch überprüfen lassen.','Wenn …, dann …, weil …'],
+['Experiment','a','Ein geplanter Versuch, mit dem man eine Hypothese überprüft. Man verändert gezielt einen Faktor und beobachtet die Wirkung.'],
+['Kontrollansatz','a','Ein Vergleichsversuch, bei dem der untersuchte Faktor fehlt oder nicht verändert wird. So erkennt man, ob die Wirkung wirklich von diesem Faktor kommt.'],
+['unabhängige Variable','a','Der Faktor, den du im Versuch gezielt veränderst, z. B. die Lichtstärke.'],
+['abhängige Variable','a','Die Größe, die du misst und die sich dadurch verändern kann, z. B. die Zahl der Gasbläschen.'],
+['konstante Variable','a','Bedingungen, die du in allen Ansätzen gleich hältst, z. B. Temperatur und Wassermenge.'],
+['Versuchsprotokoll','a','Schriftliche Darstellung eines Versuchs: Frage, Hypothese, Material, Durchführung, Beobachtung, Auswertung und Deutung.'],
+['Beobachtung','a','Das, was du mit deinen Sinnen oder Messgeräten feststellst, ohne es zu erklären.','„Es steigen 20 Gasbläschen pro Minute auf.“'],
+['Deutung','a','Die Erklärung einer Beobachtung mit Fachwissen.','„Die Bläschen enthalten Sauerstoff, der bei der Fotosynthese entsteht.“'],
+['Fehlerquelle','a','Etwas, das ein Versuchsergebnis verfälschen kann, z. B. ungenaues Ablesen oder ein Thermometer in der Sonne.'],
+['Mittelwert','a','Der Durchschnitt mehrerer Messwerte: alle Werte addieren und durch ihre Anzahl teilen.','(12 + 14 + 16) : 3 = 14'],
+['Diagramm','a','Grafische Darstellung von Messwerten. Achsen mit Größe und Einheit beschriften und eine Überschrift ergänzen.'],
+['Ursache und Wirkung','a','Die Ursache ist der Grund, die Wirkung ist die Folge. Erst die Ursache, dann die Wirkung.','Ursache: weniger Licht. Wirkung: weniger Fotosynthese.'],
+['Operator','a','Das Verb in einer Aufgabe. Es sagt dir, was du tun sollst, z. B. nennen, beschreiben oder erklären.']];
+const gid=b=>G.findIndex(x=>x[0]===b);
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+function treffer(){const q=norm(S.q.trim());return G.map((g,i)=>[g,i]).filter(([g])=>(S.th==='alle'||g[1]===S.th)&&(!q||norm(g[0]+' '+g[2]+' '+(g[3]||'')).includes(q))).sort((a,b)=>{if(!q)return a[0][0].localeCompare(b[0][0],'de');const ta=norm(a[0][0]).includes(q)?0:1,tb=norm(b[0][0]).includes(q)?0:1;return ta-tb||a[0][0].localeCompare(b[0][0],'de')})}
+const hl=(t,q)=>{t=esc(t);if(!q)return t;const n=norm(t),k=norm(esc(q));const i=n.indexOf(k);return i<0?t:t.slice(0,i)+'<mark>'+t.slice(i,i+k.length)+'</mark>'+t.slice(i+k.length)};
+const themaSeg=()=>`<div class="seg" role="group" aria-label="Thema">${[['alle','Alle'],...Object.entries(THEMEN)].map(([k,n])=>`<button data-th="${k}" aria-pressed="${S.th===k}">${n}</button>`).join('')}</div>`;
+function renderBegriffe(){
+  document.querySelectorAll('[data-gm]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.gm===S.gm)));
+  if(S.gm==='karten')return renderKarten();
+  $('gInhalt').innerHTML=`<div class="werkzeug"><label class="suche"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="gSuche" type="search" placeholder="Begriff suchen, z. B. Vakuole" value="${esc(S.q)}" aria-label="Begriff suchen" autocomplete="off"></label></div>
+  <div style="margin-top:.6rem">${themaSeg()}</div><div id="gListe"></div>`;
+  liste();
+}
+function liste(){const t=treffer(),q=S.q.trim();
+  $('gListe').innerHTML=`<p class="klein" style="margin:.6rem .25rem 0">${t.length} ${t.length===1?'Begriff':'Begriffe'}</p>`+(t.length?`<div class="liste">${t.map(([g])=>`<div class="eintrag"><h3>${hl(g[0],q)} <span class="chip ${g[1]}">${THEMEN[g[1]]}</span></h3><p>${hl(g[2],q)}</p>${g[3]?`<p class="bsp">${hl(g[3],q)}</p>`:''}</div>`).join('')}</div>`:`<div class="leer">Kein Begriff gefunden. Versuch es mit einem kürzeren Suchwort.</div>`)}
+function stapel(){const L=S.lk;let ids=G.map((g,i)=>i).filter(i=>S.th==='alle'||G[i][1]===S.th);if(L.nur)ids=ids.filter(i=>!L.kann.includes(i));return ids}
+function renderKarten(){const L=S.lk;const ids=stapel();const key=S.th+(L.nur?'n':'');
+  if(!L.reihe||L.reihe.k!==key||L.reihe.ids.some(i=>!ids.includes(i))||!L.reihe.ids.length&&ids.length)L.reihe={k:key,ids:mische(ids)},L.idx=0,L.auf=false;
+  const R=L.reihe.ids,alle=G.filter((g,i)=>S.th==='alle'||g[1]===S.th).length,gew=G.map((g,i)=>i).filter(i=>(S.th==='alle'||G[i][1]===S.th)&&L.kann.includes(i)).length;
+  let inhalt;if(!R.length||L.idx>=R.length){inhalt=`<div class="leer">${!R.length?'Keine Karten übrig. Du hast hier alle Begriffe als gewusst markiert.':'Stapel geschafft!'}<div class="zeile" style="justify-content:center"><button class="knopf" id="lkNeu">Neu mischen</button>${L.kann.length?'<button class="knopf zweit" id="lkReset">Fortschritt löschen</button>':''}</div></div>`}
+  else{const g=G[R[L.idx]];inhalt=`<p class="klein" style="margin:.6rem 0 0">Karte ${L.idx+1} von ${R.length}</p><div class="lernkarte" id="lkKarte" role="button" tabindex="0" aria-label="Karte umdrehen"><span class="chip ${g[1]}">${THEMEN[g[1]]}</span><div class="wort" style="margin-top:.6rem">${esc(g[0])}</div>${L.auf?`<p>${esc(g[2])}</p>${g[3]?`<p class="klein">${esc(g[3])}</p>`:''}`:'<p class="klein">Erkläre den Begriff zuerst in eigenen Worten. Tippe dann auf die Karte.</p>'}</div>
+   <div class="zeile" style="justify-content:center">${L.auf?'<button class="knopf zweit" id="lkNoch">Noch üben</button><button class="knopf" id="lkKann">Wusste ich ✓</button>':'<button class="knopf" id="lkDreh">Umdrehen</button>'}</div>`}
+  $('gInhalt').innerHTML=`<div class="karte panel"><div class="zwei" style="margin:0;grid-template-columns:1fr"><div>${themaSeg()}</div></div>
+   <div class="zeile"><button class="knopf zweit klein" id="lkNur" aria-pressed="${L.nur}">${L.nur?'Alle Karten zeigen':'Nur Karten, die ich noch übe'}</button></div>
+   <p class="klein" style="margin:.8rem 0 0">Gewusst: ${gew} von ${alle}</p><div class="fortschritt"><i style="width:${alle?gew/alle*100:0}%"></i></div>${inhalt}</div>`;
+}
+$('tab-begriffe').addEventListener('input',e=>{if(e.target.id==='gSuche'){S.q=e.target.value;save();liste()}});
+$('tab-begriffe').addEventListener('click',e=>{const L=S.lk;const k=e.target.closest('#lkKarte');if(k&&!L.auf){L.auf=true;save();return renderKarten()}
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.gm){S.gm=b.dataset.gm}else if(b.dataset.th){S.th=b.dataset.th;if(S.gm==='liste'){save();document.querySelectorAll('[data-th]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.th===S.th)));return liste()}}
+  else if(b.id==='lkDreh')L.auf=true;else if(b.id==='lkKann'||b.id==='lkNoch'){const i=L.reihe.ids[L.idx];L.kann=L.kann.filter(x=>x!==i);if(b.id==='lkKann')L.kann.push(i);L.idx++;L.auf=false}
+  else if(b.id==='lkNeu'){L.reihe=null}else if(b.id==='lkReset'){L.kann=[];L.reihe=null}else if(b.id==='lkNur'){L.nur=!L.nur;L.reihe=null}else return;
+  save();renderBegriffe()});
+$('tab-begriffe').addEventListener('keydown',e=>{if(e.target.id==='lkKarte'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.target.click()}});
+
+/* ===== Ich kann ===== */
+const KANN={
+m:[['bauteile','die Bauteile des Mikroskops benennen und ihre Aufgabe erklären.','EG 2.4','Übe mit der Mikroskopier-Werkstatt, Bereich „Bauteile“. Beschrifte das Mikroskop zuerst mit, dann ohne Hilfe.',['Okular','Objektiv','Blende','Grobtrieb und Feintrieb','Objekttisch']],
+ ['bedienen','ein Mikroskop richtig bedienen, vom kleinsten Objektiv bis zum scharfen Bild.','EG 2.4','Sprich die Schritte laut nach: kleinstes Objektiv, Präparat auflegen, Licht einstellen, mit dem Grobtrieb scharfstellen. Die Mikroskopier-Werkstatt hilft bei Problemen („Fehlersuche“).',['Grobtrieb und Feintrieb','Objektiv']],
+ ['praeparat','ein Frischpräparat herstellen, z. B. von der Zwiebelhaut.','EG 2.4','Ordne die Schritte in der Mikroskopier-Werkstatt („Präparieren“). Achte auf das schräge Auflegen des Deckglases.',['Frischpräparat','Deckglas','Objektträger','Färben']],
+ ['vergr','die Gesamtvergrößerung berechnen und Größen in µm umrechnen.','EG 2.4','Rechne die Übungsaufgaben in der Mikroskopier-Werkstatt („Vergrößerung“).',['Vergrößerung','Mikrometer (µm)']],
+ ['zeichnen','ein mikroskopisches Bild nach den Zeichenregeln zeichnen.','EG 1.4','Suche in der Mikroskopier-Werkstatt („Zeichnen“) die Fehler in den Schülerzeichnungen. Prüfe danach deine eigene Zeichnung mit den Regeln.',[]],
+ ['zelle','beschreiben, dass alle Lebewesen aus Zellen bestehen.','FW KP 2.2','Erkläre jemandem in zwei Sätzen, was eine Zelle ist.',['Zelle','Organell']],
+ ['organellen','Zellkern, Cytoplasma, Chloroplasten und Vakuole benennen und ihre Aufgaben beschreiben.','FW KP 2.2','Lerne die vier Organellen mit den Lernkarten. Zeichne eine Pflanzenzelle aus dem Kopf und beschrifte sie.',['Zellkern','Cytoplasma','Chloroplast','Vakuole']],
+ ['vergleich','Pflanzenzelle und Tierzelle auf lichtmikroskopischer Ebene vergleichen.','FW KP 2.2','Lege eine Tabelle an: Gemeinsamkeiten und Unterschiede. Denk an Zellwand, Chloroplasten und Vakuole.',['Zellwand','Zellmembran','Chloroplast','Vakuole']],
+ ['modell','erklären, was ein Zellmodell zeigt und was es nicht zeigen kann.','EG 3.1','Nimm ein Zellmodell und schreibe je zwei Dinge auf, die es gut zeigt und die es nicht zeigt.',['Modell']],
+ ['ebenen','Zelle, Gewebe und Organ unterscheiden.','EG 2.8','Ordne am Beispiel Blatt: Palisadenzelle → Palisadengewebe → Blatt.',['Zelle','Gewebe','Organ']],
+ ['oberflaeche','an Beispielen erklären, warum eine große Oberfläche wichtig ist.','FW SF 1.2','Erkläre an Wurzelhaaren, warum eine große Oberfläche mehr Austausch ermöglicht.',['Oberflächenvergrößerung']],
+ ['fachsprache','Strukturen und Versuchsabläufe in Fachsprache beschreiben.','EG 1.1, KK 2','Beschreibe ein Bild aus dem Mikroskop schriftlich und unterstreiche danach alle Fachbegriffe.',[]]],
+f:[['wortgleichung','die Fotosynthese als Wortgleichung aufschreiben und erklären.','FW SE 4.1','Schreibe die Wortgleichung aus dem Kopf auf. Erkläre dann, wo die Stoffe herkommen und wohin sie gehen (Blattquerschnitt).',['Wortgleichung der Fotosynthese','Lichtenergie','Glukose']],
+ ['hypothese','eine naturwissenschaftliche Frage stellen und eine Hypothese begründen.','EG 2.1','Übe mit „Wenn …, dann …, weil …“. Der Operatoren-Trainer hat dazu eine Aufgabe.',['Fragestellung','Hypothese']],
+ ['planen','einen Versuch mit Kontrollansatz planen.','EG 2.2','Plane mit „Versuch planen“ einen Versuch und lege unabhängige, abhängige und konstante Variablen fest.',['Kontrollansatz','unabhängige Variable','abhängige Variable','konstante Variable']],
+ ['durchfuehren','einen Versuch durchführen und ein Versuchsprotokoll schreiben.','EG 2.3, EG 2.5','Schreibe zum Wasserpest-Labor ein vollständiges Protokoll mit allen Abschnitten.',['Versuchsprotokoll','Beobachtung','Deutung']],
+ ['diagramm','Messwerte in einem passenden Diagramm darstellen.','KK 1','Übe in „Versuch auswerten“. Prüfe: Achsen mit Größe und Einheit, Überschrift, passender Diagrammtyp.',['Diagramm']],
+ ['fehler','mögliche Fehler beim Experimentieren nennen.','EG 2.6','Nenne zu einem Versuch drei Dinge, die das Ergebnis verfälschen könnten.',['Fehlerquelle','Mittelwert']],
+ ['erkenntnisweg','die Rolle von Experimenten für die Überprüfung von Hypothesen beschreiben.','EG 2.7','Erkläre den Weg Frage → Hypothese → Experiment → Ergebnis → Hypothese bestätigt oder widerlegt.',['Experiment','Hypothese']],
+ ['blatt','den Bau des Blattes beschreiben und mit seiner Aufgabe verbinden.','FW SF 1.1','Erkunde den Blattquerschnitt und erkläre zu jeder Schicht, warum sie so gebaut ist.',['Epidermis','Palisadengewebe','Schwammgewebe','Spaltöffnung','Leitbündel']],
+ ['bedeutung','die Bedeutung der Fotosynthese für alle Lebewesen erläutern.','FW SE 4.5','Verfolge im Nahrungsnetz, wie die Energie aus der Fotosynthese bis zum Habicht gelangt.',['Fotosynthese','Sauerstoff','Produzent']]],
+o:[['bestimmen','Lebewesen mit einem Bestimmungsschlüssel bestimmen.','Artenbestimmung','Bestimme in „Exkursion Wald“ ein Blatt oder ein Bodentier und lies den Bestimmungsweg laut vor.',['Bestimmungsschlüssel','Art']],
+ ['messen','Umweltfaktoren wie Licht und Temperatur messen und vergleichen.','EG 2.3, KK 1','Werte in „Exkursion Wald“ die Beispieldaten aus und beschreibe das Diagramm.',['Umweltfaktor','abiotisch','biotisch']],
+ ['rollen','die Rolle von Produzenten, Konsumenten und Destruenten im Stoffkreislauf erläutern.','FW SE 4.5','Ordne in „Ökosystem Wald“ den Stoffkreislauf und erkläre ihn ohne Hilfe.',['Produzent','Konsument','Destruent','Stoffkreislauf','Mineralstoffe']],
+ ['netz','Nahrungsbeziehungen als Nahrungsnetz beschreiben.','FW SE 4.5','Baue im Nahrungsnetz die Pfeile selbst und prüfe, was passiert, wenn eine Art fehlt.',['Nahrungskette','Nahrungsnetz']],
+ ['koexistenz','erklären, warum verschiedene Arten im selben Lebensraum zusammenleben können.','FW VA 7.2','Vergleiche zwei Vogelarten des Waldes: Was fressen sie, wo brüten sie?',['Koexistenz','Konkurrenz']],
+ ['mensch','die Folgen von Eingriffen des Menschen auf die Artenvielfalt erläutern (z. B. Totholz, Insektizide, Neobiota).','FW SE 4.5','Probiere in „Ökosystem Wald“ die Eingriffe aus und schreibe zu jedem eine Wirkungskette.',['Artenvielfalt','Totholz','Insektizid','Neobiota']],
+ ['ordnen','Lebewesen nach Merkmalen in ein System einordnen.','FW GV 8','Spiele Runden im Bereich „Ordnen“ der Exkursion Wald, zuerst mit, dann ohne Merkmale.',['Wirbeltiere','Wirbellose','Gliederfüßer']],
+ ['deutung','zwischen Beobachtung und Deutung sowie zwischen Ursache und Wirkung unterscheiden.','EG 2.6','Schreibe zu einem Versuch einen Satz Beobachtung und einen Satz Deutung. Markiere bei Wirkungsketten Ursache und Wirkung.',['Beobachtung','Deutung','Ursache und Wirkung']],
+ ['bewerten','Argumente sammeln, kurz- und langfristige Folgen abschätzen und eine Entscheidung begründen.','BW 1–3','Sammle zur Frage „Totholz im Wald liegen lassen?“ Argumente dafür und dagegen. Gewichte sie und begründe deine Entscheidung.',['Totholz','Neobiota']]]};
+const KTHEMEN={m:'Mikroskopie und Zelle',f:'Fotosynthese',o:'Ökologie'};
+const AMP=[['r','Kann ich noch nicht','var(--signal-rot)'],['g','Kann ich teilweise','var(--signal-gelb)'],['gr','Kann ich sicher','var(--signal-gruen)']];
+function renderKann(){
+  const st=th=>{const l=KANN[th],z=[0,0,0];l.forEach(k=>{const a=S.ampel[k[0]];if(a!=null)z[a]++});return {z,n:l.length}};
+  const plan=[];Object.entries(KANN).forEach(([th,l])=>l.forEach(k=>{const a=S.ampel[k[0]];if(a===0||a===1)plan.push([a,k])}));plan.sort((a,b)=>a[0]-b[0]);
+  $('kInhalt').innerHTML=`<div class="karte panel"><span class="chip">Selbsteinschätzung</span><h2>Was kannst du schon?</h2>
+   <p>Lies jeden Satz und sei ehrlich zu dir. Tippe auf die passende Ampelfarbe. Bei Rot und Gelb bekommst du einen Tipp zum Üben.</p>
+   <div class="legende">${AMP.map(([,n,c])=>`<span style="--c:${c}">${n}</span>`).join('')}</div>
+   <div class="uebersicht">${Object.entries(KTHEMEN).map(([th,n])=>{const {z,n:a}=st(th);return `<div class="karte"><strong>${n}</strong><div class="klein">${z[2]} von ${a} sicher</div><div class="balken3">${z.map((v,i)=>`<i style="width:${v/a*100}%;background:${AMP[i][2]}"></i>`).join('')}</div></div>`}).join('')}</div></div>
+   ${Object.entries(KTHEMEN).map(([th,n])=>`<div class="kleintitel">${n}</div><div class="liste" style="margin-top:0">${KANN[th].map(k=>{const a=S.ampel[k[0]];return `<div class="kann"><div class="txt">Ich kann ${esc(k[1])}<small>${esc(k[2])}</small></div><div class="ampel" role="group" aria-label="Einschätzung">${AMP.map(([c,t],i)=>`<button class="${c}" data-k="${k[0]}" data-a="${i}" aria-pressed="${a===i}" aria-label="${t}" title="${t}"><i></i></button>`).join('')}</div>${a===0||a===1?`<div class="tipp"><strong>So übst du:</strong> ${esc(k[3])}${k[4].length?`<div class="chips">${k[4].map(b=>`<button class="verweis" data-begriff="${esc(b)}">${esc(b)}</button>`).join('')}</div>`:''}</div>`:''}</div>`}).join('')}</div>`).join('')}
+   <div class="karte panel" style="margin-top:1.2rem"><h2>Mein Lernplan</h2>${plan.length?`<p class="klein">Beginne mit den roten Punkten.</p><ol class="weg" style="padding-left:1.3rem">${plan.map(([a,k])=>`<li><strong>${a===0?'Rot':'Gelb'}:</strong> Ich kann ${esc(k[1])}</li>`).join('')}</ol>`:'<p class="klein">Sobald du Punkte rot oder gelb markierst, erscheinen sie hier als Lernplan.</p>'}
+   <div class="zeile"><button class="knopf zweit" id="kKopie">Ergebnis als Text kopieren</button>${Object.keys(S.ampel).length?`<button class="knopf leise" id="kReset">${S.kReset?'Wirklich alles zurücksetzen? Nochmal tippen':'Einschätzung zurücksetzen'}</button>`:''}</div><div id="kMeld"></div></div>`;
+}
+$('tab-ichkann').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.k){const a=+b.dataset.a;if(S.ampel[b.dataset.k]===a)delete S.ampel[b.dataset.k];else S.ampel[b.dataset.k]=a;S.kReset=false;save();const y=window.scrollY;renderKann();window.scrollTo(0,y);return}
+  if(b.dataset.begriff){S.q=b.dataset.begriff;S.th='alle';S.gm='liste';save();location.hash='begriffe';return}
+  if(b.id==='kReset'){if(!S.kReset){S.kReset=true;return renderKann()}S.ampel={};S.kReset=false;save();return renderKann()}
+  if(b.id==='kKopie'){const name=['Rot','Gelb','Grün'];let t='Selbsteinschätzung Biologie 8\n';Object.entries(KTHEMEN).forEach(([th,n])=>{t+='\n'+n+'\n';KANN[th].forEach(k=>{const a=S.ampel[k[0]];t+=`- [${a==null?'offen':name[a]}] Ich kann ${k[1]}\n`})});
+    try{await navigator.clipboard.writeText(t);$('kMeld').innerHTML='<div class="rueck gut">Kopiert. Du kannst den Text z. B. in dein Heft-Dokument einfügen.</div>'}catch(err){$('kMeld').innerHTML=`<div class="feld" style="margin-top:.8rem"><textarea readonly style="width:100%;min-height:10rem">${esc(t)}</textarea></div><p class="klein">Automatisches Kopieren war nicht möglich. Markiere den Text und kopiere ihn selbst.</p>`}}
+});
+
+/* ===== Operatoren ===== */
+const OPS=[
+['nennen','I','Begriffe, Namen oder Fakten aufzählen, ohne zu erklären. Oft reichen Stichworte.','Nenne drei Organellen einer Pflanzenzelle.','Zellkern, Chloroplast, Vakuole'],
+['beschreiben','I–II','Einen Sachverhalt, eine Struktur oder einen Ablauf in eigenen Worten geordnet und mit Fachbegriffen wiedergeben. Keine Begründung.','Beschreibe den Bau einer Zwiebelhautzelle.','Die Zelle ist lang gestreckt und von einer Zellwand umgeben. Im Inneren …'],
+['darstellen','I–II','Zusammenhänge oder Daten geordnet wiedergeben, oft als Zeichnung, Tabelle oder Diagramm.','Stelle die Messwerte in einem Diagramm dar.','Säulendiagramm mit beschrifteten Achsen und Einheiten'],
+['zeichnen','I','Eine Beobachtung genau und nach den Zeichenregeln als Bleistiftzeichnung wiedergeben.','Zeichne drei Zellen der Zwiebelhaut.','Große, klare Bleistiftzeichnung mit Beschriftung'],
+['zuordnen','I–II','Begriffe, Bilder oder Lebewesen nach Merkmalen passend zusammenbringen.','Ordne die Tiere den Gruppen Insekten und Spinnentiere zu.','Laufkäfer → Insekten (6 Beine) …'],
+['erklären','II','Einen Sachverhalt auf Ursachen und Regeln zurückführen, sodass man versteht, warum etwas so ist. Typisches Wort: „weil“.','Erkläre, warum Tierzellen keine Chloroplasten haben.','Tiere nehmen Nährstoffe mit der Nahrung auf und betreiben keine Fotosynthese, deshalb …'],
+['erläutern','II','Erklären und zusätzlich mit Beispielen oder weiteren Informationen anschaulich machen.','Erläutere die Rolle der Destruenten im Wald.','Erklärung plus Beispiel: Ein Buchenblatt wird …'],
+['vergleichen','II','Gemeinsamkeiten und Unterschiede nach gleichen Kriterien gegenüberstellen.','Vergleiche Pflanzenzelle und Tierzelle.','Beide haben … Nur die Pflanzenzelle hat …'],
+['begründen','II–III','Eine Aussage oder Entscheidung mit Argumenten und Fachwissen stützen.','Begründe, warum ein Kontrollansatz nötig ist.','Nur so lässt sich zeigen, dass die Wirkung vom untersuchten Faktor kommt, denn …'],
+['deuten','II–III','Beobachtungen oder Ergebnisse mit Fachwissen erklären und ihre Bedeutung erschließen.','Deute das Versuchsergebnis.','Die vielen Bläschen zeigen, dass mehr Sauerstoff entstanden ist. Das bedeutet …'],
+['Hypothese aufstellen','III','Eine begründete, überprüfbare Vermutung zu einer Frage formulieren.','Stelle eine Hypothese zum Einfluss der Temperatur auf.','Wenn …, dann …, weil …'],
+['planen','III','Einen Versuch entwickeln: Frage, Hypothese, Variablen, Kontrollansatz, Material und Durchführung festlegen.','Plane einen Versuch, mit dem du die Hypothese überprüfst.','Ansatz 1 … Kontrollansatz … konstant bleibt …'],
+['beurteilen','III','Zu einer Aussage oder Lösung ein begründetes Sachurteil fällen, nach fachlichen Kriterien.','Beurteile, ob das Experiment die Hypothese bestätigt.','Kriterien prüfen, dann: Das Ergebnis bestätigt …, weil …'],
+['bewerten','III','Zu einer Frage ein begründetes Urteil fällen und dabei Werte und Folgen für Mensch und Natur einbeziehen. Argumente beider Seiten gewichten.','Bewerte, ob Totholz im Wald liegen bleiben sollte.','Dafür spricht … Dagegen spricht … Mir ist … wichtiger, deshalb …']];
+const PASST=[
+{op:'Nenne',a:'Nenne zwei Ausgangsstoffe der Fotosynthese.',o:[['Wasser und Kohlenstoffdioxid.','Genau richtig: Beim Nennen reichen die Begriffe.'],['Sauerstoff und Glukose.','Das sind die Produkte, nicht die Ausgangsstoffe.'],['Die Pflanze braucht Licht, weil sie damit Energie gewinnt, und deshalb …','Hier wird erklärt statt genannt, und die gefragten Stoffe fehlen.']],r:0},
+{op:'Beschreibe',a:'Beschreibe, wie man ein Frischpräparat der Zwiebelhaut herstellt.',o:[['Objektträger, Deckglas, Pinzette, Zwiebel.','Das ist nur eine Materialliste (nennen). Der Ablauf fehlt.'],['Zuerst gibt man einen Wassertropfen auf den Objektträger. Dann zieht man mit der Pinzette ein Stück Zwiebelhaut ab und legt es in den Tropfen. Zum Schluss legt man das Deckglas schräg auf.','Richtig: Der Ablauf ist geordnet und mit Fachbegriffen beschrieben.'],['Das Deckglas legt man schräg auf, weil sonst Luftblasen entstehen, die das Bild stören.','Das ist eine Begründung für einen einzelnen Schritt, aber keine Beschreibung des ganzen Ablaufs.']],r:1},
+{op:'Erkläre',a:'Erkläre, warum Pflanzenzellen Chloroplasten besitzen, Tierzellen aber nicht.',o:[['Pflanzenzellen haben Chloroplasten, Tierzellen nicht.','Das wiederholt nur die Aufgabe. Das „Warum“ fehlt.'],['Chloroplasten sind grüne, linsenförmige Organellen.','Das ist eine Beschreibung der Chloroplasten, keine Erklärung.'],['Pflanzen stellen ihre Nährstoffe durch Fotosynthese selbst her. Die Fotosynthese läuft in den Chloroplasten ab. Tiere nehmen Nährstoffe mit der Nahrung auf und brauchen deshalb keine Chloroplasten.','Richtig: Der Unterschied wird auf eine Ursache zurückgeführt.']],r:2},
+{op:'Vergleiche',a:'Vergleiche Pflanzenzelle und Tierzelle.',o:[['Beide Zellen haben einen Zellkern, Cytoplasma und eine Zellmembran. Nur die Pflanzenzelle hat eine Zellwand, Chloroplasten und eine große Vakuole.','Richtig: Gemeinsamkeiten und Unterschiede nach denselben Merkmalen.'],['Die Pflanzenzelle hat eine Zellwand, Chloroplasten, eine Vakuole, einen Zellkern und Cytoplasma.','Hier wird nur eine Zelle beschrieben. Zum Vergleichen gehören beide.'],['Die Pflanzenzelle ist besser, weil sie mehr Organellen hat.','Das ist eine Wertung, kein Vergleich. „Besser“ ist kein fachliches Kriterium.']],r:0},
+{op:'Begründe',a:'Begründe, warum man beim Wasserpest-Versuch einen Kontrollansatz braucht.',o:[['Weil man das bei Versuchen immer so macht.','Das ist keine fachliche Begründung.'],['Nur mit einem Kontrollansatz kann man zeigen, dass die Veränderung wirklich vom untersuchten Faktor kommt und nicht von etwas anderem, z. B. von der Temperatur.','Richtig: Die Aussage wird mit einem fachlichen Argument gestützt.'],['Der Kontrollansatz steht im Dunkeln.','Das beschreibt nur einen möglichen Aufbau, begründet aber nichts.']],r:1},
+{op:'Deute',a:'Deute die Beobachtung: Bei hellem Licht steigen mehr Gasbläschen an der Wasserpest auf als bei schwachem Licht.',o:[['Bei hellem Licht zählten wir 30 Bläschen pro Minute, bei schwachem Licht 10.','Das ist die Beobachtung, keine Deutung.'],['Die Wasserpest mag helles Licht lieber.','Das ist vermenschlicht und unfachlich.'],['Die Bläschen enthalten Sauerstoff aus der Fotosynthese. Bei mehr Licht läuft mehr Fotosynthese ab, deshalb entsteht mehr Sauerstoff.','Richtig: Die Beobachtung wird mit Fachwissen erklärt.']],r:2},
+{op:'Stelle … dar',a:'Stelle die Beleuchtungsstärke an fünf Standorten in einem geeigneten Diagramm dar.',o:[['Ein Säulendiagramm: Auf der x-Achse die Standorte, auf der y-Achse die Beleuchtungsstärke in lx. Beide Achsen beschriftet, dazu eine Überschrift.','Richtig: passender Diagrammtyp und vollständige Beschriftung.'],['Ein Liniendiagramm, bei dem die Standorte mit einer Linie verbunden sind.','Eine Linie täuscht einen Verlauf zwischen den Standorten vor. Für getrennte Standorte passt ein Säulendiagramm.'],['Die Werte in eine Tabelle abschreiben.','Eine Tabelle ist kein Diagramm. Verlangt war eine grafische Darstellung.']],r:0},
+{op:'Erläutere',a:'Erläutere die Rolle der Destruenten im Wald.',o:[['Destruenten sind Pilze und Bakterien.','Das ist nur genannt. Die Rolle und ein Beispiel fehlen.'],['Destruenten wie Pilze und Bakterien bauen tote Stoffe zu Mineralstoffen ab. Die Pflanzen nehmen diese Mineralstoffe über die Wurzeln wieder auf. Ein Buchenblatt wird im Herbst von Bodentieren zerkleinert und dann von Pilzen und Bakterien zersetzt. So schließt sich der Stoffkreislauf.','Richtig: Erklärung plus anschauliches Beispiel.'],['Ohne Destruenten wäre der Wald schmutzig.','Das ist unfachlich. Es fehlen Fachbegriffe und Zusammenhänge.']],r:1},
+{op:'Formuliere eine Hypothese',a:'Formuliere eine Hypothese zur Frage: Beeinflusst die Temperatur die Fotosynthese der Wasserpest?',o:[['Wie viele Bläschen steigen bei 25 °C auf?','Das ist eine Frage, keine Hypothese.'],['Die Temperatur hat vielleicht einen Einfluss.','Zu ungenau: Man weiß nicht, welcher Einfluss erwartet wird. Die Begründung fehlt.'],['Wenn die Wassertemperatur von 10 °C auf 25 °C steigt, dann steigen mehr Gasbläschen auf, weil die Fotosynthese bei Wärme schneller abläuft.','Richtig: überprüfbar und begründet („Wenn …, dann …, weil …“).']],r:2},
+{op:'Bewerte',a:'Bewerte, ob Totholz im Wald liegen bleiben sollte.',o:[['Totholz ist Lebensraum für Käfer und Pilze.','Das ist nur ein Argument. Gegenargumente, Gewichtung und Urteil fehlen.'],['Ich finde Totholz hässlich, deshalb sollte es weg.','Das ist eine Meinung ohne fachliche Argumente.'],['Für Totholz spricht, dass viele Käfer, Pilze und Spechte darauf angewiesen sind. Dagegen spricht, dass morsche Bäume an Wegen gefährlich sein können und Holz verkauft werden kann. Mir ist die Artenvielfalt wichtiger. Deshalb sollte Totholz bleiben, aber an Wegen aus Sicherheitsgründen entfernt werden.','Richtig: Argumente beider Seiten, Gewichtung und begründetes Urteil.']],r:2}];
+function renderOps(){
+  document.querySelectorAll('[data-om]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.om===S.om)));
+  if(S.om==='liste'){$('oInhalt').innerHTML=`<div class="karte panel"><span class="chip">Übersicht</span><h2>Was verlangt die Aufgabe?</h2><p>Der Operator ist das Verb am Anfang einer Aufgabe. Die Anforderungsbereiche zeigen, wie anspruchsvoll er meist ist: <span class="afb I">I</span> wiedergeben, <span class="afb II">II</span> anwenden und erklären, <span class="afb III">III</span> beurteilen und selbst entwickeln.</p></div>
+   <div class="ops">${OPS.map(([n,afb,d,bsp,ant])=>`<div class="karte op"><h3>${esc(n)} <span class="afb ${afb.split('–')[0]}">AFB ${afb}</span></h3><p>${esc(d)}</p><div class="bsp"><strong>Beispiel:</strong> ${esc(bsp)}<br><span class="klein">So beginnt eine Antwort: ${esc(ant)}</span></div></div>`).join('')}</div>`;return}
+  if(S.om==='passt'){const P=S.pa;if(!P.reihe||P.reihe.length!==PASST.length)P.reihe=mische(PASST.map((_,i)=>i)),P.i=0,P.w={};
+    if(P.i>=PASST.length){const r=P.reihe.filter(i=>P.w[i]===PASST[i].r).length;$('oInhalt').innerHTML=`<div class="karte panel"><h2>Geschafft!</h2><p>Du hast ${r} von ${PASST.length} Aufgaben richtig eingeschätzt.</p><div class="zeile"><button class="knopf" id="paNeu">Noch einmal</button></div></div>`;return}
+    const n=P.reihe[P.i],A=PASST[n],w=P.w[n];
+    $('oInhalt').innerHTML=`<div class="karte panel"><span class="chip">Aufgabe ${P.i+1} von ${PASST.length}</span><h2>Welche Antwort erfüllt den Operator?</h2><div class="aufgabe">${esc(A.a).replace(esc(A.op),'<b>'+esc(A.op)+'</b>')}</div>
+     <div class="optionen">${A.o.map(([t,e],j)=>`<button data-pa="${j}" ${w!=null?'disabled':''} class="${w!=null?(j===A.r?'richtig':j===w?'falsch':''):''}">${esc(t)}${w!=null?`<small>${esc(e)}</small>`:''}</button>`).join('')}</div>
+     ${w!=null?`<div class="rueck ${w===A.r?'gut':'halb'}"><strong>${w===A.r?'Richtig!':'Nicht ganz.'}</strong> Unter jeder Antwort steht jetzt, warum sie passt oder nicht.</div><div class="zeile"><button class="knopf" id="paWeiter">${P.i<PASST.length-1?'Nächste Aufgabe ›':'Ergebnis ansehen'}</button></div>`:''}</div>`;return}
+  const W=S.wo;if(W.f==null)W.f=neueOpFrage();const [i,opts]=W.f,o=OPS[i];
+  $('oInhalt').innerHTML=`<div class="karte panel"><span class="chip">${W.richtig} von ${W.gesamt} richtig</span><h2>Welcher Operator ist gemeint?</h2><div class="aufgabe" style="font-weight:500">${esc(o[2])}</div>
+   <div class="optionen">${opts.map(j=>`<button data-wo="${j}" ${W.w!=null?'disabled':''} class="${W.w!=null?(j===i?'richtig':j===W.w?'falsch':''):''}">${esc(OPS[j][0])}</button>`).join('')}</div>
+   ${W.w!=null?`<div class="rueck ${W.w===i?'gut':'halb'}"><strong>${W.w===i?'Richtig!':'Nicht ganz.'}</strong> Gesucht war „${esc(o[0])}“. Beispiel: ${esc(o[3])}</div><div class="zeile"><button class="knopf" id="woWeiter">Nächste Frage ›</button><button class="knopf leise" id="woReset">Zähler zurücksetzen</button></div>`:''}</div>`;
+}
+const VERWECHSEL=[[0,1,4],[1,5,6,2],[5,6,9],[8,5,13],[12,13,8],[10,11,9],[2,3,1],[7,1,5]];
+function neueOpFrage(){const i=Math.floor(Math.random()*OPS.length);let pool=new Set();VERWECHSEL.filter(g=>g.includes(i)).forEach(g=>g.forEach(x=>x!==i&&pool.add(x)));let p=mische([...pool]).slice(0,3);while(p.length<3){const x=Math.floor(Math.random()*OPS.length);if(x!==i&&!p.includes(x))p.push(x)}return [i,mische([i,...p])]}
+$('tab-operatoren').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const P=S.pa,W=S.wo;
+  if(b.dataset.om)S.om=b.dataset.om;else if(b.dataset.pa!=null)P.w[P.reihe[P.i]]=+b.dataset.pa;else if(b.id==='paWeiter')P.i++;else if(b.id==='paNeu')P.reihe=null;
+  else if(b.dataset.wo!=null){W.w=+b.dataset.wo;W.gesamt++;if(W.w===W.f[0])W.richtig++}else if(b.id==='woWeiter'){W.f=neueOpFrage();W.w=null}else if(b.id==='woReset'){W.richtig=0;W.gesamt=0;W.f=neueOpFrage();W.w=null}else return;save();renderOps()});
+
+/* ===== Design und Tabs ===== */
+const root=document.documentElement;
+try{const d=localStorage.getItem(KEY+'-design');if(d)root.dataset.design=d}catch(e){}
+$('design').addEventListener('click',()=>{const dunkel=getComputedStyle(root).colorScheme.includes('dark');root.dataset.design=dunkel?'hell':'dunkel';try{localStorage.setItem(KEY+'-design',root.dataset.design)}catch(e){}});
+const io=new IntersectionObserver(e=>$('navTitel').classList.toggle('sichtbar',!e[0].isIntersecting));io.observe($('titel'));
+const TABS=['begriffe','ichkann','operatoren'];
+function zeigeTab(t){if(!TABS.includes(t))t='begriffe';S.tab=t;save();TABS.forEach(x=>$('tab-'+x).hidden=x!==t);document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===t)));if(t==='begriffe')renderBegriffe();if(t==='ichkann')renderKann();if(t==='operatoren')renderOps()}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{if(location.hash!=='#'+b.dataset.tab)location.hash=b.dataset.tab;else zeigeTab(b.dataset.tab)}));
+window.addEventListener('hashchange',()=>{zeigeTab(location.hash.slice(1));window.scrollTo(0,0)});
+zeigeTab(location.hash.slice(1)||S.tab);
+}
+</script>
+</body>
+</html>

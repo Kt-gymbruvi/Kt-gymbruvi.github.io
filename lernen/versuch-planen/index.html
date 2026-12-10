@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html data-theme="light" lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Versuchsplanung</title>
+<style>
+/* Schul-Layout Lehrraum (Gymnasium Bruchhausen-Vilsen): hell, Dunkelgrün = gewählt, Orange = Fokus.
+   Idee: ein Planungsheft, das Schritt für Schritt zum fertigen Versuchsplan führt. */
+:root{color-scheme:light;
+--navy:#0f5c47;--navy-dunkel:#0a3d30;--tuerkis:#ff8a14;--tuerkis-hell:#ffb067;
+--seite:#f3f6f2;--flaeche:#fff;--flaeche-2:#e8efeb;--flaeche-hoch:#fff;--glas:rgb(255 255 255/.78);--schwebe:rgb(15 92 71/.07);--druecken:rgb(15 92 71/.12);
+--text:#0c3d31;--text-2:#5b6f68;--haarlinie:rgb(15 92 71/.1);--linie:#d9e4de;--linie-stark:#a3b8ae;--verweis:#0f5c47;
+--akzent:#0f5c47;--akzent-text:#fff;--akzent-hell:#fff1e0;--gewaehlt:#0f5c47;--gewaehlt-text:#fff;--fokus:#d96d00;--fehler:#c4291f;
+--schatten:0 1px 2px rgb(15 92 71/.06),0 8px 28px rgb(15 92 71/.1);--schatten-klein:0 1px 2px rgb(15 92 71/.06),0 2px 8px rgb(15 92 71/.05);
+--unterrichten:#1d4fc4;--unterrichten-hell:#e6eefc;--interaktion:#6a3fb8;--interaktion-hell:#efe9fb;--lernen:#b25a00;--lernen-hell:#fff0dc;--bibliothek:#2d6a2f;--bibliothek-hell:#e6f4e3;
+--schrift:-apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,'Segoe UI Variable Text','Segoe UI',Roboto,Arial,sans-serif;
+--radius:.75rem;--radius-gross:1.25rem;--breite:76rem;--rand:.5rem;--schnell:160ms cubic-bezier(.25,.1,.25,1)}
+:root[data-design=dunkel],:root[data-theme=dark]:not([data-design=hell]){color-scheme:dark;
+--seite:#07241c;--flaeche:#0d3329;--flaeche-2:#144536;--flaeche-hoch:#1d5a47;--glas:rgb(13 51 41/.92);--schwebe:rgb(255 255 255/.08);--druecken:rgb(255 255 255/.14);
+--text:#fff;--text-2:#b6d3c7;--haarlinie:rgb(255 255 255/.1);--linie:#215545;--linie-stark:#3f7d68;--verweis:#ffb067;
+--akzent:#ff8a14;--akzent-text:#2b1500;--akzent-hell:#3a2410;--gewaehlt:#ff8a14;--gewaehlt-text:#2b1500;--fokus:#ffb067;--fehler:#ffb4ab;
+--schatten:0 1px 2px rgb(0 0 0/.3),0 8px 28px rgb(0 0 0/.35);--schatten-klein:0 1px 2px rgb(0 0 0/.3),0 2px 8px rgb(0 0 0/.2);
+--unterrichten:#a9c5ff;--unterrichten-hell:#17357a;--interaktion:#cdbbff;--interaktion-hell:#36257a;--lernen:#ffc980;--lernen-hell:#4d3105;--bibliothek:#a6dba2;--bibliothek-hell:#1c4320}
+@media (prefers-color-scheme:dark){:root:not([data-design=hell]):not([data-theme=light]){color-scheme:dark;
+--seite:#07241c;--flaeche:#0d3329;--flaeche-2:#144536;--flaeche-hoch:#1d5a47;--glas:rgb(13 51 41/.92);--schwebe:rgb(255 255 255/.08);--druecken:rgb(255 255 255/.14);
+--text:#fff;--text-2:#b6d3c7;--haarlinie:rgb(255 255 255/.1);--linie:#215545;--linie-stark:#3f7d68;--verweis:#ffb067;
+--akzent:#ff8a14;--akzent-text:#2b1500;--akzent-hell:#3a2410;--gewaehlt:#ff8a14;--gewaehlt-text:#2b1500;--fokus:#ffb067;--fehler:#ffb4ab;
+--schatten:0 1px 2px rgb(0 0 0/.3),0 8px 28px rgb(0 0 0/.35);--schatten-klein:0 1px 2px rgb(0 0 0/.3),0 2px 8px rgb(0 0 0/.2);
+--unterrichten:#a9c5ff;--unterrichten-hell:#17357a;--interaktion:#cdbbff;--interaktion-hell:#36257a;--lernen:#ffc980;--lernen-hell:#4d3105;--bibliothek:#a6dba2;--bibliothek-hell:#1c4320}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:5rem}
+body{margin:0;min-height:100vh;background:var(--seite);color:var(--text);font:1.0625rem/1.5 var(--schrift);letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom,0px)}
+h1,h2,h3{font-weight:700;letter-spacing:-.02em;margin:0}
+a{color:var(--verweis)}
+:focus-visible{outline:3px solid var(--fokus);outline-offset:2px}
+button,input,select,textarea{font:inherit;color:inherit}
+.weite{width:min(var(--breite),100% - 2rem);margin-inline:auto}
+.karte{border:1px solid var(--haarlinie);border-radius:var(--radius-gross);background:var(--flaeche);box-shadow:var(--schatten-klein)}
+.knopf{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:3rem;padding:.5rem 1.25rem;border:0;border-radius:999px;background:var(--akzent);color:var(--akzent-text);font-weight:600;cursor:pointer;transition:transform var(--schnell)}
+.knopf:active{transform:scale(.96)}
+.knopf:disabled{opacity:.5;cursor:not-allowed}
+.knopf.zweit{background:var(--flaeche-2);color:var(--text)}
+.knopf.leise{background:transparent;color:var(--verweis)}
+.knopf.klein{min-height:2.25rem;padding:.25rem .9rem;font-size:.9375rem}
+.chip{display:inline-flex;align-items:center;border-radius:999px;background:var(--flaeche-2);color:var(--text-2);font-size:.8125rem;font-weight:500;padding:.15rem .7rem}
+.kleintitel{font-size:.8125rem;font-weight:600;text-transform:uppercase;letter-spacing:.02em;color:var(--text-2);margin:1.3rem 0 .45rem .25rem}
+.rueck{border-radius:var(--radius);padding:.75rem 1rem;margin-top:.9rem}
+.rueck.gut{background:var(--bibliothek-hell);box-shadow:inset 4px 0 0 var(--bibliothek)}
+.rueck.halb{background:var(--lernen-hell);box-shadow:inset 4px 0 0 var(--lernen)}
+.rueck ul{margin:.35rem 0 0;padding-left:1.2rem}
+.rueck li{margin:.2rem 0}
+.merk{margin-top:.9rem;padding:.7rem .9rem;border-radius:var(--radius);background:var(--akzent-hell)}
+.klein{font-size:.9375rem;color:var(--text-2)}
+.zeile{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:1rem}
+input[type=text],textarea,select{width:100%;min-height:3rem;padding:.6rem .9rem;border:0;border-radius:var(--radius);background:var(--flaeche-2);font-size:1rem}
+textarea{min-height:5.5rem;resize:vertical}
+input[type=text]:focus,textarea:focus,select:focus{outline:none;background:var(--flaeche);box-shadow:0 0 0 1px var(--haarlinie),0 0 0 4px color-mix(in srgb,var(--fokus) 35%,transparent)}
+label.feld{display:block;font-weight:600;margin:1rem 0 .35rem}
+</style>
+<link rel="stylesheet" href="../schriften/schriften.css">
+<link rel="stylesheet" href="../lernstil.css">
+<script src="../lehrkraft.js"></script>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:30;padding:var(--rand);padding-top:calc(var(--rand) + env(safe-area-inset-top,0px))}
+.nav-innen{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:3.25rem;padding:.25rem;border:1px solid var(--haarlinie);border-radius:999px;background:var(--glas);box-shadow:var(--schatten);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);width:min(var(--breite),100%);margin-inline:auto}
+.nav-zurueck{justify-self:start;display:inline-flex;align-items:center;min-height:2.75rem;padding:0 1rem;border-radius:999px;color:var(--verweis);text-decoration:none;font-weight:500;white-space:nowrap}
+.nav-zurueck:hover{background:var(--schwebe)}
+.nav-titel{font-weight:600;font-size:.9375rem;opacity:0;transition:opacity var(--schnell);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav-titel.sichtbar{opacity:1}
+@media (max-width:480px){.nav-titel{display:none}}
+.rundknopf{justify-self:end;width:2.75rem;height:2.75rem;border-radius:50%;border:0;background:transparent;display:grid;place-items:center;cursor:pointer}
+.rundknopf:hover{background:var(--schwebe)}
+.kopf{padding:1.1rem 0 .4rem}
+.pfad{font-size:.9375rem;color:var(--text-2);margin:0 0 .3rem}
+.kopf h1{font-size:clamp(1.9rem,4vw,2.5rem);line-height:1.1}
+.kopf p{max-width:66ch;color:var(--text-2);margin:.55rem 0 0}
+</style>
+<nav class="nav" aria-label="Navigation">
+  <div class="nav-innen">
+    <a class="nav-zurueck" href="../">‹ Lernangebote</a>
+    <span class="nav-titel" id="navTitel">Versuch planen</span>
+    <button class="rundknopf" id="design" aria-label="Hell oder dunkel umschalten"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+</nav>
+
+<main class="weite">
+<header class="kopf">
+  <p class="pfad">Biologie › Klasse 8 › Fotosynthese › Erkenntnisgewinnung</p>
+  <h1 id="titel">Versuch planen</h1>
+  <p>Plane einen Versuch wie eine Forscherin oder ein Forscher: von der Frage über die Hypothese bis zur fertigen Messtabelle. Am Ende hast du einen Versuchsplan, den du kopieren kannst.</p>
+</header>
+
+<style>
+.versuche{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,13.5rem),1fr));margin-top:1rem}
+.versuche button{display:grid;gap:.15rem;text-align:left;min-height:4.5rem;padding:.8rem 1rem;border:1px solid var(--haarlinie);border-radius:var(--radius-gross);background:var(--flaeche);box-shadow:var(--schatten-klein);cursor:pointer;transition:transform var(--schnell),box-shadow var(--schnell)}
+.versuche button:hover{box-shadow:var(--schatten);transform:translateY(-1px)}
+.versuche button b{font-size:1rem}
+.versuche button span{font-size:.875rem;color:var(--text-2)}
+.versuche button[aria-pressed=true]{background:var(--gewaehlt);color:var(--gewaehlt-text);border-color:transparent}
+.versuche button[aria-pressed=true] span{color:inherit;opacity:.85}
+.versuche .fertig::after{content:"✓ Plan fertig";font-size:.8125rem;font-weight:600;color:var(--bibliothek)}
+.versuche button[aria-pressed=true].fertig::after{color:inherit}
+</style>
+<section aria-label="Versuch wählen">
+  <div class="versuche" id="versuche"></div>
+</section>
+
+<style>
+.arbeit{display:grid;gap:1.25rem;margin-top:1.25rem;align-items:start}
+@media (max-width:640px){.schritte{flex-wrap:nowrap}}
+@media (min-width:960px){.arbeit{grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);gap:2rem}.plan{position:sticky;top:5rem}}
+.schritte{display:flex;flex-wrap:wrap;gap:.35rem;overflow-x:auto;padding-bottom:.2rem;scroll-snap-type:x mandatory}
+.schritte button{flex:none;scroll-snap-align:start;display:flex;align-items:center;gap:.45rem;min-height:2.75rem;padding:.25rem .85rem .25rem .3rem;border:0;border-radius:999px;background:var(--flaeche-2);cursor:pointer;font-weight:500;font-size:.9375rem}
+.schritte .nr{display:inline-grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--flaeche);font-weight:700;font-size:.875rem}
+.schritte button[aria-current=step]{background:var(--gewaehlt);color:var(--gewaehlt-text);font-weight:600}
+.schritte button[aria-current=step] .nr{color:var(--text)}
+.schritte button.ok .nr{background:var(--bibliothek);color:#fff}
+.inhalt{padding:1.35rem}
+.inhalt h2{font-size:1.45rem;margin-bottom:.4rem}
+.inhalt p{margin:.45rem 0}
+.begriff{border-radius:var(--radius);background:var(--flaeche-2);padding:.65rem .9rem;margin-top:.6rem}
+.begriff b{display:block}
+.satz{font-size:1.15rem;line-height:2.4;margin-top:.8rem}
+.satz select{display:inline-block;width:auto;min-height:2.6rem;padding:.3rem 2rem .3rem .7rem;margin:.1rem 0;font-weight:600;max-width:100%;background-color:var(--unterrichten-hell)}
+.stapel{display:flex;flex-wrap:wrap;gap:.5rem;min-height:3.2rem;margin-top:.6rem}
+.karte-v{min-height:2.75rem;padding:.35rem .95rem;border:1px solid var(--haarlinie);border-radius:999px;background:var(--flaeche);box-shadow:var(--schatten-klein);cursor:pointer;font-weight:500;text-align:left}
+.karte-v[aria-pressed=true]{background:var(--gewaehlt);color:var(--gewaehlt-text);border-color:transparent;font-weight:600}
+.karte-v.richtig{box-shadow:inset 0 0 0 2px var(--bibliothek);background:var(--bibliothek-hell)}
+.karte-v.falsch{box-shadow:inset 0 0 0 2px var(--fehler);background:color-mix(in srgb,var(--fehler) 10%,var(--flaeche))}
+.zonen{display:grid;gap:.6rem;margin-top:1rem}
+@media (min-width:640px){.zonen{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.zone{border-radius:var(--radius-gross);padding:.7rem;background:var(--flaeche-2);min-height:7rem}
+.zone>button{display:flex;flex-direction:column;align-items:flex-start;width:100%;min-height:3rem;padding:.35rem .5rem;border:0;border-radius:var(--radius);background:transparent;cursor:pointer;text-align:left}
+.zone>button:hover{background:var(--druecken)}
+.zone>button b{font-size:.98rem}
+.zone>button span{font-size:.8125rem;color:var(--text-2)}
+.zone.ziel{box-shadow:inset 0 0 0 2px var(--fokus)}
+.zone .stapel{min-height:2.75rem;margin-top:.35rem}
+.zone[data-zone=uv]{background:var(--unterrichten-hell)}
+.zone[data-zone=av]{background:var(--interaktion-hell)}
+.zone[data-zone=konst]{background:var(--bibliothek-hell)}
+.optionen{display:grid;gap:.5rem;margin-top:.8rem}
+.option{display:flex;gap:.75rem;align-items:flex-start;padding:.75rem 1rem;border-radius:var(--radius);background:var(--flaeche-2);cursor:pointer}
+.option input{width:1.35rem;height:1.35rem;margin:.1rem 0 0;accent-color:var(--gewaehlt);flex:none}
+.option.richtig{background:var(--bibliothek-hell);box-shadow:inset 0 0 0 2px var(--bibliothek)}
+.option.falsch{background:color-mix(in srgb,var(--fehler) 10%,var(--flaeche));box-shadow:inset 0 0 0 2px var(--fehler)}
+.option.halb{background:var(--lernen-hell);box-shadow:inset 0 0 0 2px var(--lernen)}
+.option small{display:block;margin-top:.3rem;font-size:.9rem;color:var(--text)}
+.wdh{display:flex;align-items:center;gap:.4rem}
+.wdh button{width:2.75rem;height:2.75rem;border-radius:50%;border:0;background:var(--flaeche-2);font-size:1.3rem;font-weight:600;cursor:pointer}
+.wdh output{min-width:2.5rem;text-align:center;font-size:1.3rem;font-weight:700;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto;margin-top:.8rem;border-radius:var(--radius);border:1px solid var(--haarlinie)}
+table{border-collapse:collapse;width:100%;font-size:.95rem;font-variant-numeric:tabular-nums}
+th,td{padding:.5rem .65rem;border-bottom:1px solid var(--haarlinie);border-right:1px solid var(--haarlinie);text-align:left;white-space:nowrap}
+th{background:var(--flaeche-2);font-weight:600}
+tr:last-child td{border-bottom:0}
+td.leer{min-width:4.5rem}
+td:first-child{white-space:normal;min-width:9rem;max-width:16rem}
+.navi{display:flex;justify-content:space-between;gap:.5rem;margin-top:1.4rem;padding-top:1rem;border-top:1px solid var(--haarlinie)}
+.sicher{border-radius:var(--radius);background:var(--lernen-hell);padding:.8rem 1rem;margin-top:1rem}
+.sicher ul{margin:.35rem 0 0;padding-left:1.2rem}
+.check{display:flex;gap:.7rem;align-items:flex-start;padding:.55rem .2rem;cursor:pointer}
+.check input{width:1.35rem;height:1.35rem;margin:.1rem 0 0;accent-color:var(--gewaehlt);flex:none}
+.plan{padding:1.2rem}
+.plan h2{font-size:1.2rem}
+.plan dl{margin:.6rem 0 0}
+.plan dt{display:flex;align-items:center;gap:.4rem;font-size:.8125rem;font-weight:600;color:var(--text-2);text-transform:uppercase;letter-spacing:.02em;margin-top:.75rem}
+.plan dt i{font-style:normal;color:var(--bibliothek);text-transform:none}
+.plan dd{margin:.1rem 0 0}
+.plan dd.offen{color:var(--text-2);font-style:italic}
+.plan ul{margin:.2rem 0 0;padding-left:1.1rem}
+.kopie{width:100%;min-height:10rem;margin-top:.8rem;font-size:.9rem}
+</style>
+<div class="arbeit">
+  <div>
+    <nav class="schritte" id="schritte" aria-label="Schritte"></nav>
+    <section class="karte inhalt" id="inhalt" style="margin-top:.75rem" aria-live="polite"></section>
+  </div>
+  <aside class="karte plan" id="plan" aria-label="Dein Versuchsplan"></aside>
+</div>
+
+<style>
+.fuss{margin-top:3rem;padding:1.25rem 0 2rem;border-top:1px solid var(--linie);font-size:.95rem;color:var(--text-2)}
+.fuss p{margin:.3rem 0;max-width:80ch}
+</style>
+<footer class="fuss">
+  <p><strong>Gymnasium Bruchhausen-Vilsen</strong>, Biologie Klasse 8: Versuche hypothesenbezogen planen (EG 2.1, 2.2, 2.7)</p>
+  <p>Eingaben bleiben nur auf diesem Gerät. Bitte keine Namen eintragen. <button class="knopf leise klein" id="reset">Alles zurücksetzen</button></p>
+</footer>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mische=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const LICHT_SICHER=['Die Lampe wird heiß. Nicht anfassen, Abstand zu Papier und Kabeln halten.','Wasser und Strom: Kabel und Stecker trocken halten, Lampe sicher aufstellen.','Glas kann brechen. Glasbruch sofort melden.'];
+const GB='Vor dem Versuch erstellt die Lehrkraft eine Gefährdungsbeurteilung nach den Vorgaben der Schule.';
+
+/* ===== Versuche ===== */
+const V=[
+{id:'licht',titel:'Licht und Fotosynthese',kurz:'Wasserpest, Gasblasen zählen',
+ frage:'Wie hängt die Fotosynthese der Wasserpest von der Lichtstärke ab?',
+ info:'Die Wasserpest gibt bei der Fotosynthese Gasblasen ab. Die Anzahl der Blasen pro Minute zeigt, wie viel Fotosynthese stattfindet. Die Lichtstärke veränderst du über den Abstand der Lampe.',
+ satz:['Je ',0,' der Abstand der Lampe ist, desto ',1,' Gasblasen steigen pro Minute auf, weil ',2,'.'],
+ opts:[['kleiner','größer'],['mehr','weniger'],['die Pflanze bei mehr Licht mehr Lichtenergie für die Fotosynthese hat','die Lampe das Wasser erwärmt','Pflanzen Licht mögen']],
+ gut:[[0,0],[1,1]],begr:[1,0,0],begrFb:['','Das wäre ein Störfaktor. Er erklärt nicht, warum das Licht wirkt.','Zu ungenau. Begründe mit der Fotosynthese.'],
+ karten:[['Abstand der Lampe','uv'],['Anzahl der Gasblasen pro Minute','av'],['Wassertemperatur','konst','Die Lampe kann das Wasser erwärmen. Miss die Temperatur und halte sie gleich, zum Beispiel mit einer Wasserküvette als Wärmeschutz.'],['Kohlenstoffdioxid-Gehalt des Wassers','konst'],['dieselbe Wasserpest-Pflanze','konst'],['Messdauer','konst'],['Licht aus dem Raum (Fenster, Deckenlampe)','konst','Zusätzliches Licht verfälscht die Messung. Den Raum abdunkeln.'],['Farbe des Stativs','egal'],['Name der Gruppe','egal']],
+ kontr:[['Gleicher Aufbau, aber Lampe aus und Glas abgedeckt',1,'Zeigt, ob die Blasen wirklich vom Licht abhängen.'],['Gleicher Aufbau, aber ohne Pflanze',1,'Zeigt, ob die Blasen wirklich von der Pflanze kommen und nicht einfach aus dem Wasser.'],['Eine stärkere Lampe verwenden',0,'Das ist nur eine weitere Versuchsbedingung, kein Vergleich.'],['Mehr Pflanzen ins Glas geben',0,'Damit veränderst du eine zweite Variable.']],
+ mess:{art:'reihe',uv:'Abstand der Lampe',einheit:'cm',vorschlag:'10, 20, 30, 40, 50',av:'Gasblasen pro Minute',dauer:'1 Minute zählen, nach jeder Änderung 3 Minuten warten'},
+ sicher:LICHT_SICHER},
+{id:'temperatur',titel:'Temperatur und Fotosynthese',kurz:'Wasserpest im Wasserbad',
+ frage:'Wie hängt die Fotosynthese der Wasserpest von der Wassertemperatur ab?',
+ info:'Du veränderst die Temperatur des Wassers mit einem Wasserbad und zählst die Gasblasen. Achtung: Ab etwa 35 °C wird die Pflanze geschädigt.',
+ satz:['Je ',0,' die Wassertemperatur ist (bis etwa 30 °C), desto ',1,' Gasblasen steigen pro Minute auf, weil ',2,'.'],
+ opts:[['höher','niedriger'],['mehr','weniger'],['die Fotosynthese bei Wärme schneller abläuft','warmes Wasser mehr Kohlenstoffdioxid enthält','die Pflanze im Warmen mehr Licht bekommt']],
+ gut:[[0,0],[1,1]],begr:[1,0,0],begrFb:['','Das stimmt nicht: Warmes Wasser kann sogar weniger Gas lösen.','Die Temperatur verändert das Licht nicht.'],
+ karten:[['Wassertemperatur','uv'],['Anzahl der Gasblasen pro Minute','av'],['Abstand der Lampe','konst'],['Kohlenstoffdioxid-Gehalt des Wassers','konst'],['dieselbe Wasserpest-Pflanze','konst'],['Messdauer','konst'],['Wartezeit nach dem Erwärmen','konst','Die Pflanze braucht nach jeder Änderung Zeit, sich an die neue Temperatur anzupassen.'],['Form des Wasserbades','egal'],['Farbe des Thermometers','egal']],
+ kontr:[['Gleicher Aufbau, aber ohne Pflanze',1,'Warmes Wasser kann gelöstes Gas als Bläschen abgeben. Der Ansatz zeigt, wie viele Blasen nicht von der Pflanze kommen.'],['Messung bei Raumtemperatur als Vergleichswert',.5,'Sinnvoll als Ausgangswert. Es ist aber eine Stufe deiner Messreihe und kein eigener Kontrollansatz.'],['Gleichzeitig die Lampe näher stellen',0,'Dann veränderst du zwei Variablen auf einmal.']],
+ mess:{art:'reihe',uv:'Wassertemperatur',einheit:'°C',vorschlag:'15, 20, 25, 30, 35',av:'Gasblasen pro Minute',dauer:'1 Minute zählen, nach jeder Änderung 5 Minuten warten'},
+ sicher:[...LICHT_SICHER,'Wasser nicht über 40 °C erwärmen: Verbrühungsgefahr.']},
+{id:'co2',titel:'Kohlenstoffdioxid und Fotosynthese',kurz:'Wasserpest mit Natriumhydrogencarbonat',
+ frage:'Wie hängt die Fotosynthese der Wasserpest vom Kohlenstoffdioxid-Gehalt des Wassers ab?',
+ info:'Natriumhydrogencarbonat gibt im Wasser Kohlenstoffdioxid ab. Mit mehr Natriumhydrogencarbonat steht der Pflanze mehr Kohlenstoffdioxid zur Verfügung.',
+ satz:['Je ',0,' Kohlenstoffdioxid im Wasser gelöst ist, desto ',1,' Gasblasen steigen pro Minute auf, weil ',2,'.'],
+ opts:[['mehr','weniger'],['mehr','weniger'],['Kohlenstoffdioxid ein Ausgangsstoff der Fotosynthese ist','die Blasen aus Kohlenstoffdioxid bestehen','Natriumhydrogencarbonat die Pflanze düngt']],
+ gut:[[0,0],[1,1]],begr:[1,0,0],begrFb:['','Die Blasen bestehen größtenteils aus Sauerstoff.','Es liefert Kohlenstoffdioxid, keine Mineralstoffe.'],
+ karten:[['Menge Natriumhydrogencarbonat','uv'],['Anzahl der Gasblasen pro Minute','av'],['Abstand der Lampe','konst'],['Wassertemperatur','konst'],['Wassermenge im Glas','konst','Bei mehr Wasser verteilt sich das Natriumhydrogencarbonat. Dann stimmt die Konzentration nicht mehr.'],['dieselbe Wasserpest-Pflanze','konst'],['Messdauer','konst'],['Farbe des Löffels','egal']],
+ kontr:[['Abgekochtes Wasser ohne Natriumhydrogencarbonat',1,'Abgekochtes Wasser enthält kaum Kohlenstoffdioxid. So siehst du, was ohne CO₂ passiert.'],['Gleicher Aufbau, aber ohne Pflanze',1,'Zeigt, ob die Blasen wirklich von der Pflanze kommen.'],['Zucker statt Natriumhydrogencarbonat',0,'Zucker liefert kein Kohlenstoffdioxid. Das hat nichts mit deiner Frage zu tun.']],
+ mess:{art:'reihe',uv:'Natriumhydrogencarbonat',einheit:'Spatelspitzen auf 200 ml',vorschlag:'0, 1, 2, 3, 4',av:'Gasblasen pro Minute',dauer:'1 Minute zählen, nach jeder Änderung 3 Minuten warten'},
+ sicher:[...LICHT_SICHER,'Beim Umgang mit Natriumhydrogencarbonat Schutzbrille tragen.']},
+{id:'staerke',titel:'Licht und Stärkebildung',kurz:'Iodprobe am abgedeckten Blatt',
+ frage:'Braucht ein Blatt Licht, um Stärke zu bilden?',
+ info:'Stärke entsteht aus dem Traubenzucker der Fotosynthese. Mit Iod-Kaliumiodid-Lösung weist du Stärke nach: Sie färbt sich blauschwarz. Vorher wird das Blatt in heißem Ethanol entfärbt.',
+ satz:['Wenn ein Blattteil ',0,' Licht bekommt, dann entsteht dort ',1,' Stärke, weil ',2,'.'],
+ opts:[['kein','viel'],['keine','viel'],['ohne Licht keine Fotosynthese stattfindet und kein Traubenzucker entsteht','die Alufolie die Stärke zerstört','Stärke nur nachts gebildet wird']],
+ gut:[[0,0],[1,1]],begr:[1,0,0],begrFb:['','Die Folie hält nur das Licht ab.','Stärke entsteht am Tag aus dem Traubenzucker der Fotosynthese.'],
+ karten:[['Licht (abgedeckt oder nicht)','uv'],['Färbung nach der Iodprobe','av'],['dasselbe Blatt','konst','Wenn beide Teile zum selben Blatt gehören, sind alle anderen Bedingungen gleich.'],['Belichtungsdauer','konst'],['Temperatur','konst'],['Einwirkzeit der Iod-Kaliumiodid-Lösung','konst'],['Höhe der Pflanze','egal'],['Farbe des Blumentopfs','egal']],
+ kontr:[['Ein Teil des Blattes abgedeckt, der Rest belichtet',1,'Der abgedeckte Teil ist der Vergleich: gleiche Bedingungen, nur ohne Licht.'],['Pflanze vorher zwei Tage ins Dunkle stellen',.5,'Wichtige Vorbereitung: So ist am Anfang keine Stärke im Blatt. Ein Kontrollansatz ist es aber nicht.'],['Ein Blatt einer anderen Pflanze untersuchen',0,'Andere Pflanze, andere Bedingungen. Das ist kein fairer Vergleich.']],
+ mess:{art:'vergleich',ansaetze:['belichteter Blattteil'],av:'Färbung (blauschwarz oder gelbbraun)',dauer:'Pflanze 2 Tage im Dunkeln, dann 6 Stunden belichten',wdhName:'Anzahl der Blätter'},
+ sicher:['Ethanol ist leicht entzündlich. Es wird nur im heißen Wasserbad erwärmt, nie über offener Flamme. Das übernimmt die Lehrkraft.','Iod-Kaliumiodid-Lösung färbt Haut und Kleidung. Schutzbrille und Handschuhe tragen.']},
+{id:'sauerstoff',titel:'Entsteht Sauerstoff?',kurz:'Gas auffangen, Glimmspanprobe',
+ frage:'Entsteht bei der Fotosynthese der Wasserpest Sauerstoff?',
+ info:'Das Gas der Wasserpest wird unter einem Trichter in einem Reagenzglas aufgefangen. Mit der Glimmspanprobe weist du Sauerstoff nach: Ein glimmender Holzspan flammt auf.',
+ satz:['Wenn die Wasserpest ',0,' wird, dann sammelt sich im Reagenzglas ',1,', weil ',2,'.'],
+ opts:[['belichtet','abgedunkelt'],['Sauerstoff','kein Sauerstoff'],['bei der Fotosynthese Sauerstoff entsteht','die Pflanze Luft aus dem Wasser filtert','Licht Wasser in Luft verwandelt']],
+ gut:[[0,0],[1,1]],begr:[1,0,0],begrFb:['','Die Pflanze filtert keine Luft. Das Gas entsteht in ihr.','Licht verwandelt Wasser nicht in Luft. Begründe mit der Fotosynthese.'],
+ karten:[['Licht (belichtet oder abgedunkelt)','uv'],['Ergebnis der Glimmspanprobe','av'],['Menge der Wasserpest','konst'],['Wassertemperatur','konst'],['Versuchsdauer','konst'],['Kohlenstoffdioxid-Gehalt des Wassers','konst'],['Farbe des Trichters','egal']],
+ kontr:[['Gleicher Aufbau im Dunkeln',1,'Zeigt, dass ohne Licht kein Sauerstoff entsteht.'],['Gleicher Aufbau ohne Pflanze',1,'Zeigt, dass das Gas von der Pflanze kommt.'],['Glimmspanprobe mit normaler Luft',.5,'Gut, um die Probe selbst zu vergleichen: In Luft flammt der Span nicht auf. Ein Kontrollansatz zum Versuch ist es aber nicht.'],['Wasser mit Spülmittel',0,'Das verändert den Versuch und hat nichts mit der Frage zu tun.']],
+ mess:{art:'vergleich',ansaetze:['belichtete Wasserpest'],av:'Glimmspan flammt auf (ja oder nein)',dauer:'2 bis 3 Tage Gas sammeln',wdhName:'Anzahl der Ansätze'},
+ sicher:['Bei der Glimmspanprobe: lange Haare zusammenbinden, Schutzbrille tragen, Brennbares wegräumen. Nur nach Anweisung der Lehrkraft.',...LICHT_SICHER]}];
+const ZONEN=[['uv','Ich verändere','unabhängige Variable'],['av','Ich messe','abhängige Variable'],['konst','Ich halte gleich','Kontrollvariablen'],['egal','Spielt keine Rolle','kein Einfluss']];
+const STD_FB={uv:'Das veränderst du absichtlich: Es ist die unabhängige Variable.',av:'Das misst du: Es ist die abhängige Variable.',konst:'Das kann das Ergebnis beeinflussen. Deshalb hältst du es gleich.',egal:'Das hat keinen Einfluss auf das Ergebnis.'};
+const SCHRITTE=['Frage','Hypothese','Variablen','Kontrollansatz','Messplan','Fertiger Plan'];
+const CHECK=['Meine Frage lässt sich mit einem Versuch beantworten.','Meine Hypothese nennt einen Zusammenhang und eine Begründung.','Ich verändere nur eine Variable.','Ich weiß, was ich messe und in welcher Einheit.','Alle anderen Bedingungen halte ich gleich.','Ich habe einen Kontrollansatz.','Ich wiederhole jede Messung mindestens 3-mal.','Ich habe an die Sicherheit gedacht.'];
+
+/* ===== Zustand ===== */
+const KEY='versuchsplanung-v1';
+const leer=()=>({schritt:0,hyp:[null,null,null],hypGeprueft:false,zuordnung:{},sel:null,kartenGeprueft:false,kontr:[],kontrGeprueft:false,stufen:'',wdh:3,dauer:'',reihenfolge:null});
+let S={v:'licht',d:{},eigen:{frage:'',hyp:'',uv:'',av:'',konst:'',kontr:'',wdh:'3',sicher:'',check:[]}};
+try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d)S=Object.assign(S,d)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const akt=()=>V.find(v=>v.id===S.v);
+const D=()=>{if(!S.d[S.v])S.d[S.v]=leer();const d=S.d[S.v];if(!d.reihenfolge){d.reihenfolge=mische(akt().karten.map((_,i)=>i))}return d};
+
+/* ===== Design ===== */
+const root=document.documentElement;
+try{const d=localStorage.getItem(KEY+'-design');if(d)root.dataset.design=d}catch(e){}
+$('design').addEventListener('click',()=>{const dunkel=getComputedStyle(root).colorScheme.includes('dark');root.dataset.design=dunkel?'hell':'dunkel';try{localStorage.setItem(KEY+'-design',root.dataset.design)}catch(e){}});
+const io=new IntersectionObserver(e=>$('navTitel').classList.toggle('sichtbar',!e[0].isIntersecting));io.observe($('titel'));
+
+/* ===== Prüfungen ===== */
+function hypStatus(v,d){
+  if(d.hyp.some(x=>x==null))return {ok:false,fertig:false,msg:['Wähle in allen Lücken etwas aus.']};
+  const msg=[];let ok=true;
+  const richtung=v.gut.some(g=>g[0]===d.hyp[0]&&g[1]===d.hyp[1]);
+  if(richtung)msg.push('Der Zusammenhang ist fachlich plausibel.');
+  else{ok=false;msg.push('Prüfe den Zusammenhang: Passt die Richtung zu dem, was du über die Fotosynthese weißt? Eine Hypothese darf falsch sein, sie sollte aber gut begründet sein.')}
+  if(v.begr[d.hyp[2]])msg.push('Die Begründung passt.');
+  else{ok=false;msg.push(v.begrFb[d.hyp[2]])}
+  return {ok,fertig:true,msg};
+}
+function kartenStatus(v,d){
+  const alle=v.karten.every((_,i)=>d.zuordnung[i]);
+  const falsch=v.karten.map((k,i)=>[k,i]).filter(([k,i])=>d.zuordnung[i]&&d.zuordnung[i]!==k[1]);
+  return {alle,falsch,ok:alle&&!falsch.length};
+}
+function kontrStatus(v,d){
+  const gew=d.kontr.map(i=>v.kontr[i]);
+  const hatGut=gew.some(k=>k[1]===1),hatFalsch=gew.some(k=>k[1]===0);
+  return {ok:hatGut&&!hatFalsch,hatGut,hatFalsch,leer:!gew.length};
+}
+function stufenListe(d){return d.stufen.split(/[;,]/).map(s=>s.trim()).filter(Boolean)}
+function messStatus(v,d){
+  const m=v.mess,msg=[];let ok=true;
+  if(m.art==='reihe'){const st=stufenListe(d);
+    if(st.length<4){ok=false;msg.push('Plane mindestens 4 Stufen. Erst dann erkennst du einen Verlauf.')}
+    else msg.push(`${st.length} Stufen: Damit erkennst du einen Verlauf.`);
+    if(st.some(x=>isNaN(parseFloat(x.replace(',','.'))))){ok=false;msg.push('Trage nur Zahlen ein, getrennt durch Kommas.')}
+  }
+  if(d.wdh<3){ok=false;msg.push('Wiederhole jede Messung mindestens 3-mal. So erkennst du Messfehler und kannst einen Mittelwert bilden.')}
+  else msg.push(`${d.wdh} Wiederholungen: gut für einen Mittelwert.`);
+  if(!d.dauer.trim()){ok=false;msg.push('Lege fest, wie lange du misst.')}
+  return {ok,msg};
+}
+function schrittOk(i,v,d){
+  if(i===0)return true;
+  if(i===1)return d.hypGeprueft&&hypStatus(v,d).ok;
+  if(i===2)return d.kartenGeprueft&&kartenStatus(v,d).ok;
+  if(i===3)return d.kontrGeprueft&&kontrStatus(v,d).ok;
+  if(i===4)return messStatus(v,d).ok;
+  return [1,2,3,4].every(k=>schrittOk(k,v,d));
+}
+
+/* ===== Darstellung ===== */
+function versuchsliste(){
+  $('versuche').innerHTML=V.map(v=>{const d=S.d[v.id];const f=d&&schrittOk(5,v,d);return `<button data-v="${v.id}" aria-pressed="${S.v===v.id}" class="${f?'fertig':''}"><b>${esc(v.titel)}</b><span>${esc(v.kurz)}</span></button>`}).join('')+
+  `<button data-v="eigen" aria-pressed="${S.v==='eigen'}"><b>Eigene Frage</b><span>frei planen mit Selbstcheck</span></button>`;
+}
+function zeigen(){
+  versuchsliste();
+  if(S.v==='eigen')return eigen();
+  const v=akt(),d=D();
+  $('schritte').hidden=false;
+  $('schritte').innerHTML=SCHRITTE.map((s,i)=>`<button data-schritt="${i}" ${d.schritt===i?'aria-current="step"':''} class="${i<5&&i>0&&schrittOk(i,v,d)?'ok':''}"><span class="nr">${i>0&&i<5&&schrittOk(i,v,d)?'✓':i+1}</span>${esc(s)}</button>`).join('');
+  {const sc=$('schritte'),a=sc.querySelector('[aria-current]');if(a&&(a.offsetLeft<sc.scrollLeft||a.offsetLeft+a.offsetWidth>sc.scrollLeft+sc.clientWidth))sc.scrollLeft=Math.max(0,a.offsetLeft-(sc.clientWidth-a.offsetWidth)/2)}
+  $('inhalt').innerHTML=[s0,s1,s2,s3,s4,s5][d.schritt](v,d)+navi(d);
+  plan(v,d);
+}
+const navi=d=>`<div class="navi"><button class="knopf zweit" data-geh="-1" ${d.schritt===0?'disabled':''}>‹ Zurück</button>${d.schritt<5?`<button class="knopf" data-geh="1">Weiter ›</button>`:''}</div>`;
+function s0(v){return `<span class="chip">Schritt 1</span><h2>Die Frage</h2><p>Jeder Versuch beginnt mit einer Frage, die sich durch Beobachten oder Messen beantworten lässt.</p>
+  <div class="merk" style="font-size:1.15rem;font-weight:600">${esc(v.frage)}</div><p style="margin-top:1rem">${esc(v.info)}</p>
+  <div class="begriff"><b>So gehst du vor</b>Hypothese aufstellen, Variablen festlegen, Kontrollansatz wählen, Messung planen. Bei jedem Schritt kannst du deine Planung prüfen lassen.</div>`}
+function s1(v,d){
+  const satz=v.satz.map(t=>typeof t==='number'?`<select data-hyp="${t}" aria-label="Lücke ${t+1}"><option value="">…</option>${v.opts[t].map((o,k)=>`<option value="${k}" ${d.hyp[t]===k?'selected':''}>${esc(o)}</option>`).join('')}</select>`:esc(t)).join('');
+  let fb='';if(d.hypGeprueft){const st=hypStatus(v,d);fb=`<div class="rueck ${st.ok?'gut':'halb'}"><ul>${st.msg.map(m=>`<li>${esc(m)}</li>`).join('')}</ul></div>`}
+  return `<span class="chip">Schritt 2</span><h2>Die Hypothese</h2><p>Eine Hypothese ist eine begründete Vermutung, die du mit dem Versuch überprüfst. Sie nennt einen Zusammenhang und eine Begründung.</p>
+  <p class="satz">${satz}</p><div class="zeile"><button class="knopf" id="hypPruefen">Hypothese prüfen</button></div>${fb}`}
+function s2(v,d){
+  const karte=i=>{const z=d.zuordnung[i];let c='';if(d.kartenGeprueft&&z)c=z===v.karten[i][1]?'richtig':'falsch';return `<button class="karte-v ${c}" data-karte="${i}" aria-pressed="${d.sel===i}">${esc(v.karten[i][0])}</button>`};
+  const offen=d.reihenfolge.filter(i=>!d.zuordnung[i]);
+  let fb='';
+  if(d.kartenGeprueft){const st=kartenStatus(v,d);
+    if(st.ok)fb=`<div class="rueck gut"><strong>Alles richtig.</strong> Du veränderst genau eine Variable und hältst alles andere gleich. So ist dein Versuch fair.</div>`;
+    else fb=`<div class="rueck halb">${!st.alle?'<p style="margin:0">Ordne zuerst alle Karten zu.</p>':''}${st.falsch.length?`<ul>${st.falsch.map(([k])=>`<li><strong>${esc(k[0])}:</strong> ${esc(k[2]||STD_FB[k[1]])}</li>`).join('')}</ul>`:''}</div>`}
+  const konstFb=d.kartenGeprueft&&kartenStatus(v,d).ok?v.karten.filter(k=>k[2]).map(k=>`<li><strong>${esc(k[0])}:</strong> ${esc(k[2])}</li>`).join(''):'';
+  return `<span class="chip">Schritt 3</span><h2>Die Variablen</h2><p>Tippe auf eine Karte und dann auf den passenden Bereich. Du kannst Karten auch wieder verschieben.</p>
+  <div class="stapel" id="stapel">${offen.length?offen.map(karte).join(''):'<span class="klein">Alle Karten sind zugeordnet.</span>'}</div>
+  <div class="zonen">${ZONEN.map(([id,t,u])=>`<div class="zone ${d.sel!=null?'ziel':''}" data-zone="${id}"><button data-ablegen="${id}"><b>${t}</b><span>${u}</span></button><div class="stapel">${d.reihenfolge.filter(i=>d.zuordnung[i]===id).map(karte).join('')}</div></div>`).join('')}</div>
+  <div class="zeile"><button class="knopf" id="kartenPruefen">Zuordnung prüfen</button></div>${fb}${konstFb?`<div class="merk"><strong>Darauf musst du besonders achten:</strong><ul style="margin:.3rem 0 0;padding-left:1.2rem">${konstFb}</ul></div>`:''}
+  <div class="begriff"><b>Unabhängige Variable</b>Die Größe, die du absichtlich veränderst. Es gibt immer nur eine.</div>
+  <div class="begriff"><b>Abhängige Variable</b>Die Größe, die du misst oder beobachtest.</div>
+  <div class="begriff"><b>Kontrollvariablen</b>Alles, was das Ergebnis sonst noch beeinflussen könnte. Diese Bedingungen hältst du gleich.</div>`}
+function s3(v,d){
+  const g=d.kontrGeprueft;
+  const opt=v.kontr.map((k,i)=>{const an=d.kontr.includes(i);let c='';if(g&&an)c=k[1]===1?'richtig':k[1]===.5?'halb':'falsch';return `<label class="option ${c}"><input type="checkbox" data-kontr="${i}" ${an?'checked':''}><span>${esc(k[0])}${g&&an?`<small>${esc(k[2])}</small>`:''}</span></label>`}).join('');
+  let fb='';if(g){const st=kontrStatus(v,d);
+    fb=st.leer?'<div class="rueck halb">Wähle mindestens einen Kontrollansatz aus.</div>':st.ok?'<div class="rueck gut"><strong>Gut geplant.</strong> Mit dem Kontrollansatz kannst du zeigen, dass das Ergebnis wirklich von deiner unabhängigen Variable abhängt.</div>':`<div class="rueck halb">${!st.hatGut?'Es fehlt noch ein Ansatz, der als echter Vergleich taugt. ':''}${st.hatFalsch?'Entferne die rot markierten Ansätze.':''}</div>`;
+    const fehlt=v.kontr.map((k,i)=>[k,i]).filter(([k,i])=>k[1]===1&&!d.kontr.includes(i));
+    if(st.ok&&fehlt.length)fb+=`<p class="klein">Auch sinnvoll wäre: ${fehlt.map(([k])=>esc(k[0])).join('; ')}.</p>`}
+  return `<span class="chip">Schritt 4</span><h2>Der Kontrollansatz</h2><p>Ein Kontrollansatz ist ein Vergleichsversuch. Er sieht genauso aus wie dein Versuch, nur ein Faktor fehlt. So zeigst du, dass das Ergebnis wirklich von dem abhängt, was du untersuchst.</p>
+  <p><strong>Welche Ansätze sind als Kontrolle geeignet?</strong> Mehrere Antworten sind möglich.</p><div class="optionen">${opt}</div>
+  <div class="zeile"><button class="knopf" id="kontrPruefen">Auswahl prüfen</button></div>${fb}`}
+function tabelle(v,d){
+  const m=v.mess,w=Math.max(1,d.wdh),kopf=`<tr><th>${esc(m.art==='reihe'?m.uv+' in '+m.einheit:'Ansatz')}</th>${Array.from({length:w},(_,i)=>`<th>${m.art==='reihe'?'Messung':'Probe'} ${i+1}</th>`).join('')}${m.art==='reihe'?'<th>Mittelwert</th>':''}</tr>`;
+  const zeilen=m.art==='reihe'?stufenListe(d):m.ansaetze;
+  const kontr=d.kontr.filter(i=>v.kontr[i][1]===1).map(i=>'Kontrolle: '+v.kontr[i][0]);
+  const z=r=>`<tr><td>${esc(r)}</td>${Array.from({length:w},()=>'<td class="leer"></td>').join('')}${m.art==='reihe'?'<td class="leer"></td>':''}</tr>`;
+  return `<p class="klein" style="margin-top:1rem">Messwert: ${esc(m.av)}</p><div class="scroll"><table>${kopf}${[...zeilen,...kontr].map(z).join('')}</table></div>`;
+}
+function s4(v,d){
+  const m=v.mess,st=messStatus(v,d);
+  return `<span class="chip">Schritt 5</span><h2>Der Messplan</h2><p>Lege fest, welche Stufen du misst, wie oft du wiederholst und wie lange jede Messung dauert. Daraus entsteht deine Messtabelle.</p>
+  ${m.art==='reihe'?`<label class="feld" for="stufen">Stufen: ${esc(m.uv)} in ${esc(m.einheit)}</label><input type="text" id="stufen" inputmode="decimal" value="${esc(d.stufen)}" placeholder="z. B. ${esc(m.vorschlag)}"><p class="klein">Zahlen mit Komma trennen.</p>`:`<p><strong>Versuchsansatz:</strong> ${m.ansaetze.map(esc).join(', ')}. Dazu kommen deine Kontrollansätze aus Schritt 4.</p>`}
+  <label class="feld">${esc(m.wdhName||'Wiederholungen je Stufe')}</label><div class="wdh"><button data-wdh="-1" aria-label="weniger">−</button><output id="wdhWert">${d.wdh}</output><button data-wdh="1" aria-label="mehr">+</button></div>
+  <label class="feld" for="dauer">Messdauer und Wartezeit</label><input type="text" id="dauer" value="${esc(d.dauer)}" placeholder="z. B. ${esc(m.dauer)}">
+  <div class="rueck ${st.ok?'gut':'halb'}" id="messFb"><ul>${st.msg.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+  <h3 style="margin-top:1.2rem;font-size:1.1rem">Deine Messtabelle</h3><div id="tabelle">${tabelle(v,d)}</div>`}
+function s5(v,d){
+  const fehlt=[1,2,3,4].filter(k=>!schrittOk(k,v,d));
+  return `<span class="chip">Schritt 6</span><h2>Dein fertiger Versuchsplan</h2>
+  ${fehlt.length?`<div class="rueck halb">Noch nicht fertig: ${fehlt.map(k=>`<button class="knopf leise klein" data-schritt="${k}">${SCHRITTE[k]}</button>`).join(' ')}</div>`:'<div class="rueck gut"><strong>Geschafft!</strong> Dein Plan ist vollständig. Zeig ihn deiner Lehrkraft, bevor ihr den Versuch aufbaut.</div>'}
+  <div class="sicher"><strong>Sicherheit</strong><ul>${[...v.sicher,GB].map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div>
+  <h3 style="margin-top:1.2rem;font-size:1.1rem">Messtabelle</h3>${tabelle(v,d)}
+  <div class="zeile"><button class="knopf" id="kopieren">Plan als Text kopieren</button><button class="knopf zweit" id="neu">Diesen Versuch neu planen</button></div><p class="klein" id="kopieStatus" aria-live="polite"></p><textarea class="kopie" id="kopieText" readonly hidden></textarea>`}
+
+function hypText(v,d){return d.hyp.some(x=>x==null)?'':v.satz.map(t=>typeof t==='number'?v.opts[t][d.hyp[t]]:t).join('')}
+function plan(v,d){
+  const ok=k=>schrittOk(k,v,d)?'<i>✓</i>':'';
+  const ka=z=>v.karten.filter((k,i)=>d.zuordnung[i]===z).map(k=>k[0]);
+  const konst=ka('konst'),kontr=d.kontr.filter(i=>v.kontr[i][1]>0).map(i=>v.kontr[i][0]);
+  const m=v.mess,st=stufenListe(d);
+  const feld=(t,inh,k)=>`<dt>${t}${k!=null?ok(k):''}</dt>${inh?`<dd>${inh}</dd>`:'<dd class="offen">noch offen</dd>'}`;
+  $('plan').innerHTML=`<h2>Dein Versuchsplan</h2><dl>
+  ${feld('Frage',esc(v.frage))}${feld('Hypothese',esc(hypText(v,d)),1)}
+  ${feld('Unabhängige Variable',esc(ka('uv').join(', ')),2)}${feld('Abhängige Variable',esc(ka('av').join(', ')))}
+  ${feld('Konstant halten',konst.length?`<ul>${konst.map(k=>`<li>${esc(k)}</li>`).join('')}</ul>`:'')}
+  ${feld('Kontrollansatz',kontr.length?`<ul>${kontr.map(k=>`<li>${esc(k)}</li>`).join('')}</ul>`:'',3)}
+  ${feld('Messplan',(m.art==='reihe'?(st.length?esc(st.join(', ')+' '+m.einheit)+'; ':''):esc(m.ansaetze.join(', '))+'; ')+esc(d.wdh+' Wiederholungen')+(d.dauer?'; '+esc(d.dauer):''),4)}</dl>`;
+}
+function planText(v,d){
+  const ka=z=>v.karten.filter((k,i)=>d.zuordnung[i]===z).map(k=>k[0]);
+  const m=v.mess,kontr=d.kontr.filter(i=>v.kontr[i][1]>0).map(i=>v.kontr[i][0]);
+  return [`Versuchsplan: ${v.titel}`,'',`Frage: ${v.frage}`,`Hypothese: ${hypText(v,d)||'(fehlt)'}`,'',`Unabhängige Variable: ${ka('uv').join(', ')||'(fehlt)'}`,`Abhängige Variable: ${ka('av').join(', ')||'(fehlt)'}`,`Konstant halten: ${ka('konst').join(', ')||'(fehlt)'}`,`Kontrollansatz: ${kontr.join('; ')||'(fehlt)'}`,'',
+    m.art==='reihe'?`Stufen (${m.uv} in ${m.einheit}): ${stufenListe(d).join(', ')||'(fehlt)'}`:`Ansätze: ${m.ansaetze.join(', ')}`,`Wiederholungen: ${d.wdh}`,`Messdauer: ${d.dauer||'(fehlt)'}`,`Messwert: ${m.av}`,'','Sicherheit:',...[...v.sicher,GB].map(s=>'- '+s)].join('\n');
+}
+
+/* ===== Eigene Frage ===== */
+const EF=[['frage','Meine Frage','Was willst du herausfinden?',false],['hyp','Meine Hypothese','Je …, desto …, weil … oder: Wenn …, dann …, weil …',true],['uv','Unabhängige Variable','Was veränderst du?',false],['av','Abhängige Variable (mit Einheit)','Was misst du, und in welcher Einheit?',false],['konst','Konstant halten','Eine Bedingung pro Zeile',true],['kontr','Kontrollansatz','Welcher Vergleichsversuch zeigt, dass es an deiner Variable liegt?',true],['wdh','Wiederholungen je Stufe','z. B. 3',false],['sicher','Sicherheit','Welche Gefahren gibt es? Was tust du dagegen?',true]];
+function eigenHinweise(e){
+  const h=[];
+  if(e.hyp&&!/\b(je|wenn)\b/i.test(e.hyp))h.push('Deine Hypothese sollte einen Zusammenhang nennen: „Je …, desto …“ oder „Wenn …, dann …“.');
+  if(e.hyp&&!/\b(weil|da|denn)\b/i.test(e.hyp))h.push('Begründe deine Hypothese mit „weil …“.');
+  if(/\bund\b|,/.test(e.uv))h.push('Bei der unabhängigen Variable steht ein „und“ oder ein Komma. Veränderst du vielleicht zwei Dinge? Es darf nur eine sein.');
+  if(e.av&&!/\b(in|pro|anzahl|zahl|cm|mm|°c|minute|sekunde|gramm|g|ml|ja|nein|farbe)\b/i.test(e.av))h.push('Gib an, wie du misst: Einheit, Anzahl oder Beobachtung, zum Beispiel „Anzahl der Blasen pro Minute“.');
+  if(e.konst&&e.konst.split('\n').filter(x=>x.trim()).length<3)h.push('Meist gibt es mehr als zwei Bedingungen, die du gleich halten musst. Denk an Temperatur, Licht, Zeit und Material.');
+  if(e.wdh&&parseInt(e.wdh)<3)h.push('Wiederhole jede Messung mindestens 3-mal.');
+  return h;
+}
+function eigen(){
+  const e=S.eigen;$('schritte').hidden=true;
+  const hw=eigenHinweise(e);
+  $('inhalt').innerHTML=`<span class="chip">Eigene Frage</span><h2>Plane deinen eigenen Versuch</h2><p>Fülle alle Felder aus. Darunter bekommst du Hinweise und eine Checkliste.</p>
+  ${EF.map(([id,t,ph,lang])=>`<label class="feld" for="e-${id}">${t}</label>${lang?`<textarea id="e-${id}" data-e="${id}" placeholder="${esc(ph)}">${esc(e[id])}</textarea>`:`<input type="text" id="e-${id}" data-e="${id}" value="${esc(e[id])}" placeholder="${esc(ph)}">`}`).join('')}
+  <div id="eHinweise">${hw.length?`<div class="rueck halb"><strong>Hinweise</strong><ul>${hw.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}</div>
+  <h3 style="margin-top:1.3rem;font-size:1.1rem">Selbstcheck</h3>${CHECK.map((c,i)=>`<label class="check"><input type="checkbox" data-check="${i}" ${e.check[i]?'checked':''}>${esc(c)}</label>`).join('')}
+  <div class="sicher">${esc(GB)}</div>
+  <div class="zeile"><button class="knopf" id="eKopieren">Plan als Text kopieren</button></div><p class="klein" id="kopieStatus" aria-live="polite"></p><textarea class="kopie" id="kopieText" readonly hidden></textarea>`;
+  const erf=e.check.filter(Boolean).length;
+  $('plan').innerHTML=`<h2>Dein Versuchsplan</h2><dl>${EF.map(([id,t])=>`<dt>${t}</dt>${e[id].trim()?`<dd>${esc(e[id]).replace(/\n/g,'<br>')}</dd>`:'<dd class="offen">noch offen</dd>'}`).join('')}<dt>Selbstcheck</dt><dd>${erf} von ${CHECK.length} Punkten erfüllt</dd></dl>`;
+}
+function eigenText(){const e=S.eigen;return ['Versuchsplan: eigene Frage','',...EF.map(([id,t])=>`${t}: ${e[id].trim()||'(fehlt)'}`),'',`Sicherheit: ${GB}`].join('\n')}
+
+/* ===== Kopieren ===== */
+function kopiere(txt){
+  const st=$('kopieStatus'),box=$('kopieText');
+  const zeige=()=>{box.hidden=false;box.value=txt;box.focus();box.select();st.textContent='Markiere den Text und kopiere ihn.'};
+  try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(()=>{st.textContent='Plan kopiert. Du kannst ihn jetzt einfügen.';box.hidden=false;box.value=txt}).catch(zeige);else zeige()}catch(err){zeige()}
+}
+
+/* ===== Ereignisse ===== */
+$('versuche').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;S.v=b.dataset.v;save();zeigen();$('schritte').scrollIntoView({behavior:'smooth',block:'nearest'})});
+$('schritte').addEventListener('click',e=>{const b=e.target.closest('[data-schritt]');if(!b)return;D().schritt=+b.dataset.schritt;save();zeigen()});
+$('inhalt').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(S.v==='eigen'){if(b.id==='eKopieren')kopiere(eigenText());return}
+  const v=akt(),d=D();
+  if(b.dataset.geh){d.schritt=Math.max(0,Math.min(5,d.schritt+ +b.dataset.geh));save();zeigen();$('schritte').scrollIntoView({behavior:'smooth',block:'nearest'});return}
+  if(b.dataset.schritt){d.schritt=+b.dataset.schritt;save();zeigen();return}
+  if(b.id==='hypPruefen'){d.hypGeprueft=true}
+  else if(b.dataset.karte!=null){const i=+b.dataset.karte;d.sel=d.sel===i?null:i}
+  else if(b.dataset.ablegen){if(d.sel!=null){d.zuordnung[d.sel]=b.dataset.ablegen;d.sel=null;d.kartenGeprueft=false}}
+  else if(b.id==='kartenPruefen'){d.kartenGeprueft=true;d.sel=null}
+  else if(b.id==='kontrPruefen'){d.kontrGeprueft=true}
+  else if(b.dataset.wdh){d.wdh=Math.max(1,Math.min(6,d.wdh+ +b.dataset.wdh))}
+  else if(b.id==='kopieren'){kopiere(planText(v,d));return}
+  else if(b.id==='neu'){S.d[S.v]=leer();save();zeigen();return}
+  else return;
+  save();zeigen();
+});
+$('inhalt').addEventListener('change',e=>{
+  const t=e.target;
+  if(S.v==='eigen'){if(t.dataset.check!=null){S.eigen.check[+t.dataset.check]=t.checked;save();eigen()}return}
+  const d=D();
+  if(t.dataset.hyp!=null){d.hyp[+t.dataset.hyp]=t.value===''?null:+t.value;d.hypGeprueft=false;save();zeigen()}
+  if(t.dataset.kontr!=null){const i=+t.dataset.kontr;d.kontr=t.checked?[...d.kontr,i]:d.kontr.filter(x=>x!==i);d.kontrGeprueft=false;save();zeigen()}
+});
+$('inhalt').addEventListener('input',e=>{
+  const t=e.target;
+  if(S.v==='eigen'&&t.dataset.e){S.eigen[t.dataset.e]=t.value;save();
+    const hw=eigenHinweise(S.eigen);$('eHinweise').innerHTML=hw.length?`<div class="rueck halb"><strong>Hinweise</strong><ul>${hw.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'';
+    const e2=S.eigen,erf=e2.check.filter(Boolean).length;$('plan').innerHTML=`<h2>Dein Versuchsplan</h2><dl>${EF.map(([id,tt])=>`<dt>${tt}</dt>${e2[id].trim()?`<dd>${esc(e2[id]).replace(/\n/g,'<br>')}</dd>`:'<dd class="offen">noch offen</dd>'}`).join('')}<dt>Selbstcheck</dt><dd>${erf} von ${CHECK.length} Punkten erfüllt</dd></dl>`;return}
+  if(t.id==='stufen'||t.id==='dauer'){const v=akt(),d=D();d[t.id]=t.value;save();
+    const st=messStatus(v,d),fb=$('messFb');fb.className='rueck '+(st.ok?'gut':'halb');fb.innerHTML=`<ul>${st.msg.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+    $('tabelle').innerHTML=tabelle(v,d);plan(v,d);
+    $('schritte').querySelectorAll('button')[4].classList.toggle('ok',st.ok);}
+});
+$('reset').addEventListener('click',()=>{const r=$('reset');if(r.dataset.sicher!=='1'){r.dataset.sicher='1';r.textContent='Wirklich alles löschen? Nochmal tippen';return}try{localStorage.removeItem(KEY)}catch(e){}location.reload()});
+
+if(S.v!=='eigen'&&!akt())S.v='licht';
+zeigen();
+}
+</script>
+</body>
+</html>

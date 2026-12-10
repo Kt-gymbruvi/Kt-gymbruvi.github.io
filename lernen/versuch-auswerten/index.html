@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html data-theme="light" lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Versuch auswerten</title>
+<style>
+/* Schul-Layout Lehrraum (Gymnasium Bruchhausen-Vilsen): hell, Dunkelgrün = gewählt, Orange = Fokus.
+   Fortsetzung von „Versuch planen“: Diagramm, Beobachtung und Deutung, Fehlerquellen, Erkenntnisweg. */
+:root{color-scheme:light;
+--navy:#0f5c47;--tuerkis:#ff8a14;
+--seite:#f3f6f2;--flaeche:#fff;--flaeche-2:#e8efeb;--flaeche-hoch:#fff;--glas:rgb(255 255 255/.78);--schwebe:rgb(15 92 71/.07);--druecken:rgb(15 92 71/.12);
+--text:#0c3d31;--text-2:#5b6f68;--haarlinie:rgb(15 92 71/.1);--linie:#d9e4de;--linie-stark:#a3b8ae;--verweis:#0f5c47;
+--akzent:#0f5c47;--akzent-text:#fff;--akzent-hell:#fff1e0;--gewaehlt:#0f5c47;--gewaehlt-text:#fff;--fokus:#d96d00;--fehler:#c4291f;
+--schatten:0 1px 2px rgb(15 92 71/.06),0 8px 28px rgb(15 92 71/.1);--schatten-klein:0 1px 2px rgb(15 92 71/.06),0 2px 8px rgb(15 92 71/.05);
+--unterrichten:#1d4fc4;--unterrichten-hell:#e6eefc;--interaktion:#6a3fb8;--interaktion-hell:#efe9fb;--lernen:#b25a00;--lernen-hell:#fff0dc;--bibliothek:#2d6a2f;--bibliothek-hell:#e6f4e3;
+--schrift:-apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,'Segoe UI Variable Text','Segoe UI',Roboto,Arial,sans-serif;
+--radius:.75rem;--radius-gross:1.25rem;--breite:76rem;--rand:.5rem;--schnell:160ms cubic-bezier(.25,.1,.25,1)}
+:root[data-design=dunkel],:root[data-theme=dark]:not([data-design=hell]){color-scheme:dark;
+--seite:#07241c;--flaeche:#0d3329;--flaeche-2:#144536;--flaeche-hoch:#1d5a47;--glas:rgb(13 51 41/.92);--schwebe:rgb(255 255 255/.08);--druecken:rgb(255 255 255/.14);
+--text:#fff;--text-2:#b6d3c7;--haarlinie:rgb(255 255 255/.1);--linie:#215545;--linie-stark:#3f7d68;--verweis:#ffb067;
+--akzent:#ff8a14;--akzent-text:#2b1500;--akzent-hell:#3a2410;--gewaehlt:#ff8a14;--gewaehlt-text:#2b1500;--fokus:#ffb067;--fehler:#ffb4ab;
+--schatten:0 1px 2px rgb(0 0 0/.3),0 8px 28px rgb(0 0 0/.35);--schatten-klein:0 1px 2px rgb(0 0 0/.3),0 2px 8px rgb(0 0 0/.2);
+--unterrichten:#a9c5ff;--unterrichten-hell:#17357a;--interaktion:#cdbbff;--interaktion-hell:#36257a;--lernen:#ffc980;--lernen-hell:#4d3105;--bibliothek:#a6dba2;--bibliothek-hell:#1c4320}
+@media (prefers-color-scheme:dark){:root:not([data-design=hell]):not([data-theme=light]){color-scheme:dark;
+--seite:#07241c;--flaeche:#0d3329;--flaeche-2:#144536;--flaeche-hoch:#1d5a47;--glas:rgb(13 51 41/.92);--schwebe:rgb(255 255 255/.08);--druecken:rgb(255 255 255/.14);
+--text:#fff;--text-2:#b6d3c7;--haarlinie:rgb(255 255 255/.1);--linie:#215545;--linie-stark:#3f7d68;--verweis:#ffb067;
+--akzent:#ff8a14;--akzent-text:#2b1500;--akzent-hell:#3a2410;--gewaehlt:#ff8a14;--gewaehlt-text:#2b1500;--fokus:#ffb067;--fehler:#ffb4ab;
+--schatten:0 1px 2px rgb(0 0 0/.3),0 8px 28px rgb(0 0 0/.35);--schatten-klein:0 1px 2px rgb(0 0 0/.3),0 2px 8px rgb(0 0 0/.2);
+--unterrichten:#a9c5ff;--unterrichten-hell:#17357a;--interaktion:#cdbbff;--interaktion-hell:#36257a;--lernen:#ffc980;--lernen-hell:#4d3105;--bibliothek:#a6dba2;--bibliothek-hell:#1c4320}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:5rem}
+body{margin:0;min-height:100vh;background:var(--seite);color:var(--text);font:1.0625rem/1.5 var(--schrift);letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom,0px)}
+h1,h2,h3{font-weight:700;letter-spacing:-.02em;margin:0}
+a{color:var(--verweis)}
+:focus-visible{outline:3px solid var(--fokus);outline-offset:2px}
+button,input,select,textarea{font:inherit;color:inherit}
+.weite{width:min(var(--breite),100% - 2rem);margin-inline:auto}
+.karte{border:1px solid var(--haarlinie);border-radius:var(--radius-gross);background:var(--flaeche);box-shadow:var(--schatten-klein)}
+.knopf{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:3rem;padding:.5rem 1.25rem;border:0;border-radius:999px;background:var(--akzent);color:var(--akzent-text);font-weight:600;cursor:pointer;transition:transform var(--schnell)}
+.knopf:active{transform:scale(.96)}
+.knopf:disabled{opacity:.5;cursor:not-allowed}
+.knopf.zweit{background:var(--flaeche-2);color:var(--text)}
+.knopf.leise{background:transparent;color:var(--verweis)}
+.knopf.klein{min-height:2.25rem;padding:.25rem .9rem;font-size:.9375rem}
+.chip{display:inline-flex;align-items:center;border-radius:999px;background:var(--flaeche-2);color:var(--text-2);font-size:.8125rem;font-weight:500;padding:.15rem .7rem}
+.kleintitel{font-size:.8125rem;font-weight:600;text-transform:uppercase;letter-spacing:.02em;color:var(--text-2);margin:1.3rem 0 .45rem .25rem}
+.seg{display:inline-flex;flex-wrap:wrap;gap:.25rem;padding:.25rem;border-radius:999px;background:var(--flaeche-2);max-width:100%}
+.seg button{min-height:2.5rem;padding:.3rem 1rem;border:0;border-radius:999px;background:transparent;font-weight:500;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--flaeche-hoch);box-shadow:var(--schatten-klein);font-weight:600}
+.rueck{border-radius:var(--radius);padding:.75rem 1rem;margin-top:.9rem}
+.rueck.gut{background:var(--bibliothek-hell);box-shadow:inset 4px 0 0 var(--bibliothek)}
+.rueck.halb{background:var(--lernen-hell);box-shadow:inset 4px 0 0 var(--lernen)}
+.merk{margin-top:.9rem;padding:.7rem .9rem;border-radius:var(--radius);background:var(--akzent-hell)}
+.klein{font-size:.9375rem;color:var(--text-2)}
+.zeile{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:1rem}
+.panel{padding:1.3rem}
+.panel h2{font-size:1.4rem;margin:.35rem 0 .4rem}
+.panel h3{font-size:1.1rem;margin:1.1rem 0 .3rem}
+.panel p{margin:.45rem 0}
+input[type=text],textarea,select{width:100%;min-height:3rem;padding:.6rem .9rem;border:0;border-radius:var(--radius);background:var(--flaeche-2);font-size:1rem}
+textarea{min-height:8rem;resize:vertical;font-variant-numeric:tabular-nums}
+input[type=text]:focus,textarea:focus,select:focus{outline:none;background:var(--flaeche);box-shadow:0 0 0 1px var(--haarlinie),0 0 0 4px color-mix(in srgb,var(--fokus) 35%,transparent)}
+label.feld{display:block;font-weight:600;margin:.9rem 0 .3rem}
+.raster{display:grid;gap:0 1rem}
+@media (min-width:560px){.raster{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.optionen{display:grid;gap:.5rem;margin-top:.6rem}
+.optionen button{min-height:3rem;padding:.6rem 1rem;border-radius:var(--radius);border:0;background:var(--flaeche-2);text-align:left;cursor:pointer;font-weight:500}
+.optionen button:hover:not(:disabled){background:var(--druecken)}
+.optionen button:disabled{cursor:default}
+.optionen .richtig{background:var(--bibliothek-hell);box-shadow:inset 0 0 0 2px var(--bibliothek)}
+.optionen .falsch{background:color-mix(in srgb,var(--fehler) 10%,var(--flaeche));box-shadow:inset 0 0 0 2px var(--fehler)}
+.optionen button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--gewaehlt)}
+</style>
+<link rel="stylesheet" href="../schriften/schriften.css">
+<link rel="stylesheet" href="../lernstil.css">
+<script src="../lehrkraft.js"></script>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:30;padding:var(--rand);padding-top:calc(var(--rand) + env(safe-area-inset-top,0px))}
+.nav-innen{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:3.25rem;padding:.25rem;border:1px solid var(--haarlinie);border-radius:999px;background:var(--glas);box-shadow:var(--schatten);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);width:min(var(--breite),100%);margin-inline:auto}
+.nav-zurueck{justify-self:start;display:inline-flex;align-items:center;min-height:2.75rem;padding:0 1rem;border-radius:999px;color:var(--verweis);text-decoration:none;font-weight:500;white-space:nowrap}
+.nav-zurueck:hover{background:var(--schwebe)}
+.nav-titel{font-weight:600;font-size:.9375rem;opacity:0;transition:opacity var(--schnell);white-space:nowrap}
+.nav-titel.sichtbar{opacity:1}
+@media (max-width:480px){.nav-titel{display:none}}
+.rundknopf{justify-self:end;width:2.75rem;height:2.75rem;border-radius:50%;border:0;background:transparent;display:grid;place-items:center;cursor:pointer}
+.rundknopf:hover{background:var(--schwebe)}
+.kopf{padding:1.1rem 0 .6rem}
+.pfad{font-size:.9375rem;color:var(--text-2);margin:0 0 .3rem}
+.kopf h1{font-size:clamp(1.9rem,4vw,2.5rem);line-height:1.1}
+.kopf p{max-width:66ch;color:var(--text-2);margin:.55rem 0 0}
+.wahl{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin-top:1rem}
+.wahl .lab{font-weight:600}
+.hauptseg{margin-top:1rem}
+.hauptseg button{min-height:3rem;padding:.4rem 1.1rem}
+@media (max-width:620px){.hauptseg{display:grid;grid-template-columns:1fr 1fr;border-radius:var(--radius-gross);width:100%}.hauptseg button{border-radius:var(--radius)}}
+</style>
+<nav class="nav" aria-label="Navigation">
+  <div class="nav-innen">
+    <a class="nav-zurueck" href="../">‹ Lernangebote</a>
+    <span class="nav-titel" id="navTitel">Versuch auswerten</span>
+    <button class="rundknopf" id="design" aria-label="Hell oder dunkel umschalten"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+</nav>
+
+<main class="weite">
+<header class="kopf">
+  <p class="pfad">Biologie › Klasse 8 › Fotosynthese › Erkenntnisgewinnung</p>
+  <h1 id="titel">Versuch auswerten</h1>
+  <p>Der Versuch ist durchgeführt. Jetzt geht es darum, was die Messwerte zeigen: Stelle sie als Diagramm dar, trenne Beobachtung und Deutung, finde Fehlerquellen und ordne alles in den Erkenntnisweg ein.</p>
+  <div class="wahl"><span class="lab">Versuch:</span><div class="seg" role="group" aria-label="Versuch wählen" id="vSeg"></div></div>
+  <div class="seg hauptseg" role="group" aria-label="Bereich wählen">
+    <button data-tab="diagramm">1 Diagramm</button><button data-tab="deutung">2 Beobachtung oder Deutung</button><button data-tab="fehler">3 Fehlerquellen</button><button data-tab="weg">4 Erkenntnisweg</button>
+  </div>
+</header>
+
+<style>
+.dia{display:grid;gap:1.25rem;margin-top:1rem;align-items:start}
+@media (min-width:960px){.dia{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:2rem}}
+#chart{display:block;width:100%;height:auto}
+#chart text{font-family:var(--schrift)}
+.check{list-style:none;margin:.5rem 0 0;padding:0;display:grid;gap:.4rem}
+.check li{display:grid;grid-template-columns:1.6rem minmax(0,1fr);gap:.4rem;align-items:start}
+.check .ic{display:inline-grid;place-items:center;width:1.45rem;height:1.45rem;border-radius:50%;font-weight:700;font-size:.85rem}
+.check .ok .ic{background:var(--bibliothek);color:#fff}
+.check .nein .ic{background:var(--fehler);color:#fff}
+.check .halb .ic{background:var(--lernen);color:#fff}
+.tabelle{overflow-x:auto;margin-top:.6rem;border:1px solid var(--haarlinie);border-radius:var(--radius)}
+table{border-collapse:collapse;width:100%;font-size:.95rem;font-variant-numeric:tabular-nums}
+th,td{padding:.45rem .6rem;border-bottom:1px solid var(--haarlinie);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{background:var(--flaeche-2);font-weight:600}
+tr:last-child td{border-bottom:0}
+td.mw{font-weight:700}
+</style>
+<section id="tab-diagramm" class="tab" aria-label="Diagramm">
+  <div class="dia">
+    <div>
+      <div class="karte panel" id="daten"></div>
+      <div class="karte panel" style="margin-top:1rem" id="bau"></div>
+    </div>
+    <div>
+      <div class="karte panel"><svg id="chart" viewBox="0 0 640 430" role="img" aria-label="Dein Diagramm"></svg></div>
+      <div class="karte panel" style="margin-top:1rem" id="diaFb"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.stapel{display:flex;flex-wrap:wrap;gap:.5rem;min-height:2.75rem;margin-top:.5rem}
+.aussage{min-height:2.75rem;padding:.55rem 1rem;border:1px solid var(--haarlinie);border-radius:var(--radius);background:var(--flaeche);box-shadow:var(--schatten-klein);cursor:pointer;font-weight:500;text-align:left;max-width:100%}
+.aussage[aria-pressed=true]{background:var(--gewaehlt);color:var(--gewaehlt-text);border-color:transparent}
+.aussage.richtig{box-shadow:inset 0 0 0 2px var(--bibliothek);background:var(--bibliothek-hell)}
+.aussage.falsch{box-shadow:inset 0 0 0 2px var(--fehler);background:color-mix(in srgb,var(--fehler) 10%,var(--flaeche))}
+.zonen{display:grid;gap:.75rem;margin-top:1rem}
+@media (min-width:760px){.zonen{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.zone{border-radius:var(--radius-gross);padding:.8rem;min-height:9rem}
+.zone[data-z=b]{background:var(--unterrichten-hell)}
+.zone[data-z=d]{background:var(--interaktion-hell)}
+.zone>button{display:flex;flex-direction:column;align-items:flex-start;width:100%;min-height:3rem;padding:.35rem .5rem;border:0;border-radius:var(--radius);background:transparent;cursor:pointer;text-align:left}
+.zone>button:hover{background:var(--druecken)}
+.zone>button span{font-size:.875rem;color:var(--text-2)}
+.zone.ziel{box-shadow:inset 0 0 0 2px var(--fokus)}
+.zone .stapel{flex-direction:column;align-items:stretch}
+.erkl{font-size:.875rem;font-weight:400;display:block;margin-top:.25rem;color:var(--text)}
+</style>
+<section id="tab-deutung" class="tab" aria-label="Beobachtung oder Deutung" hidden>
+  <div class="karte panel" style="margin-top:1rem" id="bdInhalt"></div>
+</section>
+
+<style>
+.fall{border-radius:var(--radius);background:var(--flaeche-2);padding:.9rem 1rem;margin-top:.6rem;font-size:1.05rem}
+.fortschritt{height:.5rem;border-radius:999px;background:var(--flaeche-2);overflow:hidden;margin:.5rem 0 .8rem}
+.fortschritt i{display:block;height:100%;background:var(--akzent);border-radius:999px}
+.zwei{display:grid;gap:1.25rem;margin-top:1rem;align-items:start}
+@media (min-width:960px){.zwei{grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr);gap:2rem}}
+.uebersicht{list-style:none;margin:.5rem 0 0;padding:0;display:grid;gap:.35rem}
+.uebersicht li{display:flex;gap:.5rem;align-items:flex-start;font-size:.95rem}
+.uebersicht b{flex:none;width:1.5rem}
+</style>
+<section id="tab-fehler" class="tab" aria-label="Fehlerquellen" hidden>
+  <div class="zwei">
+    <div class="karte panel" id="fInhalt"></div>
+    <div class="karte panel" id="fListe"></div>
+  </div>
+</section>
+
+<style>
+.schritte{list-style:none;margin:.8rem 0 0;padding:0;display:grid;gap:.5rem}
+.schritt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.6rem;align-items:center;padding:.55rem .6rem .55rem .8rem;border-radius:var(--radius);background:var(--flaeche-2)}
+.schritt.richtig{background:var(--bibliothek-hell);box-shadow:inset 0 0 0 2px var(--bibliothek)}
+.schritt.falsch{background:color-mix(in srgb,var(--fehler) 10%,var(--flaeche));box-shadow:inset 0 0 0 2px var(--fehler)}
+.schritt .pos{display:inline-grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--flaeche);font-weight:700;font-size:.9rem}
+.pfeile{display:flex;gap:.25rem}
+.pfeile button{width:2.75rem;height:2.75rem;border-radius:50%;border:0;background:var(--flaeche);cursor:pointer;display:grid;place-items:center}
+.pfeile button:disabled{opacity:.35;cursor:default}
+.wegzone{border-radius:var(--radius);background:var(--flaeche-2);padding:.55rem .7rem;margin-top:.5rem}
+.wegzone.ziel{box-shadow:inset 0 0 0 2px var(--fokus)}
+.wegzone>button{display:flex;align-items:center;gap:.6rem;width:100%;min-height:2.75rem;padding:.2rem .3rem;border:0;border-radius:var(--radius);background:transparent;cursor:pointer;text-align:left;font-weight:600}
+.wegzone>button:hover{background:var(--druecken)}
+.wegzone .pos{display:inline-grid;place-items:center;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--flaeche);font-weight:700;font-size:.85rem;flex:none}
+.wegzone .stapel{margin-top:.25rem}
+</style>
+<section id="tab-weg" class="tab" aria-label="Erkenntnisweg" hidden>
+  <div class="karte panel" style="margin-top:1rem" id="wInhalt"></div>
+</section>
+
+<style>
+.fuss{margin-top:3rem;padding:1.25rem 0 2rem;border-top:1px solid var(--linie);font-size:.95rem;color:var(--text-2)}
+.fuss p{margin:.3rem 0;max-width:80ch}
+</style>
+<footer class="fuss">
+  <p><strong>Gymnasium Bruchhausen-Vilsen</strong>, Biologie Klasse 8: Versuche auswerten (KK 1, EG 2.5, EG 2.6, EG 2.7)</p>
+  <p>Die Messwerte der Beispielversuche sind ausgedachte, aber typische Werte. Eingaben bleiben nur auf diesem Gerät. <button class="knopf leise klein" id="reset">Alles zurücksetzen</button></p>
+</footer>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mische=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const zahl=s=>parseFloat(String(s).replace(',','.'));
+const fmt=v=>(Math.round(v*10)/10).toLocaleString('de-DE');
+const PFEIL_H='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>';
+const PFEIL_R='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+
+/* ===== Versuche mit Beispieldaten ===== */
+const V={
+licht:{n:'Licht',titel:'Licht und Fotosynthese',uv:'Abstand der Lampe',uvE:'cm',av:'Gasblasen pro Minute',avE:'Blasen pro Minute',
+ xKey:['abstand','lampe','entfernung'],xUnit:['cm','zentimeter'],yKey:['blase','gas'],yUnit:['min','minute'],
+ daten:[[10,[31,28,30]],[20,[23,21,22]],[30,[14,12,13]],[40,[8,9,7]],[50,[5,4,6]]],kontrolle:'Kontrolle im Dunkeln: 0, 0, 0 Blasen pro Minute',
+ aussage:{q:'Was zeigt dein Diagramm?',o:['Je kleiner der Abstand der Lampe, desto mehr Gasblasen steigen pro Minute auf.','Die Anzahl der Gasblasen ist bei allen Abständen ungefähr gleich.','Je größer der Abstand der Lampe, desto mehr Gasblasen steigen auf.'],a:0,e:'Die Kurve fällt: Mit wachsendem Abstand kommt weniger Licht an der Pflanze an. Die Hypothese „Je kleiner der Abstand, desto mehr Blasen“ ist bestätigt.'},
+ bd:[['Bei 10 cm Abstand stiegen im Mittel 30 Gasblasen pro Minute auf.','b'],['Je größer der Abstand der Lampe, desto weniger Gasblasen wurden gezählt.','b'],['Im abgedunkelten Kontrollansatz stiegen keine Blasen auf.','b'],['Die Blasen stiegen vor allem an der Schnittstelle des Sprosses auf.','b'],['Bei mehr Licht betreibt die Wasserpest mehr Fotosynthese.','d'],['Die Gasblasen bestehen hauptsächlich aus Sauerstoff.','d','Das hast du in diesem Versuch nicht geprüft. Dafür bräuchtest du die Glimmspanprobe. Es ist also eine Deutung mit Vorwissen.'],['Ohne Licht findet keine Fotosynthese statt.','d'],['Die Pflanze nutzt die Lichtenergie, um Traubenzucker herzustellen.','d']],
+ weg:['An einer Wasserpest im Aquarium steigen in der Sonne Bläschen auf, im Schatten kaum.','Wie hängt die Fotosynthese der Wasserpest von der Lichtstärke ab?','Je kleiner der Abstand der Lampe, desto mehr Blasen, weil mehr Lichtenergie zur Verfügung steht.','Abstand verändern, Blasen pro Minute zählen, Temperatur gleich halten, Kontrolle im Dunkeln.','Bei 10, 20, 30, 40 und 50 cm Abstand jeweils dreimal 1 Minute zählen.','Mittelwerte berechnen und in einem Liniendiagramm darstellen.','Die Blasenzahl nimmt mit dem Abstand ab. Die Hypothese ist bestätigt.']},
+temperatur:{n:'Temperatur',titel:'Temperatur und Fotosynthese',uv:'Wassertemperatur',uvE:'°C',av:'Gasblasen pro Minute',avE:'Blasen pro Minute',
+ xKey:['temperatur','wärme','waerme'],xUnit:['°c','° c','grad'],yKey:['blase','gas'],yUnit:['min','minute'],
+ daten:[[10,[6,5,7]],[15,[11,10,12]],[20,[17,15,16]],[25,[22,21,23]],[30,[27,25,26]],[35,[20,22,21]],[40,[8,6,7]]],kontrolle:'Kontrolle ohne Pflanze bei 35 °C: 2, 1, 2 Bläschen pro Minute',
+ aussage:{q:'Was zeigt dein Diagramm?',o:['Bis 30 °C steigt die Anzahl der Gasblasen, danach sinkt sie wieder.','Je höher die Temperatur, desto mehr Gasblasen, ohne Grenze.','Die Temperatur hat keinen Einfluss auf die Anzahl der Gasblasen.'],a:0,e:'Die Kurve hat ein Maximum bei etwa 30 °C. Die Hypothese „Je höher die Temperatur, desto mehr Blasen“ gilt also nur bis etwa 30 °C. Darüber wird die Pflanze geschädigt.'},
+ bd:[['Bei 30 °C wurden die meisten Gasblasen gezählt.','b'],['Bei 40 °C stiegen deutlich weniger Blasen auf als bei 30 °C.','b'],['Bei 10 °C stiegen im Mittel 6 Blasen pro Minute auf.','b'],['Die drei Messungen bei 20 °C unterscheiden sich um höchstens 2 Blasen.','b'],['Die Fotosynthese läuft bei Wärme schneller ab.','d'],['Über 35 °C wird die Pflanze geschädigt.','d','Gemessen hast du nur weniger Blasen. Dass die Pflanze geschädigt wird, ist eine Erklärung dafür.'],['Es gibt eine Temperatur, bei der die Fotosynthese am besten abläuft.','d'],['Bei Kälte arbeiten die Chloroplasten langsamer.','d']],
+ weg:['Im Sommer wachsen die Pflanzen im Gartenteich schneller als im Frühjahr.','Wie hängt die Fotosynthese der Wasserpest von der Wassertemperatur ab?','Je höher die Temperatur, desto mehr Blasen, weil die Fotosynthese bei Wärme schneller abläuft.','Temperatur im Wasserbad verändern, Lampenabstand gleich halten, Kontrolle ohne Pflanze.','Von 10 bis 40 °C jeweils 5 Minuten warten, dann dreimal 1 Minute zählen.','Mittelwerte berechnen und in einem Liniendiagramm darstellen.','Bis 30 °C steigt die Blasenzahl, darüber sinkt sie. Die Hypothese gilt nur bis etwa 30 °C.']},
+co2:{n:'Kohlenstoffdioxid',titel:'Kohlenstoffdioxid und Fotosynthese',uv:'Natriumhydrogencarbonat',uvE:'Spatelspitzen',av:'Gasblasen pro Minute',avE:'Blasen pro Minute',
+ xKey:['natrium','hydrogencarbonat','spatel','co2','co₂','kohlenstoff'],xUnit:['spatel'],yKey:['blase','gas'],yUnit:['min','minute'],
+ daten:[[0,[2,1,2]],[1,[12,10,11]],[2,[19,18,20]],[3,[23,22,24]],[4,[24,25,23]]],kontrolle:'Kontrolle mit abgekochtem Wasser: 0, 1, 0 Blasen pro Minute',
+ aussage:{q:'Was zeigt dein Diagramm?',o:['Mit mehr Natriumhydrogencarbonat steigt die Blasenzahl, ab etwa 3 Spatelspitzen kaum noch.','Die Blasenzahl steigt immer gleichmäßig weiter.','Ohne Natriumhydrogencarbonat entstehen die meisten Blasen.'],a:0,e:'Die Kurve steigt erst steil und wird dann flach. Ab etwa 3 Spatelspitzen begrenzt ein anderer Faktor die Fotosynthese, zum Beispiel das Licht. Die Hypothese ist nur teilweise bestätigt.'},
+ bd:[['Ohne Natriumhydrogencarbonat stiegen kaum Blasen auf.','b'],['Von 3 zu 4 Spatelspitzen änderte sich die Blasenzahl kaum.','b'],['Mit 2 Spatelspitzen wurden im Mittel 19 Blasen pro Minute gezählt.','b'],['Das Wasser blieb während des Versuchs klar.','b'],['Kohlenstoffdioxid ist ein Ausgangsstoff der Fotosynthese.','d'],['Ab 3 Spatelspitzen begrenzt ein anderer Faktor die Fotosynthese.','d','Gemessen hast du nur, dass die Blasenzahl nicht weiter steigt. Den Grund dafür musst du dir erschließen.'],['Natriumhydrogencarbonat gibt im Wasser Kohlenstoffdioxid ab.','d'],['Mehr Kohlenstoffdioxid beschleunigt die Fotosynthese.','d']],
+ weg:['Aquarianer geben Kohlenstoffdioxid ins Wasser, damit ihre Pflanzen besser wachsen.','Wie hängt die Fotosynthese der Wasserpest vom Kohlenstoffdioxid-Gehalt des Wassers ab?','Je mehr Kohlenstoffdioxid, desto mehr Blasen, weil es ein Ausgangsstoff der Fotosynthese ist.','Menge Natriumhydrogencarbonat verändern, Licht und Temperatur gleich halten, Kontrolle mit abgekochtem Wasser.','0 bis 4 Spatelspitzen auf 200 ml Wasser, jeweils dreimal 1 Minute zählen.','Mittelwerte berechnen und in einem Liniendiagramm darstellen.','Die Blasenzahl steigt und bleibt ab 3 Spatelspitzen fast gleich. Die Hypothese ist teilweise bestätigt.']}};
+const WEG_SCHRITTE=['Beobachtung oder Problem','Frage','Hypothese','Versuch planen','Versuch durchführen','Auswerten','Deuten'];
+const WEG_ERKL=['Etwas fällt auf und macht neugierig.','Daraus entsteht eine Frage, die sich mit einem Versuch beantworten lässt.','Eine begründete Vermutung als Antwort auf die Frage.','Variablen, Kontrollansatz und Messplan festlegen.','Messen und alles im Protokoll notieren.','Mittelwerte bilden, Diagramm zeichnen, beschreiben, was man sieht.','Ergebnis erklären: Hypothese bestätigt oder widerlegt? Oft entsteht eine neue Frage.'];
+const FEHLER=[
+{f:'Gruppe A stellt die Lampe 5 cm vor das Glas. Nach 10 Minuten ist das Wasser von 20 °C auf 27 °C gestiegen.',o:['Die Temperatur verändert sich mit. Sie ist eine Störvariable.','Die Messdauer war zu kurz.','Es fehlt die abhängige Variable.'],a:0,v:'Eine Wasserküvette als Wärmeschutz zwischen Lampe und Glas stellen und die Temperatur bei jeder Messung kontrollieren.'},
+{f:'Gruppe B zählt bei jedem Abstand nur ein einziges Mal 30 Sekunden lang.',o:['Die Lampe war zu schwach.','Es wurde zu kurz und zu selten gemessen. Einzelne Zählfehler fallen stark ins Gewicht.','Die unabhängige Variable war falsch gewählt.'],a:1,v:'Jede Stufe mindestens dreimal je 1 Minute messen und den Mittelwert bilden.'},
+{f:'Gruppe C stellt die Lampe um und beginnt sofort wieder zu zählen.',o:['Die Pflanze hatte keine Zeit, sich an die neuen Bedingungen anzupassen.','Die Lampe hätte gar nicht umgestellt werden dürfen.','Die Kontrolle fehlte.'],a:0,v:'Nach jeder Änderung einige Minuten warten, bis die Blasen gleichmäßig aufsteigen.'},
+{f:'Bei Gruppe D scheint während des Versuchs die Sonne durchs Fenster auf das Becherglas.',o:['Das spielt keine Rolle, nur die Lampe zählt.','Zusätzliches Licht verfälscht die Messung. Es ist eine Störvariable.','Die Pflanze wird dadurch geschädigt.'],a:1,v:'Den Raum abdunkeln, sodass nur die Lampe Licht liefert.'},
+{f:'Gruppe E nimmt für jede Temperaturstufe eine neue Wasserpest-Pflanze.',o:['Verschiedene Pflanzen sind unterschiedlich groß und haben unterschiedlich viele Blätter. Das verfälscht den Vergleich.','Neue Pflanzen sind frischer, das macht den Versuch genauer.','Das ist egal, solange die Temperatur stimmt.'],a:0,v:'Für alle Stufen dieselbe Pflanze verwenden.'},
+{f:'Gruppe F hat keinen Ansatz ohne Pflanze. Bei 35 °C zählt sie viele kleine Bläschen.',o:['Das zeigt, dass die Pflanze bei 35 °C am meisten Fotosynthese betreibt.','Ohne Kontrollansatz weiß man nicht, ob die Bläschen aus dem warmen Wasser selbst kommen.','Die Bläschen kommen sicher aus der Lampe.'],a:1,v:'Einen Kontrollansatz ohne Pflanze unter gleichen Bedingungen mitlaufen lassen.'},
+{f:'Gruppe G gibt bei jeder Stufe Natriumhydrogencarbonat in dasselbe Glas und weiß am Ende nicht mehr, wie viel insgesamt drin ist.',o:['Die unabhängige Variable ist ungenau. Man weiß nicht, welcher Menge die Messwerte zugeordnet sind.','Das Natriumhydrogencarbonat war zu alt.','Es fehlte die Hypothese.'],a:0,v:'Für jede Stufe frisches Wasser nehmen, die Menge genau abmessen und sofort notieren.'},
+{f:'In Gruppe H zählen zwei Personen gleichzeitig. Ihre Ergebnisse unterscheiden sich um 6 Blasen.',o:['Eine der beiden hat geschummelt.','Beim Zählen entstehen Fehler, zum Beispiel durch Ablenkung oder sehr schnell aufsteigende Blasen.','Die Pflanze hat zwei verschiedene Gase abgegeben.'],a:1,v:'Immer dieselbe Person zählen lassen oder beide Werte notieren und den Mittelwert bilden.'},
+{f:'Bei Gruppe I sind die Blasen mal sehr groß und mal sehr klein.',o:['Große Blasen enthalten mehr Gas als kleine. Die Blasenzahl ist deshalb nur ein ungefähres Maß.','Das zeigt, dass die Pflanze krank ist.','Große Blasen bestehen aus Kohlenstoffdioxid, kleine aus Sauerstoff.'],a:0,v:'Genauer wird es, wenn man das Gasvolumen misst, zum Beispiel unter einem umgedrehten Messzylinder.'}];
+
+/* ===== Zustand ===== */
+const KEY='versuch-auswerten-v1';
+let S={tab:'diagramm',v:'licht',eigen:{uv:'',uvE:'',av:'',avE:'',roh:''},dia:{},bd:{},fe:{i:0,antw:{},reih:null},weg:{}};
+try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d)S=Object.assign(S,d)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const VID=['licht','temperatur','co2','eigen'];
+const akt=()=>S.v==='eigen'?eigenV():V[S.v];
+
+/* ===== Design und Navigation ===== */
+const root=document.documentElement;
+try{const d=localStorage.getItem(KEY+'-design');if(d)root.dataset.design=d}catch(e){}
+$('design').addEventListener('click',()=>{const dunkel=getComputedStyle(root).colorScheme.includes('dark');root.dataset.design=dunkel?'hell':'dunkel';try{localStorage.setItem(KEY+'-design',root.dataset.design)}catch(e){}});
+const io=new IntersectionObserver(e=>$('navTitel').classList.toggle('sichtbar',!e[0].isIntersecting));io.observe($('titel'));
+const TABS=['diagramm','deutung','fehler','weg'];
+function zeigeTab(t){if(!TABS.includes(t))t='diagramm';S.tab=t;save();TABS.forEach(x=>$('tab-'+x).hidden=x!==t);document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===t)));render()}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{if(location.hash!=='#'+b.dataset.tab)location.hash=b.dataset.tab;else zeigeTab(b.dataset.tab)}));
+window.addEventListener('hashchange',()=>zeigeTab(location.hash.slice(1)));
+function vSeg(){$('vSeg').innerHTML=VID.map(id=>`<button data-v="${id}" aria-pressed="${S.v===id}">${id==='eigen'?'Eigene Messwerte':V[id].n}</button>`).join('')}
+$('vSeg').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;S.v=b.dataset.v;save();vSeg();render()});
+function render(){if(S.tab==='diagramm')diagramm();else if(S.tab==='deutung')deutung();else if(S.tab==='fehler')fehler();else weg()}
+
+/* ===== Eigene Messwerte ===== */
+function parseEigen(roh){
+  const zeilen=roh.split(/\r?\n/).map(z=>z.trim()).filter(Boolean);
+  if(zeilen.length&&/abstand \(cm\)/i.test(zeilen[0])&&/blasen pro minute/i.test(zeilen[0])){
+    const kopf=zeilen[0].split('\t'),iA=kopf.findIndex(k=>/abstand/i.test(k)),iL=kopf.findIndex(k=>/lampe/i.test(k)),iB=kopf.findIndex(k=>/blasen/i.test(k)),g={};
+    zeilen.slice(1).forEach(z=>{const c=z.split('\t');if(iL>=0&&/aus/i.test(c[iL]||''))return;const x=zahl(c[iA]),y=zahl(c[iB]);if(!isNaN(x)&&!isNaN(y))(g[x]=g[x]||[]).push(y)});
+    return {daten:Object.keys(g).map(Number).sort((a,b)=>a-b).map(x=>[x,g[x]]),labor:true};
+  }
+  const daten=[];zeilen.forEach(z=>{const t=z.split(/[;\t]|\s{2,}|:\s*/).map(s=>s.trim()).filter(Boolean);if(t.length<2)return;const x=zahl(t[0]),ys=t.slice(1).join(' ').split(/[\s,;]+/).map(zahl).filter(v=>!isNaN(v));if(!isNaN(x)&&ys.length)daten.push([x,ys])});
+  daten.sort((a,b)=>a[0]-b[0]);return {daten,labor:false};
+}
+const woerter=s=>String(s).toLowerCase().split(/[^a-zäöüß0-9°₂]+/).filter(w=>w.length>2);
+function eigenV(){
+  const e=S.eigen,p=parseEigen(e.roh),uv=e.uv||(p.labor?'Abstand der Lampe':''),uvE=e.uvE||(p.labor?'cm':''),av=e.av||(p.labor?'Gasblasen pro Minute':''),avE=e.avE||(p.labor?'Blasen pro Minute':'');
+  return {n:'Eigene Messwerte',titel:'Eigene Messwerte',uv,uvE,av,avE,xKey:woerter(uv),xUnit:woerter(uvE).length?woerter(uvE):[uvE.toLowerCase()].filter(Boolean),yKey:woerter(av),yUnit:woerter(avE).length?woerter(avE):[avE.toLowerCase()].filter(Boolean),daten:p.daten,labor:p.labor,kontrolle:'',aussage:null,bd:V.licht.bd,weg:V.licht.weg,eigen:true};
+}
+
+/* ===== 1 Diagramm ===== */
+const D=()=>{if(!S.dia[S.v])S.dia[S.v]={typ:'',x:'',xl:'',yl:'',ti:'',werte:'',gezeichnet:false,aussage:null};return S.dia[S.v]};
+const mittel=a=>a.reduce((s,v)=>s+v,0)/a.length;
+function daten(){
+  const v=akt();let h=`<h2>${esc(v.titel)}</h2>`;
+  if(v.eigen){const e=S.eigen;
+    h+=`<p>Trage deine Messwerte ein: pro Zeile zuerst den Wert der unabhängigen Variable, dann die Messungen, getrennt durch Strichpunkt oder Leerzeichen.</p><p class="klein">Aus dem Wasserpest-Labor kannst du die kopierten Messwerte direkt einfügen.</p>
+    <div class="raster"><div><label class="feld" for="eUv">Unabhängige Variable</label><input type="text" id="eUv" data-e="uv" value="${esc(e.uv)}" placeholder="z. B. Abstand der Lampe"></div><div><label class="feld" for="eUvE">Einheit</label><input type="text" id="eUvE" data-e="uvE" value="${esc(e.uvE)}" placeholder="z. B. cm"></div>
+    <div><label class="feld" for="eAv">Abhängige Variable</label><input type="text" id="eAv" data-e="av" value="${esc(e.av)}" placeholder="z. B. Gasblasen"></div><div><label class="feld" for="eAvE">Einheit</label><input type="text" id="eAvE" data-e="avE" value="${esc(e.avE)}" placeholder="z. B. Blasen pro Minute"></div></div>
+    <label class="feld" for="eRoh">Messwerte</label><textarea id="eRoh" data-e="roh" placeholder="10; 31; 28; 30&#10;20; 23; 21; 22&#10;30; 14; 12; 13">${esc(e.roh)}</textarea>`;
+    if(v.labor)h+=`<p class="klein">Messwerte aus dem Wasserpest-Labor erkannt.</p>`;
+  }else h+=`<p>Untersucht wurde: <strong>${esc(v.uv)}</strong> (unabhängige Variable) und <strong>${esc(v.av)}</strong> (abhängige Variable).</p>`;
+  if(v.daten.length){const n=Math.max(...v.daten.map(d=>d[1].length));
+    h+=`<div class="tabelle"><table><tr><th>${esc(v.uv||'Stufe')}${v.uvE?' in '+esc(v.uvE):''}</th>${Array.from({length:n},(_,i)=>`<th>Messung ${i+1}</th>`).join('')}<th>Mittelwert</th></tr>${v.daten.map(([x,ys])=>`<tr><td>${fmt(x)}</td>${Array.from({length:n},(_,i)=>`<td>${ys[i]!=null?fmt(ys[i]):''}</td>`).join('')}<td class="mw">${fmt(mittel(ys))}</td></tr>`).join('')}</table></div>`;
+    if(v.kontrolle)h+=`<p class="klein">${esc(v.kontrolle)}</p>`;
+    if(!v.eigen)h+='<p class="klein">Beispielwerte</p>';
+  }
+  $('daten').innerHTML=h;
+}
+function bau(){
+  const v=akt(),d=D(),opt=(name,wert,liste)=>`<select id="${name}" data-d="${name}"><option value="">Bitte wählen</option>${liste.map(([w,t])=>`<option value="${w}" ${d[name]===w?'selected':''}>${esc(t)}</option>`).join('')}</select>`;
+  $('bau').innerHTML=`<h2>Diagramm bauen</h2><p>Entscheide selbst. Das Diagramm wird genau so gezeichnet, wie du es einstellst, auch mit Fehlern.</p>
+  <div class="raster"><div><label class="feld" for="typ">Diagrammart</label>${opt('typ',d.typ,[['linie','Liniendiagramm (Punkte verbunden)'],['saeule','Säulendiagramm']])}</div>
+  <div><label class="feld" for="x">Auf die x-Achse kommt</label>${opt('x',d.x,[['uv',v.uv||'unabhängige Variable'],['av',v.av||'abhängige Variable']])}</div></div>
+  <label class="feld" for="werte">Dargestellte Werte</label>${opt('werte',d.werte,[['mittel','Mittelwerte'],['einzel','alle Einzelmessungen']])}
+  <label class="feld" for="xl">Beschriftung der x-Achse</label><input type="text" id="xl" data-d="xl" value="${esc(d.xl)}" placeholder="Größe in Einheit">
+  <label class="feld" for="yl">Beschriftung der y-Achse</label><input type="text" id="yl" data-d="yl" value="${esc(d.yl)}" placeholder="Größe in Einheit">
+  <label class="feld" for="ti">Überschrift</label><input type="text" id="ti" data-d="ti" value="${esc(d.ti)}" placeholder="Worum geht es im Diagramm?">
+  <div class="zeile"><button class="knopf" id="zeichnen">Diagramm zeichnen und prüfen</button></div>`;
+}
+function nett(max){const roh=max/5,p=10**Math.floor(Math.log10(roh||1)),s=[1,2,2.5,5,10].map(k=>k*p).find(k=>k>=roh)||p*10;return {schritt:s,max:Math.ceil(max/s)*s||s}}
+function zeichne(){
+  const v=akt(),d=D(),svg=$('chart');
+  if(!d.gezeichnet||!v.daten.length){svg.innerHTML=`<rect x="0" y="0" width="640" height="430" rx="12" fill="var(--flaeche-2)"/><text x="320" y="215" text-anchor="middle" fill="var(--text-2)" font-size="17">${v.daten.length?'Stelle links alles ein und tippe auf „Diagramm zeichnen“.':'Trage zuerst Messwerte ein.'}</text>`;return}
+  const tausch=d.x==='av',einzel=d.werte==='einzel';
+  const punkte=[];v.daten.forEach(([x,ys])=>{(einzel?ys:[mittel(ys)]).forEach(y=>punkte.push(tausch?[y,x]:[x,y]))});
+  const mx={l:72,r:22,t:d.ti?52:26,b:70},W=640-mx.l-mx.r,H=430-mx.t-mx.b;
+  const ys=punkte.map(p=>p[1]),yN=nett(Math.max(...ys,1));
+  let h='';
+  for(let y=0;y<=yN.max+1e-9;y+=yN.schritt){const py=mx.t+H-y/yN.max*H;h+=`<line x1="${mx.l}" x2="${640-mx.r}" y1="${py}" y2="${py}" stroke="var(--haarlinie)"/><text x="${mx.l-8}" y="${py+5}" text-anchor="end" font-size="14" fill="var(--text-2)">${fmt(y)}</text>`}
+  if(d.typ==='saeule'){
+    const kat=v.daten.map(([x,yy])=>tausch?fmt(mittel(yy)):fmt(x)),n=kat.length,bw=W/n*.6;
+    v.daten.forEach(([x,yy],i)=>{const cx=mx.l+W*(i+.5)/n,werte=einzel?yy:[mittel(yy)];
+      werte.forEach((w,k)=>{const yv=tausch?x:w,bh=yv/yN.max*H,b=bw/werte.length;h+=`<rect x="${(cx-bw/2+k*b).toFixed(1)}" y="${(mx.t+H-bh).toFixed(1)}" width="${(b-2).toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="var(--akzent)"/>`});
+      h+=`<text x="${cx}" y="${mx.t+H+20}" text-anchor="middle" font-size="14" fill="var(--text-2)">${kat[i]}</text>`});
+  }else{
+    const xs=punkte.map(p=>p[0]),xMin=Math.min(0,...xs),xN=nett(Math.max(...xs,1)-xMin),px=x=>mx.l+(x-xMin)/xN.max*W,py=y=>mx.t+H-y/yN.max*H;
+    for(let x=xMin;x<=xMin+xN.max+1e-9;x+=xN.schritt)h+=`<line x1="${px(x)}" x2="${px(x)}" y1="${mx.t+H}" y2="${mx.t+H+6}" stroke="var(--text-2)"/><text x="${px(x)}" y="${mx.t+H+22}" text-anchor="middle" font-size="14" fill="var(--text-2)">${fmt(x)}</text>`;
+    if(!einzel){const sortiert=punkte.slice().sort((a,b)=>a[0]-b[0]);h+=`<polyline points="${sortiert.map(p=>px(p[0]).toFixed(1)+','+py(p[1]).toFixed(1)).join(' ')}" fill="none" stroke="var(--akzent)" stroke-width="3" stroke-linejoin="round"/>`}
+    punkte.forEach(p=>{h+=`<circle cx="${px(p[0]).toFixed(1)}" cy="${py(p[1]).toFixed(1)}" r="${einzel?4.5:6}" fill="${einzel?'var(--flaeche)':'var(--akzent)'}" stroke="var(--akzent)" stroke-width="2.5"/>`});
+  }
+  h+=`<line x1="${mx.l}" y1="${mx.t}" x2="${mx.l}" y2="${mx.t+H}" stroke="var(--text)" stroke-width="2"/><line x1="${mx.l}" y1="${mx.t+H}" x2="${640-mx.r}" y2="${mx.t+H}" stroke="var(--text)" stroke-width="2"/>`;
+  if(d.xl)h+=`<text x="${mx.l+W/2}" y="${430-14}" text-anchor="middle" font-size="15" font-weight="600" fill="var(--text)">${esc(d.xl)}</text>`;
+  if(d.yl)h+=`<text transform="translate(20 ${mx.t+H/2}) rotate(-90)" text-anchor="middle" font-size="15" font-weight="600" fill="var(--text)">${esc(d.yl)}</text>`;
+  if(d.ti)h+=`<text x="320" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="var(--text)">${esc(d.ti)}</text>`;
+  svg.innerHTML=h;
+}
+function pruefe(v,d){
+  const r=[],l=s=>s.toLowerCase();
+  const hatAlle=(txt,key,unit)=>({key:key.some(k=>l(txt).includes(k)),unit:unit.some(u=>l(txt).includes(u))});
+  if(!d.typ||!d.x||!d.werte)return [['nein','Wähle Diagrammart, x-Achse und dargestellte Werte aus.']];
+  r.push(d.x==='uv'?['ok','Die unabhängige Variable steht auf der x-Achse.']:['nein','Die unabhängige Variable (das, was du veränderst) gehört auf die x-Achse, die abhängige auf die y-Achse.']);
+  r.push(d.typ==='linie'?['ok','Ein Liniendiagramm passt, weil sich die unabhängige Variable stufenlos verändern lässt. So erkennt man den Verlauf.']:['halb','Ein Säulendiagramm ist möglich. Besser ist ein Liniendiagramm: Die Werte liegen auf einer Skala, und den Verlauf zwischen den Stufen erkennt man so leichter.']);
+  r.push(d.werte==='mittel'?['ok','Du zeigst Mittelwerte. Zufällige Messfehler gleichen sich dadurch teilweise aus.']:['halb','Einzelwerte zeigen, wie stark die Messungen streuen. Für den Verlauf sind Mittelwerte übersichtlicher.']);
+  const [xk,xu,yk,yu]=d.x==='av'?[v.yKey,v.yUnit,v.xKey,v.xUnit]:[v.xKey,v.xUnit,v.yKey,v.yUnit];
+  const ax=hatAlle(d.xl,xk,xu),ay=hatAlle(d.yl,yk,yu);
+  r.push(!d.xl.trim()?['nein','Die x-Achse ist nicht beschriftet.']:ax.key&&ax.unit?['ok','Die x-Achse nennt Größe und Einheit.']:['nein',`Die x-Achse braucht Größe und Einheit, zum Beispiel „${d.x==='av'?v.av:v.uv} in ${d.x==='av'?v.avE:v.uvE}“.`]);
+  r.push(!d.yl.trim()?['nein','Die y-Achse ist nicht beschriftet.']:ay.key&&ay.unit?['ok','Die y-Achse nennt Größe und Einheit.']:['nein',`Die y-Achse braucht Größe und Einheit, zum Beispiel „${d.x==='av'?v.uv:v.av} in ${d.x==='av'?v.uvE:v.avE}“.`]);
+  r.push(d.ti.trim().split(/\s+/).length>=3?['ok','Das Diagramm hat eine Überschrift.']:['nein','Ergänze eine Überschrift, die sagt, was dargestellt ist.']);
+  return r;
+}
+function diaFb(){
+  const v=akt(),d=D();
+  if(!d.gezeichnet){$('diaFb').innerHTML='<h2>Checkliste</h2><p>Nach dem Zeichnen prüft die Seite dein Diagramm auf typische Fehler.</p>';return}
+  const r=pruefe(v,d),alleOk=r.every(x=>x[0]==='ok');
+  let h=`<h2>Checkliste</h2><ul class="check">${r.map(([s,t])=>`<li class="${s}"><span class="ic">${s==='ok'?'✓':s==='halb'?'!':'✗'}</span><span>${esc(t)}</span></li>`).join('')}</ul>`;
+  if(alleOk&&v.aussage){const a=v.aussage;h+=`<h3>${esc(a.q)}</h3><div class="optionen">${a.o.map((o,k)=>`<button data-aus="${k}" class="${d.aussage!=null?(k===a.a?'richtig':k===d.aussage?'falsch':''):''}" ${d.aussage!=null?'disabled':''}>${esc(o)}</button>`).join('')}</div>${d.aussage!=null?`<div class="rueck ${d.aussage===a.a?'gut':'halb'}">${esc(a.e)}</div>`:''}`}
+  else if(alleOk)h+='<div class="rueck gut"><strong>Gutes Diagramm.</strong> Beschreibe jetzt in einem Satz, was es zeigt: „Je …, desto …“ oder „Bis …, danach …“.</div>';
+  $('diaFb').innerHTML=h;
+}
+function diagramm(){daten();bau();zeichne();diaFb()}
+$('tab-diagramm').addEventListener('change',e=>{const t=e.target;if(t.dataset.d){D()[t.dataset.d]=t.value;D().aussage=null;save();if(D().gezeichnet){zeichne();diaFb()}}});
+$('tab-diagramm').addEventListener('input',e=>{const t=e.target;
+  if(t.dataset.e){S.eigen[t.dataset.e]=t.value;save();const pos=t.selectionStart,id=t.id;daten();const n=$(id);if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(err){}}zeichne();diaFb();return}
+  if(t.dataset.d&&t.tagName==='INPUT'){D()[t.dataset.d]=t.value;save();if(D().gezeichnet){zeichne();diaFb()}}});
+$('tab-diagramm').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='zeichnen'){D().gezeichnet=true;save();zeichne();diaFb();if(innerWidth<960)$('chart').scrollIntoView({behavior:'smooth',block:'start'})}
+  if(b.dataset.aus!=null){D().aussage=+b.dataset.aus;save();diaFb()}});
+
+/* ===== 2 Beobachtung oder Deutung ===== */
+function deutung(){
+  const v=akt(),key=v.eigen?'licht':S.v;
+  if(!S.bd[key])S.bd[key]={z:{},sel:null,gepr:false,reih:mische(v.bd.map((_,i)=>i))};
+  const B=S.bd[key],karte=i=>{const z=B.z[i];let c='';if(B.gepr&&z)c=z===v.bd[i][1]?'richtig':'falsch';return `<button class="aussage ${c}" data-bd="${i}" aria-pressed="${B.sel===i}">${esc(v.bd[i][0])}${B.gepr&&z&&z!==v.bd[i][1]?`<span class="erkl">${esc(v.bd[i][2]||(v.bd[i][1]==='b'?'Das hast du direkt gesehen oder gemessen.':'Das ist eine Erklärung. Sie geht über das Gemessene hinaus.'))}</span>`:''}</button>`};
+  const offen=B.reih.filter(i=>!B.z[i]),alle=v.bd.every((_,i)=>B.z[i]),falsch=v.bd.filter((s,i)=>B.z[i]&&B.z[i]!==s[1]).length;
+  $('bdInhalt').innerHTML=`<span class="chip">${esc(v.eigen?V.licht.titel:v.titel)}</span><h2>Beobachtung oder Deutung?</h2>
+  <p>Im Protokoll werden Beobachtung und Deutung getrennt. Tippe auf eine Aussage und dann auf den passenden Bereich.</p>
+  <div class="stapel" id="bdStapel">${offen.length?offen.map(karte).join(''):'<span class="klein">Alle Aussagen sind zugeordnet.</span>'}</div>
+  <div class="zonen">${[['b','Beobachtung','Was du siehst, misst oder zählst. Ohne Erklärung.'],['d','Deutung','Die Erklärung der Beobachtung, oft mit Fachwissen.']].map(([z,t,u])=>`<div class="zone ${B.sel!=null?'ziel':''}" data-z="${z}"><button data-ablage="${z}"><b>${t}</b><span>${u}</span></button><div class="stapel">${B.reih.filter(i=>B.z[i]===z).map(karte).join('')}</div></div>`).join('')}</div>
+  <div class="zeile"><button class="knopf" id="bdPruefen">Prüfen</button><button class="knopf leise" id="bdNeu">Neu mischen</button></div>
+  ${B.gepr?(alle&&!falsch?'<div class="rueck gut"><strong>Alles richtig!</strong> Prüffrage für jede Aussage: Habe ich das wirklich gesehen oder gemessen? Wenn nicht, ist es eine Deutung.</div>':`<div class="rueck halb">${!alle?'Ordne zuerst alle Aussagen zu. ':''}${falsch?falsch+' Aussage'+(falsch>1?'n sind':' ist')+' falsch zugeordnet. Unter den rot markierten Aussagen steht eine Erklärung. Verschiebe sie.':''}</div>`):''}
+  <div class="merk"><strong>Tipp:</strong> Beobachtungen enthalten oft Zahlen und Einheiten. Deutungen enthalten oft Wörter wie „weil“, „Fotosynthese“ oder „Sauerstoff“, denn sie erklären etwas, das man nicht direkt sieht.</div>`;
+}
+$('tab-deutung').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const key=S.v==='eigen'?'licht':S.v,B=S.bd[key];
+  if(b.dataset.bd!=null){const i=+b.dataset.bd;B.sel=B.sel===i?null:i}
+  else if(b.dataset.ablage){if(B.sel==null)return;B.z[B.sel]=b.dataset.ablage;B.sel=null;B.gepr=false}
+  else if(b.id==='bdPruefen'){B.gepr=true;B.sel=null}
+  else if(b.id==='bdNeu'){delete S.bd[key]}
+  else return;save();deutung()});
+
+/* ===== 3 Fehlerquellen ===== */
+function fehler(){
+  const F=S.fe;if(!F.reih)F.reih=mische(FEHLER.map((_,i)=>i));
+  const i=F.reih[F.i],richtig=Object.entries(F.antw).filter(([k,a])=>a===FEHLER[k].a).length,fertig=Object.keys(F.antw).length===FEHLER.length;
+  if(i==null||F.i>=FEHLER.length){$('fInhalt').innerHTML=`<span class="chip">Fehlerquellen</span><h2>Geschafft</h2><p style="font-size:2rem;font-weight:700;margin:.3rem 0">${richtig} von ${FEHLER.length}</p><p>${richtig>=8?'Sehr gut. Du erkennst typische Fehler beim Experimentieren.':'Lies dir rechts noch einmal an, wie man die Fehler vermeidet.'}</p><div class="zeile"><button class="knopf" id="feNeu">Noch einmal</button></div>`}
+  else{const f=FEHLER[i],a=F.antw[i];
+    $('fInhalt').innerHTML=`<span class="chip">Fall ${F.i+1} von ${FEHLER.length}</span><div class="fortschritt"><i style="width:${F.i/FEHLER.length*100}%"></i></div><h2>Was ist hier schiefgelaufen?</h2><div class="fall">${esc(f.f)}</div>
+    <div class="optionen">${f.o.map((o,k)=>`<button data-fe="${k}" class="${a!=null?(k===f.a?'richtig':k===a?'falsch':''):''}" ${a!=null?'disabled':''}>${esc(o)}</button>`).join('')}</div>
+    ${a!=null?`<div class="rueck ${a===f.a?'gut':'halb'}"><strong>${a===f.a?'Richtig.':'Nicht ganz.'}</strong> So vermeidest du den Fehler: ${esc(f.v)}</div><div class="zeile"><button class="knopf" id="feWeiter">${F.i+1<FEHLER.length?'Nächster Fall':'Ergebnis'}</button></div>`:''}`}
+  const gel=F.reih.filter(k=>F.antw[k]!=null);
+  $('fListe').innerHTML=`<h2>So vermeidest du Fehler</h2>${gel.length?`<ul class="uebersicht">${gel.map(k=>`<li><b>${F.antw[k]===FEHLER[k].a?'✓':'✗'}</b><span>${esc(FEHLER[k].v)}</span></li>`).join('')}</ul>`:'<p class="klein">Hier sammeln sich deine Tipps, sobald du Fälle gelöst hast.</p>'}
+  <div class="merk"><strong>Drei Fragen zu jeder Fehlerquelle:</strong> Was ist passiert? Wie wirkt sich das auf die Messwerte aus? Wie kann man es beim nächsten Mal vermeiden?</div>${fertig?'':''}`;
+}
+$('tab-fehler').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const F=S.fe;
+  if(b.dataset.fe!=null){const i=F.reih[F.i];if(F.antw[i]==null)F.antw[i]=+b.dataset.fe}
+  else if(b.id==='feWeiter')F.i++;
+  else if(b.id==='feNeu')S.fe={i:0,antw:{},reih:null};
+  else return;save();fehler()});
+
+/* ===== 4 Erkenntnisweg ===== */
+function weg(){
+  const v=akt(),key=v.eigen?'licht':S.v;
+  if(!S.weg.ord){let o;do{o=mische(WEG_SCHRITTE.map((_,i)=>i))}while(o.every((x,i)=>x===i));S.weg.ord=o;S.weg.gepr=false}
+  if(!S.weg[key])S.weg[key]={z:{},sel:null,gepr:false,reih:mische(v.weg.map((_,i)=>i))};
+  const o=S.weg.ord,sortiert=o.every((x,i)=>x===i),W=S.weg[key];
+  let h=`<span class="chip">${esc(v.eigen?V.licht.titel:v.titel)}</span><h2>Der naturwissenschaftliche Erkenntnisweg</h2>`;
+  if(!sortiert||!S.weg.fertigA){
+    h+=`<p><strong>Teil 1:</strong> Bring die Schritte in die richtige Reihenfolge.</p><ol class="schritte">${o.map((s,p)=>{let c='schritt';if(S.weg.gepr)c+=s===p?' richtig':' falsch';return `<li class="${c}"><span class="pos">${p+1}</span><span><strong>${esc(WEG_SCHRITTE[s])}</strong></span><span class="pfeile"><button data-hoch="${p}" ${p===0?'disabled':''} aria-label="nach oben">${PFEIL_H}</button><button data-runter="${p}" ${p===o.length-1?'disabled':''} aria-label="nach unten">${PFEIL_R}</button></span></li>`}).join('')}</ol>
+    <div class="zeile"><button class="knopf" id="wgPruefen">Reihenfolge prüfen</button></div>${S.weg.gepr&&!sortiert?`<div class="rueck halb">${o.filter((s,p)=>s===p).length} von ${o.length} Schritten stehen richtig.</div>`:''}`;
+  }else{
+    const offen=W.reih.filter(i=>W.z[i]==null),alle=v.weg.every((_,i)=>W.z[i]!=null),falsch=v.weg.filter((_,i)=>W.z[i]!=null&&W.z[i]!==i).length;
+    const karte=i=>{let c='';if(W.gepr&&W.z[i]!=null)c=W.z[i]===i?'richtig':'falsch';return `<button class="aussage ${c}" data-wk="${i}" aria-pressed="${W.sel===i}">${esc(v.weg[i])}</button>`};
+    h+=`<div class="rueck gut" style="margin-top:.4rem">Teil 1 geschafft: Die Reihenfolge stimmt.</div><p style="margin-top:1rem"><strong>Teil 2:</strong> Ordne jeden Satz aus dem Versuch dem passenden Schritt zu. Tippe auf einen Satz und dann auf den Schritt.</p>
+    <div class="stapel">${offen.length?offen.map(karte).join(''):'<span class="klein">Alle Sätze sind zugeordnet.</span>'}</div>
+    ${WEG_SCHRITTE.map((s,i)=>`<div class="wegzone ${W.sel!=null?'ziel':''}"><button data-wz="${i}"><span class="pos">${i+1}</span><span>${esc(s)}<span class="klein" style="display:block;font-weight:400">${esc(WEG_ERKL[i])}</span></span></button><div class="stapel">${W.reih.filter(k=>W.z[k]===i).map(karte).join('')}</div></div>`).join('')}
+    <div class="zeile"><button class="knopf" id="wkPruefen">Prüfen</button><button class="knopf leise" id="wkNeu">Neu mischen</button></div>
+    ${W.gepr?(alle&&!falsch?'<div class="rueck gut"><strong>Alles richtig!</strong> So läuft naturwissenschaftliches Arbeiten ab. Auch eine widerlegte Hypothese ist ein Ergebnis: Sie führt zu einer neuen Hypothese und einem neuen Versuch.</div>':`<div class="rueck halb">${!alle?'Ordne zuerst alle Sätze zu. ':''}${falsch?falsch+' Satz'+(falsch>1?'e stehen':' steht')+' noch im falschen Schritt.':''}</div>`):''}`;
+  }
+  h+=`<div class="merk">Experimente prüfen Hypothesen. Ein einzelner Versuch beweist eine Hypothese nicht endgültig, er kann sie aber stützen oder widerlegen.</div>`;
+  $('wInhalt').innerHTML=h;
+}
+$('tab-weg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const key=S.v==='eigen'?'licht':S.v,o=S.weg.ord,W=S.weg[key];
+  if(b.dataset.hoch!=null){const i=+b.dataset.hoch;[o[i],o[i-1]]=[o[i-1],o[i]];S.weg.gepr=false}
+  else if(b.dataset.runter!=null){const i=+b.dataset.runter;[o[i],o[i+1]]=[o[i+1],o[i]];S.weg.gepr=false}
+  else if(b.id==='wgPruefen'){S.weg.gepr=true;if(o.every((x,i)=>x===i))S.weg.fertigA=true}
+  else if(b.dataset.wk!=null){const i=+b.dataset.wk;W.sel=W.sel===i?null:i}
+  else if(b.dataset.wz!=null){if(W.sel==null)return;W.z[W.sel]=+b.dataset.wz;W.sel=null;W.gepr=false}
+  else if(b.id==='wkPruefen'){W.gepr=true;W.sel=null}
+  else if(b.id==='wkNeu'){delete S.weg[key]}
+  else return;save();weg();
+  if(b.dataset.hoch!=null||b.dataset.runter!=null){const z=b.dataset.hoch!=null?+b.dataset.hoch-1:+b.dataset.runter+1,k=$('wInhalt').querySelectorAll('.schritt')[z];k&&k.querySelector(b.dataset.hoch!=null?'[data-hoch]:not(:disabled)':'[data-runter]:not(:disabled)')?.focus()}});
+
+$('reset').addEventListener('click',()=>{const r=$('reset');if(r.dataset.sicher!=='1'){r.dataset.sicher='1';r.textContent='Wirklich alles löschen? Nochmal tippen';return}try{localStorage.removeItem(KEY)}catch(e){}location.reload()});
+if(!VID.includes(S.v))S.v='licht';
+vSeg();zeigeTab(location.hash.slice(1)||S.tab);
+}
+</script>
+</body>
+</html>

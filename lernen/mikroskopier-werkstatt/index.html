@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html data-theme="light" lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mikroskopier-Werkstatt</title>
+<style>
+/* Schul-Layout Lehrraum (Gymnasium Bruchhausen-Vilsen): hell, Dunkelgrün = gewählt, Orange = Fokus */
+:root{color-scheme:light;
+--navy:#0f5c47;--navy-hell:#16745a;--navy-dunkel:#0a3d30;--tuerkis:#ff8a14;--tuerkis-hell:#ffb067;
+--seite:#f3f6f2;--flaeche:#fff;--flaeche-2:#e8efeb;--flaeche-hoch:#fff;--glas:rgb(255 255 255/.78);--schwebe:rgb(15 92 71/.07);--druecken:rgb(15 92 71/.12);
+--text:#0c3d31;--text-2:#5b6f68;--haarlinie:rgb(15 92 71/.1);--linie:#d9e4de;--linie-stark:#a3b8ae;--verweis:#0f5c47;
+--akzent:#0f5c47;--akzent-schwebe:#0a4636;--akzent-text:#fff;--akzent-hell:#fff1e0;--gewaehlt:#0f5c47;--gewaehlt-text:#fff;--fokus:#d96d00;--fehler:#c4291f;
+--schatten:0 1px 2px rgb(15 92 71/.06),0 8px 28px rgb(15 92 71/.1);--schatten-hoch:0 2px 6px rgb(15 92 71/.08),0 18px 48px rgb(15 92 71/.18);--schatten-klein:0 1px 2px rgb(15 92 71/.06),0 2px 8px rgb(15 92 71/.05);
+--unterrichten:#1d4fc4;--unterrichten-hell:#e6eefc;--lernen:#b25a00;--lernen-hell:#fff0dc;--bibliothek:#2d6a2f;--bibliothek-hell:#e6f4e3;
+--schrift:-apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,'Segoe UI Variable Text','Segoe UI',Roboto,Arial,sans-serif;
+--radius:.75rem;--radius-gross:1.25rem;--rund:1.375rem;--breite:76rem;--rand:.5rem;--schnell:160ms cubic-bezier(.25,.1,.25,1);
+/* Farben des Mikroskopbildes: bleiben in beiden Modi gleich, weil sie das echte Bild zeigen */
+--sehfeld:#fbf8ea;--sehfeld-hell:#fffef9;--sehfeld-dunkel:#141414;--zellwand:#8a9a6a;--zellplasma:#eef0d4;--kern:#6f7484;--blase:#262626;--chloro:#3f8a3a}
+:root[data-design=dunkel],:root[data-theme=dark]:not([data-design=hell]){color-scheme:dark;
+--seite:#07241c;--flaeche:#0d3329;--flaeche-2:#144536;--flaeche-hoch:#1d5a47;--glas:rgb(13 51 41/.92);--schwebe:rgb(255 255 255/.08);--druecken:rgb(255 255 255/.14);
+--text:#fff;--text-2:#b6d3c7;--haarlinie:rgb(255 255 255/.1);--linie:#215545;--linie-stark:#3f7d68;--verweis:#ffb067;
+--akzent:#ff8a14;--akzent-schwebe:#ffb067;--akzent-text:#2b1500;--akzent-hell:#3a2410;--gewaehlt:#ff8a14;--gewaehlt-text:#2b1500;--fokus:#ffb067;--fehler:#ffb4ab;
+--schatten:0 1px 2px rgb(0 0 0/.3),0 8px 28px rgb(0 0 0/.35);--schatten-hoch:0 2px 6px rgb(0 0 0/.35),0 18px 48px rgb(0 0 0/.5);--schatten-klein:0 1px 2px rgb(0 0 0/.3),0 2px 8px rgb(0 0 0/.2);
+--unterrichten:#a9c5ff;--unterrichten-hell:#17357a;--lernen:#ffc980;--lernen-hell:#4d3105;--bibliothek:#a6dba2;--bibliothek-hell:#1c4320;--mikro-d:#2f8a6e;--mikro-d-rand:#5fb394}
+@media (prefers-color-scheme:dark){:root:not([data-design=hell]):not([data-theme=light]){color-scheme:dark;
+--seite:#07241c;--flaeche:#0d3329;--flaeche-2:#144536;--flaeche-hoch:#1d5a47;--glas:rgb(13 51 41/.92);--schwebe:rgb(255 255 255/.08);--druecken:rgb(255 255 255/.14);
+--text:#fff;--text-2:#b6d3c7;--haarlinie:rgb(255 255 255/.1);--linie:#215545;--linie-stark:#3f7d68;--verweis:#ffb067;
+--akzent:#ff8a14;--akzent-schwebe:#ffb067;--akzent-text:#2b1500;--akzent-hell:#3a2410;--gewaehlt:#ff8a14;--gewaehlt-text:#2b1500;--fokus:#ffb067;--fehler:#ffb4ab;
+--schatten:0 1px 2px rgb(0 0 0/.3),0 8px 28px rgb(0 0 0/.35);--schatten-hoch:0 2px 6px rgb(0 0 0/.35),0 18px 48px rgb(0 0 0/.5);--schatten-klein:0 1px 2px rgb(0 0 0/.3),0 2px 8px rgb(0 0 0/.2);
+--unterrichten:#a9c5ff;--unterrichten-hell:#17357a;--lernen:#ffc980;--lernen-hell:#4d3105;--bibliothek:#a6dba2;--bibliothek-hell:#1c4320;--mikro-d:#2f8a6e;--mikro-d-rand:#5fb394}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:5rem}
+body{margin:0;min-height:100vh;background:var(--seite);color:var(--text);font:1.0625rem/1.5 var(--schrift);letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom,0px)}
+h1,h2,h3{font-weight:700;letter-spacing:-.02em;margin:0}
+a{color:var(--verweis)}
+:focus-visible{outline:3px solid var(--fokus);outline-offset:2px}
+.weite{width:min(var(--breite),100% - 2rem);margin-inline:auto}
+button{font:inherit;color:inherit}
+.knopf{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:3rem;padding:.5rem 1.25rem;border:0;border-radius:999px;background:var(--akzent);color:var(--akzent-text);font-weight:600;cursor:pointer;transition:transform var(--schnell),background var(--schnell);text-decoration:none}
+.knopf:active{transform:scale(.96)}
+.knopf.zweit{background:var(--flaeche-2);color:var(--text)}
+.knopf.leise{background:transparent;color:var(--verweis)}
+.knopf.leise:hover,.knopf.zweit:hover{background:var(--schwebe)}
+.knopf.klein{min-height:2.25rem;padding:.25rem .9rem;font-size:.9375rem}
+.knopf:disabled{opacity:.5;cursor:not-allowed}
+.karte{border:1px solid var(--haarlinie);border-radius:var(--radius-gross);background:var(--flaeche);box-shadow:var(--schatten-klein)}
+.chip{display:inline-flex;align-items:center;border-radius:999px;background:var(--flaeche-2);color:var(--text-2);font-size:.8125rem;font-weight:500;padding:.15rem .7rem}
+.kleintitel{font-size:.8125rem;font-weight:600;text-transform:uppercase;letter-spacing:.02em;color:var(--text-2);margin:1.4rem 0 .45rem .25rem}
+.seg{display:flex;flex-wrap:wrap;gap:.25rem;padding:.25rem;border-radius:999px;background:var(--flaeche-2);width:max-content;max-width:100%}
+.seg button{min-height:2.75rem;padding:.35rem 1.1rem;border:0;border-radius:999px;background:transparent;font-weight:500;cursor:pointer;color:var(--text)}
+.seg button[aria-pressed=true]{background:var(--flaeche-hoch);box-shadow:var(--schatten-klein);font-weight:600}
+.zwei{display:grid;gap:1.25rem;align-items:start}
+@media (min-width:860px){.zwei{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem}}
+.richtig{background:var(--bibliothek-hell)!important;color:var(--text)!important;box-shadow:inset 0 0 0 2px var(--bibliothek)!important}
+.falsch{background:color-mix(in srgb,var(--fehler) 12%,var(--flaeche))!important;color:var(--text)!important;box-shadow:inset 0 0 0 2px var(--fehler)!important}
+.rueck{border-radius:var(--radius);padding:.75rem 1rem;margin-top:.9rem}
+.rueck.gut{background:var(--bibliothek-hell);box-shadow:inset 4px 0 0 var(--bibliothek)}
+.rueck.halb{background:var(--lernen-hell);box-shadow:inset 4px 0 0 var(--lernen)}
+.leer{border-radius:var(--radius-gross);background:var(--flaeche-2);color:var(--text-2);text-align:center;padding:2rem 1rem}
+</style>
+<link rel="stylesheet" href="../schriften/schriften.css">
+<link rel="stylesheet" href="../lernstil.css">
+<script src="../lehrkraft.js"></script>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:30;padding:var(--rand);padding-top:calc(var(--rand) + env(safe-area-inset-top,0px))}
+.nav-innen{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:3.25rem;padding:.25rem;border:1px solid var(--haarlinie);border-radius:999px;background:var(--glas);box-shadow:var(--schatten);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);width:min(var(--breite),100%);margin-inline:auto}
+.nav-zurueck{justify-self:start;display:inline-flex;align-items:center;min-height:2.75rem;padding:0 1rem;border-radius:999px;color:var(--verweis);text-decoration:none;font-weight:500}
+.nav-zurueck:hover{background:var(--schwebe)}
+.nav-zurueck{white-space:nowrap}
+@media (max-width:480px){.nav-titel{display:none}}
+.nav-titel{font-weight:600;font-size:.9375rem;opacity:0;transition:opacity var(--schnell);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav-titel.sichtbar{opacity:1}
+.rundknopf{justify-self:end;width:2.75rem;height:2.75rem;border-radius:50%;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;color:var(--text)}
+.rundknopf:hover{background:var(--schwebe)}
+.kopf{padding:1.25rem 0 .5rem}
+.pfad{font-size:.9375rem;color:var(--text-2);margin:0 0 .3rem}
+.kopf h1{font-size:clamp(1.9rem,4vw,2.5rem);line-height:1.1}
+.kopf p.einl{max-width:62ch;color:var(--text-2);margin:.6rem 0 1.1rem}
+.hauptseg button{min-height:3rem;padding:.4rem 1.25rem;font-size:1rem}
+@media (max-width:520px){.hauptseg{width:100%}.hauptseg button{flex:1 1 0;padding:.4rem .5rem}}
+</style>
+<nav class="nav" aria-label="Navigation">
+  <div class="nav-innen">
+    <a class="nav-zurueck" href="../">‹ Lernangebote</a>
+    <span class="nav-titel" id="navTitel">Mikroskopier-Werkstatt</span>
+    <button class="rundknopf" id="design" aria-label="Hell oder dunkel umschalten">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</nav>
+
+<main class="weite">
+  <header class="kopf">
+    <p class="pfad">Biologie › Klasse 8 › Einführung ins Mikroskopieren</p>
+    <h1 id="titel">Mikroskopier-Werkstatt</h1>
+    <p class="einl">Lerne das Mikroskop kennen, übe die Schritte für ein Frischpräparat, finde heraus, was du tun kannst, wenn du nichts siehst, berechne Vergrößerung und Zellgröße und lerne die Regeln für mikroskopische Zeichnungen.</p>
+    <div class="seg hauptseg" role="group" aria-label="Bereich wählen">
+      <button data-tab="bauteile">Bauteile</button>
+      <button data-tab="praeparieren">Präparieren</button>
+      <button data-tab="fehlersuche">Fehlersuche</button>
+      <button data-tab="vergroesserung">Vergrößerung</button>
+      <button data-tab="zeichnen">Zeichnen</button>
+    </div>
+  </header>
+
+<style>
+.figur{padding:1rem;display:flex;justify-content:center}
+#mikro{width:100%;max-width:430px;height:auto;display:block;touch-action:manipulation}
+#mikro .k{fill:var(--flaeche-2);stroke:var(--linie-stark);stroke-width:2}
+#mikro .d{fill:var(--mikro-d,var(--navy));stroke:var(--mikro-d-rand,var(--navy-dunkel));stroke-width:2}
+#mikro .l{fill:var(--unterrichten-hell);stroke:var(--linie-stark);stroke-width:1.5}
+#mikro .lampe{fill:var(--tuerkis-hell)}
+#mikro .strahl{fill:var(--tuerkis-hell);opacity:.35}
+#mikro .loch{fill:var(--sehfeld)}
+#mikro .teil{cursor:pointer}
+#mikro .teil.an .k,#mikro .teil.an .d,#mikro .teil.an .l{stroke:var(--fokus);stroke-width:3.5}
+.marke{cursor:pointer;outline:none}
+.marke line{stroke:var(--linie-stark);stroke-width:1.5}
+.marke .treffer{fill:transparent}
+.marke .kreis{fill:var(--flaeche);stroke:var(--navy);stroke-width:2;transition:fill var(--schnell)}
+.marke text{fill:var(--text);font:700 14px var(--schrift);pointer-events:none}
+.marke:hover .kreis{fill:var(--flaeche-2)}
+.marke.an .kreis,.marke.frage .kreis{fill:var(--gewaehlt);stroke:var(--fokus);stroke-width:3}
+.marke.an text,.marke.frage text{fill:var(--gewaehlt-text)}
+.marke.fertig .kreis{fill:var(--bibliothek-hell);stroke:var(--bibliothek);stroke-width:3}
+.marke.daneben .kreis{stroke:var(--fehler);stroke-width:4}
+.marke:focus-visible .kreis{stroke:var(--fokus);stroke-width:4}
+.panel{padding:1.25rem}
+.panel h2{font-size:1.35rem;margin-bottom:.35rem}
+.panel h3{font-size:1.15rem}
+.panel p{margin:.4rem 0}
+.tipp{margin-top:.8rem;padding:.7rem .9rem;border-radius:var(--radius);background:var(--akzent-hell)}
+.liste{list-style:none;margin:0;padding:0;overflow:hidden}
+.liste li+li{border-top:1px solid var(--haarlinie)}
+.liste button{display:flex;align-items:center;gap:.75rem;width:100%;min-height:3rem;padding:.6rem 1rem;border:0;background:transparent;text-align:left;cursor:pointer}
+.liste button:hover{background:var(--schwebe)}
+.liste button[aria-current=true]{background:var(--gewaehlt);color:var(--gewaehlt-text);font-weight:600}
+.liste .nr{display:inline-grid;place-items:center;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--flaeche-2);font-size:.85rem;font-weight:700;flex:none;color:var(--text)}
+.liste .pfeil{margin-left:auto;color:var(--linie-stark)}
+.begriffe{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}
+.begriffe button{min-height:2.75rem;padding:.3rem 1rem;border-radius:999px;border:0;background:var(--flaeche-2);font-weight:500;cursor:pointer}
+.begriffe button[aria-pressed=true]{background:var(--gewaehlt);color:var(--gewaehlt-text);font-weight:600}
+.optionen{display:grid;gap:.5rem;margin-top:.9rem}
+.optionen button{min-height:3rem;padding:.6rem 1rem;border-radius:var(--radius);border:0;background:var(--flaeche-2);text-align:left;cursor:pointer;font-weight:500}
+.optionen button:hover:not(:disabled){background:var(--druecken)}
+.optionen button:disabled{cursor:default}
+.zeile{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:1rem}
+.balken{height:.5rem;border-radius:999px;background:var(--flaeche-2);overflow:hidden;margin:.4rem 0 .8rem}
+.balken i{display:block;height:100%;background:var(--akzent);border-radius:999px}
+</style>
+<section id="tab-bauteile" class="tab" aria-label="Bauteile">
+  <div class="zwei" style="margin-top:1rem">
+    <div class="karte figur">
+      <svg id="mikro" viewBox="0 0 400 480" role="img" aria-label="Schulmikroskop in Seitenansicht mit nummerierten Bauteilen">
+        <polygon class="strahl" points="186,402 214,402 206,316 194,316"/>
+        <g class="teil" data-id="fuss"><rect class="k" x="60" y="428" width="280" height="34" rx="10"/></g>
+        <g class="teil" data-id="lampe"><rect class="k" x="178" y="400" width="44" height="28" rx="4"/><ellipse class="lampe" cx="200" cy="405" rx="16" ry="6"/></g>
+        <g class="teil" data-id="stativ"><path class="k" d="M84 428 L84 170 Q84 118 136 118 L183 118 L183 152 L140 152 Q118 152 118 174 L118 428 Z"/></g>
+        <g class="teil" data-id="tisch"><rect class="k" x="118" y="300" width="198" height="14" rx="3"/><rect class="loch" x="192" y="301" width="16" height="12"/></g>
+        <g class="teil" data-id="klemme"><path class="d" d="M258 294 L302 286 L303 291 L260 299 Z"/><circle class="d" cx="260" cy="297" r="4"/></g>
+        <g class="teil" data-id="blende"><rect class="d" x="178" y="318" width="44" height="20" rx="3"/><path class="d" d="M222 326 L246 334 L245 338 L222 331 Z"/></g>
+        <g class="teil" data-id="tubus"><rect class="k" x="181" y="72" width="38" height="128"/></g>
+        <g class="teil" data-id="okular"><rect class="d" x="186" y="32" width="28" height="42" rx="3"/><ellipse class="l" cx="200" cy="32" rx="14" ry="4"/></g>
+        <g class="teil" data-id="revolver"><path class="d" d="M168 200 L232 200 L241 222 L159 222 Z"/></g>
+        <g class="teil" data-id="objektiv">
+          <rect class="k" x="164" y="220" width="16" height="34" rx="3" transform="rotate(18 172 222)"/>
+          <rect class="k" x="220" y="220" width="16" height="34" rx="3" transform="rotate(-18 228 222)"/>
+          <rect class="k" x="191" y="222" width="18" height="48" rx="3"/><ellipse class="l" cx="200" cy="270" rx="8" ry="2.5"/>
+        </g>
+        <g class="teil" data-id="grob"><circle class="d" cx="101" cy="318" r="24"/><circle class="k" cx="101" cy="318" r="8"/></g>
+        <g class="teil" data-id="fein"><circle class="d" cx="101" cy="372" r="13"/><circle class="k" cx="101" cy="372" r="4"/></g>
+        <g id="marken"></g>
+      </svg>
+    </div>
+    <div>
+      <div class="seg" role="group" aria-label="Übungsart" id="modusSeg">
+        <button data-modus="erkunden">Erkunden</button>
+        <button data-modus="beschriften">Beschriften</button>
+        <button data-modus="quiz">Quiz</button>
+      </div>
+      <div class="karte panel" id="bauPanel" style="margin-top:.9rem" aria-live="polite"></div>
+      <div id="bauListe"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.abl{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.abl button{min-height:2.75rem;padding:.35rem 1rem;border-radius:999px;border:0;background:var(--flaeche-2);cursor:pointer;font-weight:500}
+.abl button[aria-pressed=true]{background:var(--gewaehlt);color:var(--gewaehlt-text);font-weight:600}
+.abl .haken{margin-left:.35rem}
+.sicher{border-radius:var(--radius);background:var(--lernen-hell);padding:.85rem 1rem;margin-top:1rem}
+.sicher h3{display:flex;align-items:center;gap:.5rem;font-size:1.05rem;color:var(--text)}
+.sicher svg{color:var(--lernen);flex:none}
+.sicher ul,.panel ul.punkte{margin:.4rem 0 0;padding-left:1.2rem}
+.sicher li,.panel ul.punkte li{margin:.25rem 0}
+.klein{font-size:.9375rem;color:var(--text-2)}
+.deckfig{width:100%;max-width:360px;height:auto;display:block;margin:.5rem auto 0}
+.deckfig .glas{fill:var(--unterrichten-hell);stroke:var(--linie-stark);stroke-width:2}
+.deckfig .tropfen{fill:var(--unterrichten);opacity:.35}
+.deckfig .pfeil{fill:none;stroke:var(--fokus);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.deckfig text{fill:var(--text-2);font:13px var(--schrift)}
+.schritte{list-style:none;margin:.9rem 0 0;padding:0;display:grid;gap:.5rem}
+.schritt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.6rem;align-items:center;padding:.6rem .6rem .6rem .8rem;border-radius:var(--radius);background:var(--flaeche-2)}
+.schritt .pos{display:inline-grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--flaeche);font-weight:700;font-size:.9rem}
+.schritt .warum{grid-column:2/4;font-size:.9375rem;color:var(--text-2)}
+.pfeile{display:flex;gap:.25rem}
+.pfeile button{width:2.75rem;height:2.75rem;border-radius:50%;border:0;background:var(--flaeche);cursor:pointer;display:grid;place-items:center;color:var(--text)}
+.pfeile button:hover:not(:disabled){background:var(--druecken)}
+.pfeile button:disabled{opacity:.35;cursor:default}
+</style>
+<section id="tab-praeparieren" class="tab" aria-label="Präparieren" hidden>
+  <div class="abl" id="ablWahl" role="group" aria-label="Ablauf wählen"></div>
+  <div class="zwei" style="margin-top:1rem">
+    <div class="karte panel" id="ablInfo"></div>
+    <div class="karte panel" id="ablSort"></div>
+  </div>
+</section>
+
+<style>
+.sehfeld{width:100%;max-width:300px;height:auto;display:block;margin:0 auto}
+.sehfeld .ring{fill:none;stroke:var(--linie-stark);stroke-width:6}
+.ansichten{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.6fr);gap:1rem;align-items:end;margin:.5rem 0 1rem}
+.ansichten figure{margin:0;text-align:center}
+.ansichten figcaption{font-size:.875rem;color:var(--text-2);margin-top:.35rem}
+.ursache{border-radius:var(--radius);background:var(--flaeche-2);padding:.8rem 1rem;margin-top:.6rem}
+.ursache label{display:flex;gap:.7rem;align-items:flex-start;cursor:pointer;font-weight:600}
+.ursache input{width:1.35rem;height:1.35rem;margin:.1rem 0 0;accent-color:var(--gewaehlt);flex:none}
+.ursache dl{margin:.4rem 0 0 2.05rem;display:grid;grid-template-columns:auto minmax(0,1fr);gap:.2rem .6rem;font-size:.9375rem}
+.ursache dt{color:var(--text-2)}
+.ursache dd{margin:0}
+.ursache.erledigt{opacity:.6}
+.fall{border-radius:var(--radius);background:var(--akzent-hell);padding:.8rem 1rem;margin:.4rem 0}
+</style>
+<section id="tab-fehlersuche" class="tab" aria-label="Fehlersuche" hidden>
+  <div class="seg" role="group" aria-label="Übungsart" id="fSeg" style="margin-top:1rem">
+    <button data-fm="loesen">Problem lösen</button>
+    <button data-fm="training">Fall-Training</button>
+  </div>
+  <div id="fInhalt" style="margin-top:1rem"></div>
+</section>
+
+<style>
+.fuss{margin-top:3rem;padding:1.25rem 0 2rem;border-top:1px solid var(--linie);font-size:.95rem;color:var(--text-2)}
+.fuss p{margin:.25rem 0}
+.fuss button{min-height:2.75rem}
+</style>
+
+<style>
+.vg{display:grid;gap:1.25rem;margin-top:1rem;align-items:start}
+@media (min-width:900px){.vg{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem}}
+.vg .reihe{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin-top:.8rem}
+.vg .reihe .lab{font-weight:600;min-width:6.5rem}
+#vgFeld{display:block;width:100%;max-width:360px;height:auto;margin:.4rem auto 0}
+.kacheln{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin-top:.9rem}
+.kacheln div{border-radius:var(--radius);background:var(--flaeche-2);padding:.55rem .7rem}
+.kacheln b{display:block;font-size:1.3rem;line-height:1.2;font-variant-numeric:tabular-nums}
+.kacheln span{font-size:.8125rem;color:var(--text-2)}
+.vg .seg{flex-wrap:wrap}
+@media (max-width:520px){.vg .seg{border-radius:var(--radius-gross)}.kacheln b{font-size:1.05rem}.kacheln span{font-size:.75rem}}
+.kacheln .gross{background:var(--bibliothek-hell)}
+.formel{font-variant-numeric:tabular-nums;border-radius:var(--radius);background:var(--unterrichten-hell);padding:.6rem .9rem;margin-top:.6rem;font-weight:600}
+.eingabe{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.6rem}
+.eingabe input{width:7rem;min-height:3rem;padding:.5rem .8rem;border:0;border-radius:var(--radius);background:var(--flaeche-2);font:inherit;font-size:1.05rem;color:var(--text);font-variant-numeric:tabular-nums}
+.eingabe input:focus{outline:none;background:var(--flaeche);box-shadow:0 0 0 1px var(--haarlinie),0 0 0 4px color-mix(in srgb,var(--fokus) 35%,transparent)}
+.aufgabe{border-radius:var(--radius);background:var(--flaeche-2);padding:.8rem 1rem;margin-top:.6rem}
+</style>
+<section id="tab-vergroesserung" class="tab" aria-label="Vergrößerung" hidden>
+  <div class="vg">
+    <div class="karte panel" id="vgLinks"></div>
+    <div class="karte panel" id="vgRechts"></div>
+  </div>
+</section>
+
+<style>
+.zch{display:grid;gap:1.25rem;margin-top:1rem;align-items:start}
+@media (min-width:900px){.zch{grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:2rem}}
+#zchBild{display:block;width:100%;height:auto;border-radius:var(--radius);box-shadow:inset 0 0 0 1px var(--haarlinie)}
+.regeln{display:grid;gap:.4rem;margin-top:.6rem}
+.regel{display:flex;gap:.7rem;align-items:flex-start;padding:.6rem .8rem;border-radius:var(--radius);background:var(--flaeche-2);cursor:pointer}
+.regel input{width:1.3rem;height:1.3rem;margin:.12rem 0 0;accent-color:var(--gewaehlt);flex:none}
+.regel.richtig{background:var(--bibliothek-hell);box-shadow:inset 0 0 0 2px var(--bibliothek)}
+.regel.falsch{background:color-mix(in srgb,var(--fehler) 10%,var(--flaeche));box-shadow:inset 0 0 0 2px var(--fehler)}
+.regel.verpasst{background:var(--lernen-hell);box-shadow:inset 0 0 0 2px var(--lernen)}
+.regel small{display:block;margin-top:.2rem;font-size:.875rem}
+.blaettern{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-top:.8rem}
+</style>
+<section id="tab-zeichnen" class="tab" aria-label="Zeichnen" hidden>
+  <div class="zch">
+    <div class="karte panel">
+      <span class="chip" id="zchNr"></span><h2 id="zchTitel" style="margin-top:.4rem"></h2>
+      <p class="klein">So hat ein Schüler oder eine Schülerin das Präparat gezeichnet. Welche Zeichenregeln wurden nicht eingehalten?</p>
+      <svg id="zchBild" viewBox="0 0 640 400" role="img"></svg>
+      <div class="blaettern"><button class="knopf zweit klein" id="zchZurueck">‹ Vorherige</button><span class="klein" id="zchStand"></span><button class="knopf zweit klein" id="zchVor">Nächste ›</button></div>
+    </div>
+    <div class="karte panel" id="zchRegeln"></div>
+  </div>
+</section>
+
+<style>.merk{margin-top:.9rem;padding:.7rem .9rem;border-radius:var(--radius);background:var(--akzent-hell);font-size:.9375rem}.vg h3{margin:1.2rem 0 0}
+@media (max-width:760px){.hauptseg{width:100%;flex-wrap:wrap;border-radius:var(--radius-gross)}.hauptseg button{flex:1 1 30%;padding:.4rem .5rem}}</style>
+<footer class="fuss">
+  <p><strong>Gymnasium Bruchhausen-Vilsen</strong>, Biologie Klasse 8: Einführung ins Mikroskopieren</p>
+  <p>Die Mikroskopbilder sind vereinfachte Zeichnungen. Vor echten Versuchen erstellt die Lehrkraft eine Gefährdungsbeurteilung nach den Vorgaben der Schule. Dein Fortschritt wird nur auf diesem Gerät gespeichert.</p>
+  <p><button class="knopf leise klein" id="reset">Fortschritt zurücksetzen</button></p>
+</footer>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mische=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const PFEIL_HOCH='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>';
+const PFEIL_RUNTER='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+const WARN='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>';
+
+/* ---------- Daten: Bauteile ---------- */
+const TEILE=[
+{id:'okular',n:'Okular',p:[214,50],b:[292,44],f:'Die Linse, durch die du schaust. Sie vergrößert das Bild noch einmal, meist 10-fach.',t:'Nicht mit den Fingern auf die Linse fassen.'},
+{id:'tubus',n:'Tubus',p:[219,140],b:[292,128],f:'Das Rohr zwischen Okular und Objektiv. Es hält beide Linsen im richtigen Abstand.',t:''},
+{id:'revolver',n:'Objektivrevolver',p:[236,211],b:[292,194],f:'Die Drehscheibe, an der die Objektive sitzen. Durch Drehen wechselst du die Vergrößerung.',t:'Dreh, bis er hörbar einrastet. Sonst bleibt das Bild ganz oder halb dunkel.'},
+{id:'objektiv',n:'Objektiv',p:[211,252],b:[300,258],f:'Die Linse direkt über dem Präparat. Meist gibt es drei: 4-fach, 10-fach und 40-fach.',t:'Gesamtvergrößerung = Okular × Objektiv. Beispiel: 10 × 40 = 400-fach.'},
+{id:'tisch',n:'Objekttisch',p:[312,308],b:[352,322],f:'Auf ihm liegt der Objektträger. Durch das Loch in der Mitte fällt Licht von unten.',t:'Das Präparat muss genau über dem Loch liegen.'},
+{id:'klemme',n:'Klemmen',p:[300,289],b:[352,272],f:'Sie halten den Objektträger auf dem Objekttisch fest.',t:''},
+{id:'blende',n:'Blende',p:[244,336],b:[300,360],f:'Sie regelt, wie viel Licht durch das Präparat fällt. Eine kleinere Blende macht das Bild dunkler, aber kontrastreicher.',t:'Sie sitzt im Kondensor direkt unter dem Objekttisch.'},
+{id:'lampe',n:'Beleuchtung',p:[222,414],b:[300,410],f:'Die Lampe durchleuchtet das Präparat von unten.',t:''},
+{id:'grob',n:'Grobtrieb',p:[77,318],b:[34,318],f:'Das große Rad. Es verändert den Abstand zwischen Präparat und Objektiv stark. Damit findest du das Bild.',t:'Nur beim kleinsten Objektiv benutzen.'},
+{id:'fein',n:'Feintrieb',p:[88,372],b:[34,372],f:'Das kleine Rad. Damit stellst du das Bild genau scharf.',t:'Bei den großen Objektiven nur noch den Feintrieb benutzen.'},
+{id:'stativ',n:'Stativ',p:[84,222],b:[34,222],f:'Das Gestell, das alle Teile trägt.',t:'Beim Tragen fasst eine Hand das Stativ.'},
+{id:'fuss',n:'Fuß',p:[60,445],b:[34,445],f:'Er sorgt dafür, dass das Mikroskop sicher steht.',t:'Beim Tragen stützt die andere Hand den Fuß.'}];
+const teil=id=>TEILE.find(t=>t.id===id);
+const nrVon=id=>TEILE.findIndex(t=>t.id===id)+1;
+
+/* ---------- Daten: Abläufe ---------- */
+const DECK='Deckgläschen schräg an den Tropfen ansetzen und langsam absenken.';
+const DECK_W='Die Luft wird zur Seite geschoben. So entstehen kaum Luftblasen.';
+const ABL={
+bedienen:{titel:'Mikroskop bedienen',fig:false,
+ material:['Mikroskop','fertiges Präparat'],
+ sicher:['Trag das Mikroskop immer mit beiden Händen: eine Hand am Stativ, eine unter dem Fuß.','Leg das Kabel so, dass niemand darüber stolpert.','Fass nicht auf die Linsen.'],
+ schritte:[
+ ['Mikroskop mit beiden Händen tragen und sicher auf den Tisch stellen.','So fällt es nicht herunter.'],
+ ['Beleuchtung einschalten.','Ohne Licht von unten siehst du nichts.'],
+ ['Das kleinste Objektiv einstellen, bis es einrastet.','Mit dem kleinsten Objektiv siehst du den größten Ausschnitt. So findest du das Präparat leichter.'],
+ ['Präparat auf den Objekttisch legen und mit den Klemmen festhalten. Das Objekt liegt über dem Loch.','Nur dort fällt Licht durch das Präparat.'],
+ ['Von der Seite schauen und Objekttisch und Objektiv mit dem Grobtrieb nah zusammenbringen.','Du schaust von der Seite, damit Objektiv und Präparat nicht zusammenstoßen.'],
+ ['Durch das Okular schauen und den Abstand mit dem Grobtrieb langsam vergrößern, bis ein Bild erscheint.','Wenn du nur vom Präparat wegdrehst, kann nichts kaputtgehen.'],
+ ['Mit dem Feintrieb scharf stellen und die Blende anpassen.','Der Feintrieb stellt genau scharf. Die Blende verbessert den Kontrast.'],
+ ['Die interessante Stelle in die Mitte schieben. Dann das nächstgrößere Objektiv einstellen und nur mit dem Feintrieb scharf stellen.','Das stärkere Objektiv zeigt nur die Mitte des Bildes. Mit dem Grobtrieb könntest du das Deckglas zerdrücken.'],
+ ['Zum Schluss: kleinstes Objektiv einstellen, Präparat abnehmen, Licht ausschalten.','So ist das Mikroskop für die nächste Gruppe bereit.']]},
+zwiebel:{titel:'Zwiebelhäutchen',fig:true,
+ material:['Küchenzwiebel','Objektträger und Deckgläschen','Pipette und Wasser','Pinzette','Skalpell oder Rasierklinge mit Halter','Filterpapier'],
+ sicher:['Führe das Skalpell immer vom Körper weg. Leg es nach dem Schneiden sofort ab.','Deckgläschen sind dünn und brechen leicht. Fass Scherben nicht an und hol die Lehrkraft.','Zwiebelsaft brennt in den Augen. Reib dir nicht die Augen.'],
+ schritte:[
+ ['Objektträger und Deckgläschen sauber bereitlegen.','Schmutz sieht im Mikroskop aus wie dunkle Flecken.'],
+ ['Mit der Pipette einen Tropfen Wasser in die Mitte des Objektträgers geben.','Im Wasser trocknen die Zellen nicht aus und das Häutchen liegt glatt.'],
+ ['Eine Zwiebelschuppe abnehmen. Die Innenseite mit dem Skalpell in kleine Felder (etwa 5 mm) einritzen.','So kannst du ein kleines, dünnes Stück abziehen.'],
+ ['Mit der Pinzette ein Stück des dünnen Häutchens abziehen.','Das Häutchen ist nur eine Zellschicht dick. Licht kann hindurchscheinen.'],
+ ['Das Häutchen glatt in den Wassertropfen legen.','Falten erscheinen im Mikroskop als dunkle Bänder.'],
+ [DECK,DECK_W],
+ ['Überschüssiges Wasser mit Filterpapier am Rand absaugen.','Sonst schwimmt das Deckglas und das Objektiv kann nass werden.'],
+ ['Präparat mit dem kleinsten Objektiv mikroskopieren.','So findest du die Zellen am leichtesten.']],
+ zusatz:'Zusatz Färben: Gib einen Tropfen Färbelösung an eine Seite des Deckgläschens. Halte auf der anderen Seite Filterpapier an den Rand. So wird die Lösung unter dem Deckglas durchgesaugt (Durchsaugmethode). Danach siehst du die Zellkerne besser.'},
+wasserpest:{titel:'Wasserpest-Blatt',fig:true,
+ material:['Spross der Wasserpest','Objektträger und Deckgläschen','Pipette und Wasser','Pinzette','Filterpapier'],
+ sicher:['Deckgläschen brechen leicht. Fass Scherben nicht an und hol die Lehrkraft.','Gib übrige Wasserpest zurück ins Aquarium oder in den Bioabfall. Nie in einen Teich oder Bach: Sie ist dort eine eingeschleppte Art.'],
+ schritte:[
+ ['Objektträger und Deckgläschen sauber bereitlegen.','Schmutz sieht im Mikroskop aus wie dunkle Flecken.'],
+ ['Mit der Pipette einen Tropfen Wasser in die Mitte des Objektträgers geben.','Im Wasser trocknet das Blatt nicht aus.'],
+ ['Mit der Pinzette ein junges Blättchen nahe der Sprossspitze abzupfen.','Junge Blätter sind besonders dünn. Man erkennt die Zellen gut.'],
+ ['Das Blättchen flach in den Wassertropfen legen.','Das Blatt ist nur zwei Zellschichten dick. Du musst nichts schneiden.'],
+ [DECK,DECK_W],
+ ['Überschüssiges Wasser mit Filterpapier am Rand absaugen.','Sonst schwimmt das Deckglas und das Objektiv kann nass werden.'],
+ ['Mit dem kleinsten Objektiv beginnen, dann stärker vergrößern.','Bei 400-facher Vergrößerung siehst du die grünen Chloroplasten. Manchmal bewegen sie sich in der Zelle.']]},
+mund:{titel:'Mundschleimhaut',fig:true,
+ material:['Objektträger und Deckgläschen','Pipette und Wasser','neuer Holzspatel oder neues Wattestäbchen','Färbelösung nach Angabe der Lehrkraft (z. B. Methylenblau)','Filterpapier','Abfallbehälter'],
+ sicher:['Nur mit Freigabe der Lehrkraft. Jede Person entnimmt nur eigene Zellen.','Jeden Spatel nur einmal benutzen und sofort entsorgen.','Färbelösung färbt Haut und Kleidung. Trag eine Schutzbrille.','Wasch dir nach dem Versuch die Hände. Leg den Objektträger in den vorgesehenen Behälter.'],
+ schritte:[
+ ['Objektträger bereitlegen und einen Tropfen Wasser in die Mitte geben.','Im Wasser trocknen die Zellen nicht aus.'],
+ ['Mit einem neuen Spatel vorsichtig an der Innenseite der eigenen Wange schaben.','Dort lösen sich ständig Zellen ab. Du musst nicht fest drücken.'],
+ ['Den Abstrich im Wassertropfen verteilen.','So liegen die Zellen nebeneinander und nicht in Klumpen.'],
+ ['Den Spatel sofort in den Abfall werfen.','Hygiene: Speichel kann Krankheitserreger enthalten.'],
+ ['Einen kleinen Tropfen Färbelösung dazugeben.','Die Zellen sind fast durchsichtig. Gefärbt siehst du Zellkern und Zellmembran besser.'],
+ [DECK,DECK_W],
+ ['Überschüssige Flüssigkeit mit Filterpapier am Rand absaugen.','Sonst schwimmt das Deckglas und das Objektiv kann nass werden.'],
+ ['Mikroskopieren. Danach Hände waschen.','Die Zellen sind klein: Mit 100- bis 400-facher Vergrößerung siehst du sie gut.']]}};
+const ABL_IDS=Object.keys(ABL);
+
+/* ---------- Daten: Fehlersuche ---------- */
+const PROB=[
+{id:'dunkel',titel:'Alles bleibt dunkel',kurz:'Die Beleuchtung ist ausgeschaltet.',
+ fall:'Lena schaut ins Okular und sieht nur Schwarz. Der Revolver ist eingerastet.',
+ u:[['Die Beleuchtung ist aus.','Leuchtet die Lampe? Steckt der Stecker?','Lampe einschalten, Helligkeitsregler hochdrehen.'],
+    ['Der Objektivrevolver ist nicht eingerastet.','Dreh leicht am Revolver. Klickt es?','Drehen, bis das Objektiv hörbar einrastet.'],
+    ['Die Blende ist ganz geschlossen.','Schau unter den Objekttisch.','Blende öffnen.']]},
+{id:'leer',titel:'Nur Licht, kein Präparat',kurz:'Das Präparat liegt nicht über dem Licht.',
+ fall:'Tom sieht ein helles, gleichmäßiges Bild. Egal wie er den Grobtrieb dreht, es tauchen keine Zellen auf. Das kleinste Objektiv ist eingestellt.',
+ u:[['Das Präparat liegt nicht über dem Loch im Objekttisch.','Schau von der Seite: Liegt das Präparat über dem Licht?','Objektträger verschieben, bis das Präparat genau über dem Licht liegt.'],
+    ['Der Abstand stimmt noch lange nicht.','Wie weit sind Objektiv und Präparat voneinander entfernt?','Von der Seite schauend nah heranfahren. Dann beim Durchschauen langsam mit dem Grobtrieb den Abstand vergrößern.'],
+    ['Du hast mit einem großen Objektiv angefangen.','Welche Zahl steht auf dem Objektiv?','Zum kleinsten Objektiv wechseln und neu beginnen.']]},
+{id:'unscharf',titel:'Das Bild ist verschwommen',kurz:'Das Bild ist noch nicht mit dem Feintrieb scharf gestellt.',
+ fall:'Mia erkennt Zellen, aber alles ist verschwommen. Sie hat den Tisch gerade mit dem Grobtrieb hochgefahren.',
+ u:[['Das Bild ist noch nicht genau scharf gestellt.','Hast du schon den Feintrieb benutzt?','Langsam am Feintrieb drehen, bis die Zellwände scharf sind.'],
+    ['Das Präparat ist zu dick oder liegt in mehreren Schichten.','Sieht das Präparat ohne Mikroskop dick oder faltig aus?','Neues, dünneres Präparat herstellen.'],
+    ['Eine Linse ist verschmutzt oder nass.','Ist Wasser auf dem Deckglas oder am Objektiv?','Lehrkraft Bescheid geben. Linsen nur mit Linsenpapier reinigen.']]},
+{id:'blasen',titel:'Runde Ringe mit dickem schwarzem Rand',kurz:'Unter dem Deckglas sind Luftblasen.',
+ fall:'Ben sieht kreisrunde Gebilde mit einem dicken schwarzen Rand. Innen sind sie hell. Er glaubt, er hat besondere Zellen gefunden.',
+ u:[['Unter dem Deckglas sind Luftblasen.','Luftblasen sind fast perfekt rund, haben einen dicken dunklen Rand und sind innen hell. Zellen haben dünne Wände.','Eine Stelle ohne Blasen suchen. Oder neues Präparat herstellen und das Deckglas schräg ansetzen und langsam absenken.']]},
+{id:'hell',titel:'Zu hell, kaum Strukturen',kurz:'Die Blende ist zu weit geöffnet.',
+ fall:'Ayla sieht die Zwiebelzellen kaum. Das Bild ist sehr hell und blass.',
+ u:[['Die Blende ist zu weit geöffnet.','Wie weit ist die Blende offen?','Blende langsam schließen, bis die Zellwände deutlich werden.'],
+    ['Die Lampe ist sehr hell eingestellt.','Wie steht der Helligkeitsregler?','Lampe dunkler stellen.'],
+    ['Die Zellen sind fast farblos.','Ist das Präparat gefärbt?','Präparat nach Anweisung färben.']]},
+{id:'flecken',titel:'Dunkle Flecken im Bild',kurz:'Auf dem Okular ist Schmutz.',
+ fall:'Jonas sieht dunkle Flecken. Wenn er das Präparat verschiebt, bleiben die Flecken an der gleichen Stelle. Wenn er das Okular dreht, drehen sie sich mit.',
+ u:[['Schmutz auf dem Okular.','Dreh das Okular. Drehen sich die Flecken mit?','Lehrkraft Bescheid geben. Okular nur mit Linsenpapier reinigen.'],
+    ['Schmutz auf dem Objektträger oder Deckglas.','Verschieb das Präparat. Wandern die Flecken mit?','Neues Präparat mit sauberem Glas herstellen.']]},
+{id:'halb',titel:'Eine Hälfte ist dunkel',kurz:'Der Objektivrevolver ist nicht eingerastet.',
+ fall:'Emma sieht nur eine helle Sichel. Der Rest des Bildes ist schwarz. Sie hat gerade das Objektiv gewechselt.',
+ u:[['Der Objektivrevolver ist nicht eingerastet.','Dreh leicht am Revolver. Klickt es?','Drehen, bis das Objektiv hörbar einrastet.']]},
+{id:'trocken',titel:'Das Bild wird vom Rand her dunkel',kurz:'Das Präparat trocknet aus.',
+ fall:'Nach 15 Minuten wird Noahs Bild vom Rand her dunkel. Es tauchen Linien und Blasen auf, die vorher nicht da waren.',
+ u:[['Das Präparat trocknet aus.','Ist unter dem Deckglas noch überall Wasser?','Mit der Pipette einen Tropfen Wasser seitlich an das Deckglas geben. Lampe zwischendurch ausschalten.']]},
+{id:'bruch',titel:'Es hat geknackt, Risse im Bild',kurz:'Beim großen Objektiv wurde der Grobtrieb benutzt.',
+ fall:'Lukas schaltet auf das 40er-Objektiv und dreht am großen Rad. Es knackt. Jetzt sieht er Risse.',
+ u:[['Das Objektiv ist auf das Deckglas gestoßen.','Wurde beim großen Objektiv der Grobtrieb benutzt?','Glas nicht anfassen. Lehrkraft holen, sie prüft das Objektiv. Neues Präparat herstellen und beim großen Objektiv nur den Feintrieb benutzen.']]},
+{id:'falten',titel:'Dunkle Bänder, doppelte Zellwände',kurz:'Das Häutchen liegt gefaltet im Tropfen.',
+ fall:'Sara sieht Zellen. Aber quer durch das Bild läuft ein dunkles Band, und dort sind die Zellwände doppelt zu sehen.',
+ u:[['Das Häutchen ist gefaltet.','Liegt das Häutchen glatt im Tropfen?','Neues, kleineres Stück nehmen und glatt in den Tropfen legen.']]}];
+const prob=id=>PROB.find(p=>p.id===id);
+
+/* ---------- Zustand ---------- */
+const KEY='mikroskopier-werkstatt-v1';
+let S={tab:'bauteile',modus:'erkunden',sel:null,besch:{done:[],chip:null,fehler:0,msg:'',chips:null},quiz:null,best:null,abl:'bedienen',ord:{},status:{},fm:'loesen',prob:'dunkel',haken:{},train:null};
+try{const r=localStorage.getItem(KEY);if(r){const d=JSON.parse(r);S=Object.assign(S,d);}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ---------- Design-Umschalter ---------- */
+const root=document.documentElement;
+try{const d=localStorage.getItem(KEY+'-design');if(d)root.dataset.design=d}catch(e){}
+$('design').addEventListener('click',()=>{
+  const dunkel=getComputedStyle(root).colorScheme.includes('dark');
+  root.dataset.design=dunkel?'hell':'dunkel';
+  try{localStorage.setItem(KEY+'-design',root.dataset.design)}catch(e){}
+});
+const io=new IntersectionObserver(e=>{$('navTitel').classList.toggle('sichtbar',!e[0].isIntersecting)});
+io.observe($('titel'));
+
+/* ---------- Tabs ---------- */
+const TABS=['bauteile','praeparieren','fehlersuche','vergroesserung','zeichnen'];
+function zeigeTab(t){
+  if(!TABS.includes(t))t='bauteile';
+  S.tab=t;save();
+  TABS.forEach(x=>{$('tab-'+x).hidden=x!==t});
+  document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===t));
+  if(t==='bauteile')renderBau();else if(t==='praeparieren')renderAbl();else if(t==='vergroesserung')renderVg();else if(t==='zeichnen')renderZch();else renderFehler();
+}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{
+  if(location.hash!=='#'+b.dataset.tab)location.hash=b.dataset.tab;else zeigeTab(b.dataset.tab);
+}));
+window.addEventListener('hashchange',()=>zeigeTab(location.hash.slice(1)));
+
+/* ---------- Bauteile ---------- */
+function aktFrage(){const q=S.quiz;return q&&q.i<q.fragen.length?q.fragen[q.i]:null}
+function zeichneMarken(){
+  const m=S.modus,q=m==='quiz'?aktFrage():null;let h='';
+  TEILE.forEach((t,i)=>{
+    let cls='marke',txt=i+1,lab='Bauteil Nummer '+(i+1);
+    if(m==='erkunden'&&S.sel===t.id)cls+=' an';
+    if(m==='erkunden')lab+=': '+t.n;
+    if(m==='beschriften'&&S.besch.done.includes(t.id))cls+=' fertig';
+    if(m==='quiz'){if(q&&q.typ==='bild'&&q.id===t.id){cls+=' frage';txt='?';lab='markiertes Bauteil'}else return;}
+    const [bx,by]=t.b,[px,py]=t.p;
+    h+=`<g class="${cls}" data-marke="${t.id}" tabindex="0" role="button" aria-label="${esc(lab)}"><line x1="${bx}" y1="${by}" x2="${px}" y2="${py}"/><circle class="treffer" cx="${bx}" cy="${by}" r="22"/><circle class="kreis" cx="${bx}" cy="${by}" r="15"/><text x="${bx}" y="${by+5}" text-anchor="middle">${txt}</text></g>`;
+  });
+  $('marken').innerHTML=h;
+  const hl=m==='erkunden'?S.sel:(q&&q.typ==='bild'?q.id:null);
+  document.querySelectorAll('#mikro .teil').forEach(g=>g.classList.toggle('an',g.dataset.id===hl));
+}
+function wahlTeil(id){
+  if(S.modus==='erkunden'){S.sel=id;save();renderBau();}
+  else if(S.modus==='beschriften')ordneZu(id);
+}
+$('mikro').addEventListener('click',e=>{
+  const g=e.target.closest('[data-marke],[data-id]');if(!g)return;
+  if(S.modus==='quiz')return;
+  wahlTeil(g.dataset.marke||g.dataset.id);
+});
+$('mikro').addEventListener('keydown',e=>{
+  const g=e.target.closest('[data-marke]');if(!g||(e.key!=='Enter'&&e.key!==' '))return;
+  e.preventDefault();if(S.modus!=='quiz')wahlTeil(g.dataset.marke);
+});
+document.querySelectorAll('[data-modus]').forEach(b=>b.addEventListener('click',()=>{
+  S.modus=b.dataset.modus;
+  if(S.modus==='quiz'&&!S.quiz)neuesQuiz();
+  save();renderBau();
+}));
+
+function listeHtml(){
+  return `<p class="kleintitel">Alle Bauteile</p><ul class="liste karte">${TEILE.map((t,i)=>`<li><button data-liste="${t.id}" ${S.modus==='erkunden'&&S.sel===t.id?'aria-current="true"':''}><span class="nr">${i+1}</span>${esc(t.n)}<span class="pfeil" aria-hidden="true">›</span></button></li>`).join('')}</ul>`;
+}
+function renderBau(){
+  document.querySelectorAll('[data-modus]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.modus===S.modus));
+  zeichneMarken();
+  const P=$('bauPanel');
+  if(S.modus==='erkunden'){
+    const t=S.sel&&teil(S.sel);
+    if(!t){P.innerHTML=`<h2>Erkunden</h2><p>Tippe auf eine Nummer oder direkt auf ein Bauteil. Hier erscheint dann, wozu es da ist.</p><p class="klein">Bei manchen Schulmikroskopen bewegt sich beim Scharfstellen der Tubus statt des Objekttisches. Schau dir euer Mikroskop genau an.</p>`;}
+    else{const i=TEILE.indexOf(t);
+      P.innerHTML=`<span class="chip">Nummer ${i+1}</span><h2 style="margin-top:.4rem">${esc(t.n)}</h2><p>${esc(t.f)}</p>${t.t?`<div class="tipp">${esc(t.t)}</div>`:''}
+      <div class="zeile"><button class="knopf zweit klein" data-schritt="-1">‹ Vorheriges</button><button class="knopf zweit klein" data-schritt="1">Nächstes ›</button></div>`;}
+    $('bauListe').innerHTML=listeHtml();
+  }else if(S.modus==='beschriften'){
+    const B=S.besch;
+    if(!B.chips)B.chips=mische(TEILE.map(t=>t.id));
+    const offen=B.chips.filter(id=>!B.done.includes(id));
+    if(!offen.length){
+      P.innerHTML=`<h2>Geschafft!</h2><p>Du hast alle ${TEILE.length} Bauteile zugeordnet. Fehlversuche: <strong>${B.fehler}</strong>.</p><div class="zeile"><button class="knopf" id="beschNeu">Noch einmal</button></div>`;
+    }else{
+      P.innerHTML=`<h2>Beschriften</h2><p>Wähle einen Begriff. Tippe dann auf die passende Nummer am Mikroskop.</p>
+      <div class="balken" aria-hidden="true"><i style="width:${B.done.length/TEILE.length*100}%"></i></div>
+      <p class="klein">${B.done.length} von ${TEILE.length} zugeordnet, ${B.fehler} Fehlversuche</p>
+      <div class="begriffe">${offen.map(id=>`<button data-chip="${id}" aria-pressed="${B.chip===id}">${esc(teil(id).n)}</button>`).join('')}</div>
+      ${B.msg?`<div class="rueck ${B.msg.ok?'gut':'halb'}">${esc(B.msg.t)}</div>`:''}
+      <div class="zeile"><button class="knopf leise klein" id="beschNeu">Von vorn beginnen</button></div>`;
+    }
+    const fertig=B.done.map(id=>`<li><button data-liste="${id}"><span class="nr">${nrVon(id)}</span>${esc(teil(id).n)}</button></li>`).join('');
+    $('bauListe').innerHTML=B.done.length?`<p class="kleintitel">Richtig zugeordnet</p><ul class="liste karte">${fertig}</ul>`:'';
+  }else{
+    const Q=S.quiz,q=aktFrage();
+    if(!q){
+      const neu=S.best===null||Q.richtig>S.best;if(neu){S.best=Q.richtig;save();}
+      P.innerHTML=`<h2>Ergebnis</h2><p style="font-size:2rem;font-weight:700;margin:.3rem 0">${Q.richtig} von ${Q.fragen.length}</p><p>${Q.richtig>=9?'Sehr gut! Du kennst das Mikroskop.':Q.richtig>=6?'Gut. Schau dir die falschen Bauteile noch einmal im Modus „Erkunden“ an.':'Übe noch einmal mit „Erkunden“ und „Beschriften“.'}</p><p class="klein">Bestes Ergebnis auf diesem Gerät: ${S.best} von 10</p><div class="zeile"><button class="knopf" id="quizNeu">Neues Quiz</button></div>`;
+    }else{
+      const t=teil(q.id),frage=q.typ==='bild'?'Wie heißt das markierte Bauteil?':`Welches Bauteil ist gemeint? „${t.f}“`;
+      P.innerHTML=`<span class="chip">Frage ${Q.i+1} von ${Q.fragen.length}</span><div class="balken" aria-hidden="true"><i style="width:${Q.i/Q.fragen.length*100}%"></i></div><h3>${esc(frage)}</h3>
+      <div class="optionen">${q.opt.map(o=>{let c='';if(q.antwort){if(o===q.id)c='richtig';else if(o===q.antwort)c='falsch';}return `<button data-opt="${o}" class="${c}" ${q.antwort?'disabled':''}>${esc(teil(o).n)}</button>`}).join('')}</div>
+      ${q.antwort?`<div class="rueck ${q.antwort===q.id?'gut':'halb'}"><strong>${q.antwort===q.id?'Richtig.':'Nicht ganz. Richtig ist: '+esc(t.n)+'.'}</strong> ${q.typ==='bild'?esc(t.f):'Es ist Nummer '+nrVon(t.id)+' am Mikroskop.'}</div><div class="zeile"><button class="knopf" id="quizWeiter">${Q.i+1<Q.fragen.length?'Weiter':'Ergebnis anzeigen'}</button></div>`:''}`;
+    }
+    $('bauListe').innerHTML='';
+  }
+}
+function ordneZu(id){
+  const B=S.besch;
+  if(B.done.includes(id))return;
+  if(!B.chip){B.msg={ok:false,t:'Wähle zuerst einen Begriff aus der Liste.'};}
+  else if(B.chip===id){B.done.push(id);B.msg={ok:true,t:`Richtig: Nummer ${nrVon(id)} ist ${teil(id).n}.`};B.chip=null;}
+  else{B.fehler++;B.msg={ok:false,t:`Nummer ${nrVon(id)} ist nicht ${teil(B.chip).n}. Tipp: ${teil(B.chip).f}`};
+    save();renderBau();
+    const g=document.querySelector(`[data-marke="${id}"]`);if(g){g.classList.add('daneben');setTimeout(()=>g.classList.remove('daneben'),700);}
+    return;}
+  save();renderBau();
+}
+function neuesQuiz(){
+  const ids=mische(TEILE.map(t=>t.id)).slice(0,10);
+  S.quiz={i:0,richtig:0,fragen:ids.map((id,k)=>({id,typ:k%2?'funktion':'bild',opt:mische([id,...mische(TEILE.map(t=>t.id).filter(x=>x!==id)).slice(0,3)]),antwort:null}))};
+}
+$('bauPanel').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.schritt){const i=TEILE.findIndex(t=>t.id===S.sel);S.sel=TEILE[(i+ +b.dataset.schritt+TEILE.length)%TEILE.length].id;save();renderBau();}
+  else if(b.dataset.chip){S.besch.chip=S.besch.chip===b.dataset.chip?null:b.dataset.chip;S.besch.msg='';save();renderBau();}
+  else if(b.id==='beschNeu'){S.besch={done:[],chip:null,fehler:0,msg:'',chips:null};save();renderBau();}
+  else if(b.dataset.opt){const q=aktFrage();if(q&&!q.antwort){q.antwort=b.dataset.opt;if(q.antwort===q.id)S.quiz.richtig++;save();renderBau();}}
+  else if(b.id==='quizWeiter'){S.quiz.i++;save();renderBau();}
+  else if(b.id==='quizNeu'){neuesQuiz();save();renderBau();}
+});
+$('bauListe').addEventListener('click',e=>{
+  const b=e.target.closest('[data-liste]');if(!b)return;
+  S.modus='erkunden';S.sel=b.dataset.liste;save();renderBau();
+  $('bauPanel').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+
+/* ---------- Präparieren ---------- */
+function ordnung(id){
+  const n=ABL[id].schritte.length;
+  if(!S.ord[id]||S.ord[id].length!==n){
+    let o;do{o=mische([...Array(n).keys()])}while(o.every((v,i)=>v===i));
+    S.ord[id]=o;S.status[id]=null;
+  }
+  return S.ord[id];
+}
+function deckFigur(){
+  return `<svg class="deckfig" viewBox="0 0 360 130" role="img" aria-label="Deckgläschen wird schräg an den Wassertropfen gesetzt und langsam abgesenkt">
+  <rect class="glas" x="20" y="92" width="320" height="14" rx="2"/>
+  <path class="tropfen" d="M150 92 Q180 70 210 92 Z"/>
+  <line x1="152" y1="90" x2="232" y2="34" stroke="var(--linie-stark)" stroke-width="5" stroke-linecap="round"/>
+  <path class="pfeil" d="M246 40 Q262 64 248 86"/><path class="pfeil" d="M240 80 L248 87 L254 78"/>
+  <text x="20" y="124">Objektträger</text><text x="236" y="24">Deckgläschen</text><text x="96" y="70">Tropfen</text></svg>`;
+}
+function renderAbl(){
+  $('ablWahl').innerHTML=ABL_IDS.map(id=>`<button data-abl="${id}" aria-pressed="${S.abl===id}">${esc(ABL[id].titel)}${S.status[id]==='geschafft'?'<span class="haken" aria-label="geschafft">✓</span>':''}</button>`).join('');
+  const A=ABL[S.abl];
+  $('ablInfo').innerHTML=`<h2>${esc(A.titel)}</h2>
+   <p class="kleintitel" style="margin-top:.8rem">Material</p><ul class="punkte">${A.material.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>
+   <div class="sicher"><h3>${WARN}Sicherheit</h3><ul>${A.sicher.map(m=>`<li>${esc(m)}</li>`).join('')}</ul></div>
+   ${A.fig?`<p class="kleintitel">So setzt du das Deckgläschen auf</p>${deckFigur()}`:''}
+   ${A.zusatz?`<div class="tipp">${esc(A.zusatz)}</div>`:''}
+   <p class="klein" style="margin-top:1rem">Vor dem Versuch erstellt die Lehrkraft eine Gefährdungsbeurteilung nach den Vorgaben der Schule.</p>`;
+  const o=ordnung(S.abl),st=S.status[S.abl],fertig=st==='geschafft'||st==='gezeigt';
+  const gepr=S.geprueft&&S.geprueft[S.abl];
+  let richtigN=0;
+  const items=o.map((s,pos)=>{
+    let cls='schritt';
+    if(gepr||fertig){if(s===pos){cls+=' richtig';richtigN++}else cls+=' falsch';}
+    return `<li class="${cls}"><span class="pos">${pos+1}</span><span>${esc(A.schritte[s][0])}</span>
+     ${fertig?'':`<span class="pfeile"><button data-hoch="${pos}" ${pos===0?'disabled':''} aria-label="Schritt nach oben">${PFEIL_HOCH}</button><button data-runter="${pos}" ${pos===o.length-1?'disabled':''} aria-label="Schritt nach unten">${PFEIL_RUNTER}</button></span>`}
+     ${fertig?`<span class="warum">Warum? ${esc(A.schritte[s][1])}</span>`:''}</li>`;
+  }).join('');
+  let rueck='';
+  if(st==='geschafft')rueck=`<div class="rueck gut"><strong>Alles richtig!</strong> Lies bei jedem Schritt, warum er wichtig ist.</div>`;
+  else if(st==='gezeigt')rueck=`<div class="rueck halb">Das ist die richtige Reihenfolge. Misch neu und versuch es selbst.</div>`;
+  else if(gepr)rueck=`<div class="rueck halb">${richtigN} von ${o.length} Schritten stehen an der richtigen Stelle. Die rot markierten musst du noch verschieben.</div>`;
+  $('ablSort').innerHTML=`<h2>Reihenfolge</h2><p>Bring die Schritte in die richtige Reihenfolge. Benutze die Pfeile.</p><ol class="schritte">${items}</ol>${rueck}
+   <div class="zeile">${fertig?'':'<button class="knopf" id="pruefen">Reihenfolge prüfen</button>'}<button class="knopf zweit" id="mischen">Neu mischen</button>${fertig?'':'<button class="knopf leise" id="loesung">Lösung zeigen</button>'}</div>`;
+}
+$('ablWahl').addEventListener('click',e=>{const b=e.target.closest('[data-abl]');if(!b)return;S.abl=b.dataset.abl;save();renderAbl();});
+$('ablSort').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const o=S.ord[S.abl];S.geprueft=S.geprueft||{};
+  const tausche=(i,j)=>{[o[i],o[j]]=[o[j],o[i]];S.geprueft[S.abl]=false;};
+  if(b.dataset.hoch!==undefined){const i=+b.dataset.hoch;tausche(i,i-1);}
+  else if(b.dataset.runter!==undefined){const i=+b.dataset.runter;tausche(i,i+1);}
+  else if(b.id==='pruefen'){if(o.every((v,i)=>v===i))S.status[S.abl]='geschafft';else S.geprueft[S.abl]=true;}
+  else if(b.id==='loesung'){S.ord[S.abl]=o.map((_,i)=>i);S.status[S.abl]='gezeigt';}
+  else if(b.id==='mischen'){S.ord[S.abl]=null;S.geprueft[S.abl]=false;S.status[S.abl]=null;ordnung(S.abl);}
+  save();renderAbl();
+  if(b.dataset.hoch!==undefined||b.dataset.runter!==undefined){
+    const ziel=b.dataset.hoch!==undefined?+b.dataset.hoch-1:+b.dataset.runter+1;
+    const btn=$('ablSort').querySelectorAll('.schritt')[ziel]?.querySelector(b.dataset.hoch!==undefined?'[data-hoch]':'[data-runter]');
+    if(btn&&!btn.disabled)btn.focus();else $('ablSort').querySelectorAll('.schritt')[ziel]?.querySelector('button:not(:disabled)')?.focus();
+  }
+});
+
+/* ---------- Mikroskopbild (Sehfeld) ---------- */
+let zellenCache=null;
+function zufall(seed){return()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646}}
+function zellen(dx=0){
+  const r=zufall(7);let h='';
+  for(let row=0,y=-30;y<340;row++,y+=28){
+    for(let x=-80+(row%2?-34:0);x<380;x+=68){
+      const w=68,hh=28,kx=x+14+r()*40,ky=y+8+r()*12;
+      h+=`<rect x="${x+dx}" y="${y}" width="${w}" height="${hh}" fill="var(--zellplasma)" stroke="var(--zellwand)" stroke-width="2.4"/><ellipse cx="${kx+dx}" cy="${ky}" rx="6.5" ry="5" fill="var(--kern)"/>`;
+    }
+  }
+  return `<g transform="rotate(-12 150 150)">${h}</g>`;
+}
+let uidZ=0;
+function sehfeld(art,label){
+  const u='s'+(++uidZ);if(!zellenCache)zellenCache=zellen();
+  const Z=zellenCache;let bg='var(--sehfeld)',inner='';
+  switch(art){
+    case 'normal':inner=Z;break;
+    case 'dunkel':bg='var(--sehfeld-dunkel)';break;
+    case 'leer':bg='var(--sehfeld-hell)';inner='<circle cx="90" cy="120" r="2" fill="var(--kern)" opacity=".4"/><circle cx="200" cy="190" r="1.5" fill="var(--kern)" opacity=".4"/>';break;
+    case 'unscharf':inner=`<defs><filter id="b${u}" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="4"/></filter></defs><g filter="url(#b${u})">${Z}</g>`;break;
+    case 'hell':bg='var(--sehfeld-hell)';inner=`<g opacity=".16">${Z}</g>`;break;
+    case 'blasen':inner=Z+[[110,120,34],[205,185,22],[180,90,14],[95,215,12]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="var(--sehfeld-hell)" stroke="var(--blase)" stroke-width="${Math.max(4,r*.3)}"/><circle cx="${x-r*.3}" cy="${y-r*.3}" r="${r*.18}" fill="#fff" opacity=".9"/>`).join('');break;
+    case 'flecken':inner=Z+'<path d="M80 90c8-10 22-6 24 4s-6 18-16 16-14-12-8-20z" fill="var(--blase)" opacity=".75"/><path d="M190 200c6-8 18-6 20 2s-4 14-12 13-12-8-8-15z" fill="var(--blase)" opacity=".7"/><circle cx="210" cy="95" r="6" fill="var(--blase)" opacity=".7"/><circle cx="120" cy="230" r="4" fill="var(--blase)" opacity=".7"/>';break;
+    case 'halb':inner=Z+'<path d="M130 0 Q70 150 130 300 L300 300 L300 0 Z" fill="var(--sehfeld-dunkel)"/>';break;
+    case 'trocken':inner=Z+'<path d="M0 0 L120 0 Q90 60 110 120 Q80 190 115 300 L0 300 Z" fill="#cfcabb"/><path d="M120 0 Q90 60 110 120 Q80 190 115 300" fill="none" stroke="var(--blase)" stroke-width="5"/>'+[[60,80,10],[40,200,14],[85,250,7]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="var(--blase)" stroke-width="3"/>`).join('');break;
+    case 'bruch':inner=Z+'<polyline points="20,60 90,110 140,105 190,160 290,190" fill="none" stroke="var(--blase)" stroke-width="2.5"/><polyline points="140,105 160,40 175,0" fill="none" stroke="var(--blase)" stroke-width="2"/><polyline points="190,160 170,230 185,300" fill="none" stroke="var(--blase)" stroke-width="2"/>';break;
+    case 'falten':inner=Z+`<defs><clipPath id="f${u}"><rect x="0" y="118" width="300" height="56"/></clipPath></defs><g clip-path="url(#f${u})" opacity=".65"><g transform="translate(18 9)">${Z}</g></g><rect x="0" y="118" width="300" height="56" fill="var(--zellwand)" opacity=".18"/><line x1="0" y1="118" x2="300" y2="118" stroke="var(--zellwand)" stroke-width="5"/><line x1="0" y1="174" x2="300" y2="174" stroke="var(--zellwand)" stroke-width="5"/>`;break;
+  }
+  return `<svg class="sehfeld" viewBox="0 0 300 300" role="img" aria-label="${esc(label)}"><defs><clipPath id="c${u}"><circle cx="150" cy="150" r="140"/></clipPath></defs><g clip-path="url(#c${u})"><rect width="300" height="300" fill="${bg}"/>${inner}</g><circle class="ring" cx="150" cy="150" r="143"/></svg>`;
+}
+
+/* ---------- Fehlersuche ---------- */
+function neuesTraining(){
+  const ids=mische(PROB.map(p=>p.id)).slice(0,8);
+  S.train={i:0,richtig:0,faelle:ids.map(id=>({id,opt:mische([id,...mische(PROB.map(p=>p.id).filter(x=>x!==id)).slice(0,3)]),antwort:null}))};
+}
+function renderFehler(){
+  document.querySelectorAll('[data-fm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fm===S.fm));
+  const F=$('fInhalt');
+  if(S.fm==='loesen'){
+    const p=prob(S.prob)||PROB[0],h=S.haken[p.id]||[];
+    F.innerHTML=`<div class="zwei"><div><p class="kleintitel" style="margin-top:0">Was siehst du?</p><ul class="liste karte">${PROB.map(x=>`<li><button data-prob="${x.id}" ${x.id===p.id?'aria-current="true"':''}>${esc(x.titel)}<span class="pfeil" aria-hidden="true">›</span></button></li>`).join('')}</ul></div>
+    <div class="karte panel"><h2>${esc(p.titel)}</h2>
+     <div class="ansichten"><figure>${sehfeld(p.id,'So sieht das Problem aus: '+p.titel)}<figcaption>So sieht es bei dir aus</figcaption></figure><figure>${sehfeld('normal','So sollte das Zwiebelhäutchen aussehen')}<figcaption>So sollte es aussehen</figcaption></figure></div>
+     <p class="kleintitel">Prüfe nacheinander</p>
+     ${p.u.map((u,i)=>`<div class="ursache ${h[i]?'erledigt':''}"><label><input type="checkbox" data-haken="${i}" ${h[i]?'checked':''}>${esc(u[0])}</label><dl><dt>Prüfen</dt><dd>${esc(u[1])}</dd><dt>Lösung</dt><dd>${esc(u[2])}</dd></dl></div>`).join('')}
+     <p class="klein" style="margin-top:.9rem">Hake ab, was du schon geprüft hast. Hilft nichts davon, frag deine Lehrkraft.</p></div></div>`;
+  }else{
+    if(!S.train)neuesTraining();
+    const T=S.train,f=T.faelle[T.i];
+    if(!f){F.innerHTML=`<div class="karte panel" style="max-width:40rem"><h2>Ergebnis</h2><p style="font-size:2rem;font-weight:700;margin:.3rem 0">${T.richtig} von ${T.faelle.length}</p><p>${T.richtig>=7?'Stark! Du findest Fehler beim Mikroskopieren sicher.':'Schau dir die Probleme im Bereich „Problem lösen“ noch einmal an.'}</p><div class="zeile"><button class="knopf" id="trainNeu">Neue Fälle</button></div></div>`;return;}
+    const p=prob(f.id);
+    F.innerHTML=`<div class="zwei"><div class="karte panel">${sehfeld(p.id,'Mikroskopbild zum Fall')}</div>
+    <div class="karte panel"><span class="chip">Fall ${T.i+1} von ${T.faelle.length}</span><div class="balken" aria-hidden="true"><i style="width:${T.i/T.faelle.length*100}%"></i></div>
+     <div class="fall">${esc(p.fall)}</div><h3 style="margin-top:.8rem">Was ist die wahrscheinlichste Ursache?</h3>
+     <div class="optionen">${f.opt.map(o=>{let c='';if(f.antwort){if(o===f.id)c='richtig';else if(o===f.antwort)c='falsch';}return `<button data-fopt="${o}" class="${c}" ${f.antwort?'disabled':''}>${esc(prob(o).kurz)}</button>`}).join('')}</div>
+     ${f.antwort?`<div class="rueck ${f.antwort===f.id?'gut':'halb'}"><strong>${f.antwort===f.id?'Richtig.':'Nicht ganz.'}</strong> ${esc(p.u[0][2])}</div><div class="zeile"><button class="knopf" id="trainWeiter">${T.i+1<T.faelle.length?'Nächster Fall':'Ergebnis anzeigen'}</button></div>`:''}</div></div>`;
+  }
+}
+document.querySelectorAll('[data-fm]').forEach(b=>b.addEventListener('click',()=>{S.fm=b.dataset.fm;save();renderFehler();}));
+$('fInhalt').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.prob){S.prob=b.dataset.prob;save();renderFehler();if(innerWidth<860)$('fInhalt').querySelector('.panel')?.scrollIntoView({behavior:'smooth',block:'start'});}
+  else if(b.dataset.fopt){const f=S.train.faelle[S.train.i];if(!f.antwort){f.antwort=b.dataset.fopt;if(f.antwort===f.id)S.train.richtig++;save();renderFehler();}}
+  else if(b.id==='trainWeiter'){S.train.i++;save();renderFehler();}
+  else if(b.id==='trainNeu'){neuesTraining();save();renderFehler();}
+});
+$('fInhalt').addEventListener('change',e=>{
+  const c=e.target.closest('[data-haken]');if(!c)return;
+  const h=S.haken[S.prob]||(S.haken[S.prob]=[]);h[+c.dataset.haken]=c.checked;save();
+  c.closest('.ursache').classList.toggle('erledigt',c.checked);
+});
+
+$('reset').addEventListener('click',()=>{
+  if($('reset').dataset.sicher!=='1'){$('reset').dataset.sicher='1';$('reset').textContent='Wirklich zurücksetzen? Nochmal tippen';return;}
+  try{localStorage.removeItem(KEY)}catch(e){}
+  location.hash='';location.reload();
+});
+
+
+/* ---------- Vergrößerung und Sehfeld ---------- */
+S.vg=Object.assign({ok:10,obj:10,pr:'zwiebel',zaehl:'',aufg:null},S.vg||{});
+const OKULARE={10:18,15:12};// Sehfeldzahl in mm
+const PRAEP={zwiebel:{n:'Zwiebelhaut',l:240,b:60,art:'reihe'},wasserpest:{n:'Wasserpest-Blatt',l:90,b:30,art:'reihe'},mund:{n:'Mundschleimhaut',l:60,b:55,art:'frei'}};
+const fmtZ=v=>(Math.round(v*100)/100).toLocaleString('de-DE');
+function sehfeldMm(){return OKULARE[S.vg.ok]/S.vg.obj}
+function vgFeld(){
+  const p=PRAEP[S.vg.pr],dUm=sehfeldMm()*1000,R=150,px=um=>um/dUm*2*R,r=zufall(S.vg.pr==='mund'?5:9);
+  let h=`<defs><clipPath id="vgClip"><circle cx="160" cy="160" r="${R}"/></clipPath><radialGradient id="vgChl" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#93cf66"/><stop offset="1" stop-color="#2f7a2a"/></radialGradient></defs><g clip-path="url(#vgClip)"><rect width="320" height="320" fill="${S.vg.pr==='mund'?'#f3f6fb':S.vg.pr==='zwiebel'?'#f7efd2':'#f6f8e8'}"/>`;
+  const L=px(p.l),B=px(p.b),lw=Math.max(.6,Math.min(2.4,L/40));
+  if(p.art==='reihe'){
+    for(let row=0,y=160-B/2-Math.ceil(170/B)*B;y<330;row++,y+=B){const off=(row%2)*L/2;for(let x=-L+off-((160-L/2)%L);x<330;x+=L){
+      h+=`<rect x="${x.toFixed(2)}" y="${y.toFixed(2)}" width="${L.toFixed(2)}" height="${B.toFixed(2)}" fill="${S.vg.pr==='zwiebel'?'#f3e6bd':'#eef2d8'}" stroke="${S.vg.pr==='zwiebel'?'#b0904a':'#8a9a6a'}" stroke-width="${lw}"/>`;
+      if(L>14){if(S.vg.pr==='zwiebel')h+=`<ellipse cx="${(x+L*(.2+r()*.6)).toFixed(1)}" cy="${(y+B/2).toFixed(1)}" rx="${(B*.2).toFixed(1)}" ry="${(B*.15).toFixed(1)}" fill="#8a6224"/>`;
+        else for(let k=0;k<6;k++)h+=`<ellipse cx="${(x+L*(.1+r()*.8)).toFixed(1)}" cy="${(y+(r()<.5?B*.18:B*.82)).toFixed(1)}" rx="${(L*.05).toFixed(1)}" ry="${(B*.1).toFixed(1)}" fill="url(#vgChl)"/>`}}}
+  }else{
+    const n=Math.min(60,Math.round((2*R/L)**2*.5));for(let i=0;i<n;i++){const cx=10+r()*300,cy=10+r()*300,pts=[];for(let k=0;k<7;k++){const t=k/7*6.28+r()*.4,rr=L/2*(.8+r()*.35);pts.push(`${(cx+Math.cos(t)*rr).toFixed(1)},${(cy+Math.sin(t)*rr*.9).toFixed(1)}`)}h+=`<polygon points="${pts.join(' ')}" fill="#b9cbeb" fill-opacity=".55" stroke="#5f7fbf" stroke-width="${lw}"/><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${Math.max(.8,L*.09).toFixed(1)}" fill="#2f4a9a"/>`}
+  }
+  h+=`</g><line x1="${160-R}" y1="160" x2="${160+R}" y2="160" stroke="var(--fokus)" stroke-width="2" stroke-dasharray="6 4"/><circle cx="160" cy="160" r="${R+2}" fill="none" stroke="var(--linie-stark)" stroke-width="5"/>`;
+  return h;
+}
+function neueAufgabe(){
+  const z=a=>a[Math.floor(Math.random()*a.length)],t=z([1,2,3,4,5]);
+  if(t===1){const o=z([10,15]),b=z([4,10,40]);return {t:`Okular ${o}-fach, Objektiv ${b}-fach. Wie stark ist die Gesamtvergrößerung?`,l:o*b,e:'-fach',w:`Gesamtvergrößerung = Okular × Objektiv = ${o} × ${b} = ${o*b}`}}
+  if(t===2){const o=10,b=z([4,10,40]);return {t:`Die Gesamtvergrößerung ist ${o*b}-fach, das Okular vergrößert ${o}-fach. Welches Objektiv ist eingestellt?`,l:b,e:'-fach',w:`Objektiv = Gesamtvergrößerung : Okular = ${o*b} : ${o} = ${b}`}}
+  if(t===3){const d=z([1.8,0.45]),n=d===1.8?z([6,9,12]):z([3,5,9]),um=Math.round(d*1000/n);return {t:`Das Sehfeld ist ${fmtZ(d)} mm breit. Quer durch das Sehfeld passen ${n} Zellen nebeneinander. Wie lang ist eine Zelle ungefähr in µm?`,l:um,e:'µm',tol:.04,w:`${fmtZ(d)} mm = ${fmtZ(d*1000)} µm; ${fmtZ(d*1000)} µm : ${n} ≈ ${um} µm`}}
+  if(t===4){const mm=z([0.05,0.2,0.45,1.8]);return {t:`Rechne ${fmtZ(mm)} mm in Mikrometer (µm) um.`,l:Math.round(mm*1000),e:'µm',w:`1 mm = 1000 µm, also ${fmtZ(mm)} mm = ${fmtZ(mm*1000)} µm`}}
+  const v=z([100,400]),cm=z([2,3,4]),um=Math.round(cm*10*1000/v);return {t:`In deiner Zeichnung bei ${v}-facher Vergrößerung ist eine Zelle ${cm} cm lang. Wie groß ist sie in Wirklichkeit in µm?`,l:um,e:'µm',tol:.04,w:`${cm} cm = ${cm*10} mm = ${cm*10000} µm; ${cm*10000} µm : ${v} = ${um} µm`};
+}
+function renderVg(){
+  const V_=S.vg,p=PRAEP[V_.pr],d=sehfeldMm(),dUm=d*1000,soll=dUm/p.l,anz=parseFloat(String(V_.zaehl).replace(',','.'));
+  let zfb='';if(!isNaN(anz)&&anz>0){const sch=dUm/anz,abw=Math.abs(sch-p.l)/p.l;zfb=`<div class="formel">Zellgröße ≈ ${fmtZ(dUm)} µm : ${fmtZ(anz)} ≈ ${Math.round(sch)} µm</div><div class="rueck ${abw<=.3?'gut':'halb'}">${abw<=.3?`Gut geschätzt. Eine Zelle der ${esc(p.n)} ist ungefähr ${p.l} µm lang.`:`Das weicht noch stark ab. Zähle noch einmal entlang der orangen Linie.${V_.obj===4?' Bei 40-facher Vergrößerung sind die Zellen sehr klein. Probier ein stärkeres Objektiv.':''}`}</div>`}
+  $('vgLinks').innerHTML=`<span class="chip">Vergrößerung und Sehfeld</span><h2>Was siehst du im Mikroskop?</h2>
+  <div class="reihe"><span class="lab">Okular</span><div class="seg" role="group" aria-label="Okular">${[10,15].map(o=>`<button data-vgok="${o}" aria-pressed="${V_.ok===o}">${o}-fach</button>`).join('')}</div></div>
+  <div class="reihe"><span class="lab">Objektiv</span><div class="seg" role="group" aria-label="Objektiv">${[4,10,40].map(o=>`<button data-vgobj="${o}" aria-pressed="${V_.obj===o}">${o}-fach</button>`).join('')}</div></div>
+  <div class="reihe"><span class="lab">Präparat</span><div class="seg" role="group" aria-label="Präparat">${Object.keys(PRAEP).map(k=>`<button data-vgpr="${k}" aria-pressed="${V_.pr===k}">${PRAEP[k].n}</button>`).join('')}</div></div>
+  <svg id="vgFeld" viewBox="0 0 320 320" role="img" aria-label="Sehfeld bei ${V_.ok*V_.obj}-facher Vergrößerung">${vgFeld()}</svg>
+  <div class="kacheln"><div class="gross"><b>${V_.ok*V_.obj}&#8209;fach</b><span>Gesamtvergrößerung</span></div><div><b>${fmtZ(d)} mm</b><span>Sehfeld-Durchmesser</span></div><div><b>${fmtZ(dUm)} µm</b><span>Sehfeld in Mikrometer</span></div></div>
+  <div class="formel">Gesamtvergrößerung = Okular × Objektiv = ${V_.ok} × ${V_.obj} = ${V_.ok*V_.obj}</div>
+  <p class="klein">Je stärker die Vergrößerung, desto kleiner ist der Ausschnitt, den du siehst. Deshalb beginnst du immer mit dem kleinsten Objektiv.</p>`;
+  const A=V_.aufg||(V_.aufg=neueAufgabe());
+  let afb='';if(A.antwort!=null&&A.antwort!==''){const w=parseFloat(String(A.antwort).replace(',','.')),ok=!isNaN(w)&&Math.abs(w-A.l)<=Math.max(.5,A.l*(A.tol||.005));afb=`<div class="rueck ${ok?'gut':'halb'}"><strong>${ok?'Richtig.':'Noch nicht.'}</strong> ${esc(A.w)}${A.e==='-fach'?'-fach':''}.</div>`}
+  $('vgRechts').innerHTML=`<span class="chip">Schätzen</span><h2>Wie groß ist eine Zelle?</h2>
+  <p>Zähle, wie viele Zellen entlang der orangen Linie nebeneinanderliegen. ${p.art==='frei'?'Die Zellen liegen hier locker verteilt: Schätze, wie viele nebeneinander auf die Linie passen würden.':''} Mit dem Sehfeld-Durchmesser berechnest du daraus die Zellgröße. Sind die Zellen zu klein zum Zählen, stell ein stärkeres Objektiv ein.</p>
+  <div class="eingabe"><label for="vgZaehl" style="font-weight:600">Anzahl Zellen</label><input type="text" id="vgZaehl" inputmode="decimal" value="${esc(V_.zaehl)}" placeholder="z. B. 8"></div><div id="vgZfb">${zfb}</div>
+  <div class="merk"><strong>Einheiten:</strong> 1 mm = 1000 µm (Mikrometer). Zellen sind meist zwischen 10 und 300 µm groß.</div>
+  <h3>Übungsaufgabe</h3><div class="aufgabe">${esc(A.t)}</div>
+  <div class="eingabe"><input type="text" id="vgAntw" inputmode="decimal" value="${esc(A.antwort??'')}" aria-label="Deine Antwort"><span>${A.e==='-fach'?'-fach':esc(A.e)}</span><button class="knopf" id="vgPruefen">Prüfen</button><button class="knopf leise" id="vgNeu">Neue Aufgabe</button></div>${afb}`;
+}
+$('tab-vergroesserung').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const V_=S.vg;
+  if(b.dataset.vgok)V_.ok=+b.dataset.vgok;else if(b.dataset.vgobj)V_.obj=+b.dataset.vgobj;else if(b.dataset.vgpr)V_.pr=b.dataset.vgpr;
+  else if(b.id==='vgPruefen')V_.aufg.antwort=$('vgAntw').value;else if(b.id==='vgNeu')V_.aufg=neueAufgabe();else return;
+  if(b.dataset.vgok||b.dataset.vgobj||b.dataset.vgpr)V_.zaehl='';save();renderVg()});
+$('tab-vergroesserung').addEventListener('input',e=>{if(e.target.id!=='vgZaehl')return;S.vg.zaehl=e.target.value;save();
+  const p=PRAEP[S.vg.pr],dUm=sehfeldMm()*1000,anz=parseFloat(String(S.vg.zaehl).replace(',','.'));
+  if(isNaN(anz)||anz<=0){$('vgZfb').innerHTML='';return}const sch=dUm/anz,abw=Math.abs(sch-p.l)/p.l;
+  $('vgZfb').innerHTML=`<div class="formel">Zellgröße ≈ ${fmtZ(dUm)} µm : ${fmtZ(anz)} ≈ ${Math.round(sch)} µm</div><div class="rueck ${abw<=.3?'gut':'halb'}">${abw<=.3?`Gut geschätzt. Eine Zelle der ${esc(p.n)} ist ungefähr ${p.l} µm lang.`:`Das weicht noch stark ab. Zähle noch einmal entlang der orangen Linie.${S.vg.obj===4?' Bei 40-facher Vergrößerung sind die Zellen sehr klein. Probier ein stärkeres Objektiv.':''}`}</div>`});
+$('tab-vergroesserung').addEventListener('keydown',e=>{if(e.target.id==='vgAntw'&&e.key==='Enter'){S.vg.aufg.antwort=e.target.value;save();renderVg()}});
+
+/* ---------- Zeichenregeln ---------- */
+const REGELN=[['bleistift','Mit spitzem Bleistift zeichnen, keine Farbe.'],['linien','Klare, durchgehende Linien, nicht skizzenhaft.'],['schatten','Nicht schattieren oder schraffieren.'],['ausschnitt','Nur einen typischen Ausschnitt mit wenigen Zellen groß zeichnen.'],['sichtbar','Nur zeichnen, was man wirklich sieht.'],['beschr_waag','Beschriftung waagerecht und außerhalb der Zeichnung.'],['beschr_linien','Beschriftungslinien mit Lineal, ohne dass sie sich kreuzen.'],['ueberschrift','Überschrift mit dem Namen des Präparats.'],['vergr','Vergrößerung angeben, z. B. 400-fach.']];
+const REGEL_ERKL={bleistift:'Farben verdecken Einzelheiten. Mit Bleistift lassen sich feine Strukturen genau darstellen.',linien:'Skizzenhafte, mehrfache Striche machen unklar, wo eine Zellwand verläuft.',schatten:'Schattierungen täuschen Strukturen vor, die es nicht gibt.',ausschnitt:'Viele winzige Zellen zeigen keine Einzelheiten. Besser: wenige Zellen groß und genau.',sichtbar:'Mundschleimhautzellen haben keine Zellwand und keine Chloroplasten. Gezeichnet wird nur, was im Mikroskop zu sehen ist.',beschr_waag:'Beschriftungen gehören waagerecht neben die Zeichnung, damit die Zeichnung frei bleibt und alles gut lesbar ist.',beschr_linien:'Sich kreuzende Linien machen unklar, welcher Begriff zu welchem Teil gehört.',ueberschrift:'Ohne Überschrift weiß niemand, welches Präparat gezeichnet wurde.',vergr:'Ohne Angabe der Vergrößerung kann man die echte Größe nicht abschätzen.'};
+const STIFT='#3d3d3d',SCHRIFT="font-family=\"'Bradley Hand','Segoe Print','Chalkboard SE','Comic Sans MS',cursive\"";
+const ZELLEN3=[[50,130,220,82],[270,130,220,82],[160,212,220,82]];
+function zellenZeichnung(o={}){
+  let h='';const r=zufall(o.seed||3);
+  const rechteck=(x,y,w,hh)=>{if(!o.skizze)return `<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="4" fill="${o.farbe?'#ead08a':'none'}" stroke="${STIFT}" stroke-width="1.8"/><rect x="${x+5}" y="${y+5}" width="${w-10}" height="${hh-10}" rx="3" fill="none" stroke="${STIFT}" stroke-width="1"/>`;
+    let s='';for(let k=0;k<3;k++){const j=()=>((r()-.5)*7).toFixed(1);s+=`<path d="M${x+ +j()} ${y+ +j()}L${x+w+ +j()} ${y+ +j()}L${x+w+ +j()} ${y+hh+ +j()}L${x+ +j()} ${y+hh+ +j()}Z" fill="none" stroke="${STIFT}" stroke-width="1.1" opacity=".75"/>`}return s};
+  ZELLEN3.forEach(([x,y,w,hh],i)=>{h+=rechteck(x,y,w,hh);const kx=x+55+i*12,ky=y+hh/2;
+    h+=o.skizze?`<ellipse cx="${kx}" cy="${ky}" rx="17" ry="13" fill="none" stroke="${STIFT}" stroke-width="1.1"/><ellipse cx="${kx+2}" cy="${ky+1}" rx="15" ry="14" fill="none" stroke="${STIFT}" stroke-width="1"/>`:`<ellipse cx="${kx}" cy="${ky}" rx="17" ry="13" fill="${o.farbe?'#a0622a':'none'}" stroke="${STIFT}" stroke-width="1.6"/><circle cx="${kx+3}" cy="${ky-2}" r="3.5" fill="${o.farbe?'#5a3210':'none'}" stroke="${STIFT}" stroke-width="1.2"/>`;
+    if(o.schatten)h+=`<g clip-path="url(#zk${i})" stroke="${STIFT}" stroke-width=".8" opacity=".6">${Array.from({length:14},(_,k)=>`<line x1="${kx-30+k*5}" y1="${ky+20}" x2="${kx-10+k*5}" y2="${ky-20}"/>`).join('')}</g><clipPath id="zk${i}"><ellipse cx="${kx}" cy="${ky}" rx="17" ry="13"/></clipPath><path d="M${x+6} ${y+hh-8}h${w-12}" stroke="${STIFT}" stroke-width="5" opacity=".25"/>`;
+  });
+  return h;
+}
+const kopfOK=(t1,t2,v)=>`<text x="40" y="52" font-size="22" ${SCHRIFT} fill="${STIFT}">${t1}</text>${t2?`<text x="40" y="78" font-size="15" ${SCHRIFT} fill="${STIFT}">${t2}</text>`:''}${v?`<text x="600" y="52" text-anchor="end" font-size="17" ${SCHRIFT} fill="${STIFT}">${v}</text>`:''}`;
+const BESCHR_OK=[['Zellwand',150,490,150],['Zellkern',190,349,172],['Cytoplasma',228,483,205],['Vakuole',268,330,262]];
+const beschrOK=()=>BESCHR_OK.map(([t,y,tx,ty])=>`<line x1="510" y1="${y}" x2="${tx}" y2="${ty}" stroke="${STIFT}" stroke-width="1.2"/><text x="516" y="${y+5}" font-size="16" ${SCHRIFT} fill="${STIFT}">${t}</text>`).join('');
+const ZEICHNUNGEN=[
+{titel:'Zeichnung von Ben',fehler:['bleistift','schatten'],svg:()=>kopfOK('Zwiebelhaut','gefärbt mit Iod-Kaliumiodid-Lösung','400-fach')+zellenZeichnung({farbe:1,schatten:1})+beschrOK(),hot:{bleistift:[160,171,60],schatten:[118,171,32]}},
+{titel:'Zeichnung von Lea',fehler:['ausschnitt','ueberschrift','vergr'],svg:()=>{let h=`<circle cx="230" cy="215" r="160" fill="none" stroke="${STIFT}" stroke-width="1.8"/><clipPath id="zfC"><circle cx="230" cy="215" r="158"/></clipPath><g clip-path="url(#zfC)" stroke="${STIFT}" stroke-width="1" fill="none">`;for(let row=0,y=50;y<380;row++,y+=18)for(let x=60+(row%2)*20;x<400;x+=40)h+=`<rect x="${x}" y="${y}" width="40" height="18"/><circle cx="${x+12}" cy="${y+9}" r="2.5"/>`;h+='</g>';return h+[['Zellwand',150,330,140],['Zellkern',230,312,231]].map(([t,y,tx,ty])=>`<line x1="440" y1="${y}" x2="${tx}" y2="${ty}" stroke="${STIFT}" stroke-width="1.2"/><text x="446" y="${y+5}" font-size="16" ${SCHRIFT} fill="${STIFT}">${t}</text>`).join('')},hot:{ausschnitt:[230,215,90],ueberschrift:[120,45,55],vergr:[540,45,55]}},
+{titel:'Zeichnung von Mia',fehler:[],svg:()=>kopfOK('Zwiebelhaut','gefärbt mit Iod-Kaliumiodid-Lösung','400-fach')+zellenZeichnung()+beschrOK(),hot:{}},
+{titel:'Zeichnung von Tom',fehler:['linien','beschr_linien','beschr_waag'],svg:()=>kopfOK('Zwiebelhaut','gefärbt mit Iod-Kaliumiodid-Lösung','400-fach')+zellenZeichnung({skizze:1,seed:7})+[['Vakuole',190,330,262],['Zellwand',228,518,150],['Zellkern',268,349,172]].map(([t,y,tx,ty])=>`<line x1="505" y1="${y}" x2="${tx}" y2="${ty}" stroke="${STIFT}" stroke-width="1.1"/><text x="512" y="${y+5}" font-size="16" ${SCHRIFT} fill="${STIFT}" transform="rotate(-22 512 ${y})">${t}</text>`).join(''),hot:{linien:[160,171,55],beschr_linien:[430,220,40],beschr_waag:[560,215,55]}},
+{titel:'Zeichnung von Ayla',fehler:['sichtbar','beschr_waag'],svg:()=>{const zelle=(cx,cy,s)=>{const pts=[];for(let k=0;k<8;k++){const t=k/8*6.283,rr=s*(1+(k%3-1)*.12);pts.push(`${(cx+Math.cos(t)*rr*1.25).toFixed(1)},${(cy+Math.sin(t)*rr).toFixed(1)}`)}return `<polygon points="${pts.join(' ')}" fill="none" stroke="${STIFT}" stroke-width="1.8" stroke-linejoin="round"/><polygon points="${pts.join(' ')}" fill="none" stroke="${STIFT}" stroke-width="1" transform="translate(${cx} ${cy}) scale(.92) translate(${-cx} ${-cy})"/><ellipse cx="${cx}" cy="${cy}" rx="${s*.28}" ry="${s*.24}" fill="none" stroke="${STIFT}" stroke-width="1.6"/>`+[[-.6,-.4],[.55,-.35],[-.5,.45],[.6,.4],[0,.6]].map(([a,b])=>`<ellipse cx="${(cx+a*s).toFixed(1)}" cy="${(cy+b*s).toFixed(1)}" rx="9" ry="5" fill="none" stroke="${STIFT}" stroke-width="1.2"/>`).join('')};
+  return kopfOK('Mundschleimhaut','gefärbt mit Methylenblau','400-fach')+zelle(190,210,95)+zelle(420,250,80)+`<text x="160" y="250" font-size="15" ${SCHRIFT} fill="${STIFT}">Zellkern</text><text x="120" y="150" font-size="15" ${SCHRIFT} fill="${STIFT}">Zellwand</text><text x="380" y="210" font-size="15" ${SCHRIFT} fill="${STIFT}">Chloroplast</text>`},hot:{sichtbar:[300,175,60],beschr_waag:[190,235,55]}}];
+S.zch=Object.assign({i:0,wahl:{},gepr:{}},S.zch||{});
+function renderZch(){
+  const Z=S.zch,i=Z.i,z=ZEICHNUNGEN[i],w=Z.wahl[i]||[],g=Z.gepr[i];
+  $('zchNr').textContent=`Zeichnung ${i+1} von ${ZEICHNUNGEN.length}`;$('zchTitel').textContent=z.titel;$('zchStand').textContent='';
+  let hot='';if(g)z.fehler.forEach(f=>{const [x,y,r]=z.hot[f]||[0,0,0];const nr=REGELN.findIndex(R=>R[0]===f)+1;hot+=`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#d96d00" stroke-width="3" stroke-dasharray="8 5"/><circle cx="${x+r*.75}" cy="${y-r*.75}" r="13" fill="#d96d00"/><text x="${x+r*.75}" y="${y-r*.75+5}" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" font-family="var(--schrift)">${nr}</text>`});
+  $('zchBild').innerHTML=`<rect width="640" height="400" fill="#fffef8"/>${z.svg()}${hot}`;$('zchBild').setAttribute('aria-label',z.titel);
+  $('zchZurueck').disabled=i===0;$('zchVor').disabled=i===ZEICHNUNGEN.length-1;
+  const R=$('zchRegeln');let richtig=0;
+  R.innerHTML=`<h2>Welche Regeln wurden verletzt?</h2><p class="klein">Kreuze alle Regeln an, gegen die die Zeichnung verstößt. Es kann auch sein, dass alles stimmt.</p>
+  <div class="regeln">${REGELN.map(([id,t],k)=>{const an=w.includes(id),soll=z.fehler.includes(id);let c='',info='';if(g){if(an&&soll){c='richtig';info=REGEL_ERKL[id];richtig++}else if(an&&!soll){c='falsch';info='Das ist in dieser Zeichnung in Ordnung.'}else if(!an&&soll){c='verpasst';info='Übersehen: '+REGEL_ERKL[id]}}return `<label class="regel ${c}"><input type="checkbox" data-regel="${id}" ${an?'checked':''} ${g?'disabled':''}><span><strong>${k+1}.</strong> ${esc(t)}${info?`<small>${esc(info)}</small>`:''}</span></label>`}).join('')}</div>
+  ${g?(()=>{const falsch=w.filter(x=>!z.fehler.includes(x)).length,ok=richtig===z.fehler.length&&!falsch;return `<div class="rueck ${ok?'gut':'halb'}">${z.fehler.length?(ok?'<strong>Alle Fehler gefunden!</strong> Im Bild sind sie jetzt orange markiert.':`Du hast ${richtig} von ${z.fehler.length} Fehlern gefunden${falsch?` und ${falsch} Regel${falsch>1?'n':''} angekreuzt, die eingehalten wurde${falsch>1?'n':''}`:''}. Die Fehler sind im Bild orange markiert.`):(ok?'<strong>Richtig!</strong> Diese Zeichnung hält alle Regeln ein. So sieht eine gute mikroskopische Zeichnung aus.':'Diese Zeichnung ist fehlerfrei. Sie hält alle Regeln ein.')}</div><div class="zeile"><button class="knopf zweit klein" id="zchNochmal">Noch einmal</button>${i<ZEICHNUNGEN.length-1?'<button class="knopf klein" id="zchWeiter">Nächste Zeichnung ›</button>':''}</div>`})():`<div class="zeile"><button class="knopf" id="zchPruefen">Prüfen</button></div>`}
+  <div class="merk"><strong>Tipp:</strong> Zeichne die Zellen so groß, dass eine Zelle etwa 5 bis 10 cm lang ist. Lass rechts Platz für die Beschriftung.</div>`;
+}
+$('tab-zeichnen').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const Z=S.zch;
+  if(b.id==='zchZurueck'&&Z.i>0)Z.i--;else if((b.id==='zchVor'||b.id==='zchWeiter')&&Z.i<ZEICHNUNGEN.length-1)Z.i++;
+  else if(b.id==='zchPruefen')Z.gepr[Z.i]=true;else if(b.id==='zchNochmal'){delete Z.gepr[Z.i];delete Z.wahl[Z.i]}else return;save();renderZch()});
+$('tab-zeichnen').addEventListener('change',e=>{const c=e.target.closest('[data-regel]');if(!c)return;const Z=S.zch,w=Z.wahl[Z.i]||(Z.wahl[Z.i]=[]);if(c.checked){if(!w.includes(c.dataset.regel))w.push(c.dataset.regel)}else Z.wahl[Z.i]=w.filter(x=>x!==c.dataset.regel);save()});
+
+if(S.modus==='quiz'&&!S.quiz)neuesQuiz();
+zeigeTab(location.hash.slice(1)||S.tab);
+}
+</script>
+</body>
+</html>

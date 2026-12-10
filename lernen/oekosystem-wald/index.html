@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html data-theme="light" lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ökosystem Wald</title>
+<style>
+/* Schul-Layout Lehrraum (Gymnasium Bruchhausen-Vilsen): hell, Dunkelgrün = gewählt, Orange = Fokus.
+   Ein Wald, drei Blickwinkel: Nahrungsnetz, Stoffkreislauf, Eingriffe des Menschen. */
+:root{color-scheme:light;
+--navy:#0f5c47;--navy-dunkel:#0a3d30;--tuerkis:#ff8a14;--tuerkis-hell:#ffb067;
+--seite:#f3f6f2;--flaeche:#fff;--flaeche-2:#e8efeb;--flaeche-hoch:#fff;--glas:rgb(255 255 255/.78);--schwebe:rgb(15 92 71/.07);--druecken:rgb(15 92 71/.12);
+--text:#0c3d31;--text-2:#5b6f68;--haarlinie:rgb(15 92 71/.1);--linie:#d9e4de;--linie-stark:#a3b8ae;--verweis:#0f5c47;
+--akzent:#0f5c47;--akzent-text:#fff;--akzent-hell:#fff1e0;--gewaehlt:#0f5c47;--gewaehlt-text:#fff;--fokus:#d96d00;--fehler:#c4291f;
+--schatten:0 1px 2px rgb(15 92 71/.06),0 8px 28px rgb(15 92 71/.1);--schatten-klein:0 1px 2px rgb(15 92 71/.06),0 2px 8px rgb(15 92 71/.05);
+--unterrichten:#1d4fc4;--unterrichten-hell:#e6eefc;--interaktion:#6a3fb8;--interaktion-hell:#efe9fb;--lernen:#b25a00;--lernen-hell:#fff0dc;--bibliothek:#2d6a2f;--bibliothek-hell:#e6f4e3;
+--schrift:-apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,'Segoe UI Variable Text','Segoe UI',Roboto,Arial,sans-serif;
+--radius:.75rem;--radius-gross:1.25rem;--breite:76rem;--rand:.5rem;--schnell:160ms cubic-bezier(.25,.1,.25,1)}
+:root[data-design=dunkel],:root[data-theme=dark]:not([data-design=hell]){color-scheme:dark;
+--seite:#07241c;--flaeche:#0d3329;--flaeche-2:#144536;--flaeche-hoch:#1d5a47;--glas:rgb(13 51 41/.92);--schwebe:rgb(255 255 255/.08);--druecken:rgb(255 255 255/.14);
+--text:#fff;--text-2:#b6d3c7;--haarlinie:rgb(255 255 255/.1);--linie:#215545;--linie-stark:#3f7d68;--verweis:#ffb067;
+--akzent:#ff8a14;--akzent-text:#2b1500;--akzent-hell:#3a2410;--gewaehlt:#ff8a14;--gewaehlt-text:#2b1500;--fokus:#ffb067;--fehler:#ffb4ab;
+--schatten:0 1px 2px rgb(0 0 0/.3),0 8px 28px rgb(0 0 0/.35);--schatten-klein:0 1px 2px rgb(0 0 0/.3),0 2px 8px rgb(0 0 0/.2);
+--unterrichten:#a9c5ff;--unterrichten-hell:#17357a;--interaktion:#cdbbff;--interaktion-hell:#36257a;--lernen:#ffc980;--lernen-hell:#4d3105;--bibliothek:#a6dba2;--bibliothek-hell:#1c4320}
+@media (prefers-color-scheme:dark){:root:not([data-design=hell]):not([data-theme=light]){color-scheme:dark;
+--seite:#07241c;--flaeche:#0d3329;--flaeche-2:#144536;--flaeche-hoch:#1d5a47;--glas:rgb(13 51 41/.92);--schwebe:rgb(255 255 255/.08);--druecken:rgb(255 255 255/.14);
+--text:#fff;--text-2:#b6d3c7;--haarlinie:rgb(255 255 255/.1);--linie:#215545;--linie-stark:#3f7d68;--verweis:#ffb067;
+--akzent:#ff8a14;--akzent-text:#2b1500;--akzent-hell:#3a2410;--gewaehlt:#ff8a14;--gewaehlt-text:#2b1500;--fokus:#ffb067;--fehler:#ffb4ab;
+--schatten:0 1px 2px rgb(0 0 0/.3),0 8px 28px rgb(0 0 0/.35);--schatten-klein:0 1px 2px rgb(0 0 0/.3),0 2px 8px rgb(0 0 0/.2);
+--unterrichten:#a9c5ff;--unterrichten-hell:#17357a;--interaktion:#cdbbff;--interaktion-hell:#36257a;--lernen:#ffc980;--lernen-hell:#4d3105;--bibliothek:#a6dba2;--bibliothek-hell:#1c4320}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:5rem}
+body{margin:0;min-height:100vh;background:var(--seite);color:var(--text);font:1.0625rem/1.5 var(--schrift);letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom,0px)}
+h1,h2,h3{font-weight:700;letter-spacing:-.02em;margin:0}
+a{color:var(--verweis)}
+:focus-visible{outline:3px solid var(--fokus);outline-offset:2px}
+button{font:inherit;color:inherit}
+.weite{width:min(var(--breite),100% - 2rem);margin-inline:auto}
+.karte{border:1px solid var(--haarlinie);border-radius:var(--radius-gross);background:var(--flaeche);box-shadow:var(--schatten-klein)}
+.knopf{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:3rem;padding:.5rem 1.25rem;border:0;border-radius:999px;background:var(--akzent);color:var(--akzent-text);font-weight:600;cursor:pointer;transition:transform var(--schnell)}
+.knopf:active{transform:scale(.96)}
+.knopf:disabled{opacity:.5;cursor:not-allowed}
+.knopf.zweit{background:var(--flaeche-2);color:var(--text)}
+.knopf.leise{background:transparent;color:var(--verweis)}
+.knopf.klein{min-height:2.25rem;padding:.25rem .9rem;font-size:.9375rem}
+.chip{display:inline-flex;align-items:center;gap:.35rem;border-radius:999px;background:var(--flaeche-2);color:var(--text-2);font-size:.8125rem;font-weight:500;padding:.15rem .7rem}
+.kleintitel{font-size:.8125rem;font-weight:600;text-transform:uppercase;letter-spacing:.02em;color:var(--text-2);margin:1.3rem 0 .45rem .25rem}
+.seg{display:inline-flex;flex-wrap:wrap;gap:.25rem;padding:.25rem;border-radius:999px;background:var(--flaeche-2);max-width:100%}
+.seg button{min-height:2.5rem;padding:.3rem 1rem;border:0;border-radius:999px;background:transparent;font-weight:500;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--flaeche-hoch);box-shadow:var(--schatten-klein);font-weight:600}
+.rueck{border-radius:var(--radius);padding:.75rem 1rem;margin-top:.9rem}
+.rueck.gut{background:var(--bibliothek-hell);box-shadow:inset 4px 0 0 var(--bibliothek)}
+.rueck.halb{background:var(--lernen-hell);box-shadow:inset 4px 0 0 var(--lernen)}
+.rueck ul,.panel ul{margin:.35rem 0 0;padding-left:1.2rem}
+.rueck li,.panel li{margin:.25rem 0}
+.merk{margin-top:.9rem;padding:.7rem .9rem;border-radius:var(--radius);background:var(--akzent-hell)}
+.klein{font-size:.9375rem;color:var(--text-2)}
+.zeile{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:1rem}
+.panel{padding:1.25rem}
+.panel h2{font-size:1.35rem;margin:.35rem 0 .4rem}
+.panel h3{font-size:1.1rem;margin:.9rem 0 .2rem}
+.panel p{margin:.45rem 0}
+.scroller{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.wisch{display:none;font-size:.875rem;color:var(--text-2);margin:.4rem .25rem 0}
+@media (max-width:720px){.wisch{display:block}}
+.zwei{display:grid;gap:1.25rem;margin-top:1rem;align-items:start}
+@media (min-width:960px){.zwei{grid-template-columns:minmax(0,1.45fr) minmax(0,.85fr);gap:2rem}}
+.stapel{display:flex;flex-wrap:wrap;gap:.5rem;min-height:2.75rem;margin-top:.5rem}
+.karte-v{min-height:2.75rem;padding:.35rem .95rem;border:1px solid var(--haarlinie);border-radius:999px;background:var(--flaeche);box-shadow:var(--schatten-klein);cursor:pointer;font-weight:500}
+.karte-v[aria-pressed=true]{background:var(--gewaehlt);color:var(--gewaehlt-text);border-color:transparent;font-weight:600}
+.karte-v.richtig{box-shadow:inset 0 0 0 2px var(--bibliothek);background:var(--bibliothek-hell)}
+.karte-v.falsch{box-shadow:inset 0 0 0 2px var(--fehler);background:color-mix(in srgb,var(--fehler) 10%,var(--flaeche))}
+.optionen{display:grid;gap:.5rem;margin-top:.6rem}
+.optionen button{min-height:3rem;padding:.6rem 1rem;border-radius:var(--radius);border:0;background:var(--flaeche-2);text-align:left;cursor:pointer;font-weight:500}
+.optionen button:disabled{cursor:default}
+.optionen .richtig{background:var(--bibliothek-hell);box-shadow:inset 0 0 0 2px var(--bibliothek)}
+.optionen .falsch{background:color-mix(in srgb,var(--fehler) 10%,var(--flaeche));box-shadow:inset 0 0 0 2px var(--fehler)}
+.schalter{display:flex;align-items:center;gap:.75rem;width:100%;min-height:3rem;padding:.45rem 1rem;border:0;background:transparent;text-align:left;cursor:pointer}
+.schalter:hover{background:var(--schwebe)}
+.sw{position:relative;width:2.9rem;height:1.75rem;border-radius:999px;background:var(--linie-stark);flex:none;transition:background var(--schnell)}
+.sw::after{content:"";position:absolute;top:.2rem;left:.2rem;width:1.35rem;height:1.35rem;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0/.25);transition:transform var(--schnell)}
+[aria-checked=true] .sw{background:var(--gewaehlt)}
+[aria-checked=true] .sw::after{transform:translateX(1.15rem)}
+</style>
+<link rel="stylesheet" href="../schriften/schriften.css">
+<link rel="stylesheet" href="../lernstil.css">
+<script src="../lehrkraft.js"></script>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:30;padding:var(--rand);padding-top:calc(var(--rand) + env(safe-area-inset-top,0px))}
+.nav-innen{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:3.25rem;padding:.25rem;border:1px solid var(--haarlinie);border-radius:999px;background:var(--glas);box-shadow:var(--schatten);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);width:min(var(--breite),100%);margin-inline:auto}
+.nav-zurueck{justify-self:start;display:inline-flex;align-items:center;min-height:2.75rem;padding:0 1rem;border-radius:999px;color:var(--verweis);text-decoration:none;font-weight:500;white-space:nowrap}
+.nav-zurueck:hover{background:var(--schwebe)}
+.nav-titel{font-weight:600;font-size:.9375rem;opacity:0;transition:opacity var(--schnell);white-space:nowrap}
+.nav-titel.sichtbar{opacity:1}
+@media (max-width:480px){.nav-titel{display:none}}
+.rundknopf{justify-self:end;width:2.75rem;height:2.75rem;border-radius:50%;border:0;background:transparent;display:grid;place-items:center;cursor:pointer}
+.rundknopf:hover{background:var(--schwebe)}
+.kopf{padding:1.1rem 0 .9rem}
+.pfad{font-size:.9375rem;color:var(--text-2);margin:0 0 .3rem}
+.kopf h1{font-size:clamp(1.9rem,4vw,2.5rem);line-height:1.1}
+.kopf p{max-width:66ch;color:var(--text-2);margin:.55rem 0 1rem}
+.hauptseg button{min-height:3rem;padding:.4rem 1.2rem;font-size:1rem}
+@media (max-width:560px){.hauptseg{display:flex;width:100%}.hauptseg button{flex:1 1 0;padding:.4rem .3rem;font-size:.9rem}}
+</style>
+<nav class="nav" aria-label="Navigation">
+  <div class="nav-innen">
+    <a class="nav-zurueck" href="../">‹ Lernangebote</a>
+    <span class="nav-titel" id="navTitel">Ökosystem Wald</span>
+    <button class="rundknopf" id="design" aria-label="Hell oder dunkel umschalten"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+</nav>
+
+<main class="weite">
+<header class="kopf">
+  <p class="pfad">Biologie › Klasse 8 › Ökologie › Ökosystem Wald</p>
+  <h1 id="titel">Ökosystem Wald</h1>
+  <p>Wer frisst wen im Laubwald? Wie kommen die Stoffe zurück in den Boden? Und was passiert, wenn der Mensch eingreift? Alle drei Teile arbeiten mit denselben Arten.</p>
+  <div class="seg hauptseg" role="group" aria-label="Bereich wählen">
+    <button data-tab="netz">Nahrungsnetz</button><button data-tab="kreislauf">Stoffkreislauf</button><button data-tab="eingriffe">Eingriffe</button>
+  </div>
+</header>
+
+<style>
+.netzkarte{padding:.75rem}
+#netz{display:block;width:100%;min-width:680px;height:auto;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.knoten{cursor:pointer;outline:none}
+.knoten rect{stroke-width:2;transition:opacity var(--schnell)}
+.knoten text{font:600 14.5px var(--schrift);fill:var(--text);pointer-events:none}
+.knoten.p rect{fill:var(--bibliothek-hell);stroke:var(--bibliothek)}
+.knoten.k rect{fill:var(--unterrichten-hell);stroke:var(--unterrichten)}
+.knoten.d rect{fill:var(--lernen-hell);stroke:var(--lernen)}
+.knoten.t rect{fill:var(--flaeche-2);stroke:var(--linie-stark);stroke-dasharray:5 4}
+.knoten.n rect{fill:var(--flaeche);stroke:var(--linie-stark)}
+.knoten.an rect{stroke:var(--fokus);stroke-width:4}
+.knoten.weg rect{opacity:.35;stroke-dasharray:4 4}
+.knoten.weg text{opacity:.45;text-decoration:line-through}
+.knoten.dunkel{opacity:.3}
+.knoten.falsch rect{stroke:var(--fehler);stroke-width:4}
+.knoten:focus-visible rect{stroke:var(--fokus);stroke-width:4}
+.kante{fill:none;stroke:var(--linie-stark);stroke-width:1.7}
+.kante.nahrung{stroke:var(--fokus);stroke-width:3}
+.kante.feind{stroke:var(--unterrichten);stroke-width:3}
+.kante.blass{opacity:.15}
+.kante.neu{stroke:var(--bibliothek);stroke-width:2.5}
+.marke-f{font:700 13px var(--schrift)}
+.legende{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem .25rem 0}
+.legende i{width:.85rem;height:.85rem;border-radius:4px;display:inline-block}
+.rollen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin-top:.6rem}
+.rollen button{min-height:3rem;border-radius:var(--radius);border:0;font-weight:600;cursor:pointer}
+</style>
+<section id="tab-netz" class="tab" aria-label="Nahrungsnetz">
+  <div class="seg" role="group" aria-label="Arbeitsweise" id="netzSeg">
+    <button data-nm="erkunden">Erkunden</button><button data-nm="pfeile">Pfeile setzen</button><button data-nm="rollen">Rollen</button><button data-nm="wenn">Was wäre, wenn …?</button>
+  </div>
+  <div class="zwei">
+    <div class="karte netzkarte">
+      <div class="scroller"><svg id="netz" viewBox="0 0 960 630" role="img" aria-label="Nahrungsnetz eines Laubwaldes"></svg></div>
+      <p class="wisch">Zur Seite wischen, um das ganze Netz zu sehen.</p>
+      <div class="legende" id="legende"></div>
+    </div>
+    <div class="karte panel" id="netzPanel" aria-live="polite"></div>
+  </div>
+</section>
+
+<style>
+#kreis{display:block;width:100%;height:auto;max-width:640px;margin:0 auto}
+.station circle{stroke-width:2.5}
+.station text{font:600 15px var(--schrift);fill:var(--text)}
+.station .zahl{font:700 13px var(--schrift)}
+.pfeil-s{fill:none;stroke:var(--text-2);stroke-width:2.5}
+.zonen{display:grid;gap:.6rem;margin-top:1rem}
+@media (min-width:640px){.zonen{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.zone{border-radius:var(--radius-gross);padding:.7rem;background:var(--flaeche-2);min-height:6rem}
+.zone>button{display:flex;flex-direction:column;align-items:flex-start;width:100%;min-height:3rem;padding:.35rem .5rem;border:0;border-radius:var(--radius);background:transparent;cursor:pointer;text-align:left}
+.zone>button:hover{background:var(--druecken)}
+.zone>button span{font-size:.8125rem;color:var(--text-2)}
+.zone.ziel{box-shadow:inset 0 0 0 2px var(--fokus)}
+</style>
+<section id="tab-kreislauf" class="tab" aria-label="Stoffkreislauf" hidden>
+  <div class="zwei">
+    <div>
+      <div class="karte panel"><svg id="kreis" viewBox="0 0 600 440" role="img" aria-label="Stoffkreislauf im Wald"></svg></div>
+      <div class="karte panel" style="margin-top:1rem">
+        <h2 style="margin-top:0">Sortiere die Karten</h2>
+        <p>Tippe auf eine Karte und dann auf den passenden Bereich.</p>
+        <div class="stapel" id="kStapel"></div>
+        <div class="zonen" id="kZonen"></div>
+        <div class="zeile"><button class="knopf" id="kPruefen">Prüfen</button><button class="knopf leise" id="kLoesung">Lösung zeigen</button><button class="knopf leise" id="kNeu">Neu mischen</button></div>
+        <div id="kFb"></div>
+      </div>
+    </div>
+    <div class="karte panel" id="kPanel"></div>
+  </div>
+</section>
+
+<style>
+#szene{display:block;width:100%;height:auto;border-radius:var(--radius)}
+.regler{display:grid;gap:.2rem;margin-top:1rem}
+.regler label,.regler .lab{font-weight:600}
+.regler .wert{font-variant-numeric:tabular-nums;color:var(--text-2);font-weight:500}
+input[type=range]{width:100%;accent-color:var(--akzent);min-height:2.75rem}
+.balken{display:grid;gap:.55rem;margin-top:.6rem}
+.bz{display:grid;grid-template-columns:8.5rem minmax(0,1fr) 3.6rem;gap:.6rem;align-items:center;font-size:.95rem}
+.bz .bahn{height:.8rem;border-radius:999px;background:var(--flaeche-2);overflow:hidden}
+.bz .bahn i{display:block;height:100%;border-radius:999px;background:var(--bibliothek);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.bz .bahn i.mittel{background:var(--lernen)}
+.bz .bahn i.wenig{background:var(--fehler)}
+.bz b{text-align:right;font-variant-numeric:tabular-nums}
+.index{display:flex;align-items:baseline;gap:.6rem;margin-top:.4rem}
+.index b{font-size:2.6rem;line-height:1;font-variant-numeric:tabular-nums}
+</style>
+<section id="tab-eingriffe" class="tab" aria-label="Eingriffe des Menschen" hidden>
+  <div class="zwei">
+    <div>
+      <div class="karte" style="padding:.75rem"><svg id="szene" viewBox="0 0 900 360" role="img" aria-label="Waldausschnitt, der sich mit den Eingriffen verändert"></svg></div>
+      <div class="karte panel" style="margin-top:1rem">
+        <h2 style="margin-top:0">Was macht der Mensch?</h2>
+        <div class="regler"><label for="totholz">Totholz entfernen <span class="wert" id="totholzWert"></span></label><input type="range" id="totholz" min="0" max="100" step="10"></div>
+        <div class="regler"><span class="lab">Insektizide spritzen</span><div class="seg" role="group" aria-label="Insektizide"><button data-ins="0">keine</button><button data-ins=".5">wenig</button><button data-ins="1">viel</button></div></div>
+        <p class="kleintitel">Eingeschleppte Arten (Neobiota)</p>
+        <div class="karte" style="box-shadow:none"><button class="schalter" role="switch" id="waschbaer"><span class="sw"></span>Waschbär (aus Nordamerika)</button><div style="border-top:1px solid var(--haarlinie)"></div><button class="schalter" role="switch" id="kirsche"><span class="sw"></span>Spätblühende Traubenkirsche (aus Nordamerika)</button></div>
+        <div class="zeile"><button class="knopf zweit" id="naturwald">Zurück zum naturnahen Wald</button></div>
+      </div>
+    </div>
+    <div class="karte panel" id="ePanel" aria-live="polite"></div>
+  </div>
+</section>
+
+<style>
+.fuss{margin-top:3rem;padding:1.25rem 0 2rem;border-top:1px solid var(--linie);font-size:.95rem;color:var(--text-2)}
+.fuss p{margin:.3rem 0;max-width:80ch}
+</style>
+<footer class="fuss">
+  <p><strong>Gymnasium Bruchhausen-Vilsen</strong>, Biologie Klasse 8: Ökologie, Ökosystem Wald (FW SE 4.5, EG 2.6)</p>
+  <p>Vereinfachtes Modell eines Laubwaldes: Es enthält nur einen Teil der Arten und Beziehungen. Die Zahlen zeigen Tendenzen, keine echten Messwerte.</p>
+</footer>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mische=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const reduziert=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ===== Arten ===== */
+const ARTEN=[
+{id:'habicht',n:'Habicht',r:'k',x:260,y:62,f:'Greifvogel, der im Wald Vögel und Eichhörnchen jagt.'},
+{id:'kauz',n:'Waldkauz',r:'k',x:480,y:62,f:'Jagt nachts Mäuse und kleine Vögel. Er brütet in Baumhöhlen.'},
+{id:'fuchs',n:'Fuchs',r:'k',x:720,y:62,f:'Allesfresser: Mäuse, Regenwürmer, aber auch Früchte.'},
+{id:'meise',n:'Kohlmeise',r:'k',x:200,y:195,f:'Braucht für ihre Jungen sehr viele Raupen. Sie brütet in Baumhöhlen.'},
+{id:'specht',n:'Buntspecht',r:'k',x:390,y:195,f:'Hackt Insektenlarven aus dem Holz und baut Bruthöhlen, die später andere Tiere nutzen.'},
+{id:'laufkaefer',n:'Laufkäfer',r:'k',x:570,y:195,f:'Jagt nachts am Boden Schnecken und Raupen.'},
+{id:'igel',n:'Igel',r:'k',x:740,y:195,f:'Sucht nachts Käfer, Schnecken und Regenwürmer.'},
+{id:'reh',n:'Reh',r:'k',x:80,y:330,f:'Frisst Knospen, junge Triebe und Kräuter. Es hat kaum natürliche Feinde, deshalb regulieren Jäger den Bestand.'},
+{id:'hoernchen',n:'Eichhörnchen',r:'k',x:230,y:330,f:'Versteckt Bucheckern und Eicheln als Vorrat. Vergessene Samen keimen zu neuen Bäumen.'},
+{id:'raupe',n:'Frostspanner-Raupe',r:'k',x:410,y:330,f:'Frisst im Frühjahr junge Blätter von Buche und Eiche.'},
+{id:'maus',n:'Rötelmaus',r:'k',x:580,y:330,f:'Lebt am Waldboden und frisst Samen, Früchte und Kräuter.'},
+{id:'schnecke',n:'Schnecke',r:'k',x:720,y:330,f:'Frisst Pflanzenteile am feuchten Waldboden.'},
+{id:'buche',n:'Buche',r:'p',x:150,y:465,f:'Häufigster Laubbaum in Deutschland. Ihre Samen heißen Bucheckern.'},
+{id:'eiche',n:'Eiche',r:'p',x:350,y:465,f:'Auf Eichen leben besonders viele Insektenarten. Ihre Früchte sind Eicheln.'},
+{id:'kraeuter',n:'Waldkräuter',r:'p',x:560,y:465,f:'Zum Beispiel Sauerklee und Buschwindröschen. Viele blühen im Frühjahr, bevor die Bäume Blätter haben.'},
+{id:'larve',n:'Holzkäfer-Larven',r:'d',x:870,y:395,f:'Larven von Käfern wie dem Hirschkäfer leben jahrelang in totem Holz und zerkleinern es.'},
+{id:'wurm',n:'Regenwurm',r:'d',x:870,y:480,f:'Zieht Laub in den Boden und frisst es. Sein Kot macht den Boden fruchtbar.'},
+{id:'pilze',n:'Pilze und Bakterien',r:'d',x:840,y:585,f:'Zersetzen tote Stoffe zu Mineralstoffen, die Pflanzen wieder aufnehmen.'},
+{id:'tot',n:'Laub, Totholz, Kot',r:'t',x:560,y:585,f:'Abgestorbene Pflanzenteile, Kot und tote Tiere. Das ist kein Lebewesen, aber Nahrung für die Destruenten.'}];
+const KANTEN=[['buche','raupe'],['buche','maus'],['buche','hoernchen'],['buche','reh'],['eiche','raupe'],['eiche','hoernchen'],['eiche','reh'],['kraeuter','reh'],['kraeuter','maus'],['kraeuter','schnecke'],
+['raupe','meise'],['raupe','specht'],['raupe','laufkaefer'],['schnecke','laufkaefer'],['schnecke','igel'],['larve','specht'],['wurm','igel'],['wurm','fuchs'],['laufkaefer','igel'],
+['maus','kauz'],['maus','fuchs'],['meise','habicht'],['meise','kauz'],['hoernchen','habicht'],['specht','habicht'],['tot','wurm'],['tot','pilze'],['tot','larve']];
+const art=id=>ARTEN.find(a=>a.id===id);
+const nahrung=id=>KANTEN.filter(k=>k[1]===id).map(k=>k[0]);
+const feinde=id=>KANTEN.filter(k=>k[0]===id).map(k=>k[1]);
+const ROLLEN={p:['Produzent','Stellt mit Lichtenergie durch Fotosynthese energiereiche Stoffe her.'],k:['Konsument','Ernährt sich von anderen Lebewesen.'],d:['Destruent','Zersetzt tote Stoffe zu Mineralstoffen.'],t:['kein Lebewesen','Tote Stoffe. Nahrung für die Destruenten.']};
+const namen=l=>l.map(id=>art(id).n);
+const liste=l=>{const n=namen(l);return n.length<2?n.join(''):n.slice(0,-1).join(', ')+' und '+n[n.length-1]};
+
+/* ===== Zustand ===== */
+const KEY='oekosystem-wald-v1';
+let S={tab:'netz',nm:'erkunden',sel:null,pf:{gef:[],start:null,msg:null},ro:{z:{},sel:null,gepr:false},wenn:{weg:null,vh:{},auf:false},
+  kr:{z:{},sel:null,gepr:false,reih:null,fertig:false,quiz:{}},ein:{totholz:0,ins:0,wasch:false,kirsche:false}};
+try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d)S=Object.assign(S,d)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ===== Design und Tabs ===== */
+const root=document.documentElement;
+try{const d=localStorage.getItem(KEY+'-design');if(d)root.dataset.design=d}catch(e){}
+$('design').addEventListener('click',()=>{const dunkel=getComputedStyle(root).colorScheme.includes('dark');root.dataset.design=dunkel?'hell':'dunkel';try{localStorage.setItem(KEY+'-design',root.dataset.design)}catch(e){}});
+const io=new IntersectionObserver(e=>$('navTitel').classList.toggle('sichtbar',!e[0].isIntersecting));io.observe($('titel'));
+const TABS=['netz','kreislauf','eingriffe'];
+function zeigeTab(t){if(!TABS.includes(t))t='netz';S.tab=t;save();TABS.forEach(x=>$('tab-'+x).hidden=x!==t);document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===t)));if(t==='netz')netz();if(t==='kreislauf')kreislauf();if(t==='eingriffe')eingriffe()}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{if(location.hash!=='#'+b.dataset.tab)location.hash=b.dataset.tab;else zeigeTab(b.dataset.tab)}));
+window.addEventListener('hashchange',()=>zeigeTab(location.hash.slice(1)));
+
+/* ===== Nahrungsnetz ===== */
+const breite=a=>a.n.length*8.3+28,H=36;
+function rand(a,dx,dy){const w=breite(a)/2+3,h=H/2+3;const t=Math.min(dx?w/Math.abs(dx):1e9,dy?h/Math.abs(dy):1e9);return [a.x+dx*t,a.y+dy*t]}
+function folgen(weg){
+  const e1={};
+  feinde(weg).forEach(p=>{e1[p]=(e1[p]||0)-1/nahrung(p).length});
+  nahrung(weg).forEach(q=>{if(art(q).r!=='t')e1[q]=(e1[q]||0)+1/Math.max(1,feinde(q).length)});
+  const e={...e1};
+  Object.entries(e1).forEach(([s,v])=>{
+    feinde(s).forEach(p=>{if(p!==weg)e[p]=(e[p]||0)+v*.5/nahrung(p).length});
+    nahrung(s).forEach(q=>{if(q!==weg&&art(q).r!=='t')e[q]=(e[q]||0)-v*.5/Math.max(1,feinde(q).length)});
+  });
+  delete e[weg];return {e,e1};
+}
+const stufe=v=>v<=-.6?'--':v<=-.15?'-':v>=.15?'+':'=';
+const ZEICHEN={'--':'↓↓','-':'↓','+':'↑','=':'≈'};
+const RICHTUNG=s=>s[0]==='-'?'-':s;
+function netz(){
+  document.querySelectorAll('[data-nm]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.nm===S.nm)));
+  const m=S.nm,sel=S.sel;let kanten='',knoten='',marken='';
+  const zeigeKante=(k,i)=>m==='erkunden'||m==='wenn'||(m==='pfeile'&&S.pf.gef.includes(i));
+  let fol=null;if(m==='wenn'&&S.wenn.weg&&S.wenn.auf)fol=folgen(S.wenn.weg).e;
+  KANTEN.forEach((k,i)=>{if(!zeigeKante(k,i))return;const a=art(k[0]),b=art(k[1]),dx=b.x-a.x,dy=b.y-a.y,[x1,y1]=rand(a,dx,dy),[x2,y2]=rand(b,-dx,-dy);
+    let c='kante',mk='mN';
+    if(m==='erkunden'&&sel){if(k[1]===sel){c+=' nahrung';mk='mF'}else if(k[0]===sel){c+=' feind';mk='mU'}else c+=' blass'}
+    if(m==='wenn'&&S.wenn.weg&&k.includes(S.wenn.weg))c+=' blass';
+    if(m==='pfeile'&&i===S.pf.letzte){c+=' neu';mk='mG'}
+    kanten+=`<line class="${c}" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" marker-end="url(#${mk})"/>`});
+  ARTEN.forEach(a=>{const w=breite(a);let c='knoten '+a.r;
+    if(m==='rollen'){c='knoten '+(S.ro.z[a.id]||'n');if(S.ro.sel===a.id)c+=' an';if(S.ro.gepr&&S.ro.z[a.id]&&S.ro.z[a.id]!==a.r)c+=' falsch'}
+    if(m==='erkunden'&&sel){if(sel===a.id)c+=' an';else if(!nahrung(sel).includes(a.id)&&!feinde(sel).includes(a.id))c+=' dunkel'}
+    if(m==='pfeile'&&S.pf.start===a.id)c+=' an';
+    if(m==='wenn'&&S.wenn.weg===a.id)c+=' weg';
+    knoten+=`<g class="${c}" data-art="${a.id}" tabindex="0" role="button" aria-label="${esc(a.n)}"><rect x="${(a.x-w/2).toFixed(1)}" y="${a.y-H/2}" width="${w.toFixed(1)}" height="${H}" rx="18"/><text x="${a.x}" y="${a.y+5}" text-anchor="middle">${esc(a.n)}</text></g>`;
+    if(m==='wenn'&&S.wenn.weg&&a.id!==S.wenn.weg&&a.r!=='t'){
+      const vh=S.wenn.vh[a.id],ist=fol?stufe(fol[a.id]||0):null;
+      const zeig=fol?ZEICHEN[ist]:vh?ZEICHEN[vh]:null;
+      if(zeig){const ok=fol&&vh?RICHTUNG(vh)===RICHTUNG(ist):null;const farbe=ist&&ist[0]==='-'?'var(--fehler)':ist==='+'?'var(--bibliothek)':'var(--text-2)';
+        marken+=`<g pointer-events="none"><circle cx="${(a.x+w/2-2).toFixed(1)}" cy="${a.y-H/2+1}" r="13" fill="var(--flaeche)" stroke="${fol?farbe:'var(--fokus)'}" stroke-width="2.5"/><text class="marke-f" x="${(a.x+w/2-2).toFixed(1)}" y="${a.y-H/2+6}" text-anchor="middle" fill="${fol?farbe:'var(--fokus)'}">${zeig}</text>${ok===false?`<text class="marke-f" x="${(a.x+w/2+16).toFixed(1)}" y="${a.y-H/2+6}" fill="var(--fehler)">✗</text>`:ok?`<text class="marke-f" x="${(a.x+w/2+16).toFixed(1)}" y="${a.y-H/2+6}" fill="var(--bibliothek)">✓</text>`:''}</g>`}
+    }});
+  const mk=(id,farbe)=>`<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="${farbe}"/></marker>`;
+  $('netz').innerHTML=`<defs>${mk('mN','var(--linie-stark)')}${mk('mF','var(--fokus)')}${mk('mU','var(--unterrichten)')}${mk('mG','var(--bibliothek)')}</defs>${kanten}${knoten}${marken}`;
+  $('legende').innerHTML=m==='rollen'?'<span class="chip">Ordne jeder Art eine Rolle zu. Die Farbe zeigt deine Zuordnung.</span>':`<span class="chip"><i style="background:var(--bibliothek-hell);border:2px solid var(--bibliothek)"></i>Produzent</span><span class="chip"><i style="background:var(--unterrichten-hell);border:2px solid var(--unterrichten)"></i>Konsument</span><span class="chip"><i style="background:var(--lernen-hell);border:2px solid var(--lernen)"></i>Destruent</span><span class="chip">Pfeil: „wird gefressen von“</span>`;
+  netzPanel();
+}
+function netzPanel(){
+  const P=$('netzPanel'),m=S.nm;
+  if(m==='erkunden'){const a=S.sel&&art(S.sel);
+    if(!a){P.innerHTML=`<span class="chip">Erkunden</span><h2>Ein Laubwald</h2><p>Jeder Pfeil bedeutet „wird gefressen von“. Er zeigt also, in welche Richtung Stoffe und Energie weitergegeben werden.</p><p>Tippe auf eine Art. Dann siehst du ihre <strong style="color:var(--fokus)">Nahrung</strong> und ihre <strong style="color:var(--unterrichten)">Fressfeinde</strong>.</p><div class="merk">Viele Nahrungsketten sind miteinander verknüpft. So entsteht ein <strong>Nahrungsnetz</strong>. Am Anfang jeder Kette stehen die Produzenten.</div>`;return}
+    const n=nahrung(a.id),fe=feinde(a.id);
+    P.innerHTML=`<span class="chip">${esc(ROLLEN[a.r][0])}</span><h2>${esc(a.n)}</h2><p>${esc(a.f)}</p>
+    ${a.r==='p'?'<p><strong>Nahrung:</strong> stellt sie selbst her (Fotosynthese).</p>':n.length?`<p><strong style="color:var(--fokus)">Nahrung:</strong> ${esc(liste(n))}</p>`:''}
+    <p><strong style="color:var(--unterrichten)">${a.r==='t'?'Wird genutzt von':'Fressfeinde'}:</strong> ${fe.length?esc(liste(fe)):'in diesem Netz keine'}</p>
+    ${a.r!=='t'?'<p class="klein">Wenn es stirbt, wird es zu totem Material und damit zur Nahrung der Destruenten.</p>':''}
+    <div class="zeile"><button class="knopf zweit klein" id="selAus">Auswahl aufheben</button></div>`;return}
+  if(m==='pfeile'){const P2=S.pf,ges=KANTEN.length;
+    P.innerHTML=`<span class="chip">Pfeile setzen</span><h2>Wer frisst wen?</h2><p>Tippe zuerst auf das <strong>Futter</strong> und dann auf den <strong>Fresser</strong>. Ist die Beziehung richtig, erscheint der Pfeil.</p>
+    <div class="index"><b>${P2.gef.length}</b><span class="klein">von ${ges} Pfeilen gefunden</span></div>
+    ${P2.start?`<p>Futter gewählt: <strong>${esc(art(P2.start).n)}</strong>. Wer frisst das?</p>`:''}
+    ${P2.msg?`<div class="rueck ${P2.msg.ok?'gut':'halb'}">${esc(P2.msg.t)}</div>`:''}
+    ${P2.gef.length===ges?'<div class="rueck gut"><strong>Alle Pfeile gefunden!</strong> Das ist das vollständige Nahrungsnetz dieses Modells.</div>':''}
+    <div class="zeile"><button class="knopf zweit klein" id="pfTipp">Tipp</button><button class="knopf leise klein" id="pfNeu">Von vorn</button></div>`;return}
+  if(m==='rollen'){const R=S.ro,fertig=ARTEN.every(a=>R.z[a.id]),falsch=ARTEN.filter(a=>R.z[a.id]&&R.z[a.id]!==a.r);
+    P.innerHTML=`<span class="chip">Rollen</span><h2>Produzent, Konsument oder Destruent?</h2><p>Tippe auf eine Art im Netz und dann auf ihre Rolle.</p>
+    ${R.sel?`<p>Ausgewählt: <strong>${esc(art(R.sel).n)}</strong></p>`:''}
+    <div class="rollen">${Object.entries(ROLLEN).map(([k,[n]])=>`<button data-rolle="${k}" style="background:${k==='p'?'var(--bibliothek-hell)':k==='k'?'var(--unterrichten-hell)':k==='d'?'var(--lernen-hell)':'var(--flaeche-2)'}" ${R.sel?'':'disabled'}>${n}</button>`).join('')}</div>
+    <div class="zeile"><button class="knopf" id="roPruefen">Prüfen</button><button class="knopf leise klein" id="roNeu">Von vorn</button></div>
+    ${R.gepr?(fertig&&!falsch.length?`<div class="rueck gut"><strong>Alles richtig.</strong></div>`:`<div class="rueck halb">${!fertig?'<p style="margin:0">Ordne zuerst allen Arten eine Rolle zu.</p>':''}${falsch.length?`<ul>${falsch.map(a=>`<li><strong>${esc(a.n)}</strong> ist ${a.r==='t'?'kein Lebewesen':'ein '+ROLLEN[a.r][0]}: ${esc(ROLLEN[a.r][1])}</li>`).join('')}</ul>`:''}</div>`):''}
+    <div class="merk">${Object.entries(ROLLEN).slice(0,3).map(([k,[n,t]])=>`<strong>${n}:</strong> ${t}`).join('<br>')}</div>`;return}
+  // Was wäre, wenn
+  const W=S.wenn;
+  if(!W.weg){P.innerHTML=`<span class="chip">Was wäre, wenn …?</span><h2>Eine Art verschwindet</h2><p>Tippe auf eine Art im Netz, die verschwinden soll. Zum Beispiel, weil sie krank wird oder gejagt wird.</p><div class="merk">Überlege dann zuerst selbst: Welche Arten werden mehr, welche weniger? Das ist eine Frage nach <strong>Ursache und Wirkung</strong>.</div>`;return}
+  const weg=art(W.weg),{e,e1}=folgen(W.weg),vh=Object.keys(W.vh);
+  if(!W.auf){P.innerHTML=`<span class="chip">Vorhersage</span><h2>Ohne ${esc(weg.n)}</h2><p>Tippe auf andere Arten, um deine Vorhersage einzutragen. Jedes Tippen wechselt: ↑ mehr, ↓ weniger, ≈ kaum Änderung.</p><p class="klein">${vh.length} Vorhersagen eingetragen.</p><div class="zeile"><button class="knopf" id="wAuf">Folgen anzeigen</button><button class="knopf leise klein" id="wNeu">Andere Art wählen</button></div>`;return}
+  const direkt=Object.keys(e1),indirekt=Object.keys(e).filter(k=>!(k in e1)&&stufe(e[k])!=='=');
+  const richtig=vh.filter(k=>RICHTUNG(W.vh[k])===RICHTUNG(stufe(e[k]||0))).length;
+  const zeileD=id=>{const a=art(id),s=stufe(e[id]);if(feinde(W.weg).includes(id)){const andere=nahrung(id).filter(x=>x!==W.weg);return `<li><strong>${esc(a.n)} ${ZEICHEN[s]}:</strong> verliert Nahrung. ${andere.length?'Es hat aber noch andere Nahrung: '+esc(liste(andere))+'.':'In diesem Netz hat es keine andere Nahrung.'}</li>`}
+    if(art(id).r==='t')return `<li><strong>${esc(a.n)} ${ZEICHEN[s]}:</strong> wird langsamer abgebaut und häuft sich an.</li>`;
+    return `<li><strong>${esc(a.n)} ${ZEICHEN[s]}:</strong> wird weniger gefressen und kann sich stärker vermehren.</li>`};
+  P.innerHTML=`<span class="chip">Folgen</span><h2>Ohne ${esc(weg.n)}</h2>
+  ${vh.length?`<div class="rueck ${richtig===vh.length?'gut':'halb'}">${richtig} von ${vh.length} Vorhersagen stimmen mit dem Modell überein.</div>`:''}
+  <h3>Direkte Folgen</h3>${direkt.length?`<ul>${direkt.map(zeileD).join('')}</ul>`:'<p>Keine direkten Folgen in diesem Netz.</p>'}
+  <h3>Indirekte Folgen</h3>${indirekt.length?`<ul>${indirekt.map(id=>`<li><strong>${esc(art(id).n)} ${ZEICHEN[stufe(e[id])]}</strong> über die Nahrungskette</li>`).join('')}</ul>`:'<p>Kaum indirekte Folgen.</p>'}
+  <div class="merk">Je mehr verschiedene Nahrung eine Art hat, desto besser kann sie den Verlust einer Beute ausgleichen. Darum ist ein Nahrungsnetz stabiler als eine einzelne Kette.</div>
+  <p class="klein">In der Natur wandern Tiere auch ab oder suchen neue Nahrung. Das Modell zeigt nur Tendenzen.</p>
+  <div class="zeile"><button class="knopf" id="wNeu">Andere Art wählen</button></div>`;
+}
+function netzKlick(id){
+  const m=S.nm;
+  if(m==='erkunden')S.sel=S.sel===id?null:id;
+  else if(m==='pfeile'){const P=S.pf;P.letzte=null;
+    if(!P.start){P.start=id;P.msg=null}
+    else if(P.start===id){P.start=null}
+    else{const i=KANTEN.findIndex(k=>k[0]===P.start&&k[1]===id),r=KANTEN.findIndex(k=>k[0]===id&&k[1]===P.start);
+      const a=art(P.start).n,b=art(id).n;
+      if(i>=0){if(!P.gef.includes(i))P.gef.push(i);P.letzte=i;P.msg={ok:true,t:art(P.start).r==='t'?`Richtig: ${b} nutzt ${a} als Nahrung.`:`Richtig: ${a} wird von ${b} gefressen.`}}
+      else if(r>=0)P.msg={ok:false,t:`Fast: Die Beziehung gibt es, aber andersherum. Tippe zuerst auf das Futter, dann auf den Fresser.`};
+      else P.msg={ok:false,t:art(id).r==='p'?`${b} ist ein Produzent. Pflanzen fressen keine anderen Lebewesen.`:`${b} frisst in diesem Netz kein${art(P.start).r==='p'?'e':''} ${a}.`};
+      P.start=null}}
+  else if(m==='rollen'){S.ro.sel=S.ro.sel===id?null:id}
+  else if(m==='wenn'){const W=S.wenn;
+    if(!W.weg){if(art(id).r==='t')return;W.weg=id;W.vh={};W.auf=false}
+    else if(!W.auf&&id!==W.weg&&art(id).r!=='t'){const reihe=['+','-','='],j=reihe.indexOf(W.vh[id]);if(j===2)delete W.vh[id];else W.vh[id]=reihe[j+1]}}
+  save();netz();
+}
+$('netz').addEventListener('click',e=>{const g=e.target.closest('[data-art]');if(g)netzKlick(g.dataset.art)});
+$('netz').addEventListener('keydown',e=>{const g=e.target.closest('[data-art]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();netzKlick(g.dataset.art)}});
+document.querySelectorAll('[data-nm]').forEach(b=>b.addEventListener('click',()=>{S.nm=b.dataset.nm;save();netz()}));
+$('netzPanel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='selAus')S.sel=null;
+  else if(b.id==='pfTipp'){const off=KANTEN.map((_,i)=>i).filter(i=>!S.pf.gef.includes(i));if(off.length){const i=off[Math.floor(Math.random()*off.length)],k=KANTEN[i];S.pf.msg={ok:true,t:`Tipp: Was frisst ${art(k[0]).n}? Schau dir die Arten weiter oben an.`}}}
+  else if(b.id==='pfNeu')S.pf={gef:[],start:null,msg:null};
+  else if(b.dataset.rolle&&S.ro.sel){S.ro.z[S.ro.sel]=b.dataset.rolle;S.ro.sel=null;S.ro.gepr=false}
+  else if(b.id==='roPruefen')S.ro.gepr=true;
+  else if(b.id==='roNeu')S.ro={z:{},sel:null,gepr:false};
+  else if(b.id==='wAuf')S.wenn.auf=true;
+  else if(b.id==='wNeu')S.wenn={weg:null,vh:{},auf:false};
+  else return;
+  save();netz();
+});
+
+/* ===== Stoffkreislauf ===== */
+const STATIONEN=[{id:'prod',n:['Produzenten'],x:300,y:78,farbe:'var(--bibliothek)',hell:'var(--bibliothek-hell)'},{id:'kons',n:['Konsumenten'],x:505,y:190,farbe:'var(--unterrichten)',hell:'var(--unterrichten-hell)'},{id:'tot',n:['Totes Material'],x:420,y:355,farbe:'var(--linie-stark)',hell:'var(--flaeche-2)'},{id:'dest',n:['Destruenten'],x:180,y:355,farbe:'var(--lernen)',hell:'var(--lernen-hell)'},{id:'anorg',n:['Mineralstoffe,','Wasser, CO₂'],x:95,y:190,farbe:'var(--interaktion)',hell:'var(--interaktion-hell)'}];
+const KZONEN=[['prod','Produzenten','stellen energiereiche Stoffe her'],['kons','Konsumenten','fressen andere Lebewesen'],['tot','Totes Material','Laub, Totholz, Kot, tote Tiere'],['dest','Destruenten','zersetzen totes Material'],['anorg','Mineralstoffe, Wasser, CO₂','in Boden und Luft'],['energie','Energie','fließt durch, kein Kreislauf']];
+const KKARTEN=[['Buche','prod'],['Waldkräuter','prod'],['Reh','kons'],['Fuchs','kons'],['Kohlmeise','kons'],['Herbstlaub','tot','Herbstlaub ist abgestorben. Es ist kein lebender Produzent mehr.'],['Totholz','tot'],['Kot von Tieren','tot'],['Regenwurm','dest'],['Pilze','dest','Pilze betreiben keine Fotosynthese. Sie zersetzen totes Material.'],['Bakterien','dest'],['Mineralstoffe','anorg'],['Kohlenstoffdioxid','anorg','Kohlenstoffdioxid ist ein Stoff. Er wird bei der Fotosynthese immer wieder verwendet.'],['Wasser','anorg'],['Sonnenlicht','energie','Sonnenlicht ist Energie, kein Stoff. Es wird nicht wiederverwendet.'],['Wärme','energie','Wärme ist Energie, die das Ökosystem verlässt.']];
+const KQUIZ=[{q:'Was passiert, wenn es im Wald keine Destruenten gäbe?',a:0,o:['Laub und tote Tiere würden sich anhäufen, und den Pflanzen würden die Mineralstoffe fehlen.','Die Pflanzen hätten mehr Mineralstoffe zur Verfügung.','Nichts, denn Destruenten sind für den Wald unwichtig.'],e:'Destruenten schließen den Kreislauf. Ohne sie blieben die Stoffe im toten Material gebunden.'},
+{q:'Warum spricht man bei Stoffen von einem Kreislauf, bei der Energie aber nicht?',a:1,o:['Weil Energie von den Destruenten wieder in Sonnenlicht verwandelt wird.','Weil Stoffe immer wieder verwendet werden, Energie aber als Wärme verloren geht und ständig als Sonnenlicht nachkommen muss.','Weil Stoffe verschwinden und Energie im Wald bleibt.'],e:'Energie fließt durch das Ökosystem: Sie kommt als Licht herein und geht als Wärme hinaus.'}];
+const kart=i=>KKARTEN[i];
+function kreisSvg(){
+  const pfeil=(a,b,bog)=>{const A=STATIONEN.find(s=>s.id===a),Bb=STATIONEN.find(s=>s.id===b),dx=Bb.x-A.x,dy=Bb.y-A.y,l=Math.hypot(dx,dy),ux=dx/l,uy=dy/l,x1=A.x+ux*62,y1=A.y+uy*62,x2=Bb.x-ux*66,y2=Bb.y-uy*66,mx=(x1+x2)/2-uy*bog,my=(y1+y2)/2+ux*bog;return `<path id="p-${a}-${b}" class="pfeil-s" d="M${x1.toFixed(1)} ${y1.toFixed(1)}Q${mx.toFixed(1)} ${my.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" marker-end="url(#kmk)"/>`};
+  const zahl=id=>Object.values(S.kr.z).filter(z=>z===id).length;
+  let h=`<defs><marker id="kmk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--text-2)"/></marker><marker id="kmw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--fehler)"/></marker><marker id="kms" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#e9a400"/></marker></defs>`;
+  h+=pfeil('prod','kons',-22)+pfeil('kons','tot',-22)+pfeil('tot','dest',-22)+pfeil('dest','anorg',-22)+pfeil('anorg','prod',-22)+pfeil('prod','tot',0);
+  h+=`<circle cx="540" cy="48" r="26" fill="#ffd34d" stroke="#e9a400" stroke-width="2"/>${[0,1,2,3,4,5,6,7].map(k=>{const w=k*Math.PI/4;return `<line x1="${540+Math.cos(w)*32}" y1="${48+Math.sin(w)*32}" x2="${540+Math.cos(w)*42}" y2="${48+Math.sin(w)*42}" stroke="#e9a400" stroke-width="3" stroke-linecap="round"/>`}).join('')}
+  <path id="sonne" d="M512 58Q430 70 364 76" fill="none" stroke="#e9a400" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#kms)"/><text x="545" y="102" text-anchor="middle" font-size="13" fill="var(--text-2)" font-weight="600">Sonnenlicht</text>`;
+  [['prod',300,8],['kons',590,140],['dest',90,420]].forEach(([id,x,y])=>{const s=STATIONEN.find(t=>t.id===id);h+=`<path id="w-${id}" d="M${s.x+(x-s.x)*.35} ${s.y+(y-s.y)*.35}Q${(s.x+x)/2+12} ${(s.y+y)/2-12} ${x} ${y}" fill="none" stroke="var(--fehler)" stroke-width="2.5" stroke-dasharray="3 5" marker-end="url(#kmw)" opacity=".8"/>`});
+  h+=`<text x="600" y="132" text-anchor="end" font-size="13" fill="var(--fehler)" font-weight="600">Wärme</text><text x="26" y="436" font-size="13" fill="var(--fehler)" font-weight="600">Wärme</text><text x="230" y="20" font-size="13" fill="var(--fehler)" font-weight="600">Wärme</text>`;
+  STATIONEN.forEach(s=>{h+=`<g class="station"><circle cx="${s.x}" cy="${s.y}" r="58" fill="${s.hell}" stroke="${s.farbe}"/>${s.n.map((t,i)=>`<text x="${s.x}" y="${s.y+5+(i-(s.n.length-1)/2)*18}" text-anchor="middle">${esc(t)}</text>`).join('')}<circle cx="${s.x+44}" cy="${s.y-44}" r="13" fill="var(--flaeche)" stroke="${s.farbe}" stroke-width="2"/><text class="zahl" x="${s.x+44}" y="${s.y-39}" text-anchor="middle" fill="var(--text)">${zahl(s.id)}</text></g>`});
+  h+=`<text x="300" y="${(78+355)/2+6}" text-anchor="middle" font-size="13" fill="var(--text-2)">Laub fällt</text><g id="kTeilchen"></g>`;
+  $('kreis').innerHTML=h;
+}
+function kreislauf(){
+  const K=S.kr;if(!K.reih)K.reih=mische(KKARTEN.map((_,i)=>i));
+  kreisSvg();
+  const karte=i=>{const z=K.z[i];let c='';if(K.gepr&&z)c=z===kart(i)[1]?'richtig':'falsch';return `<button class="karte-v ${c}" data-kk="${i}" aria-pressed="${K.sel===i}">${esc(kart(i)[0])}</button>`};
+  const offen=K.reih.filter(i=>!K.z[i]);
+  $('kStapel').innerHTML=offen.length?offen.map(karte).join(''):'<span class="klein">Alle Karten sind zugeordnet.</span>';
+  $('kZonen').innerHTML=KZONEN.map(([id,t,u])=>`<div class="zone ${K.sel!=null?'ziel':''}"><button data-kz="${id}"><b>${t}</b><span>${u}</span></button><div class="stapel">${K.reih.filter(i=>K.z[i]===id).map(karte).join('')}</div></div>`).join('');
+  let fb='';if(K.gepr){const alle=KKARTEN.every((_,i)=>K.z[i]),falsch=KKARTEN.map((k,i)=>[k,i]).filter(([k,i])=>K.z[i]&&K.z[i]!==k[1]);
+    if(alle&&!falsch.length){fb='<div class="rueck gut"><strong>Alles richtig!</strong> Im Bild oben siehst du jetzt, wie Stoffe kreisen und Energie hindurchfließt.</div>';K.fertig=true}
+    else fb=`<div class="rueck halb">${!alle?'<p style="margin:0">Ordne zuerst alle Karten zu.</p>':''}${falsch.length?`<ul>${falsch.map(([k])=>`<li><strong>${esc(k[0])}:</strong> ${esc(k[2]||'Gehört in „'+KZONEN.find(z=>z[0]===k[1])[1]+'“.')}</li>`).join('')}</ul>`:''}</div>`}
+  $('kFb').innerHTML=fb;
+  $('kPanel').innerHTML=`<span class="chip">Stoffkreislauf</span><h2>Stoffe kreisen, Energie fließt</h2>
+   <p>Pflanzen bauen aus Kohlenstoffdioxid, Wasser und Mineralstoffen energiereiche Stoffe auf. Tiere fressen Pflanzen oder andere Tiere. Alles, was stirbt oder ausgeschieden wird, zersetzen die Destruenten wieder zu Mineralstoffen.</p>
+   <div class="merk"><strong>Merke:</strong> Stoffe werden im Ökosystem immer wieder verwendet. Energie kommt als Sonnenlicht hinein und verlässt das Ökosystem als Wärme. Sie fließt nur hindurch.</div>
+   ${K.fertig?`<h3>Teste dich</h3>${KQUIZ.map((q,qi)=>{const a=K.quiz[qi];return `<p style="margin-top:1rem"><strong>${esc(q.q)}</strong></p><div class="optionen">${q.o.map((o,k)=>`<button data-kq="${qi}-${k}" class="${a!=null?(k===q.a?'richtig':k===a?'falsch':''):''}" ${a!=null?'disabled':''}>${esc(o)}</button>`).join('')}</div>${a!=null?`<p class="klein">${esc(q.e)}</p>`:''}`}).join('')}`:'<p class="klein">Wenn du alle Karten richtig sortiert hast, startet die Animation und es gibt zwei Fragen zum Weiterdenken.</p>'}`;
+  save();starteKreisAnimation();
+}
+let kAnim=null;
+function starteKreisAnimation(){
+  if(kAnim){cancelAnimationFrame(kAnim);kAnim=null}
+  const g=$('kTeilchen');if(!g||!S.kr.fertig)return;
+  const kreis=['p-prod-kons','p-kons-tot','p-tot-dest','p-dest-anorg','p-anorg-prod'].map(id=>$(id)),energie=[$('sonne'),$('p-prod-kons'),$('w-kons')];
+  const NS='http://www.w3.org/2000/svg',dots=[];
+  for(let i=0;i<10;i++){const c=document.createElementNS(NS,'circle');c.setAttribute('r','6');c.setAttribute('fill','var(--bibliothek)');c.setAttribute('stroke','#fff');c.setAttribute('stroke-width','1.5');g.appendChild(c);dots.push({c,t:i/10,bahn:kreis})}
+  for(let i=0;i<4;i++){const c=document.createElementNS(NS,'circle');c.setAttribute('r','5.5');c.setAttribute('fill','#f2b705');c.setAttribute('stroke','#fff');c.setAttribute('stroke-width','1.5');g.appendChild(c);dots.push({c,t:i/4,bahn:energie,energie:true})}
+  const lens=b=>b.map(p=>p.getTotalLength());
+  if(reduziert){dots.forEach(d=>{const L=lens(d.bahn),tot=L.reduce((a,b)=>a+b,0);let s=d.t*tot,k=0;while(s>L[k]){s-=L[k];k++}const p=d.bahn[k].getPointAtLength(s);d.c.setAttribute('cx',p.x);d.c.setAttribute('cy',p.y)});return}
+  let last=performance.now();
+  const step=now=>{const dt=(now-last)/1000;last=now;
+    dots.forEach(d=>{d.t=(d.t+dt*(d.energie?.09:.045))%1;const L=lens(d.bahn),tot=L.reduce((a,b)=>a+b,0);let s=d.t*tot,k=0;while(k<L.length-1&&s>L[k]){s-=L[k];k++}const p=d.bahn[k].getPointAtLength(Math.min(s,L[k]));d.c.setAttribute('cx',p.x.toFixed(1));d.c.setAttribute('cy',p.y.toFixed(1));
+      if(d.energie){const rot=k===2;d.c.setAttribute('fill',rot?'var(--fehler)':'#f2b705');d.c.setAttribute('opacity',rot?(1-s/L[k]).toFixed(2):'1')}});
+    if(S.tab==='kreislauf')kAnim=requestAnimationFrame(step);else kAnim=null};
+  kAnim=requestAnimationFrame(step);
+}
+$('tab-kreislauf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const K=S.kr;
+  if(b.dataset.kk!=null){const i=+b.dataset.kk;K.sel=K.sel===i?null:i}
+  else if(b.dataset.kz){if(K.sel==null)return;K.z[K.sel]=b.dataset.kz;K.sel=null;K.gepr=false}
+  else if(b.id==='kPruefen'){K.gepr=true;K.sel=null}
+  else if(b.id==='kLoesung'){KKARTEN.forEach((k,i)=>K.z[i]=k[1]);K.gepr=true;K.fertig=true}
+  else if(b.id==='kNeu'){S.kr={z:{},sel:null,gepr:false,reih:null,fertig:false,quiz:{}}}
+  else if(b.dataset.kq){const [q,k]=b.dataset.kq.split('-').map(Number);K.quiz[q]=k}
+  else return;
+  kreislauf();
+});
+
+/* ===== Eingriffe ===== */
+function modell(E){
+  const T=1-E.totholz/100,I=E.ins,W=E.wasch?1:0,K=E.kirsche?1:0;
+  const larve=100*T*(1-.5*I),pilze=100*(.3+.7*T),raupe=100*(1-.85*I),laufk=100*(1-.7*I)*(1-.25*(1-T));
+  const specht=100*Math.min(1,.35+.65*T)*(.4+.6*((larve+raupe)/200));
+  const meise=100*(.4+.6*specht/100)*(.3+.7*raupe/100)*(1-.35*W);
+  const kauz=100*(.5+.5*T)*(1-.1*W);
+  const igel=100*(.45+.55*laufk/100)*(1-.25*W);
+  const kraeuter=100*(1-.6*K);
+  const werte={larve,pilze,raupe,laufk,specht,meise,kauz,igel,kraeuter};
+  return {werte,index:Object.values(werte).reduce((a,b)=>a+b,0)/Object.keys(werte).length};
+}
+const GRUPPEN=[['larve','Holzkäfer'],['pilze','Holzpilze'],['raupe','Raupen'],['laufk','Laufkäfer'],['specht','Buntspecht'],['meise','Kohlmeise'],['kauz','Waldkauz'],['igel','Igel'],['kraeuter','Waldkräuter']];
+function szene(E,M){
+  const w=M.werte,T=1-E.totholz/100;let h=`<defs><linearGradient id="himmel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcefe6"/><stop offset="1" stop-color="#f4f8ef"/></linearGradient><linearGradient id="boden" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a6e47"/><stop offset="1" stop-color="#5f4a2f"/></linearGradient></defs><rect width="900" height="360" fill="url(#himmel)"/>`;
+  const baum=(x,s)=>`<rect x="${x-9*s}" y="${300-170*s}" width="${18*s}" height="${170*s}" fill="#8f8a80"/><ellipse cx="${x}" cy="${300-190*s}" rx="${75*s}" ry="${62*s}" fill="#4f8a35"/><ellipse cx="${x-30*s}" cy="${300-160*s}" rx="${50*s}" ry="${40*s}" fill="#5f9a3e"/><ellipse cx="${x+34*s}" cy="${300-165*s}" rx="${48*s}" ry="${38*s}" fill="#477f30"/>`;
+  [[90,1],[300,1.15],[560,1.05],[790,.95]].forEach(([x,s])=>h+=baum(x,s));
+  if(T>.35)h+=`<g><path d="M432 300L436 130L428 112M436 160L458 140M434 210L414 196" stroke="#7a6a58" stroke-width="12" stroke-linecap="round" fill="none"/><ellipse cx="437" cy="182" rx="5" ry="7" fill="#2a221a"/></g>`;
+  const logs=Math.round(T*4);for(let i=0;i<logs;i++){const x=[180,640,380,720][i];h+=`<g><rect x="${x}" y="${288-(i%2)*4}" width="${90-i*8}" height="16" rx="8" fill="#7d6448"/><ellipse cx="${x+90-i*8}" cy="${296-(i%2)*4}" rx="6" ry="8" fill="#b79a74"/><circle cx="${x+20}" cy="${286-(i%2)*4}" r="5" fill="#c98b3a"/><circle cx="${x+34}" cy="${287-(i%2)*4}" r="4" fill="#d6a14d"/></g>`}
+  h+=`<rect y="300" width="900" height="60" fill="url(#boden)"/>`;
+  const kr=Math.round(w.kraeuter/10);for(let i=0;i<kr;i++){const x=40+i*86+(i%2)*20;h+=`<g><path d="M${x} 300v-14M${x+8} 300v-10M${x-7} 300v-9" stroke="#4f8a35" stroke-width="3"/><circle cx="${x}" cy="284" r="4" fill="#fff"/><circle cx="${x+8}" cy="288" r="3.5" fill="#fff"/></g>`}
+  if(E.kirsche)[120,250,470,610,700,840].forEach((x,i)=>h+=`<ellipse cx="${x}" cy="${282-(i%2)*6}" rx="${46+(i%3)*8}" ry="28" fill="#2f5e22" opacity=".92"/><ellipse cx="${x+14}" cy="${270-(i%2)*6}" rx="${22+(i%3)*4}" ry="14" fill="#3a6f2b" opacity=".9"/>`);
+  if(w.specht>45&&T>.35)h+=`<g transform="translate(446 165)"><ellipse cx="0" cy="0" rx="8" ry="14" fill="#222"/><circle cx="0" cy="-14" r="7" fill="#222"/><path d="M5 -15L14 -14" stroke="#555" stroke-width="2.5"/><rect x="-3" y="-21" width="6" height="4" fill="#c4291f"/><ellipse cx="0" cy="8" rx="5" ry="4" fill="#c4291f"/></g>`;
+  const mz=Math.round(w.meise/20);for(let i=0;i<mz;i++){const x=[150,330,600,760,240][i],y=[95,70,85,110,130][i];h+=`<g transform="translate(${x} ${y})"><ellipse rx="9" ry="7" fill="#f2d046"/><circle cx="7" cy="-5" r="5" fill="#1d1d1d"/><circle cx="8" cy="-5" r="2" fill="#fff"/><path d="M-9 0L-17 -3L-16 3Z" fill="#3c5a7a"/></g>`}
+  if(E.wasch)h+=`<g transform="translate(560 286)"><ellipse rx="30" ry="15" fill="#7c7c7c"/><circle cx="30" cy="-8" r="12" fill="#8a8a8a"/><path d="M24 -10h14" stroke="#222" stroke-width="5"/><path d="M-28 -2q-26 -6 -32 6" stroke="#7c7c7c" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M-44 -4v8M-52 -2v8" stroke="#333" stroke-width="3"/></g>`;
+  if(w.igel>40)h+=`<g transform="translate(330 296)"><ellipse rx="18" ry="11" fill="#6b5338"/><circle cx="16" cy="2" r="5" fill="#a58a66"/></g>`;
+  if(E.ins>0)h+=`<rect width="900" height="300" fill="#c9d48a" opacity="${E.ins*.25}"/><text x="880" y="30" text-anchor="end" font-size="15" font-weight="700" fill="#5d5a20">Insektizid</text>`;
+  $('szene').innerHTML=h;
+}
+const BASIS=modell({totholz:0,ins:0,wasch:false,kirsche:false});
+function eingriffe(){
+  const E=S.ein,M=modell(E);
+  $('totholz').value=E.totholz;$('totholzWert').textContent=E.totholz+' %';
+  document.querySelectorAll('[data-ins]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.ins===E.ins)));
+  $('waschbaer').setAttribute('aria-checked',String(E.wasch));$('kirsche').setAttribute('aria-checked',String(E.kirsche));
+  szene(E,M);
+  const ketten=[];
+  if(E.totholz>=30)ketten.push(['Totholz entfernt','Holzkäfer-Larven und Holzpilze verlieren ihren Lebensraum. Der Buntspecht findet weniger Larven und weniger morsche Bäume für seine Bruthöhlen. Ohne Spechthöhlen fehlen auch der Kohlmeise und dem Waldkauz Brutplätze. Außerdem wird weniger totes Material zu Mineralstoffen zersetzt.']);
+  if(E.ins>0)ketten.push(['Insektizide','Raupen und Käfer sterben, auch nützliche Arten wie Laufkäfer. Dadurch finden Meisen, Spechte und Igel weniger Nahrung. Die Meise braucht für ihre Jungen besonders viele Raupen.']);
+  if(E.wasch)ketten.push(['Waschbär','Der Waschbär stammt aus Nordamerika (Neozoon). Er plündert Vogelnester in Baumhöhlen und frisst Kleintiere. Er hat bei uns kaum Fressfeinde.']);
+  if(E.kirsche)ketten.push(['Spätblühende Traubenkirsche','Sie stammt aus Nordamerika (Neophyt). Sie wächst schnell und dicht und beschattet den Waldboden. Heimische Waldkräuter bekommen zu wenig Licht.']);
+  const d=Math.round(M.index-BASIS.index);
+  $('ePanel').innerHTML=`<span class="chip">Artenvielfalt</span><h2>${d>-3?'Naturnaher Wald':d>-20?'Die Artenvielfalt nimmt ab':'Die Artenvielfalt ist stark verringert'}</h2>
+   <div class="index"><b>${Math.round(M.index)}</b><span class="klein">von 100 Punkten${d<0?` (${d} im Vergleich zum naturnahen Wald)`:''}</span></div>
+   <div class="balken">${GRUPPEN.map(([id,n])=>{const v=Math.round(M.werte[id]),c=v<45?'wenig':v<75?'mittel':'';return `<div class="bz"><span>${n}</span><span class="bahn"><i class="${c}" style="width:${v}%"></i></span><b>${v} %</b></div>`}).join('')}</div>
+   ${ketten.length?`<h3>Wirkungsketten</h3><ul>${ketten.map(([t,x])=>`<li><strong>${t}:</strong> ${esc(x)}</li>`).join('')}</ul>`:'<p style="margin-top:1rem">Verändere die Regler links und beobachte, welche Arten betroffen sind. Achte darauf, wie eine Ursache über mehrere Arten weiterwirkt.</p>'}
+   <div class="merk"><strong>Zum Nachdenken:</strong> Totholz liegen lassen, auf Insektizide verzichten, eingeschleppte Arten früh zurückdrängen. Was spricht jeweils dafür, was dagegen? Wer ist davon betroffen?</div>
+   <p class="klein">Die Werte zeigen nur Tendenzen eines vereinfachten Modells. 100 % entspricht dem naturnahen Wald.</p>`;
+}
+$('totholz').addEventListener('input',()=>{S.ein.totholz=+$('totholz').value;save();eingriffe()});
+document.querySelectorAll('[data-ins]').forEach(b=>b.addEventListener('click',()=>{S.ein.ins=+b.dataset.ins;save();eingriffe()}));
+$('waschbaer').addEventListener('click',()=>{S.ein.wasch=!S.ein.wasch;save();eingriffe()});
+$('kirsche').addEventListener('click',()=>{S.ein.kirsche=!S.ein.kirsche;save();eingriffe()});
+$('naturwald').addEventListener('click',()=>{S.ein={totholz:0,ins:0,wasch:false,kirsche:false};save();eingriffe()});
+
+zeigeTab(location.hash.slice(1)||S.tab);
+}
+</script>
+</body>
+</html>
