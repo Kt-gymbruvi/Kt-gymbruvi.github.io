@@ -868,6 +868,70 @@ textarea.w-eingabe {
   margin-top: 0.2rem;
   accent-color: var(--akzent);
 }
+/* Checkliste vor der Musterlösung (Aufgabentyp „begruendung“) */
+.selbstcheck {
+  margin-top: 1rem;
+  padding: 1rem;
+  border-radius: var(--radius);
+  background: var(--flaeche-2);
+}
+.selbstcheck-hilfe,
+.selbstcheck-rest {
+  margin: 0.25rem 0 0.75rem;
+  color: var(--text-2);
+  font-size: 0.9375rem;
+}
+.selbstcheck-liste {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+.selbstcheck-liste li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius);
+  background: var(--flaeche);
+  box-shadow: inset 4px 0 0 var(--haarlinie);
+}
+.selbstcheck-liste li.drin {
+  box-shadow: inset 4px 0 0 var(--akzent);
+}
+.selbstcheck-liste li.fehlt {
+  box-shadow: inset 4px 0 0 var(--fehler);
+}
+.selbstcheck-text {
+  flex: 1 1 14rem;
+}
+.selbstcheck-liste .segmente {
+  flex: none;
+}
+.selbstcheck-liste .segmente button {
+  min-height: 2.25rem;
+  padding: 0.2rem 0.8rem;
+}
+.selbstcheck-liste .segmente [aria-pressed='true'] {
+  background: var(--akzent);
+  color: var(--akzent-text);
+}
+.selbstcheck-ergebnis {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  background: var(--flaeche-2);
+}
+.selbstcheck-ergebnis p {
+  margin: 0 0 0.4rem;
+}
+.selbstcheck-ergebnis ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
 .fruehere-notiz {
   margin: 0 0 0.75rem;
   padding: 0.6rem 1rem;

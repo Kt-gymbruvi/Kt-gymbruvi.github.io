@@ -1057,8 +1057,9 @@
       weiterKnopf(k, ctx, s.weiter || 'Ich habe untersucht – weiter')
     },
 
-    /* Begründen und vergleichen: eigene Antwort schreiben, dann mit der Musterlösung vergleichen.
-       Die Antwort landet im Forschertagebuch (Gutachten). */
+    /* Begründen und vergleichen: eigene Antwort schreiben, sie anhand der Checkliste selbst prüfen (jeder Punkt
+       „steht drin“ oder „fehlt noch“, dabei darf ergänzt werden), erst dann erscheint die Musterlösung.
+       Die Antwort landet im Forschertagebuch (Gutachten). Die Einschätzung wird nicht gespeichert. */
     begruendung(k, s, ctx) {
       if (s.frage) k.append(el('p', { class: 'frage', html: s.frage }))
       const feld = el('textarea', { class: 'w-eingabe', 'aria-label': 'Deine Antwort', placeholder: s.platzhalter || 'Schreibe deine Antwort in ganzen Sätzen …' })
@@ -1068,57 +1069,129 @@
         speichern()
       })
       k.append(feld)
+      const kriterien = s.kriterien || []
+      const urteil = kriterien.map(() => null) // true = steht drin, false = fehlt noch
+
       const vergleich = () => {
         feld.readOnly = true
         k.append(
           el('p', { class: 'w-kleintitel', style: 'margin-top:1rem', text: 'Musterlösung' }),
           el('div', { class: 'merke', html: s.musterloesung })
         )
-        if (s.kriterien) {
-          k.append(el('p', { class: 'w-kleintitel', style: 'margin-top:1rem', text: 'Vergleiche: Was steht auch in deiner Antwort?' }))
-          k.append(el('ul', { class: 'kriterien' }, s.kriterien.map((t) => el('li', {}, el('label', {}, el('input', { type: 'checkbox' }), el('span', { html: t }))))))
+        if (ctx.erledigt) {
+          if (kriterien.length) {
+            k.append(el('p', { class: 'w-kleintitel', style: 'margin-top:1rem', text: 'Checkliste' }))
+            k.append(el('ul', { class: 'kriterien' }, kriterien.map((t) => el('li', {}, el('label', {}, el('input', { type: 'checkbox' }), el('span', { html: t }))))))
+          }
+          return
         }
-        if (!ctx.erledigt) {
-          k.append(el('p', { class: 'foerder-hinweis', text: 'Fehlt dir etwas Wichtiges? Ergänze es jetzt in deinem Tagebuch, bevor du weitergehst.' }))
-          const ergaenzen = el('button', {
-            class: 'w-knopf zweit',
-            type: 'button',
-            text: 'Antwort ergänzen',
-            onclick: () => {
-              feld.readOnly = false
-              feld.focus()
-              ergaenzen.remove()
-            },
-          })
-          const weiter = el('button', { class: 'w-knopf', type: 'button', onclick: () => {
-            zustand.tagebuch[ctx.schluessel] = feld.value
-            speichern()
-            ctx.fertig()
-          } }, 'Weiter', sym('weiter'))
-          k.append(el('div', { class: 'w-knopfzeile' }, weiter, ergaenzen))
-        }
+        if (kriterien.length) {
+          const drin = urteil.filter(Boolean).length
+          const fehlt = kriterien.filter((_, i) => urteil[i] === false)
+          k.append(
+            el(
+              'div',
+              { class: 'selbstcheck-ergebnis' },
+              el('p', { html: `<strong>Deine Einschätzung:</strong> ${drin} von ${kriterien.length} Punkten stehen in deiner Antwort.` }),
+              el('p', { text: 'Vergleiche jetzt mit der Musterlösung: Steht das, was du als „drin“ markiert hast, wirklich so klar und fachlich richtig da?' }),
+              fehlt.length ? el('p', { html: '<strong>Ergänze vor dem Weitergehen:</strong>' }) : null,
+              fehlt.length ? el('ul', {}, fehlt.map((t) => el('li', { html: t }))) : null
+            )
+          )
+        } else k.append(el('p', { class: 'foerder-hinweis', text: 'Fehlt dir etwas Wichtiges? Ergänze es jetzt in deinem Tagebuch, bevor du weitergehst.' }))
+        const ergaenzen = el('button', {
+          class: 'w-knopf zweit',
+          type: 'button',
+          text: 'Antwort ergänzen',
+          onclick: () => {
+            feld.readOnly = false
+            feld.focus()
+            ergaenzen.remove()
+          },
+        })
+        const weiter = el('button', { class: 'w-knopf', type: 'button', onclick: () => {
+          zustand.tagebuch[ctx.schluessel] = feld.value
+          speichern()
+          ctx.fertig()
+        } }, 'Weiter', sym('weiter'))
+        k.append(el('div', { class: 'w-knopfzeile' }, weiter, ergaenzen))
       }
       if (ctx.erledigt) {
         vergleich()
         return
       }
+
+      const zeigeMuster = () => {
+        zustand.tagebuch[ctx.schluessel] = feld.value
+        speichern()
+        k.querySelector(':scope > .rueckmeldung')?.remove()
+        zeile.remove()
+        check?.remove()
+        vergleich()
+      }
+
+      /* Checkliste: jeden Punkt selbst einschätzen, bevor die Musterlösung erscheint */
+      let check = null
+      const checkliste = () => {
+        const musterKnopf = el('button', { class: 'w-knopf', type: 'button', disabled: true, onclick: zeigeMuster }, 'Musterlösung zeigen')
+        const offenText = el('p', { class: 'selbstcheck-rest' })
+        const aktualisieren = () => {
+          const rest = urteil.filter((u) => u === null).length
+          musterKnopf.disabled = rest > 0
+          offenText.textContent = rest ? `Noch ${rest} ${rest === 1 ? 'Punkt' : 'Punkte'} einschätzen.` : 'Fehlt etwas? Ergänze es jetzt oben in deiner Antwort – danach siehst du die Musterlösung.'
+        }
+        check = el(
+          'div',
+          { class: 'selbstcheck' },
+          el('p', { class: 'w-kleintitel', text: 'Checkliste: Prüfe deine Antwort' }),
+          el('p', { class: 'selbstcheck-hilfe', text: 'Lies deine Antwort Punkt für Punkt durch. Markiere ehrlich – die Einschätzung bleibt bei dir. Was fehlt, kannst du oben noch ergänzen.' }),
+          el(
+            'ol',
+            { class: 'selbstcheck-liste' },
+            kriterien.map((t, i) => {
+              const knoepfe = [true, false].map((wert) =>
+                el('button', {
+                  type: 'button',
+                  'aria-pressed': 'false',
+                  text: wert ? 'steht drin' : 'fehlt noch',
+                  onclick: (e) => {
+                    urteil[i] = wert
+                    for (const b of e.currentTarget.parentNode.children) b.setAttribute('aria-pressed', String(b === e.currentTarget))
+                    e.currentTarget.closest('li').className = wert ? 'drin' : 'fehlt'
+                    aktualisieren()
+                  },
+                })
+              )
+              return el('li', {}, el('span', { class: 'selbstcheck-text', html: t }), el('span', { class: 'segmente', role: 'group', 'aria-label': 'Einschätzung' }, knoepfe))
+            })
+          ),
+          offenText,
+          el('div', { class: 'w-knopfzeile' }, musterKnopf)
+        )
+        aktualisieren()
+        k.append(check)
+        check.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+      }
+
       const mindestens = s.mindestens ?? 80
       const knopf = el('button', {
         class: 'w-knopf',
         type: 'button',
         onclick: () => {
           if (feld.value.trim().length < mindestens) {
-            rueckmeldung(k, false, 'Schreib zuerst deine eigene Antwort – mindestens zwei bis drei vollständige Sätze. Erst dann erscheint die Musterlösung.')
+            rueckmeldung(k, false, 'Schreib zuerst deine eigene Antwort – mindestens zwei bis drei vollständige Sätze. Erst dann geht es weiter.')
             feld.focus()
             return
           }
           zustand.tagebuch[ctx.schluessel] = feld.value
           speichern()
           k.querySelector(':scope > .rueckmeldung')?.remove()
-          zeile.remove()
-          vergleich()
+          if (kriterien.length) {
+            zeile.remove()
+            checkliste()
+          } else zeigeMuster()
         },
-      }, sym('stift'), 'Mit Musterlösung vergleichen')
+      }, sym('stift'), kriterien.length ? 'Antwort prüfen' : 'Mit Musterlösung vergleichen')
       const zeile = el('div', { class: 'w-knopfzeile' }, knopf)
       k.append(zeile)
     },
