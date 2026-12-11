@@ -75,7 +75,8 @@
 
   // ---------- Einstellungen (localStorage, ohne Namen) ----------
   // ordnung: Reihenfolge der Kacheln ('liste' = wie in der Klasse/eingetippt, 'vorname' = A–Z); tabelle: Ergebnisse nach 'platz' oder 'name'
-  const VORGABE = { quelle: 'nummern', anzahl: 20, art: 'lauf', zielRunden: 0, zeitlimit: 0, laenge: 0, sperre: 5, ton: true, alter: 0, klasseId: '', ordnung: 'liste', tabelle: 'platz' }
+  const VORGABE = { quelle: 'nummern', anzahl: 20, art: 'lauf', zielRunden: 0, zeitlimit: 0, laenge: 0, sperre: 5, ton: true, alter: 0, klasseId: '', ordnung: 'liste', tabelle: 'platz', vorlauf: 'regeln' }
+  // vorlauf (nur Shuttle-Run): 'regeln' = Regeln ansagen und 3-2-1, 'countdown' = nur 3-2-1, 'sofort' = Start ohne Ansage
   let einst = { ...VORGABE }
   try {
     const roh = JSON.parse(localStorage.getItem(SPEICHER_EINST) || 'null')
@@ -93,6 +94,7 @@
         klasseId: typeof roh.klasseId === 'string' ? roh.klasseId.slice(0, 64) : '',
         ordnung: roh.ordnung === 'vorname' ? 'vorname' : 'liste',
         tabelle: roh.tabelle === 'name' ? 'name' : 'platz',
+        vorlauf: ['regeln', 'countdown', 'sofort'].includes(roh.vorlauf) ? roh.vorlauf : VORGABE.vorlauf,
       }
     }
   } catch {
@@ -208,6 +210,7 @@
       namen: quelle === 'namen' ? t.namen : null,
       art: einst.art,
       alter: einst.art === 'shuttle' ? einst.alter : 0,
+      vorlauf: einst.art === 'shuttle' ? einst.vorlauf : 'sofort',
       zielRunden: einst.art === 'shuttle' ? 0 : einst.zielRunden,
       zeitlimit: einst.art === 'shuttle' ? 0 : Math.round(einst.zeitlimit * 60000),
       laenge: einst.art === 'shuttle' ? BAHN_M : einst.laenge,
@@ -247,6 +250,7 @@
     o.connect(g).connect(audio.destination)
     o.start(jetzt)
     o.stop(jetzt + dauer + 0.02)
+    return o
   }
   const klick = () => lauf && lauf.ton && piep(1400, 0.05, 0.12)
 
@@ -323,6 +327,7 @@
     $('sperre').value = einst.sperre
     $('ton').checked = einst.ton
     $('alter').value = einst.alter || ''
+    document.querySelectorAll('[data-vorlauf]').forEach((k) => k.setAttribute('aria-pressed', String(k.dataset.vorlauf === einst.vorlauf)))
     document.querySelectorAll('[data-art]').forEach((b) => (b.hidden = b.dataset.art !== einst.art))
     $('reihenfolge').hidden = einst.quelle === 'nummern'
     document.querySelectorAll('[data-ordnung]').forEach((k) => k.setAttribute('aria-pressed', String(k.dataset.ordnung === einst.ordnung)))
@@ -414,6 +419,13 @@
     zahlZeigen()
   })
   $('namen').addEventListener('input', zahlZeigen)
+  document.querySelectorAll('[data-vorlauf]').forEach((k) =>
+    k.addEventListener('click', () => {
+      einst.vorlauf = k.dataset.vorlauf
+      einstSpeichern()
+      einrichtenZeichnen()
+    }),
+  )
   document.querySelectorAll('[data-ordnung]').forEach((k) =>
     k.addEventListener('click', () => {
       einst.ordnung = k.dataset.ordnung
@@ -581,7 +593,7 @@
   function ausscheiden(i, t) {
     if (!laeuft()) {
       animieren(i, 'wackeln')
-      melden(lauf.ende ? 'Der Test ist beendet.' : 'Erst „Start“ drücken.')
+      melden(lauf.ende ? 'Der Test ist beendet.' : vorlauf ? 'Gleich geht es los.' : 'Erst „Start“ drücken.')
       return
     }
     const l = lauf.laeufer[i]
@@ -652,18 +664,126 @@
     if (lauf.zielRunden && alleFertig()) beenden(Date.now(), 'alle')
   }
 
-  function starten() {
+  /** startet die Uhr; nach dem Countdown mit dem Zeitpunkt des „Los“-Pieps (der ist dann schon eingeplant) */
+  function starten(zeitpunkt) {
     tonVorbereiten()
-    lauf.start = Date.now()
+    const nachCountdown = zeitpunkt != null
+    lauf.start = nachCountdown ? zeitpunkt : Date.now()
     lauf.ende = null
     lauf.endeGrund = null
     naechstesSignal = 0
-    piep(1046, 0.25, 0.35)
-    if (istShuttle()) stufeAnsagen(1)
+    if (!nachCountdown) piep(1046, 0.25, 0.35)
+    if (istShuttle() && !nachCountdown) stufeAnsagen(1)
     wachHalten(true)
     leisteZeichnen()
     alleZeichnen()
     laufSpeichern()
+  }
+
+  // ---------- Shuttle-Run: Ansage der Regeln und Countdown vor dem Start ----------
+  // Sprachausgabe des Geräts (deutsche Stimme), Pieps auf der Audio-Uhr. Die Uhr startet genau mit dem „Los“-Piep.
+  const REGELN = [
+    'Shuttle-Run.',
+    'Ihr lauft zwanzig Meter hin und her.',
+    'Bei jedem Piep müsst ihr an der Linie sein und dann sofort zur anderen Seite loslaufen.',
+    'Wer zu früh an der Linie ist, wartet dort auf den nächsten Piep.',
+    'Jede Minute wird es etwas schneller. Dann hört ihr drei Pieps und die neue Stufe.',
+    'Wer die Linie nicht mehr rechtzeitig erreicht, hört auf und geht zur Seite.',
+  ]
+  let vorlauf = null // { uhren: [], toene: [], anzeige: '' } während Ansage oder Countdown
+
+  function sprechen(text) {
+    return new Promise((fertig) => {
+      if (!('speechSynthesis' in window)) return fertig()
+      let erledigt = false
+      const ende = () => {
+        if (!erledigt) {
+          erledigt = true
+          fertig()
+        }
+      }
+      try {
+        const u = new SpeechSynthesisUtterance(text)
+        u.lang = 'de-DE'
+        u.rate = 1
+        u.onend = ende
+        u.onerror = ende
+        speechSynthesis.speak(u)
+      } catch {
+        return ende()
+      }
+      // Notfalls weiter, falls der Browser das Ende nicht meldet (etwa 9 Zeichen je Sekunde)
+      if (vorlauf) vorlauf.uhren.push(setTimeout(ende, 2500 + text.length * 110))
+    })
+  }
+  const warten = (ms) => new Promise((weiter) => (vorlauf ? vorlauf.uhren.push(setTimeout(weiter, ms)) : weiter()))
+
+  async function vorlaufStarten() {
+    tonVorbereiten()
+    vorlauf = { uhren: [], toene: [], anzeige: '' }
+    const meins = vorlauf
+    try {
+      if ('speechSynthesis' in window) speechSynthesis.cancel()
+    } catch {
+      /* egal */
+    }
+    meins.anzeige = lauf.vorlauf === 'regeln' ? 'Regeln' : 'Achtung'
+    leisteZeichnen()
+    if (lauf.vorlauf === 'regeln') {
+      for (const satz of REGELN) {
+        await sprechen(satz)
+        if (vorlauf !== meins) return
+        await warten(250)
+        if (vorlauf !== meins) return
+      }
+    }
+    meins.anzeige = 'Achtung'
+    await sprechen('Achtung. Auf Los geht’s los.')
+    if (vorlauf !== meins) return
+    await warten(500)
+    if (vorlauf !== meins) return
+    // 3 – 2 – 1 – Los: Pieps genau im Sekundentakt auf der Audio-Uhr, Ansage und Anzeige dazu
+    const beginn = Date.now()
+    ;[3, 2, 1].forEach((n, k) => {
+      const o = piep(880, 0.15, 0.4, k)
+      if (o) meins.toene.push(o)
+      meins.uhren.push(
+        setTimeout(() => {
+          meins.anzeige = String(n)
+          sprechen(['Drei', 'Zwei', 'Eins'][k])
+        }, k * 1000),
+      )
+    })
+    const los = piep(1318, 0.45, 0.55, 3)
+    if (los) meins.toene.push(los)
+    meins.uhren.push(
+      setTimeout(() => {
+        if (vorlauf !== meins) return
+        vorlauf = null
+        sprechen('Los!')
+        starten(beginn + 3000)
+      }, 3000),
+    )
+  }
+
+  function vorlaufAbbrechen() {
+    if (!vorlauf) return
+    vorlauf.uhren.forEach(clearTimeout)
+    vorlauf.toene.forEach((o) => {
+      try {
+        o.stop()
+      } catch {
+        /* schon vorbei */
+      }
+    })
+    vorlauf = null
+    try {
+      speechSynthesis.cancel()
+    } catch {
+      /* egal */
+    }
+    leisteZeichnen()
+    melden('Start abgebrochen.')
   }
 
   function beenden(zeitpunkt, grund) {
@@ -722,7 +842,10 @@
     clearTimeout(beendenSicher)
     beendenSicher = null
     start.classList.remove('sicher')
-    if (lauf.start == null) {
+    if (lauf.start == null && vorlauf) {
+      start.textContent = 'Abbrechen'
+      start.classList.add('stopp')
+    } else if (lauf.start == null) {
       start.textContent = 'Start'
       start.classList.remove('stopp')
     } else if (laeuft()) {
@@ -733,7 +856,7 @@
       start.classList.remove('stopp')
     }
     start.hidden = lauf.start != null && !laeuft()
-    $('zum-einrichten').disabled = laeuft()
+    $('zum-einrichten').disabled = laeuft() || !!vorlauf
     $('zu-ergebnissen').classList.toggle('wichtig', lauf.ende != null)
     $('rueckgaengig').disabled = !lauf.verlauf.length
     infoBasis = laufBeschreibung()
@@ -755,7 +878,8 @@
   function uhrZeichnen() {
     if (!lauf) return
     const ms = vergangen()
-    $('hauptzeit').textContent = zeit(ms)
+    $('hauptzeit').textContent = vorlauf ? vorlauf.anzeige : zeit(ms)
+    $('hauptzeit').classList.toggle('vorlauf', !!vorlauf)
     $('hauptzeit').classList.toggle('vorbei', lauf.ende != null)
     let info = infoBasis
     if (lauf.zielRunden) {
@@ -788,7 +912,8 @@
 
   $('start').addEventListener('click', () => {
     if (!lauf) return
-    if (lauf.start == null) return starten()
+    if (vorlauf) return vorlaufAbbrechen()
+    if (lauf.start == null) return istShuttle() && lauf.vorlauf && lauf.vorlauf !== 'sofort' ? vorlaufStarten() : starten()
     if (!laeuft()) return
     // Beenden braucht einen zweiten Tipp (kein versehentliches Stoppen)
     const start = $('start')
@@ -802,7 +927,7 @@
   })
   $('rueckgaengig').addEventListener('click', rueckgaengig)
   $('zum-einrichten').addEventListener('click', () => {
-    if (laeuft()) return
+    if (laeuft() || vorlauf) return
     if (lauf && lauf.start != null && !confirm('Zurück zum Einrichten? Die Zeiten dieses Laufs werden verworfen.')) return
     lauf = null
     laufVergessen()

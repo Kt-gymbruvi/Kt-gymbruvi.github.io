@@ -70,6 +70,19 @@ body {
   color: var(--text-2);
   text-decoration: line-through;
 }
+.vorlauf-wahl {
+  display: flex;
+  max-width: 100%;
+}
+.vorlauf-wahl button {
+  padding-inline: 0.6rem;
+}
+.vorlauf-text {
+  margin: 0.4rem 0 1rem;
+}
+.hauptzeit.vorlauf {
+  font-weight: var(--gewicht-betont); /* Ansage/Countdown statt Zeit; Orange wäre auf Weiß zu kontrastarm */
+}
 .reihenfolge[hidden] {
   display: none;
 }
