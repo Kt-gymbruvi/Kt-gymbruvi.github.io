@@ -70,6 +70,9 @@ body {
   color: var(--text-2);
   text-decoration: line-through;
 }
+.reihenfolge[hidden] {
+  display: none;
+}
 .laeufer-zahl {
   margin: 1rem 0 0;
   color: var(--text-2);
@@ -590,7 +593,19 @@ body.ist-messen .werkzeug-kopf {
   font-weight: 400;
 }
 @media print {
-  .wertung {
+  .wertung,
+  .tabelle-ordnung {
     display: none !important;
   }
+}
+
+/* Sortierung der Ergebnistabelle: nach Platz oder nach Vorname */
+.tabelle-ordnung {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+  font-size: 0.9375rem;
+  font-weight: var(--gewicht-betont);
 }

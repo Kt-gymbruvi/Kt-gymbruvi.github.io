@@ -74,7 +74,8 @@
   }
 
   // ---------- Einstellungen (localStorage, ohne Namen) ----------
-  const VORGABE = { quelle: 'nummern', anzahl: 20, art: 'lauf', zielRunden: 0, zeitlimit: 0, laenge: 0, sperre: 5, ton: true, alter: 0, klasseId: '' }
+  // ordnung: Reihenfolge der Kacheln ('liste' = wie in der Klasse/eingetippt, 'vorname' = A–Z); tabelle: Ergebnisse nach 'platz' oder 'name'
+  const VORGABE = { quelle: 'nummern', anzahl: 20, art: 'lauf', zielRunden: 0, zeitlimit: 0, laenge: 0, sperre: 5, ton: true, alter: 0, klasseId: '', ordnung: 'liste', tabelle: 'platz' }
   let einst = { ...VORGABE }
   try {
     const roh = JSON.parse(localStorage.getItem(SPEICHER_EINST) || 'null')
@@ -90,6 +91,8 @@
         sperre: zahl(roh.sperre, 0, 60, VORGABE.sperre),
         ton: roh.ton !== false,
         klasseId: typeof roh.klasseId === 'string' ? roh.klasseId.slice(0, 64) : '',
+        ordnung: roh.ordnung === 'vorname' ? 'vorname' : 'liste',
+        tabelle: roh.tabelle === 'name' ? 'name' : 'platz',
       }
     }
   } catch {
@@ -123,6 +126,14 @@
     }
     return ergebnis
   }
+
+  // ---------- Sortieren nach Vorname (deutsche Reihenfolge: Ä wie A, Groß/klein egal, „Nr. 2“ vor „Nr. 10“) ----------
+  const ABC = new Intl.Collator('de', { sensitivity: 'base', numeric: true })
+  /** Schülerinnen und Schüler nach Vorname, dann Nachname */
+  const nachVorname = (schueler) =>
+    schueler.slice().sort((a, b) => ABC.compare(a.vorname || a.nachname, b.vorname || b.nachname) || ABC.compare(a.nachname, b.nachname))
+  /** Eingetippte Namen: nach dem ganzen Text (beginnt mit dem Vornamen) */
+  const textNachVorname = (liste) => liste.slice().sort(ABC.compare)
 
   let lehrkraft = false // angemeldet: Klassen und Notenpunkte (Shuttle-Run) sichtbar
   async function klassenLaden() {
@@ -173,7 +184,8 @@
       const k = gewaehlteKlasse()
       if (!k) return null
       const anzeige = anzeigeNamen(k.schueler)
-      const dabei = k.schueler.filter((s) => !fehlen.has(s.id)).slice(0, MAX)
+      const reihe = einst.ordnung === 'vorname' ? nachVorname(k.schueler) : k.schueler
+      const dabei = reihe.filter((s) => !fehlen.has(s.id)).slice(0, MAX)
       return { ids: dabei.map((s) => s.id), namen: dabei.map((s) => anzeige.get(s.id)) }
     }
     if (einst.quelle === 'namen') {
@@ -182,7 +194,7 @@
         .map((z) => z.trim().slice(0, 40))
         .filter(Boolean)
         .slice(0, MAX)
-      return liste.length ? { namen: liste } : null
+      return liste.length ? { namen: einst.ordnung === 'vorname' ? textNachVorname(liste) : liste } : null
     }
     return { namen: Array.from({ length: einst.anzahl }, (_, i) => String(i + 1)) }
   }
@@ -312,6 +324,8 @@
     $('ton').checked = einst.ton
     $('alter').value = einst.alter || ''
     document.querySelectorAll('[data-art]').forEach((b) => (b.hidden = b.dataset.art !== einst.art))
+    $('reihenfolge').hidden = einst.quelle === 'nummern'
+    document.querySelectorAll('[data-ordnung]').forEach((k) => k.setAttribute('aria-pressed', String(k.dataset.ordnung === einst.ordnung)))
     vorlageMarkieren()
     klassenwahlZeichnen()
     zahlZeigen()
@@ -333,7 +347,7 @@
     $('fehlen').hidden = !k
     if (!k) return
     const anzeige = anzeigeNamen(k.schueler)
-    k.schueler.forEach((s) => {
+    ;(einst.ordnung === 'vorname' ? nachVorname(k.schueler) : k.schueler).forEach((s) => {
       const b = el('button', null, anzeige.get(s.id))
       b.type = 'button'
       b.setAttribute('aria-pressed', String(fehlen.has(s.id)))
@@ -400,6 +414,13 @@
     zahlZeigen()
   })
   $('namen').addEventListener('input', zahlZeigen)
+  document.querySelectorAll('[data-ordnung]').forEach((k) =>
+    k.addEventListener('click', () => {
+      einst.ordnung = k.dataset.ordnung
+      einstSpeichern()
+      einrichtenZeichnen()
+    }),
+  )
   document.querySelectorAll('[data-vorlage]').forEach((k) =>
     k.addEventListener('click', () => {
       Object.assign(einst, VORLAGEN[k.dataset.vorlage])
@@ -989,6 +1010,22 @@
     return zeilen.map((z) => ({ ...z, platz: z.l.raus ? null : ++platz }))
   }
 
+  /** Vollständiger Name zum Sortieren: bei Klassen Vorname + Nachname, sonst der angezeigte Name */
+  function sortierName(i) {
+    if (lauf.quelle === 'klasse' && Array.isArray(lauf.ids)) {
+      const k = klassen.find((x) => x.id === lauf.klasseId)
+      const s = k && k.schueler.find((x) => x.id === lauf.ids[i])
+      if (s) return [s.vorname || s.nachname, s.nachname].filter(Boolean).join(' ')
+    }
+    return String(namen[i] ?? '')
+  }
+  /** Zeilen der Ergebnistabelle: Rangliste, auf Wunsch nach Vorname (bzw. Nummer) geordnet; der Platz bleibt erhalten */
+  function tabellenZeilen() {
+    const zeilen = rangliste()
+    if (einst.tabelle !== 'name') return zeilen
+    return zeilen.sort((a, b) => ABC.compare(sortierName(a.i), sortierName(b.i)) || a.i - b.i)
+  }
+
   /** Notenpunkte-Tabelle für den Shuttle-Run: 'LK', '5'…'11' oder '' (keine). Nur angemeldet.
       Ohne eigene Wahl: Jahrgang der gewählten Klasse, falls 5–11. */
   function wertungStufe() {
@@ -1005,7 +1042,7 @@
     const kopf = ['Platz', 'Name', 'Stufe', 'Bahn', 'Bahnen', 'Strecke (m)', 'Zeit']
     if (mitVo2) kopf.push('VO2max geschätzt (ml/kg/min)')
     if (stufe) kopf.push('NP (m)', 'NP (w)')
-    const zeilen = rangliste().map((z) => {
+    const zeilen = tabellenZeilen().map((z) => {
       const st = standNach(z.l.bahnen)
       const reihe = [z.platz, anzeigeName(z.i), st.stufe, st.bahn, z.l.bahnen, z.l.bahnen * BAHN_M, z.l.ziel != null ? zeit(z.l.ziel) : '–']
       if (mitVo2) reihe.push(komma(vo2max(z.l.bahnen, lauf.alter)))
@@ -1025,7 +1062,7 @@
     if (mitStrecke) kopf.push('Strecke (m)')
     kopf.push('Zeit', 'Schnitt je Runde', 'Beste Runde')
     for (let r = 1; r <= maxRunden; r++) kopf.push('Runde ' + r)
-    const zeilen = rangliste().map((z) => {
+    const zeilen = tabellenZeilen().map((z) => {
       const rz = rundenzeiten(z.l)
       const reihe = [z.platz ?? '–', anzeigeName(z.i), z.l.runden.length]
       if (mitRest) reihe.push(z.l.rest || 0)
@@ -1047,6 +1084,8 @@
     const stufe = istShuttle() ? wertungStufe() : ''
     $('wertung-feld').hidden = !(istShuttle() && lehrkraft)
     $('wertung').value = stufe
+    $('tabelle-name').textContent = lauf.quelle === 'nummern' ? 'Nummer' : 'Vorname'
+    document.querySelectorAll('[data-tabelle]').forEach((k) => k.setAttribute('aria-pressed', String(k.dataset.tabelle === einst.tabelle)))
     if (istShuttle()) {
       const { kopf, zeilen } = shuttleDaten()
       const tr = el('tr')
@@ -1072,6 +1111,13 @@
         ? ` · Notenpunkte: Vorschlag Version A, nicht amtlich, ${stufe === 'LK' ? 'Original-Tabelle' : 'für Klasse ' + stufe + ' hochgerechnet'}`
         : '')
   }
+  document.querySelectorAll('[data-tabelle]').forEach((k) =>
+    k.addEventListener('click', () => {
+      einst.tabelle = k.dataset.tabelle
+      einstSpeichern()
+      if (lauf) ergebnisZeichnen()
+    }),
+  )
   $('wertung').addEventListener('change', (e) => {
     if (!lauf) return
     lauf.wertung = e.target.value
@@ -1091,7 +1137,7 @@
     const thead = el('thead')
     thead.append(kopf)
     const tbody = el('tbody')
-    rangliste().forEach((z) => {
+    tabellenZeilen().forEach((z) => {
       const tr = el('tr', z.l.raus ? 'raus' : '')
       const rz = rundenzeiten(z.l)
       tr.append(el('td', 'zahl', z.platz ? z.platz + '.' : '–'), el('td', 'name', anzeigeName(z.i)), el('td', 'zahl', String(z.l.runden.length)))

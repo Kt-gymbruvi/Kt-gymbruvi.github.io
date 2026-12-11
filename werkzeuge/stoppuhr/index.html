@@ -54,6 +54,13 @@
             <small>Die Namen bleiben nur in diesem Tab und verschwinden, wenn du ihn schließt.</small>
           </label>
         </div>
+        <div id="reihenfolge" class="reihenfolge" hidden>
+          <p class="feld-titel">Reihenfolge der Kacheln</p>
+          <div class="segmente" role="group" aria-label="Reihenfolge der Kacheln">
+            <button type="button" data-ordnung="liste">Wie in der Liste</button>
+            <button type="button" data-ordnung="vorname">Vorname A–Z</button>
+          </div>
+        </div>
         <p id="laeufer-zahl" class="laeufer-zahl"></p>
       </section>
 
@@ -155,6 +162,13 @@
               <option value="11">Klasse 11 (hochgerechnet)</option>
             </select>
           </label>
+          <div class="tabelle-ordnung">
+            <span>Sortiert nach</span>
+            <div class="segmente" role="group" aria-label="Tabelle sortieren nach">
+              <button type="button" data-tabelle="platz">Platz</button>
+              <button type="button" data-tabelle="name" id="tabelle-name">Vorname</button>
+            </div>
+          </div>
         </div>
         <div class="knopf-reihe">
           <button id="zur-uhr-zurueck" class="knopf zweit" type="button">‹ Zur Stoppuhr</button>
