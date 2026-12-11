@@ -182,6 +182,7 @@
           <button id="kopieren" class="knopf zweit" type="button">Kopieren</button>
           <button id="csv" class="knopf zweit" type="button">Als Tabelle (CSV)</button>
           <button id="drucken" class="knopf zweit" type="button">Drucken</button>
+          <button id="auf-tafel" class="knopf zweit" type="button" hidden>Auf die Tafel</button>
           <button id="neuer-lauf" class="knopf" type="button">Neuer Lauf</button>
         </div>
       </div>
@@ -203,12 +204,40 @@
       </div>
     </dialog>
 
+    <dialog id="tafel-fenster" class="schmal" aria-labelledby="tafel-titel">
+      <h2 id="tafel-titel">Ergebnis auf die Tafel</h2>
+      <p id="tafel-text"></p>
+      <p class="hinweis">
+        Auf der Tafel <b>lange drücken</b> (am PC Rechtsklick) und <b>Einfügen</b> wählen – oder Strg + V.
+        Notenpunkte und VO₂max kommen nicht mit; die Tabelle lässt sich dort wie jede Tabelle ändern.
+      </p>
+      <div class="menue-knoepfe">
+        <a id="tafel-los" class="knopf" href="/Lehrraum/#/tafel">Zur Tafel</a>
+        <button id="tafel-zu" class="knopf leise" type="button">Abbrechen</button>
+      </div>
+    </dialog>
+
+    <dialog id="druck-fenster" class="schmal" aria-labelledby="druck-titel">
+      <h2 id="druck-titel">Kein Druckfenster?</h2>
+      <p>Dieses Gerät hat das Druckfenster nicht geöffnet.</p>
+      <ul class="druck-tipps">
+        <li>Als App vom Home-Bildschirm geöffnet? Dort bietet das iPad oft kein Drucken an – die Ergebnisse
+          <b>kopieren</b>, als <b>CSV</b> sichern oder <b>auf die Tafel</b> legen und von dort als PDF sichern.</li>
+        <li>In Safari: oben <b>Teilen › Drucken</b> (dort auch „Als PDF sichern“).</li>
+      </ul>
+      <div class="menue-knoepfe">
+        <button id="druck-nochmal" class="knopf" type="button">Nochmal drucken</button>
+        <button id="druck-zu" class="knopf leise" type="button">Schließen</button>
+      </div>
+    </dialog>
+
     <div id="meldung" class="meldung" role="status" aria-live="polite"></div>
 
     <script src="../../gemeinsam/symbole.js"></script>
     <script src="../../gemeinsam/sitzung.js"></script>
     <script src="../../gemeinsam/klassen.js"></script>
     <script src="../werkzeug.js"></script>
+    <script src="../../gemeinsam/tafelablage.js"></script>
     <script src="wertung.js"></script>
     <script src="stoppuhr.js"></script>
   </body>

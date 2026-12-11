@@ -573,13 +573,52 @@ body.ist-messen .werkzeug-kopf {
   .meldung {
     display: none !important;
   }
+  /* Nur die Ergebnisse aufs Papier, schwarz auf weiß (auch im dunklen Modus), über mehrere Seiten */
+  #einrichten,
+  #messen,
+  dialog {
+    display: none !important;
+  }
+  .ergebnis {
+    width: auto;
+    padding: 0;
+  }
+  .ergebnis,
+  .ergebnis .hinweis,
+  .ergebnis-tabelle th,
+  .ergebnis-tabelle td {
+    color: inherit;
+  }
   .tabelle-huelle {
+    overflow: visible; /* Safari druckt sonst nur den Ausschnitt */
     border: 0;
+    border-radius: 0;
+    background: none;
     box-shadow: none;
+  }
+  .ergebnis-tabelle tr {
+    break-inside: avoid;
+  }
+  .ergebnis-tabelle th,
+  .ergebnis-tabelle td {
+    padding-block: 0.3rem;
   }
   .ergebnis-tabelle input {
     background: transparent;
+    color: inherit;
   }
+}
+.druck-tipps {
+  margin: 0 0 1rem;
+  text-align: left;
+  padding-left: 1.2rem;
+  color: var(--text-2);
+}
+.druck-tipps li + li {
+  margin-top: 0.5rem;
+}
+#tafel-los {
+  text-decoration: none;
 }
 
 /* Notenpunkte (Shuttle-Run, nur angemeldet) */

@@ -1208,6 +1208,7 @@
     tab.textContent = ''
     const stufe = istShuttle() ? wertungStufe() : ''
     $('wertung-feld').hidden = !(istShuttle() && lehrkraft)
+    $('auf-tafel').hidden = !laufKlasse()
     $('wertung').value = stufe
     $('tabelle-name').textContent = lauf.quelle === 'nummern' ? 'Nummer' : 'Vorname'
     document.querySelectorAll('[data-tabelle]').forEach((k) => k.setAttribute('aria-pressed', String(k.dataset.tabelle === einst.tabelle)))
@@ -1332,7 +1333,78 @@
     a.remove()
     setTimeout(() => URL.revokeObjectURL(a.href), 4000)
   })
-  $('drucken').addEventListener('click', () => window.print())
+  // Drucken. Im Vollbild öffnet Safari kein Druckfenster – vorher verlassen. Öffnet sich trotzdem keins (z. B. als App
+  // vom Home-Bildschirm des iPads), erklärt ein Fenster die Auswege.
+  let druckOffen = false
+  window.addEventListener('beforeprint', () => (druckOffen = true))
+  if (window.matchMedia) {
+    const m = window.matchMedia('print')
+    const merke = (e) => e.matches && (druckOffen = true)
+    if (m.addEventListener) m.addEventListener('change', merke)
+    else if (m.addListener) m.addListener(merke)
+  }
+  function druckeJetzt() {
+    druckOffen = false
+    try {
+      window.print()
+    } catch {
+      /* dann zeigt der Wächter unten die Auswege */
+    }
+    setTimeout(() => {
+      if (!druckOffen && !$('druck-fenster').open) $('druck-fenster').showModal()
+    }, 1500)
+  }
+  $('drucken').addEventListener('click', () => {
+    if (!laeuft() && 'speechSynthesis' in window) speechSynthesis.cancel()
+    const d = document
+    if (d.fullscreenElement || d.webkitFullscreenElement) {
+      let r
+      try {
+        r = (d.exitFullscreen || d.webkitExitFullscreen).call(d)
+      } catch {
+        /* weiter */
+      }
+      Promise.resolve(r)
+        .catch(() => undefined)
+        .then(() => setTimeout(druckeJetzt, 350))
+    } else druckeJetzt()
+  })
+  $('druck-nochmal').addEventListener('click', () => {
+    $('druck-fenster').close()
+    druckeJetzt()
+  })
+  $('druck-zu').addEventListener('click', () => $('druck-fenster').close())
+
+  // Auf die Tafel der Klasse: als Tabelle in die Ablage der Tafel legen (nur angemeldet, nur bei Läufen mit Klasse).
+  // Notenpunkte und VO2max bleiben weg – die Tafel ist für die Klasse sichtbar.
+  const laufKlasse = () => (lehrkraft && lauf && lauf.quelle === 'klasse' && klassen.find((k) => k.id === lauf.klasseId)) || null
+  function tafelDaten() {
+    const { kopf, zeilen } = ergebnisDaten()
+    const behalten = istShuttle()
+      ? ['Platz', 'Name', 'Stufe', 'Bahn', 'Bahnen', 'Strecke (m)']
+      : ['Platz', 'Name', 'Runden', 'Rest (m)', 'Strecke (m)', 'Zeit']
+    const spalten = behalten.map((t) => kopf.indexOf(t)).filter((i) => i >= 0)
+    return {
+      kopf: spalten.map((i) => kopf[i]),
+      zeilen: zeilen.map((z) => spalten.map((i) => (i === 0 && typeof z[i] === 'number' ? z[i] + '.' : z[i]))),
+    }
+  }
+  $('auf-tafel').addEventListener('click', async () => {
+    const k = laufKlasse()
+    const T = window.LehrraumTafelablage
+    if (!k || !T) return
+    T.zwischenablageVorbereiten() // direkt im Antippen, sonst lehnt Safari ab
+    const { kopf, zeilen } = tafelDaten()
+    const datum = new Date(lauf.start || Date.now()).toLocaleDateString('de-DE', { day: 'numeric', month: 'numeric', year: 'numeric' })
+    const titel = `${istShuttle() ? 'Shuttle-Run 20 m' : 'Lauf'} · ${datum}`
+    const ok = await T.ablegen(T.tabelle(kopf, zeilen, { titel }))
+    if (!ok) return melden('Die Tafel ist auf diesem Gerät noch nicht eingerichtet – einmal öffnen, dann klappt es.')
+    $('tafel-text').textContent = `Die Ergebnisse (${zeilen.length} ${zeilen.length === 1 ? 'Person' : 'Personen'}) liegen bereit zum Einfügen.`
+    $('tafel-los').href = T.adresse(k.id)
+    $('tafel-los').textContent = `Zur Tafel von ${k.bezeichnung}`
+    $('tafel-fenster').showModal()
+  })
+  $('tafel-zu').addEventListener('click', () => $('tafel-fenster').close())
   $('zur-uhr-zurueck').addEventListener('click', () => zeigePhase('messen'))
   $('neuer-lauf').addEventListener('click', () => {
     if (laeuft() && !confirm('Der Lauf läuft noch. Trotzdem neu beginnen?')) return

@@ -185,3 +185,9 @@ Grundlage: `docs/PROJECT_AUDIT.md`, `ARCHITECTURE.md`, `IMPLEMENTATION_ROADMAP.m
 - Werkzeuge und Links stehen als zwei Docks nebeneinander (Logo + kurze Beschriftung) statt als Kartenraster. Alle Dock-Einträge haben eigene Logos im Stil der Werkzeug-Logos (weißes Rundquadrat, Grün/Orange).
 - QR-Codes im Dock über einen QR-Modus statt kleiner Knöpfe an jedem Symbol (auf dem iPad gibt es kein Hover; lange Druckgesten wären schwer zu finden).
 - Orange Knöpfe auf Grün mit dunkelgrüner Schrift (`--navy-dunkel`), weil weiße Schrift auf Orange zu wenig Kontrast hat.
+
+## Ergebnisse der Stoppuhr auf die Tafel (11.12.2026)
+- Übergabe über die Ablage der Tafel („Kopieren und Einfügen“ der Lehrraum-App): `gemeinsam/tafelablage.js` schreibt genau einen Wert (`einstellungen`/`ablage` in IndexedDB „lehrraum“) im Format der App (`lehrraum/ablage`, Version 1) und legt den Kopier-Hinweis der Tafel in die Zwischenablage, damit „Einfügen“ die Ablage nimmt. Grund: keine Änderung am Repo `Lehrraum` nötig, die App prüft die Ablage beim Laden selbst (Ungültiges fällt weg), nichts verlässt das Gerät. Nicht gewählt: direkt in das Tafelbild der Klasse schreiben (Tafel-Schema Version 17, Abgleich zwischen Geräten – zu riskant von außen).
+- Folge: Ändert die Lehrraum-App das Ablage-Format, kommt auf der Tafel nichts an (kein Schaden). Dann `tafelablage.js` anpassen. Die Startseite liest „lehrraum“ damit nicht mehr nur, sondern schreibt diesen einen Wert.
+- Notenpunkte und VO₂max gehen bewusst nicht mit: Die Tafel wird vor der Klasse gezeigt, Leistungsbewertungen einzelner gehören nicht an die Wand.
+
