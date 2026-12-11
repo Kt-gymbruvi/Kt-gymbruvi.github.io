@@ -3,6 +3,10 @@
 Stand: 21.11.2026 · live unter https://kt-gymbruvi.github.io/ (`main` = `origin/main`). Zweig `sofort-paket` (Fehler aus dem Audit vom 21.11.2026) wartet auf Zustimmung. Die neue Startseite „Lehrraum“ ist damit die Startseite der Plattform; der Zweig `lehrraum-phase-1` ist in `main` aufgegangen.
 Plan und Hintergrund: `docs/PROJECT_AUDIT.md`, `FEATURE_INVENTORY.md`, `ARCHITECTURE.md`, `IMPLEMENTATION_ROADMAP.md`.
 
+## Leiste der Lernangebote im Material-Blatt ausblenden – 11.12.2026 (nicht veröffentlicht, Zweig `claude/admiring-cerf-u8trke`)
+- `lernen/werkzeug/leiste.mjs`: Mit `?blatt` in der Adresse blendet ein kleines Skript in der Leiste sie aus (Lernangebot als Blatt über der Schülerseite von Mitmachen in Lehrraum, SPEC-unterricht-steuern dort). Ohne Zusatz unverändert. In allen 53 Angeboten mit Leiste erneuert.
+- Geprüft: `node werkzeuge/pruefen.mjs` („Keine Probleme gefunden“); im Browser (Chromium) `lernen/blut/` mit und ohne `?blatt`, auch `?x=1&blatt` und `?blattwerk` (bleibt sichtbar). `darstellung.mjs` nicht gelaufen. Gehört zu Lehrraum Etappe M3 – zusammen veröffentlichen.
+
 ## Kraftwerk Fitness: Animationen anatomisch geprüft (veröffentlicht am 10.12.2026, Zweig `claude/brave-heisenberg-7grl0d`)
 - Alle 92 Bewegungsmuster der Strichfiguren durchgerechnet (Gelenkwinkel, Übergänge zwischen Schlüsselbildern) und als Bildtafel gesichtet.
 - Behoben: Arme schwangen durch Körper/Boden (Pullover, V-Ups, Dead Bug, Rudern unter dem Tisch), überstreckte Ellbogen (Seilspringen, Halo, Skull Crusher, Trizepsdrücken über Kopf, Shoulder Taps, Ellbogenstoß, kleinere bei Reverse Flys/Holzhacker/Around the World), überstrecktes Knie (Step-up), Passgang statt Kreuzkoordination (Bear Crawl, Anfersen), Wadenheben als Hüpfen, Fersen hoben sich bei jeder Kniebeuge (Fuß jetzt flach im Bereich der Sprunggelenksbeweglichkeit), Overhead Squat mit unmöglicher Schulterbeugung, Handstand ohne Wand; eigene Muster für Figure 8 und Halber Get-up.

@@ -21,8 +21,12 @@ const STIL =
 const PFEIL =
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>'
 
+// Mit „?blatt“ in der Adresse (Lernangebot als Blatt über der Schülerseite von Mitmachen in Lehrraum) bleibt die
+// Leiste weg – dort führt „‹ Zurück zum Blatt“ zurück, ein Weg zur Lernübersicht wäre eine Sackgasse.
+const BLATT = `<script>if(/[?&]blatt(=|&|$)/.test(location.search))document.currentScript.parentNode.style.setProperty('display','none','important')</script>`
+
 export const LEISTE =
-  `<nav class="lernangebot-leiste" aria-label="Zurück"><style>${STIL}</style><a href="../">${PFEIL}Lernangebote</a></nav>\n`
+  `<nav class="lernangebot-leiste" aria-label="Zurück"><style>${STIL}</style>${BLATT}<a href="../">${PFEIL}Lernangebote</a></nav>\n`
 
 const ALT = /<nav class="lernangebot-leiste"[\s\S]*?<\/nav>\n?/
 
