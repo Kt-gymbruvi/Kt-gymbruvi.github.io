@@ -191,3 +191,7 @@ Grundlage: `docs/PROJECT_AUDIT.md`, `ARCHITECTURE.md`, `IMPLEMENTATION_ROADMAP.m
 - Folge: Ändert die Lehrraum-App das Ablage-Format, kommt auf der Tafel nichts an (kein Schaden). Dann `tafelablage.js` anpassen. Die Startseite liest „lehrraum“ damit nicht mehr nur, sondern schreibt diesen einen Wert.
 - Notenpunkte und VO₂max gehen bewusst nicht mit: Die Tafel wird vor der Klasse gezeigt, Leistungsbewertungen einzelner gehören nicht an die Wand.
 
+
+## Rückweg aus Lernangeboten zur Tafel (12.12.2026)
+- Gleiche Regel wie bei Quizzo und Klassenfunk: Über die Adresse kommt nur `?tafel=frei|<Hex-Kennung>`, die Adresse der Tafel baut die Seite selbst. Der Knopf schließt den Tab, weil die Tafel dahinter noch offen ist; geht das nicht (Tab nicht von der Tafel geöffnet), öffnet er die Tafel im selben Tab.
+- Ein Skript für Leiste und eigene Kopfzeilen: Es nimmt den ersten Verweis `../`, damit die 14 Angebote mit eigener Kopfzeile nicht einzeln angepasst werden müssen.

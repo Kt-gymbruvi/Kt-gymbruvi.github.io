@@ -93,5 +93,6 @@
     <script src="../../gemeinsam/symbole.js"></script>
     <script src="inhalte.js"></script>
     <script src="evidenzlabor.js"></script>
-  </body>
+  <script data-rueckweg>(function(){var m=/[?&]tafel=(frei|[0-9a-f]{8,64})(&|$)/.exec(location.search);if(!m)return;var z='/Lehrraum/#/tafel'+(m[1]==='frei'?'':'?klasse='+m[1]);function los(){var a=document.querySelector('a[href="../"]');if(!a)return;a.href=z;a.setAttribute('aria-label','Zurück zur Tafel');var w=document.createTreeWalker(a,4),t;while((t=w.nextNode()))t.nodeValue=t.nodeValue.replace(/Lernangebote/,'Tafel');a.addEventListener('click',function(e){e.preventDefault();window.close();setTimeout(function(){location.href=z},300)})}document.readyState==='loading'?document.addEventListener('DOMContentLoaded',los):los()})()</script>
+</body>
 </html>
