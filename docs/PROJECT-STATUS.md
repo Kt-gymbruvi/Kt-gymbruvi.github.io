@@ -3,6 +3,11 @@
 Stand: 21.11.2026 · live unter https://kt-gymbruvi.github.io/ (`main` = `origin/main`). Zweig `sofort-paket` (Fehler aus dem Audit vom 21.11.2026) wartet auf Zustimmung. Die neue Startseite „Lehrraum“ ist damit die Startseite der Plattform; der Zweig `lehrraum-phase-1` ist in `main` aufgegangen.
 Plan und Hintergrund: `docs/PROJECT_AUDIT.md`, `FEATURE_INVENTORY.md`, `ARCHITECTURE.md`, `IMPLEMENTATION_ROADMAP.md`.
 
+## Stundenplan: Auszug „namen“ Version 2 lesen – 15.12.2026 (nicht veröffentlicht, Zweig `claude/peaceful-ritchie-plprk5`)
+- Etappe N1 aus `../Lehrraum/docs/SPEC-auszug-namen-v2.md` (freigegeben 15.12.2026): `gemeinsam/stundenplan.js` liest Version 1 (`stundenplan`) und Version 2 (`stundenplaene` mit „gültig ab“); `laufende()` wählt zuerst den am Tag gültigen Plan (spätestes `ab` ≤ heute, `ab: null` ohne Anfang). `js/app.js` unverändert. Gleiche Regeln wie `src/kern/stundenplan.ts` in Lehrraum.
+- Geprüft: `node werkzeuge/pruefen.mjs gemeinsam/stundenplan.js` („Keine Probleme gefunden“), dieselben Fälle wie die Lehrraum-Tests mit Node (Version 1/2, Wechsel am Tag „ab“, `__none`, KW 53 → KW 1, 5 Minuten vor Beginn), `node werkzeuge/darstellung.mjs index.html` („Keine Fehler gefunden“). Nicht geprüft: echter Auszug (das Notenbuch schreibt noch Version 1), angemeldete Ansicht „Meine Klassen“ im Browser.
+- Muss veröffentlicht sein, bevor das Notenbuch Version 2 schreibt (Etappe N2).
+
 ## Lernangebote: Rückweg zur Tafel – 12.12.2026 (veröffentlicht 12.12.2026)
 - Wunsch der Lehrkraft: aus einem Lernangebot, das an der Tafel (Knopf oder Feld „Unterricht“) geöffnet wurde, direkt zurück zur Tafel – wie bei Quizzo und Klassenfunk (Etappe S8 in Lehrraum).
 - `lernen/werkzeug/leiste.mjs`: Skript `RUECKWEG` (`<script data-rueckweg>`). Mit `?tafel=frei` bzw. `?tafel=<Hex-Kennung>` wird der erste Verweis `../` zu „‹ Tafel“: schließt den Tab, sonst öffnet er `/Lehrraum/#/tafel` bzw. `#/tafel?klasse=…`. Andere Werte werden ignoriert. Steckt in der Leiste; Angebote mit eigener Kopfzeile (14, z. B. Herzfrequenz-Zonen, Lernwelt Spur des Kohlenstoffs) bekommen es vor `</body>` (`mitRueckweg`). `node lernen/werkzeug/leiste.mjs` hat alle 67 Angebote erneuert.
