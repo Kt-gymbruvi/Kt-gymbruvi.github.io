@@ -3,7 +3,7 @@
 Stand: 21.11.2026 · live unter https://kt-gymbruvi.github.io/ (`main` = `origin/main`). Zweig `sofort-paket` (Fehler aus dem Audit vom 21.11.2026) wartet auf Zustimmung. Die neue Startseite „Lehrraum“ ist damit die Startseite der Plattform; der Zweig `lehrraum-phase-1` ist in `main` aufgegangen.
 Plan und Hintergrund: `docs/PROJECT_AUDIT.md`, `FEATURE_INVENTORY.md`, `ARCHITECTURE.md`, `IMPLEMENTATION_ROADMAP.md`.
 
-## Thema der Stunde: abends die nächste Stunde, Platz in der grünen Karte – 16.12.2026 (nicht veröffentlicht, Zweig `claude/peaceful-ritchie-plprk5`)
+## Thema der Stunde: abends die nächste Stunde, Platz in der grünen Karte – 16.12.2026 (veröffentlicht 16.12.2026, 1398900, Pages-Lauf erfolgreich)
 - Rückmeldung der Lehrkraft (Bildschirmfoto iPad, 21:34): abends stand nichts da, weil nur Stunden von heute galten. Jetzt zeigt die Zeile nach der letzten Stunde die nächste Doppelstunde der Vorschau: „Morgen · 1./2. Stunde“, innerhalb einer Woche der Wochentag, sonst „Mo. 11.01.“ (`aktuell` liefert `art: 'spaeter'`, neu `tag()`).
 - Entscheidung der Lehrkraft: Die Zeile steht in der grünen Karte statt „Bereit für die nächste Stunde?“ (vorher unter den Klassenkarten – bei 13 Klassen rutschte die Fußzeile unter den Rand). Bis zu zwei Zeilen Text; „Jetzt“ weiß wie ein Knopf.
 - Geprüft: `pruefen.mjs`, `darstellung.mjs index.html` (Gastansicht); `aktuell`/`tag` mit Node (heute vor/in der Stunde, abends → Freitag, Morgen/Montag/„Mi. 23.12.“, nichts mehr in der Vorschau → keine Zeile); Playwright mit 13 Klassen: 1180 × 820 hell/dunkel ohne Scrollen, 390 px hell/dunkel, ohne seitlichen Überlauf. Nicht geprüft: echte Daten, Safari am iPad.
