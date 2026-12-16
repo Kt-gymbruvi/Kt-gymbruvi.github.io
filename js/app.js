@@ -304,7 +304,35 @@
       else a.removeAttribute('aria-current')
     })
   }
+  // Thema der Stunde (gemeinsam/themen.js): Vorschau, die die Lehrraum-App auf dieses Gerät legt; nur gelesen
+  let themen = null
+  let klassenListe = []
+  function zeigeThema() {
+    const zeile = $('klassen-thema')
+    const T = window.LehrraumThemen
+    const mitNotenbuch = klassenListe.filter((k) => k.notenbuch)
+    const a = lehrkraft && T ? T.aktuell(themen, mitNotenbuch.map((k) => k.notenbuch)) : null
+    if (!a) {
+      zeile.hidden = true
+      return
+    }
+    const t = a.termin
+    const k = mitNotenbuch.find((x) => x.notenbuch === t.notenbuch)
+    const name = [k.bezeichnung, k.fach].filter(Boolean).join(' ')
+    zeile.href = KLASSEN.tafel + k.id
+    zeile.className = 'klassen-thema' + (a.art === 'jetzt' ? ' jetzt' : '')
+    zeile.textContent = ''
+    const vorn = a.art === 'jetzt' ? 'Jetzt' : 'Als Nächstes · ' + T.stunde(t.platz)
+    const heute = new Date()
+    const heuteISO = heute.getFullYear() + '-' + String(heute.getMonth() + 1).padStart(2, '0') + '-' + String(heute.getDate()).padStart(2, '0')
+    const alt = themen.stand.slice(0, 10) < heuteISO ? ' (Stand: ' + themen.stand.slice(8, 10) + '.' + themen.stand.slice(5, 7) + '.)' : ''
+    zeile.append(el('span', 'klassen-thema-wann', vorn), el('span', 'klassen-thema-text', name + ': ' + T.beschreibe(t) + alt))
+    zeile.setAttribute('aria-label', vorn + ' – ' + name + ': ' + T.beschreibe(t) + alt + ' – zur Tafel')
+    zeile.title = name + ': ' + T.beschreibe(t) + alt
+    zeile.hidden = false
+  }
   setInterval(markiereLaufende, 30000)
+  setInterval(zeigeThema, 30000)
   async function zeichneKlassen() {
     const bereich = document.querySelector('.klassen')
     const liste = $('klassen')
@@ -316,11 +344,17 @@
     if (!lehrkraft) {
       stundenplan = null
       stundenplanLaden = null
+      themen = null
+      $('klassen-thema').hidden = true
       return
     }
     const lauf = ++klassenLauf
     const klassen = await window.LehrraumKlassen.laden()
     if (lauf !== klassenLauf) return // inzwischen wurde neu gezeichnet
+    klassenListe = klassen
+    themen = window.LehrraumThemen ? await window.LehrraumThemen.laden() : null
+    if (lauf !== klassenLauf) return
+    zeigeThema()
     liste.textContent = ''
     // immer alle Klassen in einer Reihe; die Karten werden dafür schmaler (startseite.css)
     klassen.forEach((k) => {

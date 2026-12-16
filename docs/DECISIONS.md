@@ -195,3 +195,8 @@ Grundlage: `docs/PROJECT_AUDIT.md`, `ARCHITECTURE.md`, `IMPLEMENTATION_ROADMAP.m
 ## Rückweg aus Lernangeboten zur Tafel (12.12.2026)
 - Gleiche Regel wie bei Quizzo und Klassenfunk: Über die Adresse kommt nur `?tafel=frei|<Hex-Kennung>`, die Adresse der Tafel baut die Seite selbst. Der Knopf schließt den Tab, weil die Tafel dahinter noch offen ist; geht das nicht (Tab nicht von der Tafel geöffnet), öffnet er die Tafel im selben Tab.
 - Ein Skript für Leiste und eigene Kopfzeilen: Es nimmt den ersten Verweis `../`, damit die 14 Angebote mit eigener Kopfzeile nicht einzeln angepasst werden müssen.
+
+## Thema der Stunde auf der Startseite (16.12.2026)
+- Die Lehrraum-App rechnet die Jahrespläne und legt eine fertige Vorschau der nächsten 14 Tage aufs Gerät; die Startseite liest sie nur (`gemeinsam/themen.js`). Grund: Die Rechnung (Kalender, Stundenplan, Abhaken, Nachrücken) bleibt an einer Stelle, ohne Build-Schritt hier nachgebaut wäre sie ein zweiter, auseinanderlaufender Stand. Folge: Die Zeile ist so aktuell wie das letzte Öffnen von Lehrraum auf diesem Gerät; ist sie älter als heute, steht „(Stand: …)“ dahinter.
+- Eine Zeile unter den Karten statt Text in jeder Karte (Wunsch der Lehrkraft): Die Karten bleiben schmal, iPad quer passt weiter ohne Scrollen.
+
