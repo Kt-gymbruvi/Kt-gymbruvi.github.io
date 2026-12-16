@@ -1069,18 +1069,19 @@ a.kachel:active {
   }
 }
 
-/* Thema der Stunde unter den Klassenkarten (gemeinsam/themen.js, SPEC-thema-startseite im Lehrraum-Repo) */
+/* Thema der Stunde in der grünen Karte (gemeinsam/themen.js, SPEC-thema-startseite im Lehrraum-Repo);
+   ersetzt dort „Bereit für die nächste Stunde?“, braucht also keine zusätzliche Höhe */
 .klassen-thema {
   display: flex;
-  align-items: center;
-  gap: 0.5rem;
+  flex-direction: column;
+  gap: 0.1rem;
   min-height: 2.75rem; /* Tippfläche mindestens 44 px */
   box-sizing: border-box;
-  margin-top: 0.5rem;
-  padding: 0.45rem 0.7rem;
+  margin-top: auto; /* direkt über den Knöpfen */
+  padding: 0.45rem 0.75rem;
   border-radius: 0.9rem;
-  background: var(--flaeche-2);
-  color: var(--text);
+  background: color-mix(in srgb, var(--kopf-text) 12%, transparent);
+  color: var(--kopf-text);
   font-size: 0.875rem;
   line-height: 1.3;
   text-decoration: none;
@@ -1092,28 +1093,25 @@ a.kachel:active {
 }
 .klassen-thema:hover,
 .klassen-thema:focus-visible {
-  background: color-mix(in srgb, var(--flaeche-2), var(--text) 7%);
+  background: color-mix(in srgb, var(--kopf-text) 20%, transparent);
 }
 .klassen-thema-wann {
-  flex: none;
-  color: var(--text-2);
+  color: var(--kopf-text-2);
+  font-size: 0.8125rem;
   font-weight: var(--gewicht-titel);
-  white-space: nowrap;
+}
+.klassen-thema-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+/* läuft gerade: hervorgehoben wie „Tafel öffnen“ */
+.klassen-thema.jetzt {
+  background: var(--kopf-text);
+  color: var(--navy-dunkel);
 }
 .klassen-thema.jetzt .klassen-thema-wann {
   color: var(--navy);
-}
-.klassen-thema-text {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-:root[data-design='dunkel'] .klassen-thema.jetzt .klassen-thema-wann {
-  color: var(--tuerkis);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-design='hell']) .klassen-thema.jetzt .klassen-thema-wann {
-    color: var(--tuerkis);
-  }
 }

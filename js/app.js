@@ -304,7 +304,7 @@
       else a.removeAttribute('aria-current')
     })
   }
-  // Thema der Stunde (gemeinsam/themen.js): Vorschau, die die Lehrraum-App auf dieses Gerät legt; nur gelesen
+  // Thema der Stunde (gemeinsam/themen.js) in der grünen Karte: Vorschau, die die Lehrraum-App auf dieses Gerät legt; nur gelesen
   let themen = null
   let klassenListe = []
   function zeigeThema() {
@@ -314,15 +314,16 @@
     const a = lehrkraft && T ? T.aktuell(themen, mitNotenbuch.map((k) => k.notenbuch)) : null
     if (!a) {
       zeile.hidden = true
+      $('begruessung-zeile').hidden = false
       return
     }
     const t = a.termin
     const k = mitNotenbuch.find((x) => x.notenbuch === t.notenbuch)
     const name = [k.bezeichnung, k.fach].filter(Boolean).join(' ')
     zeile.href = KLASSEN.tafel + k.id
-    zeile.className = 'klassen-thema' + (a.art === 'jetzt' ? ' jetzt' : '')
+    zeile.className = 'klassen-thema nur-lehrkraft' + (a.art === 'jetzt' ? ' jetzt' : '')
     zeile.textContent = ''
-    const vorn = a.art === 'jetzt' ? 'Jetzt' : 'Als Nächstes · ' + T.stunde(t.platz)
+    const vorn = a.art === 'jetzt' ? 'Jetzt' : (a.art === 'spaeter' ? T.tag(t.datum) : 'Als Nächstes') + ' · ' + T.stunde(t.platz)
     const heute = new Date()
     const heuteISO = heute.getFullYear() + '-' + String(heute.getMonth() + 1).padStart(2, '0') + '-' + String(heute.getDate()).padStart(2, '0')
     const alt = themen.stand.slice(0, 10) < heuteISO ? ' (Stand: ' + themen.stand.slice(8, 10) + '.' + themen.stand.slice(5, 7) + '.)' : ''
@@ -330,6 +331,7 @@
     zeile.setAttribute('aria-label', vorn + ' – ' + name + ': ' + T.beschreibe(t) + alt + ' – zur Tafel')
     zeile.title = name + ': ' + T.beschreibe(t) + alt
     zeile.hidden = false
+    $('begruessung-zeile').hidden = true // das Thema ersetzt „Bereit für die nächste Stunde?“
   }
   setInterval(markiereLaufende, 30000)
   setInterval(zeigeThema, 30000)
@@ -346,6 +348,7 @@
       stundenplanLaden = null
       themen = null
       $('klassen-thema').hidden = true
+      $('begruessung-zeile').hidden = false
       return
     }
     const lauf = ++klassenLauf

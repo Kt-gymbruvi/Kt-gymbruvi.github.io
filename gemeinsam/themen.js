@@ -72,7 +72,8 @@
 
   /**
    * Was die Zeile zeigt: die laufende Stunde („jetzt“, ab 5 Minuten vor Beginn bis zum Ende) unter den Lerngruppen
-   * `notenbuch` (Kennungen der Klassen auf diesem Gerät), sonst die nächste Stunde heute („naechste“); sonst null.
+   * `notenbuch` (Kennungen der Klassen auf diesem Gerät), sonst die nächste Stunde heute („naechste“), sonst die nächste
+   * an einem späteren Tag der Vorschau („spaeter“, z. B. abends); sonst null.
    */
   function aktuell(themen, notenbuch, jetzt = new Date()) {
     if (!themen) return null
@@ -82,7 +83,24 @@
     const laeuft = heutige.find((t) => min >= minuten(t.beginn) - 5 && min <= minuten(t.ende))
     if (laeuft) return { art: 'jetzt', termin: laeuft }
     const naechste = heutige.filter((t) => minuten(t.beginn) - 5 > min).sort((a, b) => minuten(a.beginn) - minuten(b.beginn))[0]
-    return naechste ? { art: 'naechste', termin: naechste } : null
+    if (naechste) return { art: 'naechste', termin: naechste }
+    // heute nichts mehr (z. B. abends): die nächste Doppelstunde an einem späteren Tag
+    const spaeter = themen.termine
+      .filter((t) => t.datum > heute && notenbuch.includes(t.notenbuch))
+      .sort((a, b) => (a.datum < b.datum ? -1 : a.datum > b.datum ? 1 : a.platz - b.platz))[0]
+    return spaeter ? { art: 'spaeter', termin: spaeter } : null
+  }
+
+  const WOCHENTAGE = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag']
+  /** Wann ein späterer Termin ist: „Morgen“, innerhalb einer Woche der Wochentag, sonst „Mo. 04.01.“ */
+  function tag(datum, jetzt = new Date()) {
+    const [j, m, d] = datum.split('-').map(Number)
+    const ziel = new Date(j, m - 1, d)
+    const heute = new Date(jetzt.getFullYear(), jetzt.getMonth(), jetzt.getDate())
+    const abstand = Math.round((ziel - heute) / 86400000)
+    if (abstand === 1) return 'Morgen'
+    if (abstand > 1 && abstand < 7) return WOCHENTAGE[ziel.getDay()]
+    return WOCHENTAGE[ziel.getDay()].slice(0, 2) + '. ' + zwei(d) + '.' + zwei(m) + '.'
   }
 
   /** Text zum Termin, z. B. „Zellkern und Zellteilung, Stunde 3/13 – Mitose am Mikroskop“ */
@@ -96,5 +114,5 @@
   /** Stunden der Doppelstunde zum Platz, z. B. „3./4. Stunde“ (wie in der Jahresplanung) */
   const stunde = (platz) => 2 * platz + 1 + './' + (2 * platz + 2) + '. Stunde'
 
-  window.LehrraumThemen = { laden, pruefe, aktuell, beschreibe, stunde }
+  window.LehrraumThemen = { laden, pruefe, aktuell, beschreibe, stunde, tag }
 })()

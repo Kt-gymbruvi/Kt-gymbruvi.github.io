@@ -199,4 +199,5 @@ Grundlage: `docs/PROJECT_AUDIT.md`, `ARCHITECTURE.md`, `IMPLEMENTATION_ROADMAP.m
 ## Thema der Stunde auf der Startseite (16.12.2026)
 - Die Lehrraum-App rechnet die Jahrespläne und legt eine fertige Vorschau der nächsten 14 Tage aufs Gerät; die Startseite liest sie nur (`gemeinsam/themen.js`). Grund: Die Rechnung (Kalender, Stundenplan, Abhaken, Nachrücken) bleibt an einer Stelle, ohne Build-Schritt hier nachgebaut wäre sie ein zweiter, auseinanderlaufender Stand. Folge: Die Zeile ist so aktuell wie das letzte Öffnen von Lehrraum auf diesem Gerät; ist sie älter als heute, steht „(Stand: …)“ dahinter.
 - Eine Zeile unter den Karten statt Text in jeder Karte (Wunsch der Lehrkraft): Die Karten bleiben schmal, iPad quer passt weiter ohne Scrollen.
+- Geändert am selben Tag: Die Zeile steht in der grünen Karte statt „Bereit für die nächste Stunde?“. Grund: Bei 13 Klassen (drei Reihen) schob die Zeile unter den Karten die Seite über den Bildschirm; die grüne Karte ist genauso hoch und hatte Platz. Abends zeigt sie die nächste Stunde an einem späteren Tag statt nichts.
 
