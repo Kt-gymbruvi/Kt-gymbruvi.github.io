@@ -3,10 +3,10 @@
 Stand: 21.11.2026 · live unter https://kt-gymbruvi.github.io/ (`main` = `origin/main`). Zweig `sofort-paket` (Fehler aus dem Audit vom 21.11.2026) wartet auf Zustimmung. Die neue Startseite „Lehrraum“ ist damit die Startseite der Plattform; der Zweig `lehrraum-phase-1` ist in `main` aufgegangen.
 Plan und Hintergrund: `docs/PROJECT_AUDIT.md`, `FEATURE_INVENTORY.md`, `ARCHITECTURE.md`, `IMPLEMENTATION_ROADMAP.md`.
 
-## Blut neu gezeichnet – 22.12.2026 (Zweig `claude/festive-shannon-e8ca9x`, nicht veröffentlicht)
-- `lernen/blut/`: Blutausstrich mit unregelmäßigen Zellen (`umriss`), eine Fresszelle mit gelapptem und eine weiße Blutzelle mit rundem Kern; beim Antippen treten die übrigen Bestandteile zurück. Je Bestandteil ein Nahbild (`NAH`): Form und Schnitt, Abwehr, Wundverschluss, gelöste Stoffe. Röhrchen mit Glas und Prozentklammern. Behoben: weißer Hauptknopf, Mikroskoprand über der Legende, leere Fläche bei „Blut in Zahlen“. Texte, Aussagen und Quiz unverändert.
+## Blut neu gezeichnet – 22.12.2026 (veröffentlicht 22.12.2026)
+- `lernen/blut/`: Blutausstrich mit unregelmäßigen Zellen (`umriss`), eine Fresszelle mit gelapptem und eine weiße Blutzelle mit rundem Kern; beim Antippen treten die übrigen Bestandteile zurück. Je Bestandteil ein Nahbild (`NAH`): Form und Schnitt, Abwehr, Wundverschluss, gelöste Stoffe. Röhrchen mit Glas und Prozentklammern. Behoben: weißer Hauptknopf, Mikroskoprand über der Legende, leere Fläche bei „Blut in Zahlen“. Texte, Aussagen und Quiz unverändert, ergänzt um den Hinweis, dass weiße Blutkörperchen im Bild zu häufig sind.
 - Geprüft: `pruefen.mjs`, `darstellung.mjs`; Antippen, Zentrifuge und Quiz in Chromium, breit und in Handybreite. Nicht geprüft: Safari/iPad, echte Handys. Fachliche Durchsicht durch die Lehrkraft offen.
-- Nächster Schritt: nach Zustimmung veröffentlichen, dann HKS.
+- Nächster Schritt: HKS.
 
 ## „Wirbeltier oder nicht?“ neu gezeichnet – 22.12.2026 (veröffentlicht 22.12.2026)
 - `lernen/wirbeltier/`: 19 eigene Tierzeichnungen (`BILD`, je 240 × 160) statt Emojis und Anfangsbuchstaben. In Runde 1 erscheint nach der Antwort bei Wirbeltieren die Wirbelsäule (`ws`) im blasser gestellten Tier. Aufgaben, Tipps und Merkmale unverändert, Fußzeile angepasst.
