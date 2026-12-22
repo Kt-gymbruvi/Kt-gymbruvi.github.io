@@ -53,7 +53,13 @@ header.hero{padding:2.2rem 0 1.5rem}
 .vessel{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:1.5rem;align-items:center;margin-top:1.5rem}
 @media (max-width:600px){.vessel{grid-template-columns:1fr}.vessel svg{max-width:15rem;margin:0 auto;display:block}}
 .vessel svg{width:100%;height:auto}
-#lumen,#clot{transition:r .25s ease,cy .25s ease,opacity .3s ease}
+.bild{margin:1rem 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.6rem}
+.bild svg{display:block;width:100%;height:auto;max-width:27rem;margin:0 auto}
+.bild figcaption{font-size:.88rem;color:var(--muted);text-align:center;margin-top:.3rem}
+.bild .f,.vessel .f,.fast .f{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.bild .z{fill:none;stroke:#1b2433;stroke-width:1.2;stroke-linecap:round}
+.bild text{font-size:13px;font-weight:600;fill:#1b2433;paint-order:stroke;stroke:#fff;stroke-opacity:.9;stroke-width:3.5px;stroke-linejoin:round}
+.fast svg{display:block;width:72px;height:72px;margin:.1rem 0 .3rem}
 .readout{font-family:"Bricolage Grotesque",sans-serif;font-size:2.6rem;font-weight:800;line-height:1;color:var(--artery)}
 .readout small{display:block;font-family:"Atkinson Hyperlegible",sans-serif;font-size:.9rem;font-weight:400;color:var(--muted);margin-top:.35rem}
 input[type=range]{width:100%;accent-color:var(--artery);margin:1rem 0 .3rem}
@@ -70,6 +76,7 @@ section.ch{padding:2.5rem 0;border-top:1px solid var(--line)}
 .task h3{color:var(--artery)}
 .task ol,.task ul{margin:.3rem 0 0;padding-left:1.25rem}
 .note{font-size:.92rem;color:var(--muted)}
+.two + .note{margin-top:.9rem}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 @media (max-width:560px){.two{grid-template-columns:1fr}}
 .box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1rem}
@@ -161,11 +168,23 @@ footer{font-size:.85rem;color:var(--muted);padding-bottom:2rem}
   <div class="vessel">
     <svg viewBox="0 0 200 200" role="img" aria-labelledby="svgt">
       <title id="svgt">Querschnitt durch eine Arterie mit wachsender Ablagerung in der Wand</title>
-      <circle cx="100" cy="100" r="92" fill="var(--wall-outer)"/>
-      <circle cx="100" cy="100" r="74" fill="var(--wall)"/>
-      <circle id="plaque" cx="100" cy="100" r="62" fill="var(--plaque)"/>
-      <circle id="lumen" cx="100" cy="100" r="62" fill="var(--artery)" stroke="#fff" stroke-width="2.5" stroke-opacity=".85"/>
-      <circle id="clot" cx="100" cy="100" r="0" fill="var(--clot)" opacity="0"/>
+      <defs>
+        <radialGradient id="gBlut" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#d8354b"/><stop offset="1" stop-color="#9a0f27"/></radialGradient>
+        <radialGradient id="gPlaque" cx=".5" cy=".2" r=".8"><stop offset="0" stop-color="#f6dc86"/><stop offset="1" stop-color="#d9a52f"/></radialGradient>
+        <clipPath id="innen"><circle cx="100" cy="100" r="62"/></clipPath>
+      </defs>
+      <circle cx="100" cy="100" r="95" fill="#f0c9c3" stroke="#c78d86" stroke-width="1.500"/>
+      <g id="fasern" class="f" stroke="#d9a39b" stroke-width="1.500"></g>
+      <circle cx="100" cy="100" r="82" fill="#d98a90" stroke="#a9525f" stroke-width="1.200"/>
+      <g class="f" stroke="#b9606c" stroke-width="3"><circle cx="100" cy="100" r="78" stroke-dasharray="14 7"/><circle cx="100" cy="100" r="73" stroke-dasharray="13 7" stroke-dashoffset="9"/><circle cx="100" cy="100" r="68" stroke-dasharray="12 7" stroke-dashoffset="4"/></g>
+      <circle id="plaque" cx="100" cy="100" r="62" fill="url(#gPlaque)" stroke="#a9525f" stroke-width="1.500"/>
+      <g id="koerner" clip-path="url(#innen)"></g>
+      <circle id="kappe" cx="100" cy="100" r="62" fill="#e9c9a0" clip-path="url(#innen)"/>
+      <circle id="lumen" cx="100" cy="100" r="62" fill="url(#gBlut)" stroke="#fff" stroke-width="4.500"/>
+      <circle id="kerne" cx="100" cy="100" r="62" class="f" stroke="#b9606c" stroke-width="1.800" stroke-dasharray="5 11"/>
+      <g id="zellen"></g>
+      <g id="clot" opacity="0"><circle r="61" fill="#5e0b19"/><g id="clotzellen"></g><path class="f" stroke="#e8c9a8" stroke-width="1.800" stroke-opacity=".85" d="M-52 -26C-20 -8 18 -34 50 -30M-58 4C-24 20 20 -10 58 8M-44 38C-14 18 16 44 46 34M-28 -52C-14 -14 -34 18 -20 54M8 -58C22 -22 -6 16 14 58M36 -46C26 -10 44 16 34 48"/></g>
+      <path id="riss" d="M-12 -7C-8 0 -7 5 -8 9L-2 3L2 11L6 3L11 8C8 2 9 -3 12 -7Z" fill="#e3b53b" stroke="#7a4d10" stroke-width="1.200" stroke-linejoin="round" opacity="0"/>
     </svg>
     <div>
       <div class="readout" id="areaOut">100 %<small>des Gefäßquerschnitts sind noch frei</small></div>
@@ -175,12 +194,23 @@ footer{font-size:.85rem;color:var(--muted);padding-bottom:2rem}
       <button class="reset" id="rupture" type="button">Plaque reißt auf</button>
     </div>
   </div>
+  <figure class="bild" style="padding:.5rem .6rem">
+    <svg id="laengs" viewBox="0 0 360 128" style="max-width:none" role="img" aria-label="Dieselbe Arterie im Längsschnitt: Blut strömt von links nach rechts an der Ablagerung vorbei">
+      <rect width="360" height="128" rx="8" fill="#f0c9c3"/><rect y="13" width="360" height="102" fill="#d98a90"/>
+      <path class="f" stroke="#b9606c" stroke-width="2.600" stroke-dasharray="16 7" d="M0 18H360M8 25H360M0 103H360M8 110H360"/>
+      <rect y="30" width="360" height="68" fill="url(#gPlaque)"/><g id="lkoerner"></g>
+      <clipPath id="unterwand"><rect y="30" width="360" height="68"/></clipPath><path id="lkappe" clip-path="url(#unterwand)" class="f" stroke="#e9c9a0" stroke-width="13"/><path id="llumen" fill="#b81c34" stroke="#fff" stroke-width="3.500"/>
+      <g id="lzellen"></g><g id="lclot"></g>
+      <path class="f" stroke="#fff" stroke-width="2.600" d="M14 64H40M33 57L41 64L33 71"/>
+    </svg>
+    <figcaption>Oben: quer geschnitten. Hier: dieselbe Arterie längs geschnitten. Die Strömung ist nur angedeutet.</figcaption>
+  </figure>
   <p class="status" id="status" aria-live="polite">Gesunde Arterie: Die innere Zellschicht (weiße Linie) ist glatt, die Wand elastisch. Das Blut fließt ungehindert.</p>
   <div class="legend">
     <span><i style="background:var(--artery)"></i>Blut</span>
     <span><i style="background:#fff;border:1px solid var(--line)"></i>innere Zellschicht</span>
     <span><i style="background:var(--plaque)"></i>Ablagerung (Plaque)</span>
-    <span><i style="background:var(--wall)"></i>Gefäßwand</span>
+    <span><i style="background:#c9707e"></i>Gefäßwand</span>
     <span><i style="background:var(--clot)"></i>Blutgerinnsel</span>
   </div>
 
@@ -201,6 +231,26 @@ footer{font-size:.85rem;color:var(--muted);padding-bottom:2rem}
   <div class="chno">2</div>
   <h2>Herzinfarkt</h2>
   <p>Der Herzmuskel wird über eigene Arterien versorgt, die <strong>Herzkranzgefäße</strong>. Reißt dort eine Plaque auf, bildet sich an der Stelle ein Blutgerinnsel. Es kann das Gefäß komplett verschließen. Der Teil des Herzmuskels dahinter bekommt keinen Sauerstoff mehr und stirbt ab, wenn nicht schnell geholfen wird.</p>
+  <figure class="bild">
+    <svg viewBox="0 0 412 300" role="img" aria-label="Herz von vorn: Ein Herzkranzgefäß ist verschlossen, der Herzmuskel dahinter ist unterversorgt">
+      <defs><radialGradient id="gHerz" cx=".36" cy=".3" r=".85"><stop offset="0" stop-color="#e58a84"/><stop offset=".6" stop-color="#c65456"/><stop offset="1" stop-color="#93303a"/></radialGradient>
+        <radialGradient id="gTot" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#6d5a72" stop-opacity=".95"/><stop offset=".7" stop-color="#7d6478" stop-opacity=".85"/><stop offset="1" stop-color="#8a5a68" stop-opacity="0"/></radialGradient></defs>
+      <path d="M97 22H121V116H97Z" fill="#5f7fb8" stroke="#2f4a7d" stroke-width="2"/><path d="M103 26V104" class="f" stroke="#fff" stroke-opacity=".4" stroke-width="4"/>
+      <path d="M216 132C212 106 212 96 210 88M210 88C180 80 150 84 130 88M210 88C236 78 256 78 280 84" class="f" stroke="#2f4a7d" stroke-width="28"/><path d="M216 132C212 106 212 96 210 88M210 88C180 80 150 84 130 88M210 88C236 78 256 78 280 84" class="f" stroke="#5f7fb8" stroke-width="24"/>
+      <path d="M180 42L175 14M200 38L201 10M220 42L228 14" class="f" stroke="#8f1a2c" stroke-width="13"/><path d="M168 128C156 88 164 52 196 46C228 40 246 58 247 92" class="f" stroke="#8f1a2c" stroke-width="32"/>
+      <path d="M180 42L175 14M200 38L201 10M220 42L228 14" class="f" stroke="#d6485a" stroke-width="9.500"/><path d="M168 128C156 88 164 52 196 46C228 40 246 58 247 92" class="f" stroke="#d6485a" stroke-width="28"/><path d="M160 104C156 76 168 50 198 40" class="f" stroke="#fff" stroke-opacity=".4" stroke-width="5"/>
+      <path d="M104 128C78 142 70 178 84 214C100 250 160 278 228 284C246 284 256 268 262 240C270 204 270 160 246 134C226 114 200 112 176 116C150 110 124 116 104 128Z" fill="url(#gHerz)" stroke="#6e1f29" stroke-width="2.500"/>
+      <path d="M96 142C76 132 74 106 92 96C112 86 138 96 142 118C130 122 112 128 96 142Z" fill="#c9605f" stroke="#6e1f29" stroke-width="2.200"/><path d="M230 124C232 106 250 98 264 108C276 120 266 142 250 140Z" fill="#c9605f" stroke="#6e1f29" stroke-width="2.200"/>
+      <path d="M212 168C236 168 262 194 263 226C263 262 250 282 230 283C200 282 174 272 170 252C170 224 186 176 212 168Z" fill="url(#gTot)"/>
+      <path d="M100 176C104 160 116 146 130 138" class="f" stroke="#fff" stroke-opacity=".35" stroke-width="6"/>
+      <g class="f"><path d="M162 126C136 134 114 152 108 184C104 206 112 222 128 236M108 180C124 186 138 198 146 212M112 160C100 166 92 176 90 188M196 122C210 132 212 142 213 154M202 126C224 126 244 134 257 154" stroke="#7d0f22" stroke-width="7.500"/><path d="M162 126C136 134 114 152 108 184C104 206 112 222 128 236M108 180C124 186 138 198 146 212M112 160C100 166 92 176 90 188M196 122C210 132 212 142 213 154M202 126C224 126 244 134 257 154" stroke="#f0455c" stroke-width="4.500"/>
+      <path d="M213 160C216 200 226 246 232 270M215 176C230 186 242 200 250 220M219 212C206 224 196 238 190 256" stroke="#3b2b3d" stroke-width="6.500"/><path d="M213 160C216 200 226 246 232 270M215 176C230 186 242 200 250 220M219 212C206 224 196 238 190 256" stroke="#a894ab" stroke-width="3.600"/></g>
+      <ellipse cx="213" cy="157" rx="6.500" ry="9.500" fill="#3f0610" stroke="#fff" stroke-width="1.800"/>
+      <path class="z" d="M284 46L258 60M70 252L108 214M292 152L222 157M292 222L248 232"/>
+      <text x="288" y="46">Aorta</text><text x="4" y="268">Herzkranzgefäß</text><text x="296" y="156">Verschluss</text><text x="296" y="220">unterversorgter</text><text x="296" y="236">Herzmuskel</text>
+    </svg>
+    <figcaption>Herz von vorn: Hinter dem Verschluss bekommt der Muskel kein Blut mehr.</figcaption>
+  </figure>
   <div class="two">
     <div class="box">
       <h3>Typische Anzeichen</h3>
@@ -228,12 +278,28 @@ footer{font-size:.85rem;color:var(--muted);padding-bottom:2rem}
   <div class="chno">3</div>
   <h2>Schlaganfall</h2>
   <p>Beim Schlaganfall ist ein Teil des <strong>Gehirns</strong> nicht mehr ausreichend durchblutet. Meist verschließt ein Blutgerinnsel eine Hirnarterie, seltener platzt ein Gefäß und es blutet ins Gehirn. Nervenzellen sterben dann innerhalb kurzer Zeit ab. Je nachdem, welcher Bereich betroffen ist, fallen Sprache, Bewegung oder Sehen aus.</p>
+  <figure class="bild">
+    <svg viewBox="0 20 400 260" role="img" aria-label="Gehirn von der Seite: Ein Blutgerinnsel verschließt eine Hirnarterie, der Bereich dahinter ist unterversorgt">
+      <defs><radialGradient id="gHirn" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#f8d9cf"/><stop offset=".7" stop-color="#eab8ac"/><stop offset="1" stop-color="#cf9186"/></radialGradient></defs>
+      <path d="M196 186C206 190 226 186 234 188C234 214 228 240 226 266H202C204 238 200 212 196 186Z" fill="#e3b09f" stroke="#8d5148" stroke-width="2"/>
+      <path d="M230 182C252 170 290 168 300 182C306 204 284 224 256 224C236 222 222 202 230 182Z" fill="#dba394" stroke="#8d5148" stroke-width="2"/><path d="M236 190C258 184 280 182 300 186M236 200C258 194 280 194 298 196M242 210C260 206 276 206 290 208" class="f" stroke="#8d5148" stroke-width="1.500"/>
+      <path d="M60 150C44 128 52 92 82 72C108 46 152 34 196 38C244 40 288 64 304 102C316 132 306 160 284 172C262 182 236 178 214 184C190 196 150 200 128 186C108 180 104 168 86 168C74 168 66 162 60 150Z" fill="url(#gHirn)" stroke="#8d5148" stroke-width="2.500"/>
+      <path d="M104 168C136 152 172 140 222 128M190 40C184 62 200 78 190 100C184 116 192 124 188 138M214 42C210 64 224 80 214 100C208 114 216 122 214 130M74 82C90 84 96 98 86 110C78 120 88 132 102 128M58 116C68 118 72 128 66 140M112 54C108 72 124 80 120 96C116 112 128 118 142 112M150 42C144 60 158 70 152 86C148 98 160 106 170 98M100 150C112 144 116 132 130 134C142 136 148 128 146 122M244 50C240 66 256 76 248 92C244 106 258 112 270 104M278 72C270 84 282 94 296 92M240 124C254 118 262 130 276 124C288 118 296 126 304 122M232 146C250 138 262 152 280 146M130 178C148 168 164 178 182 168C198 160 208 170 222 162M252 172C262 160 280 166 296 156" class="f" stroke="#a8655a" stroke-width="2.200"/>
+      <path d="M150 128C150 92 176 62 208 60C246 62 278 94 282 130C278 158 240 176 206 176C176 176 150 158 150 128Z" fill="#6d5a72" opacity=".62"/>
+      <g class="f"><path d="M150 274C148 240 136 206 130 178C133 168 140 162 148 158" stroke="#7d0f22" stroke-width="9"/><path d="M150 274C148 240 136 206 130 178C133 168 140 162 148 158" stroke="#f0455c" stroke-width="5.500"/>
+      <path d="M154 155C160 152 166 150 172 147C186 128 188 100 184 76M172 147C200 136 226 116 240 86M172 147C206 148 244 146 268 134M164 151C182 166 200 170 222 168" stroke="#3b2b3d" stroke-width="6"/><path d="M154 155C160 152 166 150 172 147C186 128 188 100 184 76M172 147C200 136 226 116 240 86M172 147C206 148 244 146 268 134M164 151C182 166 200 170 222 168" stroke="#b3a0b6" stroke-width="3.200"/></g>
+      <ellipse cx="152" cy="156" rx="9.500" ry="6.500" transform="rotate(-24 152 156)" fill="#3f0610" stroke="#fff" stroke-width="1.800"/>
+      <path class="z" d="M80 206L144 161M126 246L143 236M306 62L262 92"/>
+      <text x="6" y="222">Blutgerinnsel</text><text x="122" y="254" text-anchor="end">Hirnarterie</text><text x="296" y="42">unterversorgter</text><text x="310" y="58">Bereich</text>
+    </svg>
+    <figcaption>Gehirn von der Seite (Stirn links): Hinter dem Gerinnsel fehlt den Nervenzellen Sauerstoff.</figcaption>
+  </figure>
   <p>Mit dem FAST-Test kannst du einen Verdacht schnell prüfen:</p>
   <div class="fast">
-    <div><b>F</b><strong>Face – Gesicht</strong><p>Bitte die Person zu lächeln. Hängt ein Mundwinkel?</p></div>
-    <div><b>A</b><strong>Arms – Arme</strong><p>Beide Arme nach vorn strecken. Sinkt ein Arm ab?</p></div>
-    <div><b>S</b><strong>Speech – Sprache</strong><p>Einen einfachen Satz nachsprechen. Klingt es verwaschen?</p></div>
-    <div><b>T</b><strong>Time – Zeit</strong><p>Sofort 112 anrufen und die Uhrzeit merken.</p></div>
+    <div><svg viewBox="0 0 72 72" aria-hidden="true"><path d="M36 8C54 8 60 22 59 38C58 54 48 65 36 65S14 54 13 38C12 22 18 8 36 8Z" fill="#f0c7a6" stroke="#5b3a28" stroke-width="2"/><path d="M12 32C10 12 24 4 37 5C52 5 62 14 60 32C54 26 50 18 46 17C36 22 22 20 12 32Z" fill="#6b4630"/><circle cx="27" cy="35" r="2.800" fill="#1b2433"/><path d="M42 36H49" class="f" stroke="#1b2433" stroke-width="2.600"/><path d="M36 37L34 45H38" class="f" stroke="#a8765a" stroke-width="2"/><path d="M23 49Q29 56 37 53Q45 51 48 58" class="f" stroke="#a3202f" stroke-width="3"/></svg><b>F</b><strong>Face – Gesicht</strong><p>Bitte die Person zu lächeln. Hängt ein Mundwinkel?</p></div>
+    <div><svg viewBox="0 0 72 72" aria-hidden="true"><path d="M20 66C20 46 26 40 36 40S52 46 52 66Z" fill="#3f7fb5" stroke="#1f4a70" stroke-width="2"/><circle cx="36" cy="24" r="13" fill="#f0c7a6" stroke="#5b3a28" stroke-width="2"/><path d="M23 22C22 10 50 8 49 22C42 18 32 18 23 22Z" fill="#6b4630"/><path d="M26 46L6 34M47 46L62 64" class="f" stroke="#1f4a70" stroke-width="10"/><path d="M26 46L6 34M47 46L62 64" class="f" stroke="#5c9ccf" stroke-width="7"/><circle cx="5" cy="33" r="4.500" fill="#f0c7a6" stroke="#5b3a28" stroke-width="1.500"/><circle cx="63" cy="65" r="4.500" fill="#f0c7a6" stroke="#5b3a28" stroke-width="1.500"/><path d="M66 38V52M62 48L66 53L70 48" class="f" stroke="#b3122e" stroke-width="2.600"/></svg><b>A</b><strong>Arms – Arme</strong><p>Beide Arme nach vorn strecken. Sinkt ein Arm ab?</p></div>
+    <div><svg viewBox="0 0 72 72" aria-hidden="true"><path d="M12 10H60Q66 10 66 16V44Q66 50 60 50H34L20 64V50H12Q6 50 6 44V16Q6 10 12 10Z" fill="#fff" stroke="#1b2433" stroke-width="2.500" stroke-linejoin="round"/><path d="M14 24q4 -7 8 0t8 0t8 2t9 -3t10 2M14 38q5 -6 9 1t9 -2t8 3t10 -2" class="f" stroke="#b3122e" stroke-width="3"/></svg><b>S</b><strong>Speech – Sprache</strong><p>Einen einfachen Satz nachsprechen. Klingt es verwaschen?</p></div>
+    <div><svg viewBox="0 0 72 72" aria-hidden="true"><rect x="8" y="5" width="34" height="62" rx="6" fill="#1b2433"/><rect x="12" y="12" width="26" height="46" rx="2" fill="#fff"/><text x="25" y="33" text-anchor="middle" font-size="14" font-weight="800" fill="#b3122e">112</text><circle cx="25" cy="47" r="6" fill="#2e7a57"/><circle cx="52" cy="46" r="17" fill="#fff" stroke="#1b2433" stroke-width="2.500"/><path d="M52 35V46L60 51" class="f" stroke="#b3122e" stroke-width="3"/></svg><b>T</b><strong>Time – Zeit</strong><p>Sofort 112 anrufen und die Uhrzeit merken.</p></div>
   </div>
   <div class="task">
     <h3>Aufgabe 3</h3>
@@ -293,6 +359,22 @@ footer{font-size:.85rem;color:var(--muted);padding-bottom:2rem}
       </ol>
     </div>
   </div>
+  <figure class="bild" style="margin-top:1rem">
+    <svg viewBox="-18 0 418 186" role="img" aria-label="Herzdruckmassage: Die helfende Person kniet neben dem Brustkorb und drückt mit gestreckten Armen auf die Mitte der Brust">
+      <path d="M6 168H394" class="f" stroke="#c9d3d8" stroke-width="5"/>
+      <path d="M92 164C82 140 92 112 108 104H152C168 112 178 140 168 164Z" fill="#37506b" stroke="#1b2b3d" stroke-width="2"/>
+      <path d="M98 62C98 50 112 46 130 46S162 50 162 62L156 122H104Z" fill="#2e8a6a" stroke="#174a38" stroke-width="2"/>
+      <path d="M121 34H139V48Q130 54 121 48Z" fill="#dba884"/><path d="M130 6C143 6 147 15 146 25C145 36 138 42 130 42S115 36 114 25C113 15 117 6 130 6Z" fill="#f0c7a6" stroke="#5b3a28" stroke-width="2"/><path d="M113 22C112 8 122 2 131 2C142 2 149 10 147 22C140 14 122 12 113 22Z" fill="#5a3a26"/><circle cx="125" cy="27" r="1.800" fill="#1b2433"/><circle cx="135" cy="27" r="1.800" fill="#1b2433"/>
+      <path d="M96 128C112 122 200 124 232 130C284 130 330 136 372 142V164H232C190 168 120 168 96 164Z" fill="#d98a3f" stroke="#7a4715" stroke-width="2"/><path d="M232 130C284 130 330 136 372 142V164H232Z" fill="#4d6a8f" stroke="#1b2b3d" stroke-width="2"/><path d="M240 149H368" class="f" stroke="#1b2b3d" stroke-width="1.600"/><path d="M370 134C380 126 388 128 387 138V164H370Z" fill="#33363d"/>
+      <path d="M50 164C38 160 34 146 40 134C44 124 54 120 62 122L68 114L74 124C86 126 94 136 94 148C94 158 88 164 80 166Z" fill="#f0c7a6" stroke="#5b3a28" stroke-width="2"/><path d="M50 165C34 162 28 142 40 130C46 122 54 120 60 122C52 132 52 150 60 166Z" fill="#8a5a34"/><path d="M70 132H78" class="f" stroke="#1b2433" stroke-width="2.200"/>
+      <path d="M112 138C140 134 172 140 204 148" class="f" stroke="#7a4715" stroke-width="15"/><path d="M112 138C140 134 172 140 204 148" class="f" stroke="#e59a50" stroke-width="11.500"/><circle cx="212" cy="150" r="7" fill="#f0c7a6" stroke="#5b3a28" stroke-width="1.600"/>
+      <path d="M104 62L126 112M156 62L134 112" class="f" stroke="#174a38" stroke-width="17"/><path d="M104 62L126 112M156 62L134 112" class="f" stroke="#f0c7a6" stroke-width="13.500"/><path d="M104 62L110 76M156 62L150 76" class="f" stroke="#2e8a6a" stroke-width="16"/>
+      <path d="M116 114C116 106 144 106 144 114V122C144 130 116 130 116 122Z" fill="#f0c7a6" stroke="#5b3a28" stroke-width="2"/><path d="M123 116V125M130 116V126M137 116V125" class="f" stroke="#a8765a" stroke-width="1.500"/>
+      <path d="M182 78V110M174 101L182 112L190 101" class="f" stroke="#b3122e" stroke-width="4.500"/>
+      <path class="z" d="M95 58L106 66M95 92L118 113"/><text x="92" y="60" text-anchor="end">Arme gestreckt</text><text x="92" y="94" text-anchor="end">Mitte der Brust</text><text x="198" y="98">5–6 cm tief</text>
+    </svg>
+    <figcaption>Drücken: Schultern senkrecht über den Händen, nach jedem Druck wieder ganz entlasten.</figcaption>
+  </figure>
   <p class="note">Atmet die Person normal, ist aber bewusstlos: stabile Seitenlage und weiter beobachten.</p>
 </section>
 
@@ -360,13 +442,42 @@ footer{font-size:.85rem;color:var(--muted);padding-bottom:2rem}
   </ul>
 </details>
 
-<footer>Lernmaterial Biologie, Klasse 8. Ersetzt keine ärztliche Beratung.</footer>
+<footer>Lernmaterial Biologie, Klasse 8. Zeichnungen vereinfacht und nicht maßstabsgetreu. Ersetzt keine ärztliche Beratung.</footer>
 </main>
 
 <script>
 (function(){
   /* Gefäßmodell */
   var R=62, wallInner=62;
+  var NS='http://www.w3.org/2000/svg',$=function(id){return document.getElementById(id);};
+  function neu(p,n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;}
+  var saat=11,rnd=function(){saat=(saat*16807)%2147483647;return (saat-1)/2147483646;};
+  function ery(p,g){var e=neu(p,'g',{});neu(e,'ellipse',{rx:g,ry:g*.72,fill:'#e8505f',stroke:'#7d0f22','stroke-width':.8});neu(e,'ellipse',{rx:g*.5,ry:g*.3,fill:'#7d0f22','fill-opacity':.35});return e;}
+  (function(){ /* feste Bildteile */
+    for(var i=0;i<46;i++){var a=i/46*6.283,x=100+88.5*Math.cos(a),y=100+88.5*Math.sin(a);neu($('fasern'),'path',{d:'M-5 -1Q-2 -4 0 0T6 1',transform:'translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate('+(a*57.3+90).toFixed(0)+')'});}
+    for(i=0;i<70;i++){a=rnd()*6.283;var q=60*Math.sqrt(rnd());neu($('koerner'),'circle',{cx:(100+q*Math.cos(a)).toFixed(1),cy:(100+q*Math.sin(a)).toFixed(1),r:(1.6+rnd()*2.6).toFixed(1),fill:rnd()<.7?'#fbeeb8':'#c88a1e','fill-opacity':.9});}
+    for(i=0;i<60;i++)neu($('lkoerner'),'circle',{cx:(104+rnd()*152).toFixed(1),cy:(34+rnd()*60).toFixed(1),r:(1.4+rnd()*2.2).toFixed(1),fill:rnd()<.7?'#fbeeb8':'#c88a1e'});
+    for(i=0;i<16;i++){a=i*2.4;q=54*Math.sqrt((i+.5)/16);ery($('clotzellen'),8.5).setAttribute('transform','translate('+(q*Math.cos(a)).toFixed(1)+' '+(q*Math.sin(a)).toFixed(1)+') rotate('+(i*47)+')');}
+  })();
+  var zellen=[],LZ=[];
+  for(var zi=0;zi<20;zi++){var za=zi*2.4;zellen.push({e:ery($('zellen'),7),u:Math.cos(za)*Math.sqrt((zi+.5)/20),v:Math.sin(za)*Math.sqrt((zi+.5)/20),w:zi*53});}
+  for(zi=0;zi<34;zi++)LZ.push({e:ery($('lzellen'),6),x:zi/34*400-20,v:((zi*7)%17+.5)/17});
+  /* Längsschnitt: obere Kante des freien Raums an der Stelle x */
+  var enge=0;
+  function oben(x){var d=Math.abs(x-180)/88;return 30+68*enge*(d<1?Math.pow(Math.cos(d*Math.PI/2),2):0);}
+  function laengs(){
+    var p='',x;for(x=-6;x<=366;x+=6)p+=(p?'L':'M')+x+' '+oben(x).toFixed(1);
+    $('llumen').setAttribute('d',p+'L366 98L-6 98Z');var q='';for(x=94;x<=266;x+=4)q+=(q?'L':'M')+x+' '+oben(x).toFixed(1);$('lkappe').setAttribute('d',enge?q:'');$('lkoerner').style.display=enge?'':'none';
+    var c=$('lclot');while(c.firstChild)c.removeChild(c.firstChild);
+    if(ruptured){var a='',b='';for(x=152;x<=214;x+=2)a+=(a?'L':'M')+x+' '+oben(x).toFixed(1);
+      neu(c,'path',{d:a+'Q224 '+((oben(214)+98)/2).toFixed(1)+' 214 98L152 98Q142 '+((oben(152)+98)/2).toFixed(1)+' 152 '+oben(152).toFixed(1)+'Z',fill:'#5e0b19',stroke:'#2e040b','stroke-width':1.2});
+      for(x=156;x<212;x+=9)b+='M'+x+' '+(oben(x)+2).toFixed(1)+'L'+(x+(x%2?7:-5))+' 96';neu(c,'path',{d:b,'class':'f',stroke:'#e8c9a8','stroke-width':1.4,'stroke-opacity':.8});
+      neu(c,'path',{d:'M-10 -5L-6 6L-1 1L3 8L6 1L11 -5Z',fill:'#e3b53b',stroke:'#7a4d10','stroke-width':1.1,transform:'translate(180 '+oben(180).toFixed(1)+')'});}
+    setzeZellen();
+  }
+  function setzeZellen(){LZ.forEach(function(z){var o=oben(z.x),h=98-o,k=Math.min(1,(h-4)/11);
+    z.e.setAttribute('transform','translate('+z.x.toFixed(1)+' '+(o+2+5*k+z.v*Math.max(0,h-4-10*k)).toFixed(1)+') scale('+Math.max(.3,k).toFixed(2)+')');
+    z.e.setAttribute('opacity',ruptured?(z.x>140&&z.x<224?0:z.x>=224?.3:1):1);});}
   var sten=document.getElementById('sten'),lumen=document.getElementById('lumen'),clot=document.getElementById('clot');
   var areaOut=document.getElementById('areaOut'),stenOut=document.getElementById('stenOut'),status=document.getElementById('status');
   var rupture=document.getElementById('rupture'), ruptured=false;
@@ -382,7 +493,13 @@ footer{font-size:.85rem;color:var(--muted);padding-bottom:2rem}
     var r=R*(1-s);
     var cy=100+(wallInner-r);
     lumen.setAttribute('r',r.toFixed(1));lumen.setAttribute('cy',cy.toFixed(1));
-    clot.setAttribute('r',ruptured?(r+1).toFixed(1):0);clot.setAttribute('cy',cy.toFixed(1));clot.setAttribute('opacity',ruptured?1:0);
+    $('kerne').setAttribute('r',r.toFixed(1));$('kerne').setAttribute('cy',cy.toFixed(1));
+    $('kappe').setAttribute('r',(r+(s?7:0)).toFixed(1));$('kappe').setAttribute('cy',cy.toFixed(1));
+    var zahl=ruptured?0:Math.max(1,Math.round(20*(1-s)*(1-s))),g=Math.min(1,r/14);
+    zellen.forEach(function(z,i){z.e.style.display=i<zahl?'':'none';var n=Math.sqrt(20/zahl);z.e.setAttribute('transform','translate('+(100+z.u*n*(r-10*g)).toFixed(1)+' '+(cy+z.v*n*(r-10*g)).toFixed(1)+') rotate('+z.w+') scale('+g.toFixed(2)+')');});
+    clot.setAttribute('transform','translate(100 '+cy.toFixed(1)+') scale('+(r/62).toFixed(3)+')');clot.setAttribute('opacity',ruptured?1:0);
+    $('riss').setAttribute('transform','translate(100 '+(cy-r).toFixed(1)+')');$('riss').setAttribute('opacity',ruptured?1:0);
+    enge=s;laengs();
     var area=ruptured?0:Math.round(Math.pow(1-s,2)*100);
     areaOut.firstChild.nodeValue=area+' %';
     stenOut.textContent=ruptured?'100 %':Math.round(s*100)+' %';
@@ -395,6 +512,15 @@ footer{font-size:.85rem;color:var(--muted);padding-bottom:2rem}
     ruptured=!ruptured;rupture.textContent=ruptured?'Zurück zur Plaque':'Plaque reißt auf';draw();
   });
   draw();
+  /* Blutstrom im Längsschnitt: an der Engstelle schneller, bei Verschluss Stillstand */
+  var zuletzt=0;
+  function strom(t){
+    var dt=Math.min(.05,(t-zuletzt)/1000);zuletzt=t;var k=$('laengs').getBoundingClientRect();
+    if(!ruptured&&k.bottom>0&&k.top<innerHeight){var v=enge<.6?34:34-60*(enge-.6);
+      LZ.forEach(function(z){z.x+=v*dt*Math.min(2.4,68/(98-oben(z.x)));if(z.x>380)z.x-=400;});setzeZellen();}
+    requestAnimationFrame(strom);
+  }
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(strom);
 
   /* Risikofaktoren */
   var factors=[

@@ -3,6 +3,11 @@
 Stand: 21.11.2026 · live unter https://kt-gymbruvi.github.io/ (`main` = `origin/main`). Zweig `sofort-paket` (Fehler aus dem Audit vom 21.11.2026) wartet auf Zustimmung. Die neue Startseite „Lehrraum“ ist damit die Startseite der Plattform; der Zweig `lehrraum-phase-1` ist in `main` aufgegangen.
 Plan und Hintergrund: `docs/PROJECT_AUDIT.md`, `FEATURE_INVENTORY.md`, `ARCHITECTURE.md`, `IMPLEMENTATION_ROADMAP.md`.
 
+## HKS-Erkrankungen neu gezeichnet – 22.12.2026 (Zweig `claude/festive-shannon-e8ca9x`, nicht veröffentlicht)
+- `lernen/hks-erkrankungen/`: Gefäßmodell mit Wandschichten, Plaque unter der weißen Zellschicht, Riss und Gerinnsel; dazu ein Längsschnitt mit Blutstrom (steht bei „weniger Bewegung“ still). Neue Bilder: Herz mit verschlossenem Herzkranzgefäß, Gehirn mit verschlossener Hirnarterie, vier FAST-Bilder, Herzdruckmassage. Der freie Querschnitt wird unverändert berechnet; Texte, Aufgaben und Quiz unverändert, Fußzeile ergänzt.
+- Geprüft: `pruefen.mjs`, `darstellung.mjs`; Regler und „Plaque reißt auf“ in Chromium, breit und in Handybreite. Nicht geprüft: Safari/iPad, echte Handys. Fachliche Durchsicht durch die Lehrkraft offen (auch Lage und Technik der Herzdruckmassage).
+- Nächster Schritt: nach Zustimmung veröffentlichen. Damit ist die Liste der neu zu zeichnenden Lernangebote abgearbeitet; Herzzyklus ist wegen des 3D-Herzens zurückgestellt.
+
 ## Blut neu gezeichnet – 22.12.2026 (veröffentlicht 22.12.2026)
 - `lernen/blut/`: Blutausstrich mit unregelmäßigen Zellen (`umriss`), eine Fresszelle mit gelapptem und eine weiße Blutzelle mit rundem Kern; beim Antippen treten die übrigen Bestandteile zurück. Je Bestandteil ein Nahbild (`NAH`): Form und Schnitt, Abwehr, Wundverschluss, gelöste Stoffe. Röhrchen mit Glas und Prozentklammern. Behoben: weißer Hauptknopf, Mikroskoprand über der Legende, leere Fläche bei „Blut in Zahlen“. Texte, Aussagen und Quiz unverändert, ergänzt um den Hinweis, dass weiße Blutkörperchen im Bild zu häufig sind.
 - Geprüft: `pruefen.mjs`, `darstellung.mjs`; Antippen, Zentrifuge und Quiz in Chromium, breit und in Handybreite. Nicht geprüft: Safari/iPad, echte Handys. Fachliche Durchsicht durch die Lehrkraft offen.
