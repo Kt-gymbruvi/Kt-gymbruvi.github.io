@@ -3,6 +3,14 @@
 Stand: 21.11.2026 · live unter https://kt-gymbruvi.github.io/ (`main` = `origin/main`). Zweig `sofort-paket` (Fehler aus dem Audit vom 21.11.2026) wartet auf Zustimmung. Die neue Startseite „Lehrraum“ ist damit die Startseite der Plattform; der Zweig `lehrraum-phase-1` ist in `main` aufgegangen.
 Plan und Hintergrund: `docs/PROJECT_AUDIT.md`, `FEATURE_INVENTORY.md`, `ARCHITECTURE.md`, `IMPLEMENTATION_ROADMAP.md`.
 
+## Getrennte Lernseite: erste fünf Angebote umgezogen – 22.12.2026
+- Neue Adresse https://lehrraum-lernwelt.github.io/ (Repo `lehrraum-lernwelt/lehrraum-lernwelt.github.io`, lokal `../Lehrraum-Trennung/lernseite`). Umgezogen: `enzymaktivitaet`, `spur-des-kohlenstoffs`, `mystery-fischsterben`, `raeuber-beute`, `wasserpest-labor`.
+- Hier liegen dafür nur noch Weiterleitungen (`lernen/weiterleitung.js`). QR-Codes, Lesezeichen, Tafel und „Mitmachen“ benutzen weiter die alten Adressen. Diese fünf Angebote ab jetzt **nur auf der Lernseite ändern**; `lernen/spur-des-kohlenstoffs/welt.js` liegt hier noch als unbenutzte Kopie.
+- `lernen/angebote.js`, Übersicht, „Bearbeiten“ und `datenbank.js` bleiben hier. `leiste.mjs`, `stil.mjs` und `darstellung.mjs` überspringen Weiterleitungsseiten.
+- Folge: Der Lernfortschritt aus der Zeit davor (Kohlenstoff-Welt) ist auf der neuen Adresse nicht mehr da.
+- Lernseite von der Lehrkraft getestet (22.12.2026). Offen: „Mitmachen“ und Start aus der Tafel mit den Weiterleitungen auf echten Geräten.
+- Nächste Schritte: übrige Lernangebote, dann Vertretung und Spielraum, dann CSP; danach Notenbuch (erst eigenes Passwort). Vor dem Teilen mit Kolleg:innen: SMTP in Supabase, Tabelle `lernangebote` absichern, zwei Konten am SMART-Board-PC prüfen, Schulleitung.
+
 ## Krawall-Karts: Spielzeug-Rallye ohne Fahrbahn – 22.12.2026
 - Rückmeldung der Lehrkraft: Bei den Vorbildern war die Strecke nicht als solche zu erkennen; man fuhr irgendwo durch und wich Hindernissen aus. Deshalb nur auf dieser Welt (`T.frei`): keine Fahrbahn und keine Banden mehr, freies Fahren in Räumen. Fest sind nur Wände, Möbel und Gegenstände (`festes()` in `haus.js`), rund 60 Hindernisse, wenige Kreidepfeile, Minikarte mit gestricheltem Weg.
 - Wer über die Tischkante fährt, fällt herunter und startet nach etwa 1 s wieder auf dem Tisch; im Kinder-Modus fällt niemand. Trennreihen (Klötze, Blumenkästen, Baumstämme) verhindern große Abkürzungen.

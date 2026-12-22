@@ -41,7 +41,10 @@ function seiten() {
   const liste = ['', 'lernen/', 'impressum.html']
   for (const bereich of ['werkzeuge', 'lernen']) {
     for (const d of readdirSync(join(wurzel, bereich), { withFileTypes: true })) {
-      if (d.isDirectory() && existsSync(join(wurzel, bereich, d.name, 'index.html'))) liste.push(`${bereich}/${d.name}/`)
+      const datei = join(wurzel, bereich, d.name, 'index.html')
+      if (!d.isDirectory() || !existsSync(datei)) continue
+      if (readFileSync(datei, 'utf8').includes('../weiterleitung.js')) continue // umgezogen auf die Lernseite
+      liste.push(`${bereich}/${d.name}/`)
     }
   }
   return liste

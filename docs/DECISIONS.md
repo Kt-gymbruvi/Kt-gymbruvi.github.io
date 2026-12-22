@@ -2,6 +2,13 @@
 
 Neue Entscheidungen oben anfügen: Datum, Entscheidung, Grund, verworfene Alternativen.
 
+## 2026-12-22 – Lernangebote auf eigener Adresse (lehrraum-lernwelt.github.io)
+- **Grund:** Alles unter einer Adresse teilt sich den Browserspeicher. Ein Fehler in einem Lernangebot oder Spiel könnte Anmeldung, Klassen und Notenbuch lesen. Vor dem Teilen mit Kolleg:innen soll das getrennt sein.
+- **Die Lernangebote ziehen um, nicht Tafel und Notenbuch:** Umgekehrt müssten Daten auf jedem Gerät umziehen. So bleiben alle Daten, und alte Adressen leiten weiter.
+- **Zweite GitHub-Organisation statt eigener Domain:** kostenlos; `github.io`-Namen gelten im Browser als getrennte Seiten.
+- **Lehrkraft-Hinweise über `lehrkraft=1` in der Adresse**, sofort wieder entfernt: nur Sichtschutz wie bisher, nie das Token.
+- **Schrittweise:** zuerst fünf Angebote, der Rest nach dem Test im Unterricht.
+
 ## 2026-12-22 – Lernangebote: Fachfarben mit eigenen Namen, plastische Organzeichnungen
 - **Fachfarben bekommen eigene Variablennamen** (`--blutblau`, `--mutter`, `--buehne`): `lernstil.css` überschreibt allgemeine Namen wie `--blue`, `--mat`, `--stage`. Dadurch war sauerstoffarmes Blut grün und das mütterliche Chromosom fast unsichtbar. Verworfen: die Namen aus `lernstil.css` entfernen – andere Angebote brauchen sie.
 - **Organe in natürlichen Farben statt Grün/Violett:** besser erkennbar; Hilfsorgane sind an violetter Schrift und in der Legende erkennbar. Nicht mehr Beschriftungen als vorher.

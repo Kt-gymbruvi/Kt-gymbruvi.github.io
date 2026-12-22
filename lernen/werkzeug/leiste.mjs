@@ -64,6 +64,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     const datei = join(lernen, ordner.name, 'index.html')
     if (!ordner.isDirectory() || !existsSync(datei)) continue
     const html = readFileSync(datei, 'utf8')
+    if (html.includes('../weiterleitung.js')) continue // umgezogen auf die Lernseite
     // ohne Leiste (eigene Kopfzeile wie bei den Herzfrequenz-Zonen): nur der Rückweg zur Tafel
     const neu = ALT.test(html) ? mitLeiste(html) : mitRueckweg(html)
     if (neu !== html) {

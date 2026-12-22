@@ -39,6 +39,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     if (!ordner.isDirectory() || !existsSync(datei)) continue
     if (nur.length && !nur.includes(ordner.name)) continue
     const html = readFileSync(datei, 'utf8')
+    if (html.includes('../weiterleitung.js')) continue // umgezogen auf die Lernseite
     if (html.includes('gemeinsam/tokens.css')) continue // hat die Gestaltung der Startseite schon
     const neu = mitStil(html)
     if (neu !== html) {
