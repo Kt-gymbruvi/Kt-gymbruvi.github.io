@@ -3,6 +3,11 @@
 Stand: 21.11.2026 · live unter https://kt-gymbruvi.github.io/ (`main` = `origin/main`). Zweig `sofort-paket` (Fehler aus dem Audit vom 21.11.2026) wartet auf Zustimmung. Die neue Startseite „Lehrraum“ ist damit die Startseite der Plattform; der Zweig `lehrraum-phase-1` ist in `main` aufgegangen.
 Plan und Hintergrund: `docs/PROJECT_AUDIT.md`, `FEATURE_INVENTORY.md`, `ARCHITECTURE.md`, `IMPLEMENTATION_ROADMAP.md`.
 
+## Gasaustausch neu gezeichnet – 22.12.2026 (Zweig `claude/festive-shannon-e8ca9x`, nicht veröffentlicht)
+- `lernen/gasaustausch/`: Teilchen als Moleküle (`#m-o2`, `#m-co2`, `#m-hco3`, `#m-cl`, dieselben in der Legende), Erythrozyten mit Delle, Alveolen- und Kapillarwand aus Zellen mit Kernen, Nachbaralveolen, Luftstrompfeil. Simulation und Lerntexte unverändert bis auf: Moleküle bleiben innerhalb der Wand, das Modell schwingt beim Start unsichtbar ein (vorher verließen bei „Belastung“ anfangs unbeladene Erythrozyten das Bild), ein Grammatikfehler in der Wegbeschreibung.
+- Geprüft: `pruefen.mjs`, `darstellung.mjs`; Basis/Erweitert, Ruhe/Belastung, „Weg verfolgen“ und Schalter in Chromium; Beladung über 240 simulierte Sekunden. Nicht geprüft: Safari/iPad, echte Handys. Fachliche Durchsicht durch die Lehrkraft offen.
+- Nächster Schritt: nach Zustimmung veröffentlichen, dann „Wirbeltier oder nicht?“, Blut, HKS.
+
 ## Artbildung neu gezeichnet – 22.12.2026 (veröffentlicht 22.12.2026)
 - `lernen/artbildung/`: Die allopatrische Artbildung läuft mit Käfern in einer Landschaft (Fluss als Barriere, rechts trockener Lebensraum ab Schritt 3, Kontaktzone in Schritt 4; Farbvariation schon in der Ausgangspopulation). Darwinfinken als ganze Vögel mit stufenlos umgeformtem Schnabel und passender Nahrung. Stammbaum oben mit Käfern. Texte und Aufgaben unverändert.
 - Geprüft: `pruefen.mjs`, `darstellung.mjs`; alle vier Schritte und fünf Finken in Chromium. Nicht geprüft: Safari/iPad, echte Handys. Fachliche Durchsicht durch die Lehrkraft offen.
