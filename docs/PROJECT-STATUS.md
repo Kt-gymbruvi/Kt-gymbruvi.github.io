@@ -3,6 +3,12 @@
 Stand: 21.11.2026 · live unter https://kt-gymbruvi.github.io/ (`main` = `origin/main`). Zweig `sofort-paket` (Fehler aus dem Audit vom 21.11.2026) wartet auf Zustimmung. Die neue Startseite „Lehrraum“ ist damit die Startseite der Plattform; der Zweig `lehrraum-phase-1` ist in `main` aufgegangen.
 Plan und Hintergrund: `docs/PROJECT_AUDIT.md`, `FEATURE_INVENTORY.md`, `ARCHITECTURE.md`, `IMPLEMENTATION_ROADMAP.md`.
 
+## Krawall-Karts: Spielzeug-Rallye ohne Fahrbahn – 22.12.2026 (nicht veröffentlicht, Zweig `claude/hopeful-ramanujan-2yp0jy`)
+- Rückmeldung der Lehrkraft: Bei den Vorbildern war die Strecke nicht als solche zu erkennen; man fuhr irgendwo durch und wich Hindernissen aus. Deshalb nur auf dieser Welt (`T.frei`): keine Fahrbahn und keine Banden mehr, freies Fahren in Räumen. Fest sind nur Wände, Möbel und Gegenstände (`festes()` in `haus.js`), rund 60 Hindernisse, wenige Kreidepfeile, Minikarte mit gestricheltem Weg.
+- Wer über die Tischkante fährt, fällt herunter und startet nach etwa 1 s wieder auf dem Tisch; im Kinder-Modus fällt niemand. Trennreihen (Klötze, Blumenkästen, Baumstämme) verhindern große Abkürzungen.
+- Neues Hindernis: in `KLOETZE` eintragen und auf Lücken unter 3 Einheiten achten (dort klemmen Karts).
+- Schnellste Runden der Computergegner jetzt 45 bis 58 s. Geprüft in Chromium: alle Spielarten, Zufallsfahrer, Kinder-Modus, online direkt (3) und über den nachgebauten Server (2). Nicht geprüft: echte Tablets und Handys.
+
 ## Krawall-Karts: neue Strecke „Spielzeug-Rallye“ – 22.12.2026
 - Wunsch der Lehrkraft: eine Strecke im Stil von Micro Machines und Re-Volt, Runde so lang wie dort. Neu `vertretung/krawall-karts/haus.js` (Welt `haus`), Vorschaubild `img/welt-haus.jpg`, in `index.html` Einträge und Haken (Suche nach „HAUS“ und „T.klotz“).
 - Kinderzimmer → Wohnzimmer → Küche → Lineal-Rampe → Frühstückstisch → Fenster → Terrasse → Garten → unter der Rampe zurück. Neu im Spiel: Hindernisse auf der Fahrbahn und rutschige Pfützen (nur auf dieser Strecke).

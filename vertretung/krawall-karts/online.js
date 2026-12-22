@@ -494,7 +494,7 @@
     if (T && !k.sc) {
       const j = n.si
       const laengs = Math.sin(n.a) * T.tx[j] + Math.cos(n.a) * T.tz[j]
-      if (t > 0.1 && Math.abs(laengs) > 0.75 && Math.abs(n.v) > 5) {
+      if (t > 0.1 && !(T.frei && Math.abs(n.lat) > T.hwA[j]) && Math.abs(laengs) > 0.75 && Math.abs(n.v) > 5) {
         // längerer Weg: der Straße folgen statt geradeaus in die Bande
         const weg = (laengs * n.v * t) / T.ds
         const f = (((j + weg) % T.N) + T.N) % T.N
