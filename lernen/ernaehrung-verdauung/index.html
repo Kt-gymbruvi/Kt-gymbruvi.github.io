@@ -11,6 +11,12 @@
   --helper:#c3b0e0; --helper-stroke:#5d4390; --juice:#1d6fd0;
   --food:#f29a1f; --food-ink:#7a4300; --blood:#d6303a;
   --accent:#2f5d3a; --accent-ink:#ffffff; --track:#c5d2d5; --focus:#0b57d0;
+  /* Organfarben (nur für die Zeichnung) */
+  --haut:#f7e6da; --haut-tief:#ecd2c1; --haut-rand:#c9a692;
+  --magen-hell:#f6b9ab; --magen-tief:#d97f74; --duenn-farbe:#f3b3a0; --dick-farbe:#d99a78;
+  --rohr-farbe:#e79c92; --wand:#8c3f38; --glanz:#fff1ea;
+  --leber-hell:#b0584a; --leber-tief:#7d2f29; --galle-farbe:#6f9a3c; --pankreas-farbe:#eec46f; --pankreas-rand:#94651a;
+  --mund-innen:#a83e45; --zunge:#e88288; --lymphe:#b98a00;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
@@ -51,7 +57,7 @@ h3{font-family:"Iowan Old Style",Palatino,Georgia,serif;font-size:1.3rem;margin:
 }
 .sbs{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.7rem}
 .btn{min-height:2.75rem;min-width:2.75rem;border:1.5px solid var(--accent);background:var(--surface);color:var(--ink);border-radius:10px;font:inherit;font-weight:600;padding:0 .9rem;cursor:pointer}
-.btn:hover:not(:disabled){background:var(--bg)}
+.btn:hover:not(:disabled):not(.pri):not([aria-current]){background:var(--bg)}
 .btn.pri{background:var(--accent);color:var(--accent-ink)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .sb{padding:0}
@@ -62,25 +68,38 @@ h3{font-family:"Iowan Old Style",Palatino,Georgia,serif;font-size:1.3rem;margin:
 .cap strong{display:block;font-family:"Iowan Old Style",Palatino,Georgia,serif;font-size:1.1rem}
 .row{display:flex;flex-wrap:wrap;gap:.5rem}
 #dia{width:100%;height:auto;max-height:74vh;display:block}
-.body{fill:var(--body);stroke:var(--line);stroke-width:1.5}
-.shape{fill:var(--organ);stroke:var(--organ-stroke);stroke-width:2}
-.helper .shape{fill:var(--helper);stroke:var(--helper-stroke)}
-.t-out{fill:none;stroke:var(--organ-stroke);stroke-linecap:round;stroke-linejoin:round}
-.t-in{fill:none;stroke:var(--organ);stroke-linecap:round;stroke-linejoin:round}
+.body{fill:url(#gHaut);stroke:var(--haut-rand);stroke-width:1.6;stroke-linejoin:round}
+.linie{fill:none;stroke:var(--haut-rand);stroke-width:1.6;stroke-linecap:round}
+.shape{fill:var(--rohr-farbe);stroke:var(--wand);stroke-width:1.8;stroke-linejoin:round}
+.t-out{fill:none;stroke:var(--wand);stroke-linecap:round;stroke-linejoin:round}
+.t-in{fill:none;stroke:var(--rohr-farbe);stroke-linecap:round;stroke-linejoin:round}
+.t-glanz{fill:none;stroke:var(--glanz);stroke-linecap:round;stroke-linejoin:round;opacity:.42;pointer-events:none}
+[data-id="duenn"] .t-out,[data-id="duenn"] .t-in{stroke-linecap:butt}
+[data-id="duenn"] .t-in{stroke:var(--duenn-farbe)}
+[data-id="dick"] .t-out{fill:var(--wand);stroke-width:3.6}
+[data-id="dick"] .t-in{fill:var(--dick-farbe);stroke:none}
+.falte{fill:none;stroke:var(--wand);stroke-width:1.3;stroke-linecap:round;opacity:.5;pointer-events:none}
+.schatten{fill:none;stroke:var(--wand);stroke-linecap:round;opacity:.28;pointer-events:none}
+.lb{pointer-events:none}
+.lb.ghost{display:none}
+.lb.hilf .lab{fill:#5d4390}
+.lb circle{fill:var(--ink)}
 .hit{fill:transparent;stroke:transparent;stroke-linecap:round;stroke-linejoin:round}
+.hit[data-seg]{fill:none}
 .halo{fill:none;stroke:var(--blood);stroke-linecap:round;stroke-linejoin:round;opacity:0;pointer-events:none}
-.lab{font:600 12px system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round}
-.leader{fill:none;stroke:var(--muted);stroke-width:1}
+.lab{font:600 14px system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round}
+.leader{fill:none;stroke:var(--ink);stroke-width:1}
 .organ{cursor:pointer;outline:none}
-.organ.ghost{opacity:.15;pointer-events:none}
-.organ.ghost text,.organ.ghost .leader{display:none}
-.organ.active .shape,.organ.active .t-out{stroke:var(--food)}
+.organ.ghost{opacity:.13;pointer-events:none}
+.organ.active .shape,.organ.active .t-out{stroke:#d96d00}
 .organ.active .shape{stroke-width:3.5}
+[data-id="dick"].active .t-out,[data-id="dick"].sel .t-out{stroke-width:6}
+[data-id="dick"].active .t-out{fill:#d96d00}
 .organ.sel .shape,.organ.sel .t-out{stroke:var(--ink)}
 .organ.sel .shape{stroke-width:3.5}
 .ring{display:none;fill:none;stroke:var(--focus);stroke-width:3;stroke-dasharray:5 3;pointer-events:none}
 .organ:focus-visible .ring{display:block}
-.drop{fill:var(--juice)}
+.drop{fill:var(--juice);stroke:#fff;stroke-width:1.2}
 .drop.ghost,.duct.ghost{display:none}
 .duct{fill:none;stroke:var(--juice);stroke-width:2.5;stroke-linecap:round}
 #bolus{cursor:grab;touch-action:none}
@@ -116,7 +135,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 .fill{height:100%;width:0;background:var(--juice)}
 .res .fill{background:var(--blood)}
 .note{font-size:.85rem;color:var(--muted);margin:.4rem 0 0}
-.tag{display:inline-block;margin:.1rem 0 .5rem;padding:.1rem .6rem;border-radius:99px;font-size:.82rem;font-weight:600;border:1.5px solid var(--organ-stroke)}
+.tag{--organ-stroke:var(--wand);display:inline-block;margin:.1rem 0 .5rem;padding:.1rem .6rem;border-radius:99px;font-size:.82rem;font-weight:600;border:1.5px solid var(--organ-stroke)}
 .tag.h{border-color:var(--helper-stroke)}
 .detail ul{margin:.3rem 0 .7rem;padding-left:1.2rem}
 .detail li{margin:.25rem 0}
@@ -128,7 +147,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 .call.t{border-left-color:var(--accent)}
 .call b{display:block;font-size:.85rem}
 .empty{color:var(--muted)}
-.inset{width:100%;max-width:26rem;height:auto;display:block;margin:.4rem 0;background:var(--bg);border-radius:8px}
+.inset{width:100%;max-width:34rem;height:auto;display:block;margin:.4rem 0;background:var(--bg);border-radius:8px}
 .legend ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
 .legend li{display:flex;gap:.7rem;align-items:center}
 .legend svg{flex:none}
@@ -168,87 +187,110 @@ details li{margin:.3rem 0}
   </section>
 
   <section class="card stage" aria-label="Schaubild Verdauungssystem">
-    <svg id="dia" viewBox="0 0 360 560" role="group" aria-labelledby="dia-t dia-d">
-      <title id="dia-t">Schaubild des Verdauungssystems von vorn</title>
-      <desc id="dia-d">Kopf mit Mund, Speiseröhre, Magen, Leber, Gallenblase, Bauchspeicheldrüse, Dünndarm, Dickdarm, Enddarm und After. Ein orangefarbener Punkt zeigt den Weg des Bissens.</desc>
-      <defs><path id="dropP" d="M0 -8 C4 -2 6 1 6 4 A6 6 0 0 1 -6 4 C-6 1 -4 -2 0 -8Z"/></defs>
+    <svg id="dia" viewBox="0 0 420 620" role="group" aria-labelledby="dia-t dia-d">
+      <title id="dia-t">Schaubild des Verdauungssystems: Kopf im Schnitt von der Seite, Rumpf von vorn</title>
+      <desc id="dia-d">Mund, Speiseröhre, Magen, Leber, Gallenblase, Bauchspeicheldrüse, Dünndarm, Dickdarm, Enddarm und After. Ein orangefarbener Punkt zeigt den Weg des Bissens.</desc>
+      <defs>
+        <path id="dropP" d="M0 -8 C4 -2 6 1 6 4 A6 6 0 0 1 -6 4 C-6 1 -4 -2 0 -8Z"/>
+        <linearGradient id="gHaut" gradientUnits="userSpaceOnUse" x1="86" y1="0" x2="338" y2="0"><stop offset="0" stop-color="var(--haut-tief)"/><stop offset=".22" stop-color="var(--haut)"/><stop offset=".78" stop-color="var(--haut)"/><stop offset="1" stop-color="var(--haut-tief)"/></linearGradient>
+        <radialGradient id="gMagen" cx=".62" cy=".3" r=".8"><stop offset="0" stop-color="var(--magen-hell)"/><stop offset="1" stop-color="var(--magen-tief)"/></radialGradient>
+        <radialGradient id="gLeber" cx=".4" cy=".22" r=".9"><stop offset="0" stop-color="var(--leber-hell)"/><stop offset="1" stop-color="var(--leber-tief)"/></radialGradient>
+        <linearGradient id="gArm" gradientUnits="userSpaceOnUse" x1="0" y1="250" x2="0" y2="345"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+        <linearGradient id="gBein" gradientUnits="userSpaceOnUse" x1="0" y1="560" x2="0" y2="618"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+        <mask id="mArm" maskUnits="userSpaceOnUse" x="0" y="0" width="420" height="620"><rect width="420" height="620" fill="url(#gArm)"/></mask>
+        <mask id="mBein" maskUnits="userSpaceOnUse" x="0" y="0" width="420" height="620"><rect width="420" height="620" fill="url(#gBein)"/></mask>
+      </defs>
 
-      <ellipse class="body" cx="180" cy="52" rx="42" ry="46"/>
-      <path class="body" d="M150 100 C120 108 92 125 90 170 L90 480 C90 520 130 548 180 548 C230 548 270 520 270 480 L270 170 C268 125 240 108 210 100Z"/>
+      <g aria-hidden="true">
+        <g mask="url(#mArm)">
+          <path class="body" d="M130 183 C88 187 64 206 58 246 L48 350 L88 350 L104 250Z"/>
+          <path class="body" d="M294 183 C336 187 360 206 366 246 L376 350 L336 350 L320 250Z"/>
+        </g>
+        <g mask="url(#mBein)">
+          <path class="body" d="M184 118 C190 136 188 152 184 162 C176 176 152 180 128 184 C108 196 100 224 100 252 C102 300 109 336 106 374 C102 416 88 446 87 492 C86 540 92 584 98 622 L326 622 C332 584 338 540 337 492 C336 446 322 416 318 374 C315 336 322 300 324 252 C324 224 316 196 296 184 C272 180 248 176 241 162 C237 148 240 130 250 114Z"/>
+          <path class="linie" d="M212 596 L212 622"/>
+        </g>
+        <path class="linie" d="M196 184 C176 188 156 187 138 193 M228 184 C248 188 268 187 286 193" opacity=".7"/>
+        <path class="body" d="M241 160 C237 146 241 124 252 110 C270 82 264 34 226 17 C198 5 162 14 153 43 C150 53 153 60 149 68 L137 84 C134 89 138 92 146 92 C145 95 141 97 142 101 L150 103.500 L143 106 C142 110 147 112 146 116 C143 121 146 130 158 131 C168 132 176 128 183 130 C190 137 189 150 185 160" />
+        <path class="linie" d="M160 62 C164 59 169 59 173 62 M162 66 C166 69 170 68 172 65"/>
+        <path class="linie" d="M222 66 C234 60 238 76 229 84 C224 88 221 84 223 79"/>
+      </g>
 
       <g id="routes" fill="none" stroke="none" aria-hidden="true">
         <path id="r-mund" data-seg="mund"/><path id="r-speise" data-seg="speise"/><path id="r-magen" data-seg="magen"/>
         <path id="r-duenn" data-seg="duenn"/><path id="r-dick" data-seg="dick"/><path id="r-end" data-seg="end"/>
       </g>
 
-      <g class="organ helper" data-id="leber" data-step="3" role="button" tabindex="0" aria-label="Leber – Details anzeigen">
-        <path class="shape" d="M98 178 C118 158 170 160 188 176 C190 200 172 220 140 220 C112 218 98 202 98 178Z"/>
-        <text class="lab" x="136" y="195" text-anchor="middle">Leber</text>
-      </g>
-      <g class="organ helper" data-id="galle" data-step="3" role="button" tabindex="0" aria-label="Gallenblase – Details anzeigen">
-        <ellipse class="shape" cx="150" cy="227" rx="9" ry="13"/>
-        <ellipse class="hit" cx="150" cy="227" rx="20" ry="22"/>
-        <path class="leader" d="M88 233 L139 229"/>
-        <text class="lab" x="84" y="237" text-anchor="end">Gallenblase</text>
-      </g>
       <g class="organ helper" data-id="pankreas" data-step="3" role="button" tabindex="0" aria-label="Bauchspeicheldrüse – Details anzeigen">
-        <path class="shape" d="M150 252 C175 240 215 242 246 252 C244 266 190 268 152 262Z"/>
-        <path class="leader" d="M246 257 L270 257"/>
-        <text class="lab" x="274" y="256" style="font-size:11.5px"><tspan x="274">Bauchspeichel-</tspan><tspan x="274" dy="13">drüse</tspan></text>
+        <path class="shape" style="fill:var(--pankreas-farbe);stroke:var(--pankreas-rand)" d="M166 384 C172 374 184 378 190 374 C198 368 206 373 214 369 C224 365 232 369 242 365 C254 360 266 362 276 356 C288 350 300 352 299 360 C298 370 284 374 274 378 C264 384 254 382 244 387 C234 391 226 389 216 394 C208 398 202 396 196 403 C188 411 172 411 166 402 C161 396 162 390 166 384Z"/>
+        <path class="falte" style="stroke:var(--pankreas-rand)" d="M176 386 q5 4 2 10 M190 382 q5 4 2 10 M206 378 q5 4 2 9 M222 374 q5 4 2 8 M238 371 q5 3 2 8 M254 367 q5 3 2 8 M270 362 q5 3 2 8"/>
       </g>
-      <path class="duct" data-step="3" d="M152 239 C156 257 190 257 203 259"/>
 
-      <g class="organ" data-id="dick" data-step="5" role="button" tabindex="0" aria-label="Dickdarm – Details anzeigen">
-        <path class="halo" data-halo="dick" data-seg="dick" stroke-width="32"/>
-        <path class="t-out" data-seg="dick" stroke-width="23"/>
-        <path class="t-in" data-seg="dick" stroke-width="18"/>
-        <path class="hit" data-seg="dick" stroke-width="26"/>
-        <path class="leader" d="M259 362 L270 362"/>
-        <text class="lab" x="274" y="366">Dickdarm</text>
+      <g class="organ" data-id="enddarm" data-step="6" role="button" tabindex="0" aria-label="Enddarm und After – Details anzeigen">
+        <path class="t-out" data-seg="end" stroke-width="22"/>
+        <path class="t-in" data-seg="end" stroke-width="18.500"/>
+        <path class="t-glanz" data-seg="end" stroke-width="5"/>
+        <ellipse class="shape" cx="212" cy="593" rx="9" ry="5" style="fill:var(--mund-innen)"/>
+        <path class="hit" data-seg="end" stroke-width="30"/>
       </g>
       <g class="organ" data-id="duenn" data-step="4" role="button" tabindex="0" aria-label="Dünndarm – Details anzeigen">
-        <path class="halo" data-halo="duenn" data-seg="duenn" stroke-width="28"/>
-        <path class="t-out" data-seg="duenn" stroke-width="19"/>
-        <path class="t-in" data-seg="duenn" stroke-width="14"/>
-        <path class="hit" data-seg="duenn" stroke-width="22"/>
-        <path class="leader" d="M88 372 L131 368"/>
-        <text class="lab" x="84" y="376" text-anchor="end">Dünndarm</text>
+        <path class="halo" data-halo="duenn" data-seg="duenn" stroke-width="25"/>
+        <g id="duenn-rohr"></g>
+        <path class="hit" data-seg="duenn" stroke-width="18"/>
       </g>
-      <g class="organ" data-id="enddarm" data-step="6" role="button" tabindex="0" aria-label="Enddarm und After – Details anzeigen">
-        <path class="t-out" data-seg="end" stroke-width="17"/>
-        <path class="t-in" data-seg="end" stroke-width="12"/>
-        <circle class="shape" cx="180" cy="509" r="7"/>
-        <path class="hit" data-seg="end" stroke-width="26"/>
-        <path class="leader" d="M190 484 L270 484"/>
-        <text class="lab" x="274" y="488">Enddarm</text>
-        <path class="leader" d="M188 509 L270 509"/>
-        <text class="lab" x="274" y="513">After</text>
+      <g class="organ" data-id="dick" data-step="5" role="button" tabindex="0" aria-label="Dickdarm – Details anzeigen">
+        <path class="halo" data-halo="dick" data-seg="dick" stroke-width="34"/>
+        <path class="shape" style="fill:var(--dick-farbe)" d="M118 528 C113 540 118 552 126 550 C131 548 127 540 128 530Z"/>
+        <g id="dick-rohr"></g>
+        <path class="hit" data-seg="dick" stroke-width="26"/>
       </g>
       <g class="organ" data-id="speise" data-step="1" role="button" tabindex="0" aria-label="Speiseröhre – Details anzeigen">
-        <path class="t-out" data-seg="speise" stroke-width="15"/>
-        <path class="t-in" data-seg="speise" stroke-width="10"/>
-        <path class="hit" data-seg="speise" stroke-width="26"/>
-        <text class="lab" x="170" y="140" text-anchor="end">Speiseröhre</text>
+        <path class="t-out" data-seg="speise" stroke-width="14"/>
+        <path class="t-in" data-seg="speise" stroke-width="10.500"/>
+        <path class="t-glanz" data-seg="speise" stroke-width="3"/>
+        <path class="hit" data-seg="speise" stroke-width="28"/>
       </g>
       <g class="organ" data-id="magen" data-step="2" role="button" tabindex="0" aria-label="Magen – Details anzeigen">
-        <path class="shape" d="M176 172 C215 165 258 186 252 220 C248 246 210 254 200 238 C194 228 200 218 190 210 C180 202 172 184 176 172Z"/>
-        <path class="leader" d="M255 205 L270 205"/>
-        <text class="lab" x="274" y="209">Magen</text>
+        <path class="shape" style="fill:url(#gMagen)" d="M226 262 C228 288 238 312 226 326 C217 335 206 337 194 338 C188 344 188 356 194 361 C222 370 262 372 288 350 C314 326 322 284 304 258 C288 236 256 238 243 260 C238 256 230 256 226 262Z"/>
+        <path class="falte" d="M262 262 C282 284 276 320 246 344 M282 262 C298 288 290 324 262 350 M246 282 C256 304 248 326 226 344"/>
+        <path class="t-glanz" stroke-width="6" d="M294 266 C305 284 303 306 293 324"/>
+        <path class="schatten" stroke-width="2.500" d="M203 339 C199 346 199 353 203 360"/>
       </g>
+      <g class="organ helper" data-id="galle" data-step="3" role="button" tabindex="0" aria-label="Gallenblase – Details anzeigen">
+        <path class="shape" style="fill:var(--galle-farbe);stroke:#3f5e1c" d="M160 330 C168 338 160 352 158 364 C156 378 138 378 138 364 C138 350 150 340 152 330Z"/>
+        <path class="t-glanz" stroke-width="3" d="M146 358 C147 364 146 367 145 369"/>
+        <ellipse class="hit" cx="149" cy="358" rx="18" ry="24"/>
+      </g>
+      <g class="organ helper" data-id="leber" data-step="3" role="button" tabindex="0" aria-label="Leber – Details anzeigen">
+        <path class="shape" style="fill:url(#gLeber);stroke:#5c1f1b" d="M107 330 C102 292 110 256 146 247 C178 239 206 250 232 260 C240 264 236 274 226 282 C212 294 196 300 184 312 C168 328 146 346 124 354 C112 357 108 346 107 330Z"/>
+        <path class="falte" style="stroke:#f3c4b8" d="M186 250 C188 268 184 290 176 318"/>
+        <path class="t-glanz" stroke-width="6" d="M122 280 C128 266 140 260 156 258" style="opacity:.25"/>
+      </g>
+      <path class="duct" data-step="3" d="M158 336 C172 346 176 360 172 376 C169 386 164 392 158 396"/>
+      <path class="duct" data-step="3" d="M282 362 C250 374 214 378 186 390 C176 394 168 398 158 398"/>
       <g class="organ" data-id="mund" data-step="0" role="button" tabindex="0" aria-label="Mund – Details anzeigen">
-        <ellipse class="shape" cx="180" cy="76" rx="17" ry="8"/>
-        <ellipse class="hit" cx="180" cy="76" rx="28" ry="18"/>
-        <path class="leader" d="M198 76 L230 80"/>
-        <text class="lab" x="234" y="84">Mund</text>
+        <path class="shape" style="fill:var(--mund-innen);stroke-width:1.400" d="M150 101 C152 92 162 87 176 87 C194 87 210 92 217 108 C221 118 219 132 217 138 L207 138 C207 128 203 121 196 120 C180 119 160 120 153 114 C150 111 151 106 150 101Z"/>
+        <path style="fill:var(--zunge)" d="M157 111 C160 101 172 98 184 100 C196 102 203 110 203 120 C190 118 168 120 157 111Z"/>
+        <path style="fill:#fffdf6;stroke:#a99c88;stroke-width:.7" d="M151 93 L157 90 L157 99 L152.500 100Z M151 113 L152 105.500 L156.500 105 L157 114Z"/>
+        <ellipse class="hit" cx="182" cy="104" rx="38" ry="24"/>
       </g>
 
-      <use class="drop" data-step="0" href="#dropP" transform="translate(190 68) scale(.8)"/>
-      <use class="drop" data-step="2" href="#dropP" transform="translate(222 196)"/>
-      <use class="drop" data-step="2" href="#dropP" transform="translate(242 222)"/>
-      <use class="drop" data-step="3" href="#dropP" transform="translate(176 252)"/>
-      <use class="drop" data-step="3" href="#dropP" transform="translate(222 258)"/>
-      <use class="drop" data-step="4" href="#dropP" transform="translate(186 343) scale(.75)"/>
-      <use class="drop" data-step="4" href="#dropP" transform="translate(186 379) scale(.75)"/>
+      <use class="drop" data-step="0" href="#dropP" transform="translate(196 95) scale(.7)"/>
+      <use class="drop" data-step="0" href="#dropP" transform="translate(170 94) scale(.6)"/>
+      <use class="drop" data-step="2" href="#dropP" transform="translate(262 300)"/>
+      <use class="drop" data-step="2" href="#dropP" transform="translate(284 334)"/>
+      <use class="drop" data-step="4" href="#dropP" transform="translate(270 466) scale(.7)"/>
+      <use class="drop" data-step="4" href="#dropP" transform="translate(178 508) scale(.7)"/>
+
+      <g class="lb" data-step="0"><path class="leader" d="M126 108 L164 106"/><circle cx="164" cy="106" r="2"/><text class="lab" x="122" y="113" text-anchor="end">Mund</text></g>
+      <g class="lb" data-step="1"><path class="leader" d="M214 212 L322 212"/><circle cx="214" cy="212" r="2"/><text class="lab" x="416" y="217" text-anchor="end">Speiseröhre</text></g>
+      <g class="lb" data-step="2"><path class="leader" d="M296 300 L366 300"/><circle cx="296" cy="300" r="2"/><text class="lab" x="416" y="305" text-anchor="end">Magen</text></g>
+      <g class="lb hilf" data-step="3"><path class="leader" d="M46 292 L128 300"/><circle cx="128" cy="300" r="2"/><text class="lab" x="4" y="296">Leber</text></g>
+      <g class="lb hilf" data-step="3"><path class="leader" d="M88 366 L147 362"/><circle cx="147" cy="362" r="2"/><text class="lab" x="4" y="371">Gallenblase</text></g>
+      <g class="lb hilf" data-step="3"><path class="leader" d="M290 360 L332 352"/><circle cx="290" cy="360" r="2"/><text class="lab" x="416" y="346" text-anchor="end" style="font-size:13px"><tspan x="416">Bauchspeichel-</tspan><tspan x="416" dy="15">drüse</tspan></text></g>
+      <g class="lb" data-step="4"><path class="leader" d="M80 470 L160 470"/><circle cx="160" cy="470" r="2"/><text class="lab" x="4" y="475">Dünndarm</text></g>
+      <g class="lb" data-step="5"><path class="leader" d="M306 450 L346 450"/><circle cx="306" cy="450" r="2"/><text class="lab" x="416" y="455" text-anchor="end">Dickdarm</text></g>
+      <g class="lb" data-step="6"><path class="leader" d="M213 566 L346 556"/><circle cx="213" cy="566" r="2"/><text class="lab" x="416" y="560" text-anchor="end">Enddarm</text><path class="leader" d="M213 593 L372 588"/><circle cx="213" cy="593" r="2"/><text class="lab" x="416" y="592" text-anchor="end">After</text></g>
 
       <g id="bolus" aria-hidden="true">
         <circle r="24" fill="transparent"/>
@@ -295,11 +337,11 @@ details li{margin:.3rem 0}
     <h2 id="h-leg">Legende</h2>
     <ul>
       <li><svg width="30" height="24" viewBox="0 0 30 24" aria-hidden="true"><circle class="bol" cx="15" cy="12" r="8"/></svg><span><b>Orangefarbener Punkt:</b> der Bissen bzw. der Speisebrei (ziehbar)</span></li>
-      <li><svg width="30" height="24" viewBox="0 0 30 24" aria-hidden="true"><rect class="shape" x="3" y="5" width="24" height="14" rx="7"/></svg><span><b>Grün:</b> Verdauungsorgan auf dem Weg der Nahrung</span></li>
-      <li><svg width="30" height="24" viewBox="0 0 30 24" aria-hidden="true"><g class="helper"><ellipse class="shape" cx="15" cy="12" rx="11" ry="8"/></g></svg><span><b>Violett:</b> Hilfsorgan – die Nahrung kommt hier nicht vorbei</span></li>
-      <li><svg width="30" height="24" viewBox="0 0 30 24" aria-hidden="true"><path class="drop" d="M15 3 C19 9 21 12 21 15 A6 6 0 0 1 9 15 C9 12 11 9 15 3Z"/></svg><span><b>Blaue Tropfen, blaue Balken:</b> Verdauungssäfte mit Enzymen</span></li>
+      <li><svg width="30" height="24" viewBox="0 0 30 24" aria-hidden="true"><rect class="shape" x="3" y="5" width="24" height="14" rx="7"/></svg><span><b>Rosa und hellbraun:</b> Verdauungsorgan auf dem Weg der Nahrung</span></li>
+      <li><svg width="30" height="24" viewBox="0 0 30 24" aria-hidden="true"><circle cx="7" cy="12" r="6" style="fill:var(--leber-hell)"/><circle cx="15" cy="12" r="6" style="fill:var(--galle-farbe)"/><circle cx="23" cy="12" r="6" style="fill:var(--pankreas-farbe)"/></svg><span><b>Violette Schrift:</b> Hilfsorgan (Leber, Gallenblase, Bauchspeicheldrüse) – die Nahrung kommt hier nicht vorbei</span></li>
+      <li><svg width="30" height="24" viewBox="0 0 30 24" aria-hidden="true"><path class="drop" d="M15 3 C19 9 21 12 21 15 A6 6 0 0 1 9 15 C9 12 11 9 15 3Z"/></svg><span><b>Blaue Tropfen, Linien und Balken:</b> Verdauungssäfte</span></li>
       <li><svg width="30" height="24" viewBox="0 0 30 24" aria-hidden="true"><rect x="3" y="6" width="24" height="12" rx="6" style="fill:var(--blood)"/></svg><span><b>Rot:</b> Aufnahme in den Körper (Resorption)</span></li>
-      <li><svg width="30" height="24" viewBox="0 0 30 24" aria-hidden="true"><rect class="shape" x="3" y="5" width="24" height="14" rx="7" style="stroke:var(--food);stroke-width:3.5"/></svg><span><b>Oranger Rand:</b> Hier befindet sich der Bissen gerade</span></li>
+      <li><svg width="30" height="24" viewBox="0 0 30 24" aria-hidden="true"><rect class="shape" x="3" y="5" width="24" height="14" rx="7" style="stroke:#d96d00;stroke-width:3.5"/></svg><span><b>Oranger Rand:</b> Hier befindet sich der Bissen gerade</span></li>
     </ul>
   </section>
 
@@ -307,7 +349,8 @@ details li{margin:.3rem 0}
     <details>
       <summary>Was ist hier vereinfacht?</summary>
       <ul>
-        <li>Lage und Größe der Organe sind nicht maßstabsgetreu. Der Dünndarm ist in Wirklichkeit etwa 3–5 m lang, der Dickdarm nur etwa 1,5 m.</li>
+        <li>Der Kopf ist im Schnitt von der Seite gezeichnet, der Rumpf von vorn. So sieht man Mundhöhle und Bauchorgane zugleich.</li>
+        <li>Farben und Größen der Organe sind vereinfacht. Dünndarm und Bauchspeicheldrüse liegen teils hinter anderen Organen. Der Dünndarm ist in Wirklichkeit etwa 3–5 m lang, der Dickdarm nur etwa 1,5 m.</li>
         <li>Zeiten, pH-Werte und Prozentwerte sind typische Richtwerte bzw. Modellwerte. Sie unterscheiden sich von Mensch zu Mensch und von Mahlzeit zu Mahlzeit.</li>
         <li>Es sind nur die wichtigsten Enzyme genannt (Amylase, Pepsin, Trypsin, Lipase).</li>
         <li>Die Fettverdauung ist stark vereinfacht: kleine Anteile beginnen schon im Magen, im Schaubild startet sie im Dünndarm.</li>
@@ -328,13 +371,25 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)");
 const wide = matchMedia("(min-width: 860px)");
 
 /* ---------- Daten ---------- */
+/* Weiche Kurve durch Punkte (Catmull-Rom) */
+const kurve = p => p.reduce((d, q, i) => {
+  if (!i) return `M${q[0]} ${q[1]}`;
+  const a = p[i - 2] || p[i - 1], b = p[i - 1], c = p[i + 1] || q, f = n => n.toFixed(1);
+  return d + ` C${f(b[0] + (q[0] - a[0]) / 6)} ${f(b[1] + (q[1] - a[1]) / 6)} ${f(q[0] - (c[0] - b[0]) / 6)} ${f(q[1] - (c[1] - b[1]) / 6)} ${q[0]} ${q[1]}`;
+}, "");
+/* Zwölffingerdarm (C-Bogen um den Kopf der Bauchspeicheldrüse), dann die Schlingen bis zum Blinddarm */
+const DUENN = [[194, 350], [172, 350], [156, 364], [152, 388], [158, 410], [178, 420], [206, 420], [232, 414], [248, 418], [258, 434],
+  [276, 442], [286, 456], [274, 468], [256, 460], [240, 450], [226, 456], [228, 474], [246, 482], [268, 482], [286, 484], [286, 500],
+  [268, 504], [248, 500], [230, 494], [214, 486], [210, 468], [204, 452], [188, 446], [170, 450], [152, 446], [142, 458], [152, 470],
+  [172, 468], [190, 472], [194, 488], [180, 496], [160, 488], [144, 492], [146, 508], [164, 514], [184, 510], [200, 514],
+  [198, 530], [180, 534], [160, 532], [142, 524], [122, 516]];
 const SEG = {
-  mund:  { d: "M168 74 L180 78 L180 94", w: .10 },
-  speise:{ d: "M180 94 L180 176", w: .10 },
-  magen: { d: "M180 176 C200 182 228 192 232 214 C234 232 210 236 203 252", w: .25 },
-  duenn: { d: "M203 252 C214 262 214 276 205 286 L205 318 L140 332 L228 350 L138 368 L228 386 L150 404 L150 418 L118 428", w: .35 },
-  dick:  { d: "M118 428 L112 420 L112 295 L250 295 L250 410 Q250 440 215 440 Q180 440 180 462", w: .15 },
-  end:   { d: "M180 462 L180 505", w: .05 }
+  mund:  { d: "M157 102 C168 95 184 95 196 102 C207 108 211 120 212 134", w: .10 },
+  speise:{ d: "M212 134 C211 170 211 205 214 228 C216 244 226 252 234 264", w: .10 },
+  magen: { d: "M234 264 C254 276 288 276 288 304 C286 340 240 354 194 350", w: .25 },
+  duenn: { d: kurve(DUENN), w: .35 },
+  dick:  { d: "M122 516 C119 490 122 440 120 408 C119 390 130 386 144 398 C166 418 188 434 214 433 C246 431 268 410 284 382 C296 358 308 364 307 388 C305 430 308 470 305 506 C303 532 288 544 268 536 C250 528 232 530 220 542", w: .15 },
+  end:   { d: "M220 542 C212 552 212 570 212 592", w: .05 }
 };
 const ORDER = ["mund", "speise", "magen", "duenn", "dick", "end"];
 const NAMES = { mund: "Mund", speise: "Speiseröhre", magen: "Magen", duenn: "Dünndarm", dick: "Dickdarm", end: "Enddarm / After" };
@@ -480,6 +535,37 @@ ORDER.forEach(k => { SEG[k].t0 = acc; acc += SEG[k].w; SEG[k].t1 = acc; });
 SEG.end.t1 = 1;
 $$("[data-seg]").forEach(p => p.setAttribute("d", SEG[p.dataset.seg].d));
 ORDER.forEach(k => { SEG[k].el = $("#r-" + k); SEG[k].len = SEG[k].el.getTotalLength(); });
+/* Dünndarm in kurzen Stücken nacheinander zeichnen: Spätere Schlingen liegen vor den früheren. */
+(() => {
+  const el = SEG.duenn.el, L = SEG.duenn.len, n = 36, f = v => v.toFixed(1);
+  const stueck = (a, b) => {
+    let d = "";
+    for (let i = 0; i <= 8; i++) { const p = el.getPointAtLength(Math.max(0, Math.min(L, a + (b - a) * i / 8))); d += (i ? "L" : "M") + f(p.x) + " " + f(p.y); }
+    return d;
+  };
+  let h = "";
+  for (let i = 0; i < n; i++) {
+    const a = L * i / n, b = L * (i + 1) / n;
+    h += `<path class="t-out" stroke-width="16.500" d="${stueck(a, b + .6)}"/><path class="t-in" stroke-width="13.500" d="${stueck(a - 1.5, b + 1.2)}"/><path class="t-glanz" stroke-width="4" style="stroke-linecap:butt;opacity:1;stroke:#f9d0c3" d="${stueck(a - 1, b + 1)}"/>`;
+  }
+  $("#duenn-rohr").innerHTML = h;
+})();
+/* Dickdarm mit seinen typischen Ausbuchtungen */
+(() => {
+  const el = SEG.dick.el, L = SEG.dick.len, f = v => v.toFixed(1);
+  let kreise = "", falten = "";
+  const n = Math.round(L / 15);
+  for (let i = 0; i <= n; i++) {
+    const l = L * i / n, p = el.getPointAtLength(l), R = i > n - 6 ? 9 : 11.5;
+    kreise += `M${f(p.x - R)} ${f(p.y)}a${R} ${R} 0 1 0 ${2 * R} 0a${R} ${R} 0 1 0 ${-2 * R} 0Z`;
+    if (i < n) {
+      const m = L * (i + .5) / n, q = el.getPointAtLength(m), q2 = el.getPointAtLength(m + 1), w = Math.hypot(q2.x - q.x, q2.y - q.y) || 1;
+      const nx = -(q2.y - q.y) / w, ny = (q2.x - q.x) / w, v = i % 2 ? 1 : -1, r1 = R - 2.5;
+      falten += `M${f(q.x + nx * r1 * v)} ${f(q.y + ny * r1 * v)}L${f(q.x - nx * v)} ${f(q.y - ny * v)}`;
+    }
+  }
+  $("#dick-rohr").innerHTML = `<path class="t-out" d="${kreise}"/><path class="t-in" d="${kreise}"/><path class="t-in" style="fill:none;stroke:var(--dick-farbe)" stroke-width="16" d="${SEG.dick.d}"/><path class="falte" d="${falten}"/><path class="t-glanz" stroke-width="4" style="opacity:.3" d="${SEG.dick.d}"/>`;
+})();
 const SAMP = [];
 ORDER.forEach(k => {
   const s = SEG[k], n = Math.max(4, Math.round(s.len / 3));
@@ -674,25 +760,46 @@ function select(id, user) {
   }
 }
 function insetSvg() {
-  return `<svg class="inset" viewBox="0 0 300 175" role="img" aria-label="Schema einer Darmzotte: Der Darminnenraum liegt oben, in der Zotte verläuft eine Blutkapillare. Zucker und Aminosäuren gehen ins Blut, Fettbausteine überwiegend in die Lymphe.">
-    <defs><marker id="arw" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8Z" style="fill:var(--blood)"/></marker></defs>
-    <rect x="0" y="0" width="300" height="175" style="fill:var(--bg)"/>
-    <path d="M10 128 L10 88 Q10 72 32 72 Q54 72 54 88 L54 128Z M246 128 L246 88 Q246 72 268 72 Q290 72 290 88 L290 128Z" class="shape" style="stroke-width:1.5"/>
-    <rect x="0" y="128" width="300" height="47" class="shape" style="stroke-width:1.5"/>
-    <path d="M100 130 L100 56 Q100 28 150 28 Q200 28 200 56 L200 130Z" class="shape"/>
-    <path d="M132 128 L132 56 Q150 44 168 56 L168 128" fill="none" stroke-width="4" stroke-linecap="round" style="stroke:var(--blood)"/>
-    <path d="M150 128 L150 70" fill="none" stroke-width="3" stroke-dasharray="5 4" stroke-linecap="round" style="stroke:var(--blood)"/>
-    <path d="M62 52 L98 62 M62 82 L98 82 M238 52 L202 62 M238 82 L202 82" fill="none" stroke-width="2.5" marker-end="url(#arw)" style="stroke:var(--blood)"/>
-    <text class="lab" x="150" y="16" text-anchor="middle">Darminnenraum (Speisebrei)</text>
-    <text class="lab" x="150" y="152" text-anchor="middle">Darmwand</text>
-    <text class="lab" x="150" y="168" text-anchor="middle" style="font-size:10.5px">Zotten vergrößern die Oberfläche</text>
-    <text class="lab" x="30" y="40" text-anchor="middle" style="font-size:11px">Zucker,</text>
-    <text class="lab" x="30" y="53" text-anchor="middle" style="font-size:11px">Aminosäuren</text>
-    <text class="lab" x="268" y="40" text-anchor="middle" style="font-size:11px">Fett-</text>
-    <text class="lab" x="268" y="53" text-anchor="middle" style="font-size:11px">bausteine</text>
-    <text class="lab" x="116" y="106" text-anchor="end" style="font-size:11px">Blut-</text>
-    <text class="lab" x="116" y="119" text-anchor="end" style="font-size:11px">gefäß</text>
-    <text class="lab" x="184" y="112" style="font-size:11px">Lymphe</text>
+  /* Zotte: Umriss, darin Zellen mit Bürstensaum, Blutgefäße und Lymphgefäß */
+  const zotte = (x, b, h) => `M${x - b} 206 L${x - b} ${206 - h + b} A${b} ${b} 0 0 1 ${x + b} ${206 - h + b} L${x + b} 206Z`;
+  let zellen = "";
+  for (let y = 96; y < 200; y += 12) zellen += `M206 ${y} h13 M274 ${y} h-13 `;
+  for (let i = 1; i < 8; i++) { const w = Math.PI * (1 + i / 8), c = Math.cos(w), n = Math.sin(w); zellen += `M${(240 + 34 * c).toFixed(1)} ${(84 + 34 * n).toFixed(1)} L${(240 + 21 * c).toFixed(1)} ${(84 + 21 * n).toFixed(1)} `; }
+  return `<svg class="inset" viewBox="0 0 372 262" role="img" aria-label="Dünndarmwand vergrößert. Links ein Stück Dünndarm mit Falten, rechts eine Darmzotte. In der Zotte liegen Blutgefäße und ein Lymphgefäß. Zucker und Aminosäuren gehen ins Blut, Fettbausteine überwiegend in die Lymphe.">
+    <defs>
+      <marker id="arw" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8Z" style="fill:var(--ink)"/></marker>
+      <clipPath id="zfeld"><rect x="138" y="24" width="234" height="238" rx="12"/></clipPath>
+      <linearGradient id="gKap" x1="0" x2="1"><stop offset="0" stop-color="#c9303a"/><stop offset="1" stop-color="#3567c9"/></linearGradient>
+    </defs>
+    <rect width="372" height="262" rx="12" style="fill:var(--surface)"/>
+    <path d="M96 116 L138 30 M96 136 L138 254" class="leader" stroke-dasharray="4 4"/>
+    <ellipse cx="58" cy="126" rx="48" ry="52" class="shape" style="fill:var(--duenn-farbe)"/>
+    <path d="M58 88 q8 14 18 2 q2 14 16 10 q-8 12 4 18 q-13 4 -7 16 q-13 -3 -13 11 q-10 -10 -18 3 q-8 -13 -18 -3 q0 -14 -13 -11 q6 -12 -7 -16 q12 -6 4 -18 q14 4 16 -10 q10 12 18 -2Z" style="fill:#fff6ef;stroke:var(--wand);stroke-width:1.500;stroke-linejoin:round"/>
+    <rect x="86" y="116" width="18" height="20" rx="3" class="leader" style="stroke-width:1.800"/>
+    <text class="lab" x="58" y="200" text-anchor="middle" style="font-size:13px"><tspan x="58">Dünndarm</tspan><tspan x="58" dy="15">mit Falten</tspan></text>
+    <g clip-path="url(#zfeld)">
+      <rect x="138" y="24" width="234" height="238" style="fill:#fff6ef"/>
+      <path class="shape" style="fill:var(--duenn-farbe)" d="${zotte(163, 20, 112)}"/>
+      <path class="shape" style="fill:var(--duenn-farbe)" d="${zotte(317, 20, 112)}"/>
+      <path class="shape" style="fill:var(--duenn-farbe);stroke:none" d="M138 200 H372 V262 H138Z"/>
+      <path d="M206 206 L206 84 A34 34 0 0 1 274 84 L274 206" fill="none" stroke-width="5" stroke-dasharray="1.500 1.800" style="stroke:var(--wand);opacity:.75"/>
+      <path class="shape" style="fill:var(--duenn-farbe)" d="${zotte(240, 34, 156)}"/>
+      <path d="M219 206 L219 84 A21 21 0 0 1 261 84 L261 206" style="fill:#fbd9cc;stroke:var(--wand);stroke-width:1"/>
+      <path class="falte" d="${zellen}"/>
+      <path d="M138 206 H204 M276 206 H372" class="falte" style="stroke-width:1.800;opacity:.8"/>
+      <path d="M138 226 H372" stroke-width="5" style="stroke:#3567c9"/><path d="M138 236 H372" stroke-width="5" style="stroke:#c9303a"/>
+      <path d="M226 236 L226 88 Q226 72 240 72 Q254 72 254 88 L254 226" fill="none" stroke="url(#gKap)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M226 106 L254 118 M226 134 L254 146 M226 162 L254 174" fill="none" stroke-width="2" style="stroke:#8d4a86"/>
+      <path d="M240 226 L240 94" fill="none" stroke-width="6.500" stroke-linecap="round" style="stroke:var(--lymphe)"/>
+            <path d="M184 66 L222 82 M296 66 L246 92" class="leader" style="stroke-width:1.700" marker-end="url(#arw)"/>
+    </g>
+    <text class="lab" x="249" y="16" text-anchor="middle" style="font-size:13px">Darmzotte, stark vergrößert</text>
+    <text class="lab" x="178" y="46" text-anchor="middle" style="font-size:12px"><tspan x="178">Zucker,</tspan><tspan x="178" dy="13">Aminosäuren</tspan></text>
+    <text class="lab" x="316" y="46" text-anchor="middle" style="font-size:12px"><tspan x="316">Fett-</tspan><tspan x="316" dy="13">bausteine</tspan></text>
+    <path class="leader" d="M254 158 L286 158 M240 186 L286 186"/>
+    <text class="lab" x="289" y="162" style="font-size:12px">Blutgefäß</text>
+    <text class="lab" x="289" y="190" style="font-size:12px">Lymphgefäß</text>
+    <text class="lab" x="249" y="255" text-anchor="middle" style="font-size:12px">Darmwand</text>
   </svg>`;
 }
 function showDetail(id) {

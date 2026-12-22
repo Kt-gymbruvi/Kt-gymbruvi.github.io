@@ -10,7 +10,7 @@
   --bg:#e9eef3; --surface:#ffffff; --surface-2:#f2f5f8; --text:#17212b; --muted:#5b6876; --line:#d3dce5;
   --accent:#23408e; --accent-soft:#dfe6f6; --ok:#1b7f55; --bad:#b8322b;
   --muscle:#c46a5e; --vwall:#d99c91; --valve:#fdf4e3; --valve-edge:#5a2e27; --chord:#f7ead2;
-  --blue:#3567c9; --red:#cf2f3a; --glow:#ffcf3f; --sys:#f8dfdb; --dia:#dde7f6;
+  --blutblau:#3567c9; --red:#cf2f3a; --glow:#ffcf3f; --sys:#f8dfdb; --dia:#dde7f6;
   --label-bg:#ffffff; --label-ink:#17212b; --num-bg:#17212b; --num-ink:#ffffff; --stage:#f7f9fb;
   --c-lv:#cf2f3a; --c-ao:#7a1620; --c-la:#d9821a; --c-vol:#5a45c4; --c-ekg:#13865f; --grid:#e3e8ee;
 }
@@ -20,7 +20,7 @@
     --bg:#10161d; --surface:#18212b; --surface-2:#1f2a36; --text:#eaf0f6; --muted:#9aa8b6; --line:#2c3a48;
     --accent:#8fb0ff; --accent-soft:#22325a; --ok:#51c98f; --bad:#ff7c72;
     --muscle:#b8665b; --vwall:#c88d83; --valve:#f6ead4; --valve-edge:#2d1713; --chord:#ecdfc6;
-    --blue:#4a7ee0; --red:#dd3e48; --glow:#ffcf3f; --sys:#3b2528; --dia:#1c2b42;
+    --blutblau:#4a7ee0; --red:#dd3e48; --glow:#ffcf3f; --sys:#3b2528; --dia:#1c2b42;
     --label-bg:#18212b; --label-ink:#eaf0f6; --num-bg:#eaf0f6; --num-ink:#10161d; --stage:#141c25;
     --c-lv:#ff6b70; --c-ao:#ffb4b8; --c-la:#f4a74b; --c-vol:#a996ff; --c-ekg:#4fd6a6; --grid:#26323f;
   }
@@ -30,7 +30,7 @@
     --bg:#10161d; --surface:#18212b; --surface-2:#1f2a36; --text:#eaf0f6; --muted:#9aa8b6; --line:#2c3a48;
     --accent:#8fb0ff; --accent-soft:#22325a; --ok:#51c98f; --bad:#ff7c72;
     --muscle:#b8665b; --vwall:#c88d83; --valve:#f6ead4; --valve-edge:#2d1713; --chord:#ecdfc6;
-    --blue:#4a7ee0; --red:#dd3e48; --glow:#ffcf3f; --sys:#3b2528; --dia:#1c2b42;
+    --blutblau:#4a7ee0; --red:#dd3e48; --glow:#ffcf3f; --sys:#3b2528; --dia:#1c2b42;
     --label-bg:#18212b; --label-ink:#eaf0f6; --num-bg:#eaf0f6; --num-ink:#10161d; --stage:#141c25;
     --c-lv:#ff6b70; --c-ao:#ffb4b8; --c-la:#f4a74b; --c-vol:#a996ff; --c-ekg:#4fd6a6; --grid:#26323f;
 }
@@ -61,12 +61,13 @@ header.top p{ margin:0; color:var(--muted); }
 .stagehead strong{ font-size:1.05rem; }
 .tag{ display:inline-block; padding:2px 10px; border-radius:999px; font-weight:700; font-size:.85rem; }
 .tag.sys{ background:var(--sys); color:var(--text); box-shadow:inset 0 0 0 1.5px var(--red); }
-.tag.dia{ background:var(--dia); color:var(--text); box-shadow:inset 0 0 0 1.5px var(--blue); }
+.tag.dia{ background:var(--dia); color:var(--text); box-shadow:inset 0 0 0 1.5px var(--blutblau); }
 svg#heart{ display:block; width:100%; height:auto; max-height:78vh; touch-action:manipulation; user-select:none; -webkit-user-select:none; }
 .legendrow{ display:flex; flex-wrap:wrap; gap:6px 14px; padding:6px 4px 2px; font-size:.85rem; color:var(--muted); }
 .legendrow span{ display:inline-flex; align-items:center; gap:6px; }
 .sw{ width:14px; height:14px; border-radius:4px; display:inline-block; }
 .side{ display:grid; gap:14px; }
+@media (max-width:480px){ .phbtns{ grid-template-columns:repeat(2,minmax(0,1fr)) !important; } }
 .phase h2{ margin:6px 0 6px; font-size:1.35rem; line-height:1.2; }
 .phase p{ margin:0 0 10px; }
 .phasetop{ display:flex; align-items:center; gap:10px; }
@@ -151,7 +152,7 @@ button:focus-visible, input:focus-visible{ outline:3px solid var(--accent); outl
         </defs>
       </svg>
       <div class="legendrow">
-        <span><i class="sw" style="background:var(--blue)"></i>sauerstoffarmes Blut</span>
+        <span><i class="sw" style="background:var(--blutblau)"></i>sauerstoffarmes Blut</span>
         <span><i class="sw" style="background:var(--red)"></i>sauerstoffreiches Blut</span>
         <span><i class="sw" style="background:var(--glow)"></i>Muskel kontrahiert</span>
       </div>
@@ -330,7 +331,7 @@ const E = {};
 const gPA = mk('g', {});
 const PA_L = 'M169,104 C169,80 150,78 125,78 L6,78', PA_R = 'M169,104 C169,84 186,90 210,90 L318,90';
 tubeW(PA_L, 31, gPA); tubeW(PA_R, 31, gPA); E.paTw = tubeW('', 46, gPA);
-tubeL(PA_L, 24, 'var(--blue)', 'pa', gPA); tubeL(PA_R, 24, 'var(--blue)', 'pa', gPA); E.paT = tubeL('', 38, 'var(--blue)', 'pa', gPA);
+tubeL(PA_L, 24, 'var(--blutblau)', 'pa', gPA); tubeL(PA_R, 24, 'var(--blutblau)', 'pa', gPA); E.paT = tubeL('', 38, 'var(--blutblau)', 'pa', gPA);
 
 // Venen + Vorhöfe
 const gA = mk('g', {});
@@ -340,9 +341,9 @@ E.raW = mk('path', { fill: 'var(--muscle)', stroke: 'var(--muscle)', 'stroke-wid
 E.laW = mk('path', { fill: 'var(--muscle)', stroke: 'var(--muscle)', 'stroke-width': 9, 'stroke-linejoin': 'round' }, gA);
 E.raG = mk('path', { fill: 'none', stroke: 'var(--glow)', 'stroke-width': 9, opacity: 0 }, gA);
 E.laG = mk('path', { fill: 'none', stroke: 'var(--glow)', 'stroke-width': 9, opacity: 0 }, gA);
-tubeL(SVC, 30, 'var(--blue)', 'svc', gA); tubeL(IVC, 22, 'var(--blue)', 'ivc', gA);
+tubeL(SVC, 30, 'var(--blutblau)', 'svc', gA); tubeL(IVC, 22, 'var(--blutblau)', 'ivc', gA);
 tubeL(PV1, 20, 'var(--red)', 'pv', gA); tubeL(PV2, 20, 'var(--red)', 'pv', gA);
-E.raC = mk('path', { fill: 'var(--blue)', 'data-id': 'ra' }, gA);
+E.raC = mk('path', { fill: 'var(--blutblau)', 'data-id': 'ra' }, gA);
 E.laC = mk('path', { fill: 'var(--red)', 'data-id': 'la' }, gA);
 
 // Kammern
@@ -350,7 +351,7 @@ const gV = mk('g', {});
 E.outer = mk('path', { fill: 'var(--muscle)' }, gV);
 E.conus = mk('path', { fill: 'var(--muscle)' }, gV);
 E.glow = mk('path', { fill: 'var(--glow)', opacity: 0 }, gV);
-E.rvC = mk('path', { fill: 'var(--blue)', 'data-id': 'rv' }, gV);
+E.rvC = mk('path', { fill: 'var(--blutblau)', 'data-id': 'rv' }, gV);
 E.lvC = mk('path', { fill: 'var(--red)', 'data-id': 'lv' }, gV);
 E.rvP = mk('path', { fill: 'var(--muscle)', 'data-id': 'pm' }, gV);
 E.lvP = mk('path', { fill: 'var(--muscle)', 'data-id': 'pm' }, gV);

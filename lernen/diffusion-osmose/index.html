@@ -9,7 +9,7 @@
 :root{
   --bg:#E7F0F4; --panel:#FFFFFF; --panel-2:#EFF5F8; --ink:#10222E; --ink-soft:#4A6070; --line:#C5D6DF;
   --paper:#FAFDFE; --grid-minor:#E1ECF1; --grid-major:#B9CFDA; --axis:#233845;
-  --stage:#06283D; --stage-2:#0B4163; --stage-ink:#E6F4FB; --stage-soft:#9CC3D9;
+  --buehne:#06283D; --stage-2:#0B4163; --stage-ink:#E6F4FB; --stage-soft:#9CC3D9;
   --water:#2E9BE0; --solute:#E8553F; --solute2:#C58A00; --cur:#1B5FA8; --ref:#6B7F8C; --s1:#E8553F; --s2:#1C9A74; --s3:#8A4FD0;
   --wall:#6E8F2E; --vac:#B0447A; --rbc:#D94A4A; --stoma:#2E8B57;
   --btn:#10222E; --btn-ink:#FFFFFF; --focus:#0B57D0; --accent:#F2B84B;
@@ -22,7 +22,7 @@
   :root:not([data-theme="light"]){
     --bg:#0A141B; --panel:#122029; --panel-2:#192C38; --ink:#E6F2F8; --ink-soft:#A2BAC8; --line:#294050;
     --paper:#0D1A22; --grid-minor:#162833; --grid-major:#29465A; --axis:#CBDDE8;
-    --stage:#04202F; --stage-2:#09334D;
+    --buehne:#04202F; --stage-2:#09334D;
     --water:#5DB8F5; --solute:#FF8A73; --solute2:#F2B84B; --cur:#7DB8F5; --ref:#9DB2BF; --s1:#FF8A73; --s2:#4FD1A5; --s3:#B58CFF;
     --wall:#9DBB4B; --vac:#D872A8; --stoma:#5CC48A; --btn:#E6F2F8; --btn-ink:#0A141B; --focus:#8AB4FF;
     --good:#66D394; --good-bg:#173A26; --bad:#FF938A; --bad-bg:#421C19; --note:#F2C25B; --note-bg:#3A2F12;
@@ -31,7 +31,7 @@
 :root[data-theme="dark"]{
   --bg:#0A141B; --panel:#122029; --panel-2:#192C38; --ink:#E6F2F8; --ink-soft:#A2BAC8; --line:#294050;
   --paper:#0D1A22; --grid-minor:#162833; --grid-major:#29465A; --axis:#CBDDE8;
-  --stage:#04202F; --stage-2:#09334D;
+  --buehne:#04202F; --stage-2:#09334D;
   --water:#5DB8F5; --solute:#FF8A73; --solute2:#F2B84B; --cur:#7DB8F5; --ref:#9DB2BF; --s1:#FF8A73; --s2:#4FD1A5; --s3:#B58CFF;
   --wall:#9DBB4B; --vac:#D872A8; --stoma:#5CC48A; --btn:#E6F2F8; --btn-ink:#0A141B; --focus:#8AB4FF;
   --good:#66D394; --good-bg:#173A26; --bad:#FF938A; --bad-bg:#421C19; --note:#F2C25B; --note-bg:#3A2F12;
@@ -85,7 +85,7 @@ label.fl{ display:block; font-weight:700; font-size:.92rem; color:var(--ink-soft
 .mini-btn{ border:0; background:none; font-weight:700; cursor:pointer; min-height:44px; min-width:44px; padding:0 6px; }
 .viz.collapsed .stagebox,.viz.collapsed .legend{ display:none; }
 .viz.collapsed .mini-btn span{ display:inline-block; transform:rotate(180deg); }
-.stagebox{ background:radial-gradient(120% 100% at 50% 40%,var(--stage-2) 0%,var(--stage) 80%); border-radius:12px; overflow:hidden; color:var(--stage-ink); }
+.stagebox{ background:radial-gradient(120% 100% at 50% 40%,var(--stage-2) 0%,var(--buehne) 80%); border-radius:12px; overflow:hidden; color:var(--stage-ink); }
 .stagebox svg, .stagebox canvas{ display:block; width:100%; height:auto; }
 .plot{ border-radius:10px; overflow:hidden; background:var(--paper); border:1px solid var(--line); }
 .plot svg{ display:block; width:100%; height:auto; }

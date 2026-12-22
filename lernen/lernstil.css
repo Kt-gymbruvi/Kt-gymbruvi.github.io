@@ -228,11 +228,20 @@ details,
   background: var(--ls-seite);
 }
 
+/* Fachfarben der Angebote (Blut, Chromosomen …) nie mit den Variablennamen von oben benennen – sie würden hier
+   überschrieben. Eigene Namen verwenden, z. B. --blutblau, --mutter, --buehne. */
+/* Grafiken, die für dunklen Grund gezeichnet sind (Codesonne) */
+.stage.dunkel {
+  --accent: #ffb067; /* Markierungen auf dunklem Grund */
+  background: radial-gradient(120% 100% at 50% 45%, #0d3329 0%, #07241c 75%);
+}
+
+/* .tab:where(:not(section)): In manchen Angeboten ist section.tab der Inhaltsbereich, kein Knopf. */
 /* ---------- Knöpfe: Pillen, Hauptknopf dunkelgrün, Auswahl dunkelgrün ---------- */
 .btn,
 button.btn,
 .pick,
-.tab,
+.tab:where(:not(section)),
 .steps button,
 .seg button {
   border-width: 1px !important;
@@ -242,7 +251,7 @@ button.btn,
 }
 .btn,
 .pick,
-.tab,
+.tab:where(:not(section)),
 .steps button {
   border-color: var(--ls-haarlinie) !important;
   background: var(--ls-flaeche);
@@ -251,9 +260,10 @@ button.btn,
 }
 .btn:hover:not(:disabled),
 .pick:hover,
-.tab:hover,
+.tab:where(:not(section)):hover,
 .steps button:hover {
-  background: rgb(15 92 71 / 0.07);
+  /* Nur überlagern: Gewählte Knöpfe behalten ihre Farbe, sonst weiße Schrift auf hellem Grund (Tablet) */
+  background-image: linear-gradient(rgb(15 92 71 / 0.07), rgb(15 92 71 / 0.07));
 }
 .btn.primary,
 .btn.sun {
@@ -272,7 +282,7 @@ button.btn,
   border-color: rgb(196 41 31 / 0.35) !important;
 }
 .pick[aria-pressed='true'],
-.tab[aria-selected='true'],
+.tab:where(:not(section))[aria-selected='true'],
 .steps button[aria-current='step'],
 .seg button[aria-pressed='true'] {
   background: var(--ls-gruen) !important;
