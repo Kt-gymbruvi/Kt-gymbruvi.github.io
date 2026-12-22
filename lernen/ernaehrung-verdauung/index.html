@@ -148,6 +148,9 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 .call b{display:block;font-size:.85rem}
 .empty{color:var(--muted)}
 .inset{width:100%;max-width:34rem;height:auto;display:block;margin:.4rem 0;background:var(--bg);border-radius:8px}
+.farben{list-style:none;margin:.2rem 0 .8rem;padding:0;display:grid;gap:.25rem;font-size:.95rem}
+.farben li{display:flex;gap:.6rem;align-items:baseline}
+.farben i{flex:none;width:1.3rem;height:.4rem;border-radius:3px;transform:translateY(-.2rem)}
 .legend ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
 .legend li{display:flex;gap:.7rem;align-items:center}
 .legend svg{flex:none}
@@ -288,6 +291,7 @@ details li{margin:.3rem 0}
       <g class="lb hilf" data-step="3"><path class="leader" d="M46 292 L128 300"/><circle cx="128" cy="300" r="2"/><text class="lab" x="4" y="296">Leber</text></g>
       <g class="lb hilf" data-step="3"><path class="leader" d="M88 366 L147 362"/><circle cx="147" cy="362" r="2"/><text class="lab" x="4" y="371">Gallenblase</text></g>
       <g class="lb hilf" data-step="3"><path class="leader" d="M290 360 L332 352"/><circle cx="290" cy="360" r="2"/><text class="lab" x="416" y="346" text-anchor="end" style="font-size:13px"><tspan x="416">Bauchspeichel-</tspan><tspan x="416" dy="15">drüse</tspan></text></g>
+      <g class="lb" data-step="4"><path class="leader" d="M84 404 L152 382"/><circle cx="152" cy="382" r="2"/><text class="lab" x="4" y="402" style="font-size:13px"><tspan x="4">Zwölffinger-</tspan><tspan x="4" dy="15">darm</tspan></text></g>
       <g class="lb" data-step="4"><path class="leader" d="M80 470 L160 470"/><circle cx="160" cy="470" r="2"/><text class="lab" x="4" y="475">Dünndarm</text></g>
       <g class="lb" data-step="5"><path class="leader" d="M306 450 L346 450"/><circle cx="306" cy="450" r="2"/><text class="lab" x="416" y="455" text-anchor="end">Dickdarm</text></g>
       <g class="lb" data-step="6"><path class="leader" d="M213 566 L346 556"/><circle cx="213" cy="566" r="2"/><text class="lab" x="416" y="560" text-anchor="end">Enddarm</text><path class="leader" d="M213 593 L372 588"/><circle cx="213" cy="593" r="2"/><text class="lab" x="416" y="592" text-anchor="end">After</text></g>
@@ -811,7 +815,7 @@ function showDetail(id) {
   const o = ORG[id];
   let h = `<h3>${o.name}</h3><p class="tag ${o.helper ? "h" : ""}">${o.helper ? "Hilfsorgan: Die Nahrung kommt hier nicht vorbei" : "Verdauungsorgan: Station auf dem Weg der Nahrung"}</p>`;
   h += `<ul>${o.pts.map(x => `<li>${x}</li>`).join("")}</ul>`;
-  if (o.inset) h += insetSvg();
+  if (o.inset) h += insetSvg() + `<ul class="farben"><li><i style="background:#c9303a"></i>zufließendes Blut (sauerstoffreich)</li><li><i style="background:#3567c9"></i>abfließendes Blut (sauerstoffarm, nach dem Essen nährstoffreich)</li><li><i style="background:var(--lymphe)"></i>Lymphe</li></ul>`;
   h += `<dl class="facts">${o.facts.map(f => `<dt>${f[0]}</dt><dd>${f[1]}</dd>`).join("")}</dl>`;
   if (o.fehl) h += `<div class="call"><b>Typische Fehlvorstellung</b>${o.fehl}</div>`;
   if (o.mach) h += `<div class="call t"><b>Zum Ausprobieren</b>${o.mach}</div>`;
