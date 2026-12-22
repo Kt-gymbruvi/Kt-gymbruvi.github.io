@@ -9,6 +9,7 @@ Neue Entscheidungen oben anfügen: Datum, Entscheidung, Grund, verworfene Altern
 - **Lehrkraft-Hinweise über `lehrkraft=1` in der Adresse**, sofort wieder entfernt: nur Sichtschutz wie bisher, nie das Token.
 - **Schrittweise:** zuerst fünf Angebote, dann die übrigen.
 - **Acht Angebote bleiben auf der Startseite** (Liste in `PROJECT-STATUS.md`): Sie speichern Namen, Planungen oder eigene Arbeit der Lehrkraft auf dem Gerät. Umziehen erst, wenn Gespeichertes mitgenommen werden kann.
+- **Spiele und Spielraum ziehen zusammen um**, die Übersicht `vertretung/` bleibt: Lobby und Spiele tauschen Angaben über `sessionStorage` aus und brauchen dieselbe Adresse; die Liste lädt auch die Suche der Startseite. Spiele bekommen kein `lehrkraft=1`, sie haben keine Lehrkraft-Hinweise.
 
 ## 2026-12-22 – Lernangebote: Fachfarben mit eigenen Namen, plastische Organzeichnungen
 - **Fachfarben bekommen eigene Variablennamen** (`--blutblau`, `--mutter`, `--buehne`): `lernstil.css` überschreibt allgemeine Namen wie `--blue`, `--mat`, `--stage`. Dadurch war sauerstoffarmes Blut grün und das mütterliche Chromosom fast unsichtbar. Verworfen: die Namen aus `lernstil.css` entfernen – andere Angebote brauchen sie.
