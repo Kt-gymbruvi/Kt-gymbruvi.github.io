@@ -43,6 +43,14 @@ window.THEMEN = [
 
 window.ANGEBOTE = [
   {
+    ordner: 'herz-praeparation',
+    titel: 'Herz präparieren in 3D',
+    fach: 'bio',
+    stufen: ['7'],
+    text: 'Virtuelle Herzpräparation: ein drehbares 3D-Herz in 13 Schritten mit Skalpell, Schere, Pinzette, Sonde und Lineal aufschneiden – mit Selbsttest und freiem Erkunden.',
+    datum: '2026-12-22',
+  },
+  {
     ordner: 'indirect-speech',
     titel: 'Escape Room: Indirect Speech',
     fach: 'sonstige',
