@@ -3,6 +3,12 @@
 Stand: 21.11.2026 · live unter https://kt-gymbruvi.github.io/ (`main` = `origin/main`). Zweig `sofort-paket` (Fehler aus dem Audit vom 21.11.2026) wartet auf Zustimmung. Die neue Startseite „Lehrraum“ ist damit die Startseite der Plattform; der Zweig `lehrraum-phase-1` ist in `main` aufgegangen.
 Plan und Hintergrund: `docs/PROJECT_AUDIT.md`, `FEATURE_INVENTORY.md`, `ARCHITECTURE.md`, `IMPLEMENTATION_ROADMAP.md`.
 
+## Getrennte Lernseite: übrige Lernangebote umgezogen – vorbereitet 22.12.2026
+- 54 weitere Angebote liegen auf der Lernseite, hier nur noch Weiterleitungen. Zugehörige Dateien (z. B. `three.min.js`, `jspdf…`) liegen hier noch als unbenutzte Kopien.
+- **Bleiben hier**, weil sie Namen, Planungen oder eigene Arbeit der Lehrkraft auf dem Gerät speichern: `beobachtungsbogen-sport`, `turnierplaner`, `doppelstunden-planer`, `taktikboard`, `zirkeltraining`, `sportspiel-assistent`, `akrobatik`, `lebensmittel-sortieren`. Ein Umzug würde Gespeichertes unerreichbar machen. Auch `kerncurriculum` bleibt (Übersicht, liest die Datenbank).
+- Folge: Auf den Geräten gespeicherte Arbeitsstände der umgezogenen Angebote (z. B. Versuchsplaner, Diagramm-Trainer, Exkursion Wald) sind auf der neuen Adresse nicht mehr da.
+- Reihenfolge beim Veröffentlichen: erst die Lernseite, dort prüfen, dann diese Weiterleitungen.
+
 ## Getrennte Lernseite: erste fünf Angebote umgezogen – 22.12.2026
 - Neue Adresse https://lehrraum-lernwelt.github.io/ (Repo `lehrraum-lernwelt/lehrraum-lernwelt.github.io`, lokal `../Lehrraum-Trennung/lernseite`). Umgezogen: `enzymaktivitaet`, `spur-des-kohlenstoffs`, `mystery-fischsterben`, `raeuber-beute`, `wasserpest-labor`.
 - Hier liegen dafür nur noch Weiterleitungen (`lernen/weiterleitung.js`). QR-Codes, Lesezeichen, Tafel und „Mitmachen“ benutzen weiter die alten Adressen. Diese fünf Angebote ab jetzt **nur auf der Lernseite ändern**; `lernen/spur-des-kohlenstoffs/welt.js` liegt hier noch als unbenutzte Kopie.

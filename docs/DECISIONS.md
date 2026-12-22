@@ -7,7 +7,8 @@ Neue Entscheidungen oben anfügen: Datum, Entscheidung, Grund, verworfene Altern
 - **Die Lernangebote ziehen um, nicht Tafel und Notenbuch:** Umgekehrt müssten Daten auf jedem Gerät umziehen. So bleiben alle Daten, und alte Adressen leiten weiter.
 - **Zweite GitHub-Organisation statt eigener Domain:** kostenlos; `github.io`-Namen gelten im Browser als getrennte Seiten.
 - **Lehrkraft-Hinweise über `lehrkraft=1` in der Adresse**, sofort wieder entfernt: nur Sichtschutz wie bisher, nie das Token.
-- **Schrittweise:** zuerst fünf Angebote, der Rest nach dem Test im Unterricht.
+- **Schrittweise:** zuerst fünf Angebote, dann die übrigen.
+- **Acht Angebote bleiben auf der Startseite** (Liste in `PROJECT-STATUS.md`): Sie speichern Namen, Planungen oder eigene Arbeit der Lehrkraft auf dem Gerät. Umziehen erst, wenn Gespeichertes mitgenommen werden kann.
 
 ## 2026-12-22 – Lernangebote: Fachfarben mit eigenen Namen, plastische Organzeichnungen
 - **Fachfarben bekommen eigene Variablennamen** (`--blutblau`, `--mutter`, `--buehne`): `lernstil.css` überschreibt allgemeine Namen wie `--blue`, `--mat`, `--stage`. Dadurch war sauerstoffarmes Blut grün und das mütterliche Chromosom fast unsichtbar. Verworfen: die Namen aus `lernstil.css` entfernen – andere Angebote brauchen sie.
