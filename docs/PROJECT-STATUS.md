@@ -3,10 +3,10 @@
 Stand: 21.11.2026 · live unter https://kt-gymbruvi.github.io/ (`main` = `origin/main`). Zweig `sofort-paket` (Fehler aus dem Audit vom 21.11.2026) wartet auf Zustimmung. Die neue Startseite „Lehrraum“ ist damit die Startseite der Plattform; der Zweig `lehrraum-phase-1` ist in `main` aufgegangen.
 Plan und Hintergrund: `docs/PROJECT_AUDIT.md`, `FEATURE_INVENTORY.md`, `ARCHITECTURE.md`, `IMPLEMENTATION_ROADMAP.md`.
 
-## „Wirbeltier oder nicht?“ neu gezeichnet – 22.12.2026 (Zweig `claude/festive-shannon-e8ca9x`, nicht veröffentlicht)
+## „Wirbeltier oder nicht?“ neu gezeichnet – 22.12.2026 (veröffentlicht 22.12.2026)
 - `lernen/wirbeltier/`: 19 eigene Tierzeichnungen (`BILD`, je 240 × 160) statt Emojis und Anfangsbuchstaben. In Runde 1 erscheint nach der Antwort bei Wirbeltieren die Wirbelsäule (`ws`) im blasser gestellten Tier. Aufgaben, Tipps und Merkmale unverändert, Fußzeile angepasst.
 - Geprüft: `pruefen.mjs`, `darstellung.mjs`; beide Runden vollständig in Chromium, breit und in Handybreite. Nicht geprüft: Safari/iPad, echte Handys. Fachliche Durchsicht durch die Lehrkraft offen.
-- Nächster Schritt: nach Zustimmung veröffentlichen, dann Blut und HKS.
+- Nächster Schritt: Blut, dann HKS.
 
 ## Gasaustausch neu gezeichnet – 22.12.2026 (veröffentlicht 22.12.2026)
 - `lernen/gasaustausch/`: Teilchen als Moleküle (`#m-o2`, `#m-co2`, `#m-hco3`, `#m-cl`, dieselben in der Legende), Erythrozyten mit Delle, Alveolen- und Kapillarwand aus Zellen mit Kernen, Nachbaralveolen, Luftstrompfeil. Simulation und Lerntexte unverändert bis auf: Moleküle bleiben innerhalb der Wand, das Modell schwingt beim Start unsichtbar ein (vorher verließen bei „Belastung“ anfangs unbeladene Erythrozyten das Bild), ein Grammatikfehler in der Wegbeschreibung.
