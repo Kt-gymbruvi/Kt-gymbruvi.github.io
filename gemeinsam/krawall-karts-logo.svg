@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Krawall-Karts">
+  <defs><clipPath id="c"><rect width="512" height="512" rx="112"/></clipPath></defs>
+  <rect x="2" y="2" width="508" height="508" rx="110" fill="#ffffff" stroke="#d9e2ec" stroke-width="4"/>
+  <g clip-path="url(#c)">
+    <path d="M40 416H472" stroke="#d9e2ec" stroke-width="16" stroke-linecap="round"/>
+    <path d="M36 236H104M24 288H84M36 340H96" stroke="#ff8a14" stroke-width="16" stroke-linecap="round"/>
+    <path d="M116 354V262Q116 236 142 236H176L198 306H300L334 264H398Q452 268 464 324V354Q464 366 452 366H128Q116 366 116 354Z" fill="#0f5c47"/>
+    <path d="M112 204H190V232H112Z" fill="#0a3d30"/>
+    <path d="M196 306Q196 242 246 242Q292 242 296 306Z" fill="#ff8a14"/>
+    <circle cx="246" cy="184" r="62" fill="#0a3d30"/>
+    <path d="M250 158H305Q312 186 298 208H250Q236 208 236 183T250 158Z" fill="#ffffff"/>
+    <path d="M330 300L352 246" stroke="#0a3d30" stroke-width="14" stroke-linecap="round"/>
+    <g fill="#0a3d30"><circle cx="178" cy="364" r="54"/><circle cx="398" cy="364" r="54"/></g>
+    <g fill="#ffffff"><circle cx="178" cy="364" r="22"/><circle cx="398" cy="364" r="22"/></g>
+    <path d="M392 72L404 108L440 100L416 128L440 156L404 148L392 184L380 148L344 156L368 128L344 100L380 108Z" fill="#ff8a14"/>
+  </g>
+</svg>

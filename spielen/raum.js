@@ -40,6 +40,8 @@
     'inselhandel': 'Inselhandel',
     'schienennetz': 'Schienennetz',
     'kachelland': 'Kachelland',
+    // Echtzeitspiel: Lobby wie bei den Gruppenspielen, danach eigene Verbindung (vertretung/krawall-karts/online.js)
+    'krawall-karts': 'Krawall-Karts',
   }
   // Gruppenspiele: [mindestens, höchstens] Personen (Computerspieler zählen mit)
   const GRUPPE = {
@@ -50,6 +52,7 @@
     'inselhandel': [2, 4],
     'schienennetz': [2, 5],
     'kachelland': [2, 5],
+    'krawall-karts': [2, 6],
   }
 
   function zufallText(n) {

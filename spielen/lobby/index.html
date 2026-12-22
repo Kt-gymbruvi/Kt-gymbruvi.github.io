@@ -477,7 +477,7 @@
             <b>Chaos-Flitzer 3000</b> und <b>Flip 7</b> laufen auf deinem Gerät (am besten Beamer oder Laptop), du kannst auch allein anfangen. Die anderen steigen unter „Mitspielen“ ein und spielen mit dem Handy, bis zu sechs Personen.
           </p>
           <p class="hinweis" id="mehrere-hinweis" style="margin: 0.5rem 0 0" hidden>
-            <b>Würfelglück, Farbenjagd, Ecke an Ecke, Grenzland, Inselhandel, Schienennetz, Kachelland:</b> Wer anbietet, sammelt Mitspieler und startet dann. Freie Plätze kann der Computer übernehmen. Jeder spielt auf dem eigenen Gerät.
+            <b>Würfelglück, Farbenjagd, Ecke an Ecke, Grenzland, Inselhandel, Schienennetz, Kachelland:</b> Wer anbietet, sammelt Mitspieler und startet dann. Freie Plätze kann der Computer übernehmen. Jeder spielt auf dem eigenen Gerät. Bei <b>Krawall-Karts</b> wählt danach jeder sein Fahrzeug, wer anbietet auch Welt, Spielart und Computergegner.
           </p>
         </section>
         <section class="werkzeug-karte" style="margin-top: 1rem">
@@ -533,6 +533,7 @@
           inselhandel: { logo: 'inselhandel', plaetze: 4 },
           schienennetz: { logo: 'schienennetz', plaetze: 5 },
           kachelland: { logo: 'kachelland', plaetze: 5 },
+          'krawall-karts': { logo: 'krawallkarts', plaetze: 6 },
         }
         // Spiele für mehrere unter spielen/ (spielen/gruppe.js): [mindestens, höchstens] Personen; jeder spielt auf dem eigenen Gerät
         const MEHRERE = R.GRUPPE || {}
@@ -540,8 +541,10 @@
         const belegtMehrere = (a) => 1 + (Array.isArray(a.mit) ? a.mit.length : 0) + (Number(a.ki) || 0)
         // Gruppenspiele: Ordner mit der Seite des Anbieters (index.html) und der Handy-Seite (handy/index.html)
         const GRUPPE = { 'chaos-flitzer': '../../vertretung/chaos-flitzer/', 'flip-7': '../../vertretung/flip-7/' }
-        // Spiele zu zweit, die nicht unter spielen/ liegen
-        const ORT = { 'schiffe-versenken': '../../vertretung/schiffe-versenken/' }
+        // Spiele, die nicht unter spielen/ liegen
+        const ORT = { 'schiffe-versenken': '../../vertretung/schiffe-versenken/', 'krawall-karts': '../../vertretung/krawall-karts/' }
+        // Spiele für mehrere, bei denen Computergegner erst im Spiel gewählt werden
+        const KI_IM_SPIEL = ['krawall-karts']
         const personen = (s) => (INFO[s] && INFO[s].plaetze > 2 ? '2 bis ' + INFO[s].plaetze + ' Personen' : '2 Personen')
 
         function el(tag, klasse, text) {
@@ -746,7 +749,7 @@
         function zumSpiel(spiel, partie, host) {
           gestartet = true
           raum.verlassen()
-          location.href = '../' + spiel + '/?raum=' + code + '&partie=' + encodeURIComponent(partie) + '&host=' + encodeURIComponent(host)
+          location.href = (ORT[spiel] || '../' + spiel + '/') + '?raum=' + code + '&partie=' + encodeURIComponent(partie) + '&host=' + encodeURIComponent(host)
         }
 
         // Eigenes Angebot eines Spiels für mehrere starten: Reihenfolge der Menschen losen, Computer hinten anfügen
@@ -915,9 +918,10 @@
             const los = el('button', 'knopf', 'Starten (' + gesamt + (gesamt === 1 ? ' Person)' : ' Personen)'))
             los.type = 'button'
             los.disabled = gesamt < min || gesamt > max
-            los.title = gesamt < min ? 'Es fehlen noch Mitspieler (oder Computerspieler).' : ''
+            los.title = gesamt < min ? (KI_IM_SPIEL.includes(meins.spiel) ? 'Es fehlen noch Mitspieler.' : 'Es fehlen noch Mitspieler (oder Computerspieler).') : ''
             los.addEventListener('click', () => starteMehrere(meins))
-            mehr.append(l, los)
+            if (KI_IM_SPIEL.includes(meins.spiel)) mehr.append(los)
+            else mehr.append(l, los)
             mehr.hidden = false
           } else if (meins) $('eigenes-text').textContent = 'Du bietest „' + R.SPIELE[meins.spiel] + '“ an. Sobald jemand einsteigt, geht es los.'
           // Bei einem Spiel für mehrere eingestiegen: warten, bis der Anbieter startet

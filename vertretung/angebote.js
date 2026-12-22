@@ -13,7 +13,7 @@ window.VERTRETUNG_GRUPPEN = [
   {
     id: 'spiele',
     name: 'Spiele',
-    text: 'Brett-, Karten- und Würfelspiele: zu zweit oder in der Gruppe, gegen den Rechner oder online in der Klasse.',
+    text: 'Brett-, Karten-, Würfel- und Rennspiele: zu zweit oder in der Gruppe, gegen den Rechner oder online in der Klasse.',
     // Knopf an der Gruppe: Online ist eine Art zu spielen, kein eigenes Spiel
     aktion: {
       text: 'Online mit der Klasse spielen',
@@ -64,6 +64,14 @@ window.VERTRETUNG = [
     gruppe: 'spiele',
     logo: 'chaosflitzer',
     marken: ['2 bis 6 Personen', 'Handys treten bei', 'online in der Klasse'],
+  },
+  {
+    titel: 'Krawall-Karts',
+    text: 'Kartrennen in 3D: Extras einsammeln, andere mit Schneebällen und Raketen ausbremsen – 20 Welten, als Kampf, Rennen oder „Wachsen“.',
+    adresse: 'vertretung/krawall-karts/',
+    gruppe: 'spiele',
+    logo: 'krawallkarts',
+    marken: ['1 bis 6 Personen', 'gegen Rechner', 'online'],
   },
   {
     titel: 'Vier gewinnt',

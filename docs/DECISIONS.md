@@ -2,6 +2,13 @@
 
 Neue Entscheidungen oben anfügen: Datum, Entscheidung, Grund, verworfene Alternativen.
 
+## 2026-12-22 – Krawall-Karts online: direkt von Gerät zu Gerät, Server nur als Ausweichweg
+- **Direktverbindung (WebRTC) zuerst:** Ein Rennspiel braucht viele Stände je Sekunde. Der Gratis-Tarif von Supabase erlaubt 100 Echtzeit-Nachrichten je Sekunde und 2 Mio. im Monat für alle Anwendungen zusammen; ein Rennen mit sechs Personen und 20 Ständen je Sekunde läge bei 720 je Sekunde und würde auch Quizzo und Klassenfunk stören (Supabase trennt dann Verbindungen).
+- **Ausweichweg mit festem Budget** (70 Nachrichten je Sekunde für alle Rennen einer Lobby): bleibt unter der Grenze, die anderen Karts ruckeln dafür. Mehrere Lobbys gleichzeitig wissen nichts voneinander.
+- **Kein Vermittlungsserver (STUN/TURN):** wäre ein fremder Server. Folge: direkt geht es nur im selben Netz.
+- **Jedes Gerät rechnet sein eigenes Kart**, statt alles auf dem Gerät des Anbieters: Lenken fühlt sich sofort an. Schummeln wäre möglich, ist für ein Vertretungsspiel unwichtig.
+- **Computergegner wählt der Anbieter im Spiel**, nicht in der Lobby (dort würden sie Plätze belegen).
+
 ## 2026-12-08 – Feinschliff nach den Apple-Skills (apple-design, apple-motion)
 - **Grüne Karte in beiden Modi Dunkelgrün** (`var(--navy)` statt `--kopf`): Im dunklen Modus war sie fast so dunkel wie die Seite und verlor ihr Erkennungszeichen.
 - **Hell/dunkel blendet über** (View Transitions in `gemeinsam/design.js`, Standard-Überblendung des Browsers): Der schlagartige Wechsel blendet am Beamer den Raum. Nicht bei „Bewegung reduzieren“; Browser ohne die Funktion schalten wie bisher.

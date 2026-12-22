@@ -1,0 +1,25 @@
+/* Krawall-Karts: Ergänzungen zur übernommenen Datei (Rückweg, Online-Spiel). Farben kommen aus dem Spiel selbst. */
+a.zurueck { display: grid; place-items: center; padding: 0 0 5px; font: 800 34px/1 "Baloo 2", sans-serif; text-decoration: none; flex: none; }
+.mh { gap: 10px; }
+.mh .logo { flex: 1; }
+a.online-link { text-decoration: none; }
+
+#onl { background: #eef4ff; color: var(--ink); border-radius: 16px; padding: 10px 14px; margin-bottom: 10px; font-size: 16px; line-height: 1.3; }
+.onl-liste { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.onl-chip { display: inline-flex; align-items: center; gap: 6px; background: #fff; border-radius: 999px; padding: 3px 12px 3px 6px; font-weight: 600; }
+.onl-chip i { width: 18px; height: 18px; border-radius: 50%; background: #c3cce0; border: 2px solid rgba(29, 43, 83, 0.25); }
+.onl-chip.fehlt { background: none; color: #4a5578; }
+.onl-netz { font-size: 14px; color: #4a5578; margin-top: 6px; }
+.onl-netz:empty { display: none; }
+.onl-welt { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+.onl-welt img { width: 120px; height: 68px; object-fit: cover; border-radius: 12px; }
+.onl-welt b, .onl-welt span { display: block; }
+.onl-welt b { font-size: 19px; }
+
+body.online .nur-allein, body.online .online-link, body.online #name, body.online #kidsinfo { display: none !important; }
+/* Welt, Spielart, Zeit und Gegner wählt nur, wer das Spiel angeboten hat */
+body.gast .sheet > .srow, body.gast .sheet > .worlds, body.gast .sheet > .ctl, body.gast .sheet > .info, body.gast .nur-host { display: none !important; }
+.big:disabled { filter: grayscale(0.7); opacity: 0.75; cursor: default; }
+@media (min-width: 900px) and (min-height: 561px) { body.online .stage { min-height: 215px; } body.online #onl { padding: 8px 14px; } body.online .onl-liste { margin-top: 5px; } body.online .onl-netz { margin-top: 3px; } }
+/* Gewählte Welt: dunkle Schrift, Weiß ist auf Orange zu schwach lesbar */
+.world.on, .world.on b, .world.on small { color: var(--ink); }
