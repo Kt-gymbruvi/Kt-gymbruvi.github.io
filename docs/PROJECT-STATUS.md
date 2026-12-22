@@ -3,11 +3,11 @@
 Stand: 21.11.2026 · live unter https://kt-gymbruvi.github.io/ (`main` = `origin/main`). Zweig `sofort-paket` (Fehler aus dem Audit vom 21.11.2026) wartet auf Zustimmung. Die neue Startseite „Lehrraum“ ist damit die Startseite der Plattform; der Zweig `lehrraum-phase-1` ist in `main` aufgegangen.
 Plan und Hintergrund: `docs/PROJECT_AUDIT.md`, `FEATURE_INVENTORY.md`, `ARCHITECTURE.md`, `IMPLEMENTATION_ROADMAP.md`.
 
-## Immunsystem neu gezeichnet, Verdauung ergänzt – 22.12.2026 (Zweig `claude/festive-shannon-e8ca9x`, nicht veröffentlicht)
+## Immunsystem neu gezeichnet, Verdauung ergänzt – 22.12.2026 (veröffentlicht 22.12.2026)
 - `lernen/immunsystem/`: Haut und Schleimhaut als Zellschichten, Wunde (Haut in Schritt 1 noch heil), Blutgefäß, Lymphgefäß und Lymphknoten; Zellen, Bakterien, Viren und Antikörper plastisch. Schaubild und Animation nutzen dieselben Zellbilder (`BILD`, `lymphozyt` im Skript). T-Zell-Rezeptoren als Becher, in den das dreieckige Antigen passt. Viren dringen jetzt über die Schleimhaut ein (vorher durch die Wunde), Bildtext angepasst; Hinweis „nicht maßstäblich“ ergänzt. Erregerfarbe heißt `--erreger`, weil `lernstil.css` `--err` überschreibt.
 - `lernen/ernaehrung-verdauung/`: Zwölffingerdarm beschriftet, Farben der Gefäße unter der Darmzotte erklärt.
 - Geprüft: `pruefen.mjs`, `darstellung.mjs` für beide Seiten; alle sieben Animationen bis zum Ende, Antippen aller 13 Elemente in Chromium. Nicht geprüft: Safari/iPad, echte Handys. Fachliche Durchsicht durch die Lehrkraft offen.
-- Nächster Schritt: nach Zustimmung veröffentlichen, dann Skelett und Skelettvergleich.
+- Nächster Schritt: Skelett und Skelettvergleich.
 
 ## Grafik der Lernangebote: Fehler behoben, Probestück Verdauung – 22.12.2026 (veröffentlicht 22.12.2026)
 - Anlass: Durchsicht aller 66 Lernangebote. Fehler behoben: Herzzyklus (sauerstoffarmes Blut wieder blau; Überlauf am Handy), Zellzyklus (Chromosomen der Mutter wieder rot), Codesonne (dunkler Grund, lesbar), Diffusion (Rand der Teilchenansicht), heller Fleck in sieben Angeboten der Klasse 8, unlesbare gewählte Knöpfe nach dem Antippen in sieben Angeboten, Platzhalter-Logo (Bosskampf), „Schulzentrum“ → „Gymnasium“.
