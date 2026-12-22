@@ -3,7 +3,7 @@
 Stand: 21.11.2026 · live unter https://kt-gymbruvi.github.io/ (`main` = `origin/main`). Zweig `sofort-paket` (Fehler aus dem Audit vom 21.11.2026) wartet auf Zustimmung. Die neue Startseite „Lehrraum“ ist damit die Startseite der Plattform; der Zweig `lehrraum-phase-1` ist in `main` aufgegangen.
 Plan und Hintergrund: `docs/PROJECT_AUDIT.md`, `FEATURE_INVENTORY.md`, `ARCHITECTURE.md`, `IMPLEMENTATION_ROADMAP.md`.
 
-## Getrennte Lernseite: Spiele und Spielraum umgezogen – vorbereitet 22.12.2026
+## Getrennte Lernseite: Spiele und Spielraum umgezogen – veröffentlicht 22.12.2026
 - Alle Spiele unter `vertretung/<spiel>/` und `spielen/<spiel>/` samt Lobby liegen auf der Lernseite, hier nur noch Weiterleitungen (auch `handy/`). Spiele und Spielraum zusammen, weil die Lobby den Spielen über `sessionStorage` Angaben mitgibt. **Spiele ab jetzt nur dort ändern**; die übrigen Dateien der Spiele liegen hier noch als unbenutzte Kopien.
 - Hier bleiben die Übersicht `vertretung/` und `vertretung/angebote.js` (auch für die Suche der Startseite).
 - Folge: Bestwerte und Einstellungen von Krawall-Karts auf den Geräten beginnen neu.
