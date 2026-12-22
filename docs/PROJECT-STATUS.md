@@ -3,10 +3,10 @@
 Stand: 21.11.2026 · live unter https://kt-gymbruvi.github.io/ (`main` = `origin/main`). Zweig `sofort-paket` (Fehler aus dem Audit vom 21.11.2026) wartet auf Zustimmung. Die neue Startseite „Lehrraum“ ist damit die Startseite der Plattform; der Zweig `lehrraum-phase-1` ist in `main` aufgegangen.
 Plan und Hintergrund: `docs/PROJECT_AUDIT.md`, `FEATURE_INVENTORY.md`, `ARCHITECTURE.md`, `IMPLEMENTATION_ROADMAP.md`.
 
-## Skelett neu gezeichnet – 22.12.2026 (Zweig `claude/festive-shannon-e8ca9x`, nicht veröffentlicht)
+## Skelett neu gezeichnet – 22.12.2026 (veröffentlicht 22.12.2026)
 - `lernen/skelett/`: natürliche Knochenformen statt Striche, alle 12 Rippenpaare mit Knorpel, Kreuz- und Steißbein, schwacher Körperumriss. Eine Körperhälfte wird gezeichnet und gespiegelt (`halb`, `sym`, `roehre`). Texte und Übungen unverändert, Fußzeile angepasst.
 - Geprüft: `pruefen.mjs`, `darstellung.mjs`; beide Übungen mit allen 16 Knochen in Chromium durchgespielt. Nicht geprüft: Safari/iPad, echte Handys. Fachliche Durchsicht durch die Lehrkraft offen.
-- Nächster Schritt: nach Zustimmung veröffentlichen, dann Skelettvergleich im selben Stil.
+- Nächster Schritt: Skelettvergleich im selben Stil.
 
 ## Immunsystem neu gezeichnet, Verdauung ergänzt – 22.12.2026 (veröffentlicht 22.12.2026)
 - `lernen/immunsystem/`: Haut und Schleimhaut als Zellschichten, Wunde (Haut in Schritt 1 noch heil), Blutgefäß, Lymphgefäß und Lymphknoten; Zellen, Bakterien, Viren und Antikörper plastisch. Schaubild und Animation nutzen dieselben Zellbilder (`BILD`, `lymphozyt` im Skript). T-Zell-Rezeptoren als Becher, in den das dreieckige Antigen passt. Viren dringen jetzt über die Schleimhaut ein (vorher durch die Wunde), Bildtext angepasst; Hinweis „nicht maßstäblich“ ergänzt. Erregerfarbe heißt `--erreger`, weil `lernstil.css` `--err` überschreibt.
