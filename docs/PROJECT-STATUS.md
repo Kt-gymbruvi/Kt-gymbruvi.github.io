@@ -3,10 +3,10 @@
 Stand: 21.11.2026 · live unter https://kt-gymbruvi.github.io/ (`main` = `origin/main`). Zweig `sofort-paket` (Fehler aus dem Audit vom 21.11.2026) wartet auf Zustimmung. Die neue Startseite „Lehrraum“ ist damit die Startseite der Plattform; der Zweig `lehrraum-phase-1` ist in `main` aufgegangen.
 Plan und Hintergrund: `docs/PROJECT_AUDIT.md`, `FEATURE_INVENTORY.md`, `ARCHITECTURE.md`, `IMPLEMENTATION_ROADMAP.md`.
 
-## Artbildung neu gezeichnet – 22.12.2026 (Zweig `claude/festive-shannon-e8ca9x`, nicht veröffentlicht)
+## Artbildung neu gezeichnet – 22.12.2026 (veröffentlicht 22.12.2026)
 - `lernen/artbildung/`: Die allopatrische Artbildung läuft mit Käfern in einer Landschaft (Fluss als Barriere, rechts trockener Lebensraum ab Schritt 3, Kontaktzone in Schritt 4; Farbvariation schon in der Ausgangspopulation). Darwinfinken als ganze Vögel mit stufenlos umgeformtem Schnabel und passender Nahrung. Stammbaum oben mit Käfern. Texte und Aufgaben unverändert.
 - Geprüft: `pruefen.mjs`, `darstellung.mjs`; alle vier Schritte und fünf Finken in Chromium. Nicht geprüft: Safari/iPad, echte Handys. Fachliche Durchsicht durch die Lehrkraft offen.
-- Nächster Schritt: nach Zustimmung veröffentlichen, dann Gasaustausch.
+- Nächster Schritt: Gasaustausch.
 
 ## Skelettvergleich neu gezeichnet – 22.12.2026 (veröffentlicht 22.12.2026)
 - `lernen/skelettvergleich/`: Arm, Hundebein, Pferdebein, Fledermausflügel und Delfinflosse mit Knochenformen (`knochen`, `finger`, `bogen`), Körperumriss und wenigen Namen (Elle, Speiche, Griffelbeine, Huf, Flughaut). Die vier Abschnittsfarben heißen jetzt `--teil1` bis `--teil4`; beim Antippen treten die anderen Abschnitte zurück. Texte, Tabelle und Aufgaben unverändert.
