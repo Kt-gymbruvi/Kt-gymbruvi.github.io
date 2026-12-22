@@ -67,7 +67,7 @@ window.VERTRETUNG = [
   },
   {
     titel: 'Krawall-Karts',
-    text: 'Kartrennen in 3D: Extras einsammeln, andere mit Schneebällen und Raketen ausbremsen – 20 Welten, als Kampf, Rennen oder „Wachsen“.',
+    text: 'Kartrennen in 3D: Extras einsammeln, andere mit Schneebällen und Raketen ausbremsen – 21 Welten, als Kampf, Rennen oder „Wachsen“.',
     adresse: 'vertretung/krawall-karts/',
     gruppe: 'spiele',
     logo: 'krawallkarts',
