@@ -43,11 +43,17 @@ button{font:inherit;cursor:pointer}
 
 /* Mikroskop */
 .scope-wrap{display:grid;gap:1.25rem;margin-top:1.5rem}
-@media(min-width:720px){.scope-wrap{grid-template-columns:1fr 1fr;align-items:center}}
-.scope{position:relative;width:100%;max-width:360px;aspect-ratio:1;margin:0 auto;border-radius:50%;
+@media(min-width:720px){.scope-wrap{grid-template-columns:1fr 1fr;align-items:start}}
+.scope{position:relative;width:100%;max-width:336px;aspect-ratio:1;margin:14px auto;border-radius:50%;
   box-shadow:0 0 0 12px var(--ink),0 0 0 14px var(--line);overflow:hidden;background:var(--plasma-bg)}
 .scope svg{width:100%;height:100%;display:block}
-.cell{cursor:pointer;transition:transform .15s}
+.cell{cursor:pointer;transition:transform .15s,opacity .3s}
+.wahl .cell:not(.an){opacity:.25}
+.nah{margin:.7rem 0 .2rem;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.nah svg{display:block;width:100%;height:auto}
+.nah text{font-size:12.5px;font-weight:600;fill:#1d2433;paint-order:stroke;stroke:#fff;stroke-opacity:.85;stroke-width:3px;stroke-linejoin:round}
+.nah .z{fill:none;stroke:#1d2433;stroke-width:1.2;stroke-linecap:round}
+.nah .f{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .cell:hover,.cell:focus{transform:scale(1.12)}
 .cell:focus{outline:none}
 .cell:focus-visible .hit{stroke:var(--hema);stroke-width:3}
@@ -55,7 +61,7 @@ button{font:inherit;cursor:pointer}
   border-radius:6px;padding:1rem 1.15rem;min-height:12rem}
 .info ul{padding-left:1.15rem;margin:.5rem 0 0}
 .info li{margin:.25rem 0}
-.legend{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-top:1.6rem}
 .legend button{border:1px solid var(--line);background:var(--surface);color:var(--ink);
   border-radius:999px;padding:.4rem .85rem;display:flex;align-items:center;gap:.45rem}
 .legend button[aria-pressed="true"]{border-color:var(--ink);font-weight:700}
@@ -65,7 +71,10 @@ button{font:inherit;cursor:pointer}
 .centri{display:grid;gap:1.5rem;align-items:center;margin-top:1rem}
 @media(min-width:620px){.centri{grid-template-columns:auto 1fr}}
 .tube-box{display:flex;justify-content:center}
-.tube{width:110px;height:300px}
+.tube{width:190px;height:300px}
+.marken text{font-size:14px;font-weight:700;fill:var(--ink)}
+.marken path{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round}
+.marken{transition:opacity .6s}
 .tube.spin{animation:spin 1.6s cubic-bezier(.5,0,.5,1)}
 @keyframes spin{to{transform:rotate(720deg)}}
 .layer{transition:all 1s ease}
@@ -100,7 +109,8 @@ button{font:inherit;cursor:pointer}
 .answers button:disabled{cursor:default}
 
 /* Zahlen */
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-top:1rem}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-top:1rem}
+@media(min-width:620px){.facts{grid-template-columns:repeat(3,1fr)}}
 .fact{background:var(--surface);padding:.9rem}
 .fact b{display:block;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:1.6rem;color:var(--blood);line-height:1.1}
 .fact span{color:var(--muted);font-size:.95rem}
@@ -144,20 +154,26 @@ footer{margin-top:3rem;color:var(--muted);font-size:.9rem}
   <p class="lead">Im Labor wird Blut in einem Röhrchen sehr schnell gedreht. Die schweren Zellen sinken nach unten, die Flüssigkeit bleibt oben. Was glaubst du: Wie viel ist Flüssigkeit? Schätze zuerst, dann schleudere.</p>
   <div class="centri">
     <div class="tube-box">
-      <svg class="tube" id="tube" viewBox="0 0 110 300" aria-hidden="true">
-        <defs><clipPath id="tclip"><path d="M25 20 H85 V250 a30 30 0 0 1 -60 0 Z"/></clipPath></defs>
+      <svg class="tube" id="tube" viewBox="-40 0 190 300" aria-hidden="true">
+        <defs><clipPath id="tclip"><path d="M25 20 H85 V250 a30 30 0 0 1 -60 0 Z"/></clipPath>
+          <linearGradient id="rund" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".34"/><stop offset=".2" stop-color="#000" stop-opacity=".04"/><stop offset=".34" stop-color="#fff" stop-opacity=".3"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient></defs>
         <g clip-path="url(#tclip)">
+          <rect x="0" y="0" width="110" height="300" fill="#f3f8fb"/>
           <rect x="0" y="40" width="110" height="260" fill="var(--blood)"/>
           <rect class="layer" id="lPlasma" x="0" y="40" width="110" height="0" fill="var(--plasma)"/>
           <rect class="layer" id="lBuffy" x="0" y="40" width="110" height="0" fill="#F5F2EE"/>
+          <rect x="25" y="40" width="60" height="242" fill="url(#rund)"/>
+          <ellipse cx="55" cy="40" rx="30" ry="4.500" fill="#fff" fill-opacity=".45"/>
+          <path d="M34 34V252" stroke="#fff" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"/>
         </g>
-        <path d="M25 20 H85 V250 a30 30 0 0 1 -60 0 Z" fill="none" stroke="var(--ink)" stroke-width="3"/>
-        <rect x="18" y="10" width="74" height="14" rx="3" fill="var(--muted)"/>
+        <path d="M25 20 H85 V250 a30 30 0 0 1 -60 0 Z" fill="none" stroke="#7d95a3" stroke-width="3"/>
+        <path d="M22 6H88Q92 6 92 10V24Q92 28 88 28H22Q18 28 18 24V10Q18 6 22 6Z" fill="#6d5aa8" stroke="#463878" stroke-width="1.500"/><path d="M27 10V24M35 10V24M43 10V24M51 10V24M59 10V24M67 10V24M75 10V24M83 10V24" stroke="#463878" stroke-opacity=".55" stroke-width="1.500"/>
+        <g class="marken hidden" id="marken"><path d="M94 42H99V169H94M94 173.500H104M94 178H99V278H94"/><text x="105" y="110">55 %</text><text x="108" y="178">&lt; 1 %</text><text x="105" y="233">45 %</text></g>
       </svg>
     </div>
     <div>
       <div style="display:flex;gap:.5rem;flex-wrap:wrap">
-        <button class="btn" id="spinBtn">Röhrchen schleudern</button>
+        <button class="btn primary" id="spinBtn">Röhrchen schleudern</button>
         <button class="btn ghost" id="resetBtn">Zurücksetzen</button>
       </div>
       <div class="labels hidden" id="labels" style="margin-top:1rem">
@@ -181,8 +197,8 @@ footer{margin-top:3rem;color:var(--muted);font-size:.9rem}
   <div class="facts">
     <div class="fact"><b>5–6 Liter</b><span>Blut im ganzen Körper</span></div>
     <div class="fact"><b>ca. 5 Mio.</b><span>rote Blutkörperchen in einem winzigen Tropfen (1 mm³)</span></div>
-    <div class="fact"><b>4 000–10 000</b><span>weiße Blutkörperchen im selben Tropfen</span></div>
-    <div class="fact"><b>150 000–400 000</b><span>Blutplättchen im selben Tropfen</span></div>
+    <div class="fact"><b>4 000–<wbr>10 000</b><span>weiße Blutkörperchen im selben Tropfen</span></div>
+    <div class="fact"><b>150 000–<wbr>400 000</b><span>Blutplättchen im selben Tropfen</span></div>
     <div class="fact"><b>ca. 120 Tage</b><span>lebt ein rotes Blutkörperchen</span></div>
     <div class="fact"><b>ca. 7,5 µm</b><span>Durchmesser eines roten Blutkörperchens</span></div>
   </div>
@@ -193,7 +209,7 @@ footer{margin-top:3rem;color:var(--muted);font-size:.9rem}
   <div class="quiz" id="quiz" aria-live="polite"></div>
 </section>
 
-<footer>Lernseite Biologie, Klasse 7 · Thema Blut</footer>
+<footer>Lernseite Biologie, Klasse 7 · Thema Blut. Zeichnungen schematisch und nicht maßstabsgetreu.</footer>
 </main>
 
 <script>
@@ -224,6 +240,23 @@ footer{margin-top:3rem;color:var(--muted);font-size:.9rem}
       "Alle Blutzellen schwimmen im Plasma."]}
   };
 
+  /* ---------- Nahbilder (schematisch) ---------- */
+  const scheibe=(x,y,k,w=0)=>`<g transform="translate(${x} ${y}) rotate(${w}) scale(${k})"><path d="M-60 0C-60 -24 -32 -37 0 -37S60 -24 60 0V9C60 33 32 46 0 46S-60 33 -60 9Z" fill="#c93a50" stroke="#7d1a2c" stroke-width="2"/><path d="M-59 6C-54 28 -28 38 0 38S54 28 59 6C60 31 32 45 0 45S-60 31 -59 6Z" fill="#7d1a2c" opacity=".45"/><ellipse cy="1" rx="36" ry="19" fill="#7d1a2c" opacity=".28"/><ellipse cy="4" rx="27" ry="13" fill="#7d1a2c" opacity=".25"/><path d="M-46 -14C-34 -28 -14 -31 4 -31" class="f" stroke="#fff" stroke-opacity=".6" stroke-width="4"/></g>`;
+  const platte=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-9 1L-15 -3L-7 -5L-6 -12L0 -7L7 -11L8 -4L15 -1L8 4L10 11L2 7L-4 12L-6 6L-13 7Z" fill="#b79ad8" stroke="#5a3d91" stroke-width="1.300" stroke-linejoin="round"/><circle cx="-2" cy="-1" r="1.600" fill="#5a3d91"/><circle cx="3" cy="1" r="1.600" fill="#5a3d91"/><circle cx="0" cy="4" r="1.300" fill="#5a3d91"/></g>`;
+  const bakt=(x,y,w)=>`<g transform="translate(${x} ${y}) rotate(${w})"><rect x="-13" y="-5.500" width="26" height="11" rx="5.500" fill="#6fb04c" stroke="#3b6b22" stroke-width="1.400"/><path d="M-7 -1.500H4" class="f" stroke="#fff" stroke-opacity=".6" stroke-width="1.800"/></g>`;
+  const ypsilon=(x,y,w)=>`<path transform="translate(${x} ${y}) rotate(${w})" d="M0 9V0M0 0L-6 -7M0 0L6 -7" class="f" stroke="#d07a10" stroke-width="2.800"/>`;
+  const PLASMA='<rect width="320" height="150" fill="#fdf3d6"/>';
+  const NAH={
+    ery:PLASMA+scheibe(80,64,1)+`<path d="M182 66C182 42 206 38 226 50C240 58 250 58 264 50C284 38 308 42 308 66S284 94 264 82C250 74 240 74 226 82C206 94 182 90 182 66Z" fill="#c93a50" stroke="#7d1a2c" stroke-width="2"/><path d="M190 64C191 52 206 48 222 57C240 66 250 66 268 57C284 48 299 52 300 64" class="f" stroke="#fff" stroke-opacity=".45" stroke-width="3"/><path class="z" d="M182 104H308M182 99V109M308 99V109"/><text x="245" y="122" text-anchor="middle">ca. 7,5 µm</text><text x="80" y="136" text-anchor="middle">schräg von oben</text><text x="245" y="140" text-anchor="middle">aufgeschnitten</text>`,
+    leu:PLASMA+`<path d="M30 74C28 40 62 20 96 26C122 30 128 42 146 34C160 28 168 40 158 48C148 54 142 58 142 66C142 76 150 80 160 84C170 92 160 104 146 98C134 92 126 112 104 118C64 126 32 108 30 74Z" fill="#ddd0ee" stroke="#7a5fae" stroke-width="2"/><path d="M56 88Q52 58 78 56T104 82" class="f" stroke="#4a2f7e" stroke-width="8"/><g fill="url(#gKern)"><circle cx="56" cy="86" r="14"/><circle cx="68" cy="58" r="14"/><circle cx="96" cy="60" r="13"/></g><circle cx="98" cy="94" r="17" fill="#f7f2fc" stroke="#7a5fae" stroke-width="1.400"/>${bakt(98,94,-25)}${bakt(160,66,6)}${bakt(186,36,-30)}<path class="z" d="M62 118L58 92M172 72L180 84"/><text x="64" y="132" text-anchor="middle">Zellkern</text><text x="170" y="96">Bakterium</text>
+      <circle cx="272" cy="50" r="25" fill="#ddd0ee" stroke="#7a5fae" stroke-width="2"/><circle cx="273" cy="50" r="17.500" fill="url(#gKern)"/>${ypsilon(236,56,-80)}${ypsilon(240,24,-50)}${ypsilon(262,92,190)}${ypsilon(302,86,140)}${ypsilon(305,22,50)}<text x="268" y="122" text-anchor="middle">Antikörper</text><path class="z" d="M267 110L264 103"/>`,
+    thr:PLASMA+`<path d="M0 112H112C122 112 122 134 110 134H0ZM320 112H208C198 112 198 134 210 134H320Z" fill="#eab5a3" stroke="#a7604c" stroke-width="2"/><path d="M36 112V134M76 112V134M246 112V134M286 112V134" class="f" stroke="#a7604c" stroke-width="1.200"/><g transform="translate(160 134) scale(1.32) translate(-160 -134)">${scheibe(136,92,.3,-14)}${scheibe(182,88,.3,18)}${scheibe(160,64,.3,-6)}${scheibe(162,116,.3,8)}${platte(124,112)}${platte(196,112)}${platte(146,128,.9)}${platte(178,128,.9)}${platte(204,88,.9)}<path d="M108 116C126 70 150 58 212 118M112 124C150 96 176 92 210 126M118 100C142 110 176 60 202 104M126 74C138 100 170 116 196 128M194 72C182 98 146 112 120 130M112 108C146 84 178 84 208 108M150 48C148 80 158 110 156 134M170 48C172 82 164 110 174 134" class="f" stroke="#f9f4e6" stroke-width="3.400"/><path d="M108 116C126 70 150 58 212 118M112 124C150 96 176 92 210 126M118 100C142 110 176 60 202 104M126 74C138 100 170 116 196 128M194 72C182 98 146 112 120 130M112 108C146 84 178 84 208 108M150 48C148 80 158 110 156 134M170 48C172 82 164 110 174 134" class="f" stroke="#a88a4a" stroke-width="1.300"/></g><path class="z" d="M86 78L108 98M88 36L142 50M234 58L200 72"/><text x="4" y="74">Blutplättchen</text><text x="12" y="38">Fibrinfäden</text><text x="238" y="50">rotes Blut-</text><text x="238" y="64">körperchen</text><text x="56" y="147" text-anchor="middle">Aderwand</text>`,
+    pla:`<rect width="320" height="150" fill="#f8dd8f"/><path d="M0 40Q40 28 80 40T160 40T240 40T320 40M0 100Q40 88 80 100T160 100T240 100T320 100" class="f" stroke="#fff" stroke-opacity=".5" stroke-width="5"/>
+      <path transform="translate(0 -14)" d="M54 40L74 28L94 40V62L74 74L54 62Z" fill="#fff" stroke="#3d7a3a" stroke-width="4" stroke-linejoin="round"/><g transform="translate(0 -14)" stroke="#8a5200" stroke-width="1.500" fill="#e08a00"><circle cx="218" cy="51" r="12"/><circle cx="260" cy="51" r="12"/><circle cx="239" cy="51" r="11.500" fill="#5b4630"/></g>
+      <path d="M74 98L91 110L84 130H64L57 110Z" transform="translate(0 -8)" fill="#c0569a" stroke="#7a2a5c" stroke-width="2" stroke-linejoin="round"/><rect x="226" y="93" width="26" height="24" rx="5" fill="#8a9a5a" stroke="#55612f" stroke-width="2"/>
+      <text x="74" y="76" text-anchor="middle">Traubenzucker</text><text x="239" y="76" text-anchor="middle">Kohlenstoffdioxid</text><text x="74" y="140" text-anchor="middle">Hormon</text><text x="239" y="135" text-anchor="middle">Abfallstoff</text>`
+  };
+
   /* ---------- Mikroskop ---------- */
   const svg=document.getElementById("scope"), NS="http://www.w3.org/2000/svg";
   let seed=7; const rnd=()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646};
@@ -233,7 +266,19 @@ footer{margin-top:3rem;color:var(--muted);font-size:.9rem}
     return placed.every(p=>Math.hypot(p.x-x,p.y-y)>p.r+r+1.5);
   }
   function el(n,a,p){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e}
-  const bg=el("rect",{x:0,y:0,width:300,height:300,fill:"var(--plasma-bg)"});
+  svg.insertAdjacentHTML("afterbegin",`<defs>
+    <radialGradient id="gEry"><stop offset="0" stop-color="#f8cdd0"/><stop offset=".3" stop-color="#f0adb6"/><stop offset=".62" stop-color="#d9607a"/><stop offset=".9" stop-color="#cc4a66"/><stop offset="1" stop-color="#b23853"/></radialGradient>
+    <radialGradient id="gLeu" cx=".42" cy=".38"><stop offset="0" stop-color="#f7f2fc"/><stop offset=".75" stop-color="#e2d6f0"/><stop offset="1" stop-color="#c9b6e0"/></radialGradient>
+    <radialGradient id="gKern" cx=".38" cy=".34"><stop offset="0" stop-color="#8a6bc4"/><stop offset="1" stop-color="#4a2f7e"/></radialGradient>
+    <radialGradient id="gRand"><stop offset=".72" stop-color="#2a1a10" stop-opacity="0"/><stop offset="1" stop-color="#2a1a10" stop-opacity=".34"/></radialGradient>
+    <radialGradient id="gFeld"><stop offset="0" stop-color="#fffaf0"/><stop offset=".75" stop-color="#fbeecf"/><stop offset="1" stop-color="#eed6a4"/></radialGradient></defs>`);
+  /* leicht unregelmäßiger Umriss wie im echten Ausstrich */
+  function umriss(x,y,r,w,k=9){
+    const p=[],d=rnd()*6; for(let i=0;i<k;i++){const a=d+i/k*Math.PI*2,q=r*(1-w+rnd()*w);p.push([x+Math.cos(a)*q,y+Math.sin(a)*q])}
+    const m=(a,b)=>((a[0]+b[0])/2).toFixed(1)+" "+((a[1]+b[1])/2).toFixed(1);
+    return "M"+m(p[k-1],p[0])+p.map((a,i)=>"Q"+a[0].toFixed(1)+" "+a[1].toFixed(1)+" "+m(a,p[(i+1)%k])).join("")+"Z";
+  }
+  const bg=el("rect",{x:0,y:0,width:300,height:300,fill:"url(#gFeld)"});
   bg.style.cursor="pointer"; bg.addEventListener("click",()=>show("pla"));
 
   function cellGroup(type,x,y,label){
@@ -247,9 +292,12 @@ footer{margin-top:3rem;color:var(--muted);font-size:.9rem}
   [[95,110],[205,195]].forEach(([x,y],i)=>{
     placed.push({x,y,r:24});
     const g=cellGroup("leu",x,y,"Weißes Blutkörperchen");
-    el("circle",{class:"hit",cx:x,cy:y,r:23,fill:"var(--hema-light)",stroke:"var(--hema)","stroke-width":1.2},g);
-    const off=i?[[-7,-4],[5,-7],[7,6],[-4,8]]:[[-8,2],[0,-7],[8,1],[1,8]];
-    off.forEach(([dx,dy])=>el("circle",{cx:x+dx,cy:y+dy,r:7,fill:"var(--hema)"},g));
+    el("path",{class:"hit",d:umriss(x,y,25,.09,11),fill:"url(#gLeu)",stroke:"#8d74b8","stroke-width":1},g);
+    for(let k=0;k<26;k++){const a=rnd()*6.28,q=20*Math.sqrt(rnd());el("circle",{cx:x+Math.cos(a)*q,cy:y+Math.sin(a)*q,r:.9,fill:"#b08cc9"},g)}
+    /* oben: Fresszelle mit gelapptem Kern, unten: Zelle mit großem runden Kern, die Antikörper bilden kann */
+    if(i)el("path",{d:umriss(x-1,y+1,18.5,.08,10),fill:"url(#gKern)"},g);
+    else{ el("path",{d:`M${x-10} ${y+6}Q${x-9} ${y-8} ${x+2} ${y-9}T${x+10} ${y+8}`,fill:"none",stroke:"#4a2f7e","stroke-width":4,"stroke-linecap":"round"},g);
+      [[-10,7,7],[-7,-7,7.5],[6,-8,7],[10,7,7.5]].forEach(([dx,dy,q])=>el("path",{d:umriss(x+dx,y+dy,q,.12,8),fill:"url(#gKern)"},g)); }
   });
   // Blutplättchen
   let t=0; while(placed.filter(p=>p.type==="thr").length<9 && t<2000){t++;
@@ -257,34 +305,38 @@ footer{margin-top:3rem;color:var(--muted);font-size:.9rem}
     placed.push({x,y,r:4,type:"thr"});
     const g=cellGroup("thr",x,y,"Blutplättchen");
     el("circle",{cx:x,cy:y,r:9,fill:"transparent"},g);
-    el("ellipse",{class:"hit",cx:x,cy:y,rx:3.5,ry:2.5,fill:"var(--hema)",transform:`rotate(${rnd()*180} ${x} ${y})`},g);
+    el("path",{class:"hit",d:umriss(x,y,4.6,.4,7),fill:"#a98bd0",stroke:"#6a4a9e","stroke-width":.7},g);
+    for(let k=0;k<4;k++)el("circle",{cx:x+(rnd()-.5)*4,cy:y+(rnd()-.5)*4,r:.8,fill:"#4a2f7e"},g);
   }
   // Rote Blutkörperchen
   t=0; let n=0; while(n<55 && t<6000){t++;
     const x=10+rnd()*280,y=10+rnd()*280; if(!free(x,y,13))continue;
     placed.push({x,y,r:13}); n++;
     const g=cellGroup("ery",x,y,"Rotes Blutkörperchen");
-    el("circle",{class:"hit",cx:x,cy:y,r:13,fill:"var(--eosin)"},g);
-    el("circle",{cx:x,cy:y,r:5.5,fill:"var(--eosin-light)",opacity:.75},g);
+    el("path",{class:"hit",d:umriss(x,y,13.8,.09),fill:"url(#gEry)",stroke:"#a83550","stroke-width":.5},g);
   }
+
+  // Randabdunklung und Lichtreflex des Mikroskops
+  el("rect",{x:0,y:0,width:300,height:300,fill:"url(#gRand)","pointer-events":"none"});
 
   const info=document.getElementById("info"), legend=document.getElementById("legend");
   function show(type){
     const d=INFO[type];
     info.style.borderLeftColor=d.c;
-    info.innerHTML=`<h3>${d.t}</h3><ul>${d.items.map(i=>`<li>${i}</li>`).join("")}</ul>`;
+    svg.classList.add("wahl"); svg.querySelectorAll(".cell").forEach(c=>c.classList.toggle("an",c.dataset.type===type));
+    info.innerHTML=`<h3>${d.t}</h3><div class="nah" aria-hidden="true"><svg viewBox="0 0 320 150">${NAH[type]}</svg></div><ul>${d.items.map(i=>`<li>${i}</li>`).join("")}</ul>`;
     legend.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.type===type));
   }
   legend.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(b.dataset.type)});
 
   /* ---------- Zentrifuge ---------- */
-  const tube=document.getElementById("tube"),lp=document.getElementById("lPlasma"),lb=document.getElementById("lBuffy"),labels=document.getElementById("labels");
+  const tube=document.getElementById("tube"),lp=document.getElementById("lPlasma"),lb=document.getElementById("lBuffy"),labels=document.getElementById("labels"),marken=document.getElementById("marken");
   // Füllhöhe 40..280 = 240 Einheiten; Plasma 55 % = 132, Buffy ~1 % ≈ 3
   const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function separate(){
     lp.setAttribute("height",132);
     lb.setAttribute("y",172); lb.setAttribute("height",3);
-    labels.classList.remove("hidden");
+    labels.classList.remove("hidden"); marken.classList.remove("hidden");
   }
   document.getElementById("spinBtn").addEventListener("click",()=>{
     if(reduce){separate();return}
@@ -294,7 +346,7 @@ footer{margin-top:3rem;color:var(--muted);font-size:.9rem}
   document.getElementById("resetBtn").addEventListener("click",()=>{
     tube.classList.remove("spin");
     lp.setAttribute("height",0); lb.setAttribute("y",40); lb.setAttribute("height",0);
-    labels.classList.add("hidden");
+    labels.classList.add("hidden"); marken.classList.add("hidden");
   });
 
   /* ---------- Mythen ---------- */
@@ -332,7 +384,7 @@ footer{margin-top:3rem;color:var(--muted);font-size:.9rem}
   const quiz=document.getElementById("quiz"); let idx=0,score=0;
   function renderQ(){
     if(idx>=Q.length){
-      quiz.innerHTML=`<h3>Geschafft: ${score} von ${Q.length} richtig</h3><p>${score===Q.length?"Perfekt! Du kennst dich mit Blut richtig gut aus.":score>=5?"Stark! Schau dir die Fragen, die nicht geklappt haben, oben noch einmal an.":"Lies dir die Infos beim Mikroskop noch einmal durch und versuche es erneut."}</p><button class="btn" id="again">Noch einmal</button>`;
+      quiz.innerHTML=`<h3>Geschafft: ${score} von ${Q.length} richtig</h3><p>${score===Q.length?"Perfekt! Du kennst dich mit Blut richtig gut aus.":score>=5?"Stark! Schau dir die Fragen, die nicht geklappt haben, oben noch einmal an.":"Lies dir die Infos beim Mikroskop noch einmal durch und versuche es erneut."}</p><button class="btn primary" id="again">Noch einmal</button>`;
       document.getElementById("again").onclick=()=>{idx=0;score=0;renderQ()};
       return;
     }
@@ -347,7 +399,7 @@ footer{margin-top:3rem;color:var(--muted);font-size:.9rem}
       btns.forEach(x=>x.disabled=true);
       btns[q.r].classList.add("right");
       if(i===q.r)score++; else b.classList.add("wrong");
-      quiz.querySelector("#qfb").innerHTML=`<p><b>${i===q.r?"Richtig!":"Leider falsch."}</b> ${q.e}</p><button class="btn" id="next">${idx+1<Q.length?"Nächste Frage":"Ergebnis anzeigen"}</button>`;
+      quiz.querySelector("#qfb").innerHTML=`<p><b>${i===q.r?"Richtig!":"Leider falsch."}</b> ${q.e}</p><button class="btn primary" id="next">${idx+1<Q.length?"Nächste Frage":"Ergebnis anzeigen"}</button>`;
       const nx=document.getElementById("next"); nx.focus(); nx.onclick=()=>{idx++;renderQ()};
     });
   }
