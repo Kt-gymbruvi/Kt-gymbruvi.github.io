@@ -39,15 +39,26 @@ footer{margin-top:44px;color:var(--muted);font-size:15px;max-width:64ch}
 <title>Skelettvergleich Mensch und Säugetiere – Biologie Klasse 6</title>
 <style>
 .tabs{margin:14px 0 12px}
-.limb{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px;align-items:start}
+.limb{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:20px;align-items:start}
 @media (max-width:680px){.limb{grid-template-columns:minmax(0,1fr)}}
 .figbox{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px}
 #limb{width:100%;height:auto;max-height:62vh;display:block;touch-action:manipulation}
-#limb .p{stroke:var(--boneline);stroke-width:1.4;cursor:pointer}
-#limb .p1{fill:var(--c1)} #limb .p2{fill:var(--c2)} #limb .p3{fill:var(--c3)} #limb .p4{fill:var(--c4)}
-#limb .mem{fill:var(--mem);stroke:var(--muted);stroke-width:1;stroke-dasharray:4 3}
-#limb .hit{fill:transparent;stroke:none;pointer-events:all}
-#limb g.on .p{stroke:var(--focus);stroke-width:3}
+/* Fachfarben der vier Knochenabschnitte mit eigenen Namen (lernstil.css überschreibt allgemeine) */
+.limb{--teil1:#2f6db5;--teil2:#e0a100;--teil3:#5e9a35;--teil4:#c2475a;--umriss:#f4e9df;--umriss-rand:#d9c3b0;--haut:#e9d3c4;--huf:#b9a48c}
+#limb .p{stroke:#2b2a33;stroke-width:1.1;stroke-linejoin:round;cursor:pointer}
+#limb .p1{fill:url(#t1)} #limb .p2{fill:url(#t2)} #limb .p3{fill:url(#t3)} #limb .p4{fill:url(#t4)}
+#limb .part{transition:opacity .2s}
+#limb.wahl .part:not(.on){opacity:.3}
+#limb g.on .p{stroke-width:2}
+#limb .griff{fill:none;stroke:transparent;stroke-width:14;stroke-linecap:round;pointer-events:stroke;cursor:pointer}
+#limb .umriss *{fill:none;stroke:var(--umriss);stroke-linecap:round;stroke-linejoin:round}
+#limb .umriss .voll{fill:var(--umriss)}
+#limb .flaeche{fill:var(--umriss);stroke:var(--umriss-rand);stroke-width:1.5;stroke-linejoin:round}
+#limb .huf{fill:var(--huf);stroke:#6d5a45;stroke-width:1.3;stroke-linejoin:round}
+#limb .boden{stroke:var(--umriss-rand);stroke-width:2;stroke-linecap:round}
+#limb .name{pointer-events:none}
+#limb .name path{fill:none;stroke:var(--ink);stroke-width:.9}
+#limb .name text{font-size:13px;font-weight:600;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round}
 .legend{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px}
 .legend button{font:inherit;width:100%;text-align:left;display:flex;gap:10px;align-items:center;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer;min-height:44px}
 .legend button[aria-pressed="true"]{border:2px solid var(--focus);font-weight:700}
@@ -78,7 +89,12 @@ table.k select.bad{border-color:var(--bad);background:var(--badbg)}
 
   <div class="row tabs" role="group" aria-label="Lebewesen wählen" id="tabs"></div>
   <div class="limb">
-    <div class="figbox"><svg id="limb" viewBox="0 0 360 400" role="img" aria-labelledby="limb-t"><title id="limb-t">Vordergliedmaße</title></svg></div>
+    <div class="figbox"><svg id="limb" viewBox="0 0 360 400" role="img" aria-labelledby="limb-t"><title id="limb-t">Vordergliedmaße</title><defs>
+      <linearGradient id="t1" x1="0" x2="1" y1="0" y2=".3"><stop offset="0" stop-color="#2a62a6"/><stop offset=".45" stop-color="#6fa6e2"/><stop offset="1" stop-color="#25578f"/></linearGradient>
+      <linearGradient id="t2" x1="0" x2="1" y1="0" y2=".3"><stop offset="0" stop-color="#d39700"/><stop offset=".45" stop-color="#ffd45c"/><stop offset="1" stop-color="#c58a00"/></linearGradient>
+      <linearGradient id="t3" x1="0" x2="1" y1="0" y2=".6"><stop offset="0" stop-color="#8cc665"/><stop offset="1" stop-color="#4f862b"/></linearGradient>
+      <linearGradient id="t4" x1="0" x2="1" y1="0" y2=".3"><stop offset="0" stop-color="#b43d50"/><stop offset=".45" stop-color="#ec8c9a"/><stop offset="1" stop-color="#a83549"/></linearGradient>
+    </defs></svg></div>
     <div>
       <p class="use" id="use"></p>
       <p id="txt"></p>
@@ -104,85 +120,124 @@ table.k select.bad{border-color:var(--bad);background:var(--badbg)}
   <div class="choice" id="why"></div>
   <div id="whyfb" aria-live="polite"></div>
 
-  <footer>Schematische Zeichnungen, nicht maßstabsgetreu. Die Gliedmaßen sind unterschiedlich stark vergrößert, damit alle gleich groß erscheinen.</footer>
+  <footer>Vereinfachte Zeichnungen, nicht maßstabsgetreu: Kleine Knochen sind nicht alle einzeln oder genau gezeichnet. Die Gliedmaßen sind unterschiedlich stark vergrößert, damit alle gleich groß erscheinen.</footer>
 </div>
 <script>
 const NS = "http://www.w3.org/2000/svg";
 const svg = document.getElementById("limb");
 const PARTS = {1:"Oberarmknochen", 2:"Elle und Speiche", 3:"Handwurzelknochen", 4:"Mittelhand- und Fingerknochen"};
 function mk(tag, at, par){ const e = document.createElementNS(NS, tag); for(const k in at) e.setAttribute(k, at[k]); par.appendChild(e); return e; }
-function seg(g, x1, y1, x2, y2, w){
-  const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy), ang = Math.atan2(dy, dx) * 180 / Math.PI;
-  mk("rect", {x:-len / 2, y:-w / 2, width:len, height:w, rx:Math.min(w / 2, 6), class:"p", transform:`translate(${(x1 + x2) / 2} ${(y1 + y2) / 2}) rotate(${ang})`}, g);
+const z = (v) => +v.toFixed(1);
+/* Röhrenknochen von (x1, y1) nach (x2, y2): Breite oben, Schaft, Breite unten; unten zwei Gelenkrollen */
+function knochen(g, x1, y1, x2, y2, o, m, u, griff = true){
+  const L = Math.hypot(x2 - x1, y2 - y1), t = `translate(${z(x1)} ${z(y1)}) rotate(${z(Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI)})`;
+  const a = Math.min(o * 1.3, L * .36), b = Math.min(u * 1.2, L * .36), seite = (k) => {
+    const P = [[0, 0], [0, -o * .42], [a * .18, -o * .5], [a * .36, -o * .5], [a * .7, -o * .5], [a * .72, -m * .5], [a, -m * .5], [L * .4, -m * .47], [L * .6, -m * .47], [L - b, -m * .5],
+      [L - b * .6, -m * .5], [L - b * .6, -u * .5], [L - b * .26, -u * .5], [L + b * .06, -u * .5], [L + b * .06, -u * .1], [L - b * .06, 0]];
+    return P.map(([x, y]) => [z(x), z(y * k)]); };
+  const c = (q) => { let d = ""; for(let i = 0; i < q.length; i += 3) d += "C" + q.slice(i, i + 3).map(p => p.join(" ")).join(" "); return d; };
+  const eins = seite(1), zwei = seite(-1).reverse();
+  if(griff) mk("path", {d:`M0 0H${z(L)}`, class:"griff", transform:t}, g);
+  mk("path", {class:"p", transform:t, d:"M0 0" + c(eins.slice(1)) + c(zwei.slice(1)) + "Z"}, g);
 }
-function dot(g, x, y, r){ mk("circle", {cx:x, cy:y, r, class:"p"}, g); }
-function chain(g, x, y, dx, dy, n, w, shrink){ for(let i = 0; i < n; i++){ const x2 = x + dx, y2 = y + dy; seg(g, x, y, x2, y2, w); x = x2 + dx * 0.18; y = y2 + dy * 0.18; w = w * (shrink || 1); } }
+function stein(g, x, y, a, b, w = 0){ mk("path", {class:"p", transform:`translate(${x} ${y}) rotate(${w})`, d:`M${-a} 0C${-a} ${z(-b * .9)} ${z(-a * .5)} ${-b} ${z(a * .1)} ${z(-b * .95)}C${z(a * .8)} ${z(-b * .9)} ${a} ${z(-b * .4)} ${a} ${z(b * .1)}C${a} ${z(b * .9)} ${z(a * .4)} ${b} ${z(-a * .1)} ${z(b * .95)}C${z(-a * .8)} ${z(b * .9)} ${-a} ${z(b * .5)} ${-a} 0Z`}, g); }
+/* Finger: Glieder hintereinander, jedes [Länge, Breite] */
+function finger(g, x, y, wx, wy, teile){ const n = Math.hypot(wx, wy); wx /= n; wy /= n; for(const [l, w] of teile){ knochen(g, x, y, x + wx * l, y + wy * l, w, w * .6, w * .95); x += wx * (l + 1.6); y += wy * (l + 1.6); } }
+/* Finger entlang einer Kurve (Flosse) */
+function bogen(g, A, B, C, n, w0, w1){
+  const p = (t) => [0, 1].map(i => (1 - t) ** 2 * A[i] + 2 * t * (1 - t) * B[i] + t * t * C[i]), T = (i) => 1 - (1 - i / n) ** 1.25;
+  for(let i = 0; i < n; i++){ const a = p(T(i) + .006), b = p(T(i + 1) - .012), w = w0 + (w1 - w0) * i / Math.max(1, n - 1); knochen(g, a[0], a[1], b[0], b[1], w, w * .74, w); }
+}
+function umriss(...teile){ const g = mk("g", {class:"umriss"}, svg); for(const [d, w, voll] of teile) mk("path", {d, "stroke-width":w, class:voll ? "voll" : ""}, g); }
+function name(t, x, y, d, anker = "start"){ const g = mk("g", {class:"name"}, svg); mk("path", {d}, g); mk("text", {x, y, "text-anchor":anker}, g).textContent = t; }
 let parts = {};
 function P(n){ if(!parts[n]){ parts[n] = mk("g", {class:"part", "data-p":n}, svg); } return parts[n]; }
 
 const SPECIES = [
   {id:"mensch", n:"Mensch", use:"Arm: greifen, tragen, werfen", t:"Der Daumen kann den anderen Fingern gegenübergestellt werden. So kann der Mensch gut greifen.", draw(){
+    umriss(["M184 8L182 140", 58], ["M182 140L172 256", 46], ["M172 262V300", 56], ["M154 300L142 372M166 300L162 384M178 300L181 378M190 296L198 356", 14], ["M152 280L109 324", 18]);
     const g1 = P(1), g2 = P(2), g3 = P(3), g4 = P(4);
-    seg(g1, 180, 24, 180, 140, 15);
-    seg(g2, 168, 150, 164, 250, 9); seg(g2, 192, 148, 190, 252, 9);
-    for(let r = 0; r < 2; r++) for(let c = 0; c < 4; c++) dot(g3, 160 + c * 13, 266 + r * 12, 6);
-    const off = [0, 6, 3, -6];
-    [162, 174, 186, 198].forEach((x, j) => { seg(g4, x, 288, x + (j - 1.5) * 2, 330, 5.5); chain(g4, x + (j - 1.5) * 2.4, 336, (j - 1.5) * 0.8, 15 + off[j] / 3, 3, 5, 0.9); });
-    seg(g4, 152, 282, 136, 312, 6); seg(g4, 134, 317, 125, 335, 5); seg(g4, 123, 340, 117, 353, 4.5);
+    knochen(g1, 187, 8, 181, 138, 27, 13, 30);
+    knochen(g2, 194, 134, 184, 252, 18, 8, 10); knochen(g2, 170, 144, 162, 254, 13, 9, 21);
+    [[153,264,6,6],[164,262,6.5,6.5],[175,262,6,6.5],[186,264,5.5,6]].forEach(q => stein(g3, ...q));
+    [[151,276,6,5.5],[161.500,276,5.5,6],[172.500,277,6,7],[184,276,6,5.5]].forEach(q => stein(g3, ...q));
+    finger(g4, 146, 280, -10, 11, [[25,10],[18,8.5],[13,7.5]]);
+    finger(g4, 155, 286, -3, 29, [[35,9.5],[23,8.5],[14,7.5],[10,6.5]]);
+    finger(g4, 166, 287, -.6, 29, [[36,9.5],[26,8.5],[17,7.5],[10.5,6.5]]);
+    finger(g4, 177, 287, 1.5, 28, [[33,9],[24,8],[16,7],[10,6]]);
+    finger(g4, 187, 285, 4.5, 27, [[29,8.5],[19,7.5],[11,6.5],[8.5,5.5]]);
+    name("Speiche", 78, 204, "M128 200L163 200", "start"); name("Elle", 236, 204, "M190 200L232 200"); name("Daumen", 32, 288, "M83 284L122 299");
   }},
   {id:"hund", n:"Hund", use:"Vorderbein: laufen", t:"Der Hund läuft auf den Zehen. Er ist ein Zehengänger. Die erste Zehe ist klein und berührt den Boden nicht.", draw(){
+    mk("path", {d:"M70 383H290", class:"boden"}, svg);
+    umriss(["M168 6L202 112", 74], ["M200 116L186 250", 40], ["M184 256L180 330", 38], ["M180 336L160 364H144", 32], ["M166 276L156 300", 13]);
     const g1 = P(1), g2 = P(2), g3 = P(3), g4 = P(4);
-    seg(g1, 180, 24, 186, 120, 16);
-    seg(g2, 176, 130, 176, 250, 10); seg(g2, 193, 124, 190, 250, 8);
-    for(let r = 0; r < 2; r++) for(let c = 0; c < 4; c++) dot(g3, 165 + c * 12, 263 + r * 12, 5.5);
-    [168, 178, 188, 198].forEach(x => { seg(g4, x, 288, x, 338, 6); seg(g4, x, 344, x - 10, 356, 5.5); seg(g4, x - 13, 359, x - 23, 364, 5); seg(g4, x - 26, 366, x - 33, 370, 3.5); });
-    seg(g4, 160, 286, 152, 304, 5); seg(g4, 150, 308, 145, 320, 4);
+    knochen(g1, 162, 8, 198, 116, 33, 14, 27);
+    knochen(g2, 215, 100, 194, 248, 19, 7, 9); knochen(g2, 194, 124, 181, 250, 17, 11, 20);
+    [[174,260,6.5,6],[186,259,6,6],[196.500,260,5,6.5]].forEach(q => stein(g3, ...q));
+    [[171,271,5,5],[180.500,271.500,5,5.5],[190,271.500,5,5.5],[198.500,272,4,5]].forEach(q => stein(g3, ...q));
+    finger(g4, 166, 276, -8, 17, [[13,6.5],[9,5.5]]);
+    for(const [i, x] of [[3,197],[2,189],[1,181],[0,173]]){
+      knochen(g4, x, 280, x - 2, 330, 9.5, 5.8, 9.5); knochen(g4, x - 3, 332.500, x - 14, 350, 9, 5.6, 8.5);
+      knochen(g4, x - 16, 352, x - 26, 361, 8, 5.2, 7.5);
+      mk("path", {d:`M${x - 27.500} ${358.500}C${x - 36} 359 ${x - 42} 367 ${x - 43} 375C${x - 37} 370 ${x - 32} 369 ${x - 28} 367Z`, class:"p"}, g4);
+    }
+    name("Speiche", 92, 196, "M144 192L182 190"); name("Elle", 250, 196, "M206 188L246 192"); name("kleine erste Zehe", 24, 304, "M130 300L154 295");
   }},
   {id:"pferd", n:"Pferd", use:"Vorderbein: schnell rennen", t:"Das Pferd läuft auf der Spitze einer einzigen Zehe. Es ist ein Zehenspitzengänger. Der Huf umschließt das letzte Zehenglied. Die Elle und zwei Mittelhandknochen (Griffelbeine) sind stark zurückgebildet.", draw(){
-    mk("path", {d:"M158,368 L206,368 L216,396 L148,396 Z", class:"mem"}, svg);
+    mk("path", {d:"M70 394H290", class:"boden"}, svg);
+    umriss(["M172 4L198 84", 82], ["M194 88L184 214", 52], ["M182 218V244", 42], ["M182 246L180 334", 34], ["M178 338L166 366", 36]);
+    mk("path", {d:"M143 364C154 358 178 358 189 364L198 393H128Z", class:"huf"}, svg);
     const g1 = P(1), g2 = P(2), g3 = P(3), g4 = P(4);
-    seg(g1, 180, 20, 184, 88, 18);
-    seg(g2, 180, 98, 180, 212, 13); seg(g2, 198, 96, 194, 140, 6);
-    for(let r = 0; r < 2; r++) for(let c = 0; c < 4; c++) dot(g3, 166 + c * 9.5, 224 + r * 12, 6);
-    seg(g4, 180, 252, 180, 330, 12); seg(g4, 166, 252, 168, 300, 4); seg(g4, 194, 252, 192, 300, 4);
-    seg(g4, 180, 336, 182, 356, 11); seg(g4, 182, 360, 183, 372, 11);
-    mk("path", {d:"M168,377 L198,377 L205,392 L162,392 Z", class:"p"}, g4);
+    knochen(g1, 160, 4, 192, 86, 40, 19, 33);
+    knochen(g2, 213, 68, 195, 164, 19, 7, 4); knochen(g2, 188, 92, 182, 212, 31, 17, 30);
+    [[171,222,7.5,7],[184,221,7,6.5],[196,222,5.5,7]].forEach(q => stein(g3, ...q));
+    [[172,235,8,6],[185,235,7,6.5],[196,235,5,6]].forEach(q => stein(g3, ...q));
+    knochen(g4, 197, 244, 191, 306, 9, 4, 4); knochen(g4, 165, 244, 170, 300, 8, 3.6, 3.6);
+    knochen(g4, 182, 243, 180, 334, 27, 15, 26);
+    knochen(g4, 178, 338, 169, 360, 22, 14, 19); knochen(g4, 167.500, 362, 164.500, 373, 19, 16, 19);
+    mk("path", {d:"M152 376C158 373 170 373 176 377L183 389H141Z", class:"p"}, g4);
+    name("Elle", 250, 124, "M206 116L246 120"); name("Speiche", 100, 164, "M152 160L176 160"); name("Griffelbeine", 246, 284, "M193 282L242 280"); name("Huf", 226, 372, "M192 374L222 368");
   }},
   {id:"fledermaus", n:"Fledermaus", use:"Flügel: fliegen", t:"Mittelhand- und Fingerknochen sind sehr lang. Zwischen ihnen ist die Flughaut gespannt. Der Daumen ist kurz und hat eine Kralle.", draw(){
-    mk("path", {d:"M30,90 L110,140 L222,108 L334,72 L342,150 L318,240 L252,298 Q150,262 36,286 Z", class:"mem"}, svg);
+    mk("path", {d:"M0 70C30 74 44 120 40 190C38 250 24 300 0 322Z", class:"flaeche", style:"fill:var(--haut)"}, svg);
+    mk("path", {d:"M24 92Q110 100 236 92L322 72Q344 98 348 142Q318 176 314 240Q274 244 246 300Q150 228 36 262Q46 160 24 92Z", class:"flaeche"}, svg);
     const g1 = P(1), g2 = P(2), g3 = P(3), g4 = P(4);
-    seg(g1, 30, 90, 110, 140, 9);
-    seg(g2, 116, 140, 222, 108, 7); seg(g2, 120, 150, 152, 141, 3.5);
-    dot(g3, 226, 101, 5); dot(g3, 235, 108, 5); dot(g3, 238, 98, 5);
-    seg(g4, 239, 94, 248, 78, 4); seg(g4, 249, 74, 254, 65, 2.5);
-    [[300,84,334,72],[300,124,342,150],[284,178,318,240],[262,200,252,298]].forEach(([mx, my, tx, ty]) => {
-      seg(g4, 240, 107, mx, my, 4);
-      const hx = (mx + tx) / 2, hy = (my + ty) / 2;
-      seg(g4, mx, my, hx, hy, 3); seg(g4, hx, hy, tx, ty, 2.6);
-    });
+    knochen(g1, 26, 102, 102, 146, 15, 7, 13);
+    knochen(g2, 112, 152, 164, 134, 6, 3, 2.5); knochen(g2, 105, 144, 222, 104, 13, 6.5, 12);
+    [[228,97,4.6,4.4],[230,106.500,4.6,4.4],[237,101,4,4.6]].forEach(q => stein(g3, ...q));
+    knochen(g4, 236, 94, 244, 78, 6, 3.6, 5.5); mk("path", {d:"M242.500 75C243 67 249 62 256 63C251 66 249 70 248 76Z", class:"p"}, g4);
+    const f = (P) => { for(let i = 0; i < P.length - 1; i++){ const [a, b] = P[i], [c, d] = P[i + 1], w = 7 - i * 1.1; knochen(g4, a, b, c, d, w, w * .52, w * .9); } };
+    f([[242,99],[308,78],[322,72.500]]);
+    f([[242,103],[304,114],[332,126],[347,142]]);
+    f([[240,107],[284,166],[301,204],[313,238]]);
+    f([[236,110],[250,196],[250,248],[246,298]]);
+    name("Speiche", 128, 86, "M154 90L160 122"); name("Elle", 132, 188, "M144 176L140 146"); name("Daumen", 254, 48, "M262 52L250 72"); name("Flughaut", 146, 224, "");
   }},
   {id:"delfin", n:"Delfin", use:"Brustflosse: steuern beim Schwimmen", t:"Die Knochen sind kurz und flach. Einige Finger haben besonders viele Glieder. Alles liegt in einer festen Flosse.", draw(){
-    mk("path", {d:"M142,30 C118,120 126,250 160,352 C168,366 180,364 186,344 C206,270 220,170 216,30 Z", class:"mem"}, svg);
+    mk("path", {d:"M132 10C108 100 114 226 172 334C186 362 208 386 226 390C234 374 224 334 220 292C214 220 226 110 226 10Z", class:"flaeche"}, svg);
     const g1 = P(1), g2 = P(2), g3 = P(3), g4 = P(4);
-    seg(g1, 178, 40, 178, 92, 26);
-    seg(g2, 164, 104, 162, 150, 16); seg(g2, 192, 104, 194, 150, 16);
-    for(let r = 0; r < 2; r++) for(let c = 0; c < 3; c++) dot(g3, 160 + c * 17, 168 + r * 16, 7.5);
-    chain(g4, 150, 196, -1.5, 13, 2, 8, 0.9);
-    chain(g4, 163, 196, -0.5, 14, 8, 8, 0.93);
-    chain(g4, 178, 196, 0.3, 14, 7, 8, 0.93);
-    chain(g4, 192, 196, 1, 13, 4, 7.5, 0.9);
-    chain(g4, 205, 196, 1.6, 12, 2, 7, 0.9);
+    knochen(g1, 180, 20, 178, 86, 46, 31, 42);
+    knochen(g2, 201, 92, 206, 150, 25, 17, 24); knochen(g2, 165, 92, 158, 152, 31, 22, 31);
+    [[149,163,8,8],[167,163,8.5,8],[185,163,8,8],[203,162,8,8]].forEach(q => stein(g3, ...q));
+    [[158,179,8,7],[176,179,8,7],[194,178,8,7]].forEach(q => stein(g3, ...q));
+    bogen(g4, [144,176], [141,190], [143,212], 2, 9, 7);
+    bogen(g4, [158,189], [160,292], [214,374], 9, 12.5, 5);
+    bogen(g4, [176,189], [178,270], [207,334], 7, 12, 5.5);
+    bogen(g4, [194,188], [197,226], [207,266], 4, 11, 6);
+    bogen(g4, [209,174], [212,190], [214,212], 2, 9, 7);
+    name("Speiche", 48, 124, "M98 120L156 122"); name("Elle", 262, 124, "M208 120L258 120"); name("Fingerglieder", 58, 334, "M120 322L166 288");
   }}
 ];
 
 const tabs = document.getElementById("tabs"), legend = document.getElementById("legend"), info = document.getElementById("tapinfo");
 let cur = "mensch", hl = null;
 tabs.innerHTML = SPECIES.map(s => `<button class="btn" data-s="${s.id}" aria-pressed="false">${s.n}</button>`).join("");
-legend.innerHTML = [1,2,3,4].map(n => `<li><button data-l="${n}" aria-pressed="false"><span class="sw" style="background:var(--c${n})"></span>${PARTS[n]}</button></li>`).join("");
+legend.innerHTML = [1,2,3,4].map(n => `<li><button data-l="${n}" aria-pressed="false"><span class="sw" style="background:var(--teil${n})"></span>${PARTS[n]}</button></li>`).join("");
 function show(id){
   cur = id; hl = null;
   const s = SPECIES.find(x => x.id === id);
-  [...svg.querySelectorAll(":scope > :not(title)")].forEach(e => e.remove());
+  [...svg.querySelectorAll(":scope > :not(title):not(defs)")].forEach(e => e.remove());
   parts = {}; s.draw();
   for(const n in parts){ parts[n].querySelectorAll(".p").forEach(e => e.classList.add("p" + n)); }
   document.getElementById("limb-t").textContent = "Vordergliedmaße: " + s.n;
@@ -193,6 +248,7 @@ function show(id){
 }
 function highlight(n){
   hl = n;
+  svg.classList.toggle("wahl", !!n);
   for(const k in parts) parts[k].classList.toggle("on", String(k) === String(n));
   legend.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.l === String(n))));
   const s = SPECIES.find(x => x.id === cur);

@@ -10,6 +10,54 @@ Plan und Hintergrund: `docs/PROJECT_AUDIT.md`, `FEATURE_INVENTORY.md`, `ARCHITEC
 - Kamera (alle Strecken): Der eigene Streckenabschnitt hinter dem Kart gilt nicht mehr als Brücke; auf steilen Abfahrten rutschte die Kamera sonst unter die Fahrbahn.
 - Geprüft in Chromium: alle Spielarten und Stufen, online direkt (3) und über den nachgebauten Server (2), Kamera auf sechs Strecken. Nicht geprüft: echte Tablets und Handys.
 
+## HKS-Erkrankungen neu gezeichnet – 22.12.2026 (veröffentlicht 22.12.2026)
+- `lernen/hks-erkrankungen/`: Gefäßmodell mit Wandschichten, Plaque unter der weißen Zellschicht, Riss und Gerinnsel; dazu ein Längsschnitt mit Blutstrom (steht bei „weniger Bewegung“ still). Neue Bilder: Herz mit verschlossenem Herzkranzgefäß, Gehirn mit verschlossener Hirnarterie, vier FAST-Bilder, Herzdruckmassage. Der freie Querschnitt wird unverändert berechnet; Texte, Aufgaben und Quiz unverändert, Fußzeile ergänzt.
+- Geprüft: `pruefen.mjs`, `darstellung.mjs`; Regler und „Plaque reißt auf“ in Chromium, breit und in Handybreite. Nicht geprüft: Safari/iPad, echte Handys. Fachliche Durchsicht durch die Lehrkraft offen (auch Lage und Technik der Herzdruckmassage).
+- Damit ist die Liste der neu zu zeichnenden Lernangebote abgearbeitet; Herzzyklus ist wegen des 3D-Herzens zurückgestellt.
+
+## Blut neu gezeichnet – 22.12.2026 (veröffentlicht 22.12.2026)
+- `lernen/blut/`: Blutausstrich mit unregelmäßigen Zellen (`umriss`), eine Fresszelle mit gelapptem und eine weiße Blutzelle mit rundem Kern; beim Antippen treten die übrigen Bestandteile zurück. Je Bestandteil ein Nahbild (`NAH`): Form und Schnitt, Abwehr, Wundverschluss, gelöste Stoffe. Röhrchen mit Glas und Prozentklammern. Behoben: weißer Hauptknopf, Mikroskoprand über der Legende, leere Fläche bei „Blut in Zahlen“. Texte, Aussagen und Quiz unverändert, ergänzt um den Hinweis, dass weiße Blutkörperchen im Bild zu häufig sind.
+- Geprüft: `pruefen.mjs`, `darstellung.mjs`; Antippen, Zentrifuge und Quiz in Chromium, breit und in Handybreite. Nicht geprüft: Safari/iPad, echte Handys. Fachliche Durchsicht durch die Lehrkraft offen.
+- Nächster Schritt: HKS.
+
+## „Wirbeltier oder nicht?“ neu gezeichnet – 22.12.2026 (veröffentlicht 22.12.2026)
+- `lernen/wirbeltier/`: 19 eigene Tierzeichnungen (`BILD`, je 240 × 160) statt Emojis und Anfangsbuchstaben. In Runde 1 erscheint nach der Antwort bei Wirbeltieren die Wirbelsäule (`ws`) im blasser gestellten Tier. Aufgaben, Tipps und Merkmale unverändert, Fußzeile angepasst.
+- Geprüft: `pruefen.mjs`, `darstellung.mjs`; beide Runden vollständig in Chromium, breit und in Handybreite. Nicht geprüft: Safari/iPad, echte Handys. Fachliche Durchsicht durch die Lehrkraft offen.
+- Nächster Schritt: Blut, dann HKS.
+
+## Gasaustausch neu gezeichnet – 22.12.2026 (veröffentlicht 22.12.2026)
+- `lernen/gasaustausch/`: Teilchen als Moleküle (`#m-o2`, `#m-co2`, `#m-hco3`, `#m-cl`, dieselben in der Legende), Erythrozyten mit Delle, Alveolen- und Kapillarwand aus Zellen mit Kernen, Nachbaralveolen, Luftstrompfeil. Simulation und Lerntexte unverändert bis auf: Moleküle bleiben innerhalb der Wand, das Modell schwingt beim Start unsichtbar ein (vorher verließen bei „Belastung“ anfangs unbeladene Erythrozyten das Bild), ein Grammatikfehler in der Wegbeschreibung.
+- Geprüft: `pruefen.mjs`, `darstellung.mjs`; Basis/Erweitert, Ruhe/Belastung, „Weg verfolgen“ und Schalter in Chromium; Beladung über 240 simulierte Sekunden. Nicht geprüft: Safari/iPad, echte Handys. Fachliche Durchsicht durch die Lehrkraft offen.
+- Nächster Schritt: „Wirbeltier oder nicht?“, Blut, HKS.
+
+## Artbildung neu gezeichnet – 22.12.2026 (veröffentlicht 22.12.2026)
+- `lernen/artbildung/`: Die allopatrische Artbildung läuft mit Käfern in einer Landschaft (Fluss als Barriere, rechts trockener Lebensraum ab Schritt 3, Kontaktzone in Schritt 4; Farbvariation schon in der Ausgangspopulation). Darwinfinken als ganze Vögel mit stufenlos umgeformtem Schnabel und passender Nahrung. Stammbaum oben mit Käfern. Texte und Aufgaben unverändert.
+- Geprüft: `pruefen.mjs`, `darstellung.mjs`; alle vier Schritte und fünf Finken in Chromium. Nicht geprüft: Safari/iPad, echte Handys. Fachliche Durchsicht durch die Lehrkraft offen.
+- Nächster Schritt: Gasaustausch.
+
+## Skelettvergleich neu gezeichnet – 22.12.2026 (veröffentlicht 22.12.2026)
+- `lernen/skelettvergleich/`: Arm, Hundebein, Pferdebein, Fledermausflügel und Delfinflosse mit Knochenformen (`knochen`, `finger`, `bogen`), Körperumriss und wenigen Namen (Elle, Speiche, Griffelbeine, Huf, Flughaut). Die vier Abschnittsfarben heißen jetzt `--teil1` bis `--teil4`; beim Antippen treten die anderen Abschnitte zurück. Texte, Tabelle und Aufgaben unverändert.
+- Geprüft: `pruefen.mjs`, `darstellung.mjs`; Antippen aller vier Abschnitte bei allen fünf Lebewesen in Chromium. Nicht geprüft: Safari/iPad, echte Handys. Fachliche Durchsicht durch die Lehrkraft offen.
+- Beschriftungen bewusst neutral („Elle“, „Fingerglieder“), damit Aufgabe 1 nichts verrät.
+- Nächster Schritt: Artbildung, dann Gasaustausch.
+
+## Skelett neu gezeichnet – 22.12.2026 (veröffentlicht 22.12.2026)
+- `lernen/skelett/`: natürliche Knochenformen statt Striche, alle 12 Rippenpaare mit Knorpel, Kreuz- und Steißbein, schwacher Körperumriss. Eine Körperhälfte wird gezeichnet und gespiegelt (`halb`, `sym`, `roehre`). Texte und Übungen unverändert, Fußzeile angepasst.
+- Geprüft: `pruefen.mjs`, `darstellung.mjs`; beide Übungen mit allen 16 Knochen in Chromium durchgespielt. Nicht geprüft: Safari/iPad, echte Handys. Fachliche Durchsicht durch die Lehrkraft offen.
+- Nächster Schritt: Skelettvergleich im selben Stil.
+
+## Immunsystem neu gezeichnet, Verdauung ergänzt – 22.12.2026 (veröffentlicht 22.12.2026)
+- `lernen/immunsystem/`: Haut und Schleimhaut als Zellschichten, Wunde (Haut in Schritt 1 noch heil), Blutgefäß, Lymphgefäß und Lymphknoten; Zellen, Bakterien, Viren und Antikörper plastisch. Schaubild und Animation nutzen dieselben Zellbilder (`BILD`, `lymphozyt` im Skript). T-Zell-Rezeptoren als Becher, in den das dreieckige Antigen passt. Viren dringen jetzt über die Schleimhaut ein (vorher durch die Wunde), Bildtext angepasst; Hinweis „nicht maßstäblich“ ergänzt. Erregerfarbe heißt `--erreger`, weil `lernstil.css` `--err` überschreibt.
+- `lernen/ernaehrung-verdauung/`: Zwölffingerdarm beschriftet, Farben der Gefäße unter der Darmzotte erklärt.
+- Geprüft: `pruefen.mjs`, `darstellung.mjs` für beide Seiten; alle sieben Animationen bis zum Ende, Antippen aller 13 Elemente in Chromium. Nicht geprüft: Safari/iPad, echte Handys. Fachliche Durchsicht durch die Lehrkraft offen.
+- Nächster Schritt: Skelett und Skelettvergleich.
+
+## Grafik der Lernangebote: Fehler behoben, Probestück Verdauung – 22.12.2026 (veröffentlicht 22.12.2026)
+- Anlass: Durchsicht aller 66 Lernangebote. Fehler behoben: Herzzyklus (sauerstoffarmes Blut wieder blau; Überlauf am Handy), Zellzyklus (Chromosomen der Mutter wieder rot), Codesonne (dunkler Grund, lesbar), Diffusion (Rand der Teilchenansicht), heller Fleck in sieben Angeboten der Klasse 8, unlesbare gewählte Knöpfe nach dem Antippen in sieben Angeboten, Platzhalter-Logo (Bosskampf), „Schulzentrum“ → „Gymnasium“.
+- Probestück `lernen/ernaehrung-verdauung/`: neue anatomische Zeichnung (Kopf im Schnitt, Rumpf, Organe, Darm wird aus Punkten erzeugt), neue Zotten-Ansicht. Ablauf und Texte zu den Organen unverändert.
+- Geprüft: `pruefen.mjs`; `darstellung.mjs` für alle Lernangebote (nur beim Kerncurriculum die gesperrte Supabase-Anfrage der Testumgebung); Schritte, Antippen aller neun Organe, Ziehen und Abspielen in Chromium. Nicht geprüft: Safari/iPad, echte Handys; Beschriftung des Zwölffingerdarms und Farblegende der Zotte folgten danach (siehe oben).
+- Danach einzeln: Skelett, Skelettvergleich; dann Artbildung, Gasaustausch, Herzzyklus; dann Wirbeltier oder nicht?, Blut, Herz-Kreislauf-Erkrankungen.
+
 ## Krawall-Karts in der Vertretung, mit Online-Spiel – 22.12.2026 (veröffentlicht)
 - Wunsch der Lehrkraft: das Claude-Artefakt „Krawall-Karts“ zu den Spielen der Vertretung, die Klasse soll online gegeneinander fahren können. Neu `vertretung/krawall-karts/`: `index.html` (öffentliche Fassung des Artefakts, Schriften lokal in `schriften/`, three.js r128 aus `../chaos-flitzer/`), `img/` (20 Vorschaubilder), `online.js`, `online.css`, Logo `gemeinsam/krawall-karts-logo.svg`.
 - Online: Lobby wie bei den Gruppenspielen (2 bis 6 Personen, `spielen/raum.js`, `spielen/lobby/`), danach dient das Spielmenü als Vorraum: Jeder wählt Fahrzeug, Farbe und Helm, wer anbietet auch Welt, Spielart, Zeit und Computergegner. Geräte verbinden sich direkt (WebRTC, nur im selben Netz); geht das nicht, läuft es gedrosselt über den Echtzeit-Kanal. Aufbau und Aufgabenteilung im Kopf von `online.js`.

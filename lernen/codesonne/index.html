@@ -8,7 +8,7 @@
 <style>
 :root{
   --bg:#EFEDF6; --panel:#FFFFFF; --panel-2:#F4F2FA; --ink:#1B1932; --ink-soft:#55536F; --line:#D2CEE3;
-  --stage:#121734; --stage-2:#1B2253; --stage-ink:#E9EBFF; --stage-soft:#A9B0DC; --gap:#121734;
+  --buehne:#121734; --stage-2:#1B2253; --stage-ink:#E9EBFF; --stage-soft:#A9B0DC; --gap:#121734;
   --btn:#1B1932; --btn-ink:#FFFFFF; --focus:#0B57D0; --accent:#F2A93B;
   --bU:#D6403F; --bC:#2F6FDB; --bA:#1E9A5C; --bG:#E0A020;
   --np:#E9C46A; --po:#7BC8A4; --ba:#6FA8F0; --sa:#F08A8A; --st:#0B0F26; --rf:#F2A93B; --trna:#8E96D8;
@@ -21,13 +21,13 @@
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --bg:#0D0F20; --panel:#171A33; --panel-2:#1E2240; --ink:#E9EBFF; --ink-soft:#A9B0DC; --line:#2F3566;
-    --stage:#0A0D22; --stage-2:#151B45; --gap:#0A0D22; --btn:#E9EBFF; --btn-ink:#0D0F20; --focus:#8AB4FF;
+    --buehne:#0A0D22; --stage-2:#151B45; --gap:#0A0D22; --btn:#E9EBFF; --btn-ink:#0D0F20; --focus:#8AB4FF;
     --good:#66D394; --good-bg:#173A26; --bad:#FF938A; --bad-bg:#421C19; --note:#F2C25B; --note-bg:#3A2F12;
   }
 }
 :root[data-theme="dark"]{
   --bg:#0D0F20; --panel:#171A33; --panel-2:#1E2240; --ink:#E9EBFF; --ink-soft:#A9B0DC; --line:#2F3566;
-  --stage:#0A0D22; --stage-2:#151B45; --gap:#0A0D22; --btn:#E9EBFF; --btn-ink:#0D0F20; --focus:#8AB4FF;
+  --buehne:#0A0D22; --stage-2:#151B45; --gap:#0A0D22; --btn:#E9EBFF; --btn-ink:#0D0F20; --focus:#8AB4FF;
   --good:#66D394; --good-bg:#173A26; --bad:#FF938A; --bad-bg:#421C19; --note:#F2C25B; --note-bg:#3A2F12;
 }
 html{ scroll-padding-top:calc(env(safe-area-inset-top,0px) + 8px); }
@@ -75,18 +75,18 @@ label.fl{ display:block; font-weight:700; font-size:.92rem; color:var(--ink-soft
 .mono{ font-family:var(--mono); }
 
 /* Bühne */
-.stage{ background:radial-gradient(120% 100% at 50% 45%,var(--stage-2) 0%,var(--stage) 70%); color:var(--stage-ink); border-radius:16px; padding:10px; }
+.stage{ background:radial-gradient(120% 100% at 50% 45%,var(--stage-2) 0%,var(--buehne) 70%); color:var(--stage-ink); border-radius:16px; padding:10px; }
 .stage svg{ display:block; width:100%; height:auto; }
 .stage .note, .stage .hint{ color:var(--stage-soft); }
 .zoomrow{ display:flex; gap:6px; flex-wrap:wrap; margin:0 0 8px; }
 .zoomrow button{ border:2px solid var(--line); background:transparent; color:var(--stage-ink); border-color:rgba(169,176,220,.45); border-radius:10px; padding:.2em .8em; font-weight:700; cursor:pointer; min-height:44px; min-width:44px; }
-.zoomrow button[aria-pressed="true"]{ background:var(--stage-ink); color:var(--stage); border-color:var(--stage-ink); }
+.zoomrow button[aria-pressed="true"]{ background:var(--stage-ink); color:var(--buehne); border-color:var(--stage-ink); }
 .zoomrow .zl{ align-self:center; font-size:.85rem; color:var(--stage-soft); margin-right:4px; }
 
 /* Codesonne */
 .sec path{ stroke:var(--gap); stroke-width:1.2; cursor:pointer; transition:opacity .2s; }
 .sec text{ pointer-events:none; font-family:var(--body); font-weight:700; text-anchor:middle; dominant-baseline:central; }
-.sec.dim{ opacity:.22; }
+.sec.dim{ opacity:.5; }
 .sec.same path{ stroke:var(--accent); stroke-width:2.6; }
 .sec.sel path{ stroke:#fff; stroke-width:3.4; }
 .sec.start path{ stroke:var(--accent); stroke-width:2.2; }
@@ -199,7 +199,7 @@ details.teacher li, details.teacher p{ font-size:.95rem; max-width:80ch; }
   <section class="card sun" id="sunCard" aria-label="Codesonne">
     <h2>Codesonne</h2>
     <p class="note" style="margin-top:0">Lies von innen nach außen: 1. Base (innen), 2. Base (Mitte), 3. Base (außen). Ganz außen steht die Aminosäure. Tippe auf einen Bereich oder wähle die Basen unten.</p>
-    <div class="stage">
+    <div class="stage dunkel">
       <div class="zoomrow" id="zoomRow" role="group" aria-label="Ausschnitt"><span class="zl">Ausschnitt:</span></div>
       <svg id="sunSvg" viewBox="0 0 640 640" role="img" aria-label="Codesonne des genetischen Codes"></svg>
       <ul class="sunlegend" id="sunLegend"></ul>
@@ -243,7 +243,7 @@ details.teacher li, details.teacher p{ font-size:.95rem; max-width:80ch; }
 
       <div class="card">
         <h2>2. Translation am Ribosom</h2>
-        <div class="stage">
+        <div class="stage dunkel">
           <svg id="transSvg" viewBox="0 0 640 300" role="img" aria-label="Ribosom mit mRNA und tRNA"></svg>
         </div>
         <div class="steprow">

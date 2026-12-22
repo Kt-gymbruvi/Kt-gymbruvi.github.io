@@ -71,7 +71,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.9rem;color:var(--muted);margin:0 0 18px;}
 .legend span{display:inline-flex;align-items:center;gap:6px;}
 .legend .dot{margin-top:0;}
-.ery-swatch{width:30px;height:12px;border-radius:50%;background:linear-gradient(90deg,#7a1f3d,#e63946);}
+.ery-swatch{border:1px solid #7a2a35;width:30px;height:12px;border-radius:50%;background:linear-gradient(90deg,#7a1f3d,#e63946);}
 .steps{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px;}
 .steps ol{margin:0;padding-left:1.3em;}
 .steps li + li{margin-top:6px;}
@@ -84,14 +84,26 @@ details.facts li + li{margin-top:5px;}
 
 /* SVG */
 .tissue{fill:var(--tissue);}
-.air{fill:var(--air);stroke:var(--air-edge);stroke-width:2;}
+.air{fill:url(#luft);stroke:#7fb0d6;stroke-width:1;}
+.wand-rand{fill:none;stroke:#b98170;stroke-width:11;} .wand{fill:none;stroke:var(--epi);stroke-width:9;}
+.kern{fill:#a56a78;stroke:#7d4a58;stroke-width:.7;}
+.nachbar{fill:#dcebf6;stroke:var(--epi);stroke-width:5;}
+.naht{fill:none;stroke:#b98170;stroke-width:.9;stroke-linecap:round;}
+.strom{fill:none;stroke:#3f7fb5;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:.6;}
+.zeiger{fill:none;stroke:var(--wall-text);stroke-width:1;}
+.ery{stroke:#5a0f20;stroke-opacity:.6;stroke-width:.9;}
+.mol{display:inline-block;flex:0 0 auto;width:20px;height:14px;}
+.track .mol{margin-top:5px;}
 .epi{fill:var(--epi);} .bm{fill:var(--bm);} .endo{fill:var(--endo);}
 .plasma{fill:var(--plasma);}
+.lbl,.lbl-strong,.ca{paint-order:stroke;stroke:#fff;stroke-opacity:.8;stroke-width:3px;stroke-linejoin:round;}
 .lbl{fill:var(--muted);font-size:10px;font-family:inherit;}
 .lbl-strong{fill:var(--text);font-size:12px;font-weight:600;}
+.lbl-wall[y="289"]{paint-order:stroke;stroke:#fff;stroke-opacity:.85;stroke-width:3px;stroke-linejoin:round;}
 .lbl-wall{fill:var(--wall-text);font-size:9.5px;}
-.p-o2{fill:var(--o2);} .p-co2{fill:var(--co2);} .p-hco3{fill:var(--hco3);} .p-cl{fill:var(--cl);}
-.tracked{stroke:var(--text);stroke-width:1.6;}
+.p-o2{fill:var(--o2);stroke:#0f4f9c;} .p-co2{fill:var(--co2);stroke:#8a5200;} .p-hco3{fill:var(--hco3);stroke:#58338a;} .p-cl{fill:var(--cl);stroke:#1a663a;}
+.p-o2,.p-co2,.p-hco3,.p-cl{stroke-width:.6;}
+.tracked{stroke:var(--text);stroke-width:1;}
 .trail{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:4 3;}
 .trail.o2{stroke:var(--o2);} .trail.co2{stroke:var(--co2);}
 .ca{fill:var(--text);font-size:9px;font-weight:700;}
@@ -121,22 +133,38 @@ details.facts li + li{margin-top:5px;}
   </div>
 
   <figure class="stage">
-    <svg id="scene" viewBox="0 0 400 440" role="img" aria-label="Animierter Querschnitt durch eine Alveole und eine Lungenkapillare. Sauerstoff diffundiert aus der Alveole in die roten Blutkörperchen, Kohlenstoffdioxid diffundiert aus dem Blut in die Alveole und wird ausgeatmet.">
+    <svg id="scene" viewBox="0 0 400 452" role="img" aria-label="Animierter Querschnitt durch eine Alveole und eine Lungenkapillare. Sauerstoff diffundiert aus der Alveole in die roten Blutkörperchen, Kohlenstoffdioxid diffundiert aus dem Blut in die Alveole und wird ausgeatmet.">
       <defs>
         <linearGradient id="venArt" x1="0" x2="1" y1="0" y2="0">
           <stop offset="0" stop-color="#5b3a8c" stop-opacity="0.22"/>
           <stop offset="0.55" stop-color="#c8324a" stop-opacity="0.12"/>
           <stop offset="1" stop-color="#e63946" stop-opacity="0.22"/>
         </linearGradient>
+        <radialGradient id="luft" cx=".42" cy=".4" r=".75"><stop offset="0" stop-color="#f7fbfe"/><stop offset=".6" stop-color="#e3f0fa"/><stop offset="1" stop-color="#c9e0f1"/></radialGradient>
+        <linearGradient id="gefaess" x2="0" y2="1"><stop offset="0" stop-color="#7a2a35" stop-opacity=".2"/><stop offset=".22" stop-color="#fff" stop-opacity=".1"/><stop offset=".78" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#7a2a35" stop-opacity=".2"/></linearGradient>
+        <radialGradient id="delle" cx=".5" cy=".42" r=".55"><stop offset="0" stop-color="#3d0010" stop-opacity=".42"/><stop offset=".65" stop-color="#3d0010" stop-opacity=".2"/><stop offset="1" stop-color="#3d0010" stop-opacity="0"/></radialGradient>
+        <g id="m-o2"><circle cx="-2.200" r="2.800"/><circle cx="2.200" r="2.800"/><path d="M-3.500 -1Q-2.800 -2 -1.900 -1.700M1 -1Q1.700 -2 2.600 -1.700" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width=".7" stroke-linecap="round"/></g>
+        <g id="m-co2"><circle cx="-4" r="2.500"/><circle cx="4" r="2.500"/><circle r="2.300" fill="#5b4630"/><path d="M-5.200 -.8Q-4.500 -1.700 -3.700 -1.400M2.800 -.8Q3.500 -1.700 4.300 -1.400" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width=".7" stroke-linecap="round"/></g>
+        <g id="m-hco3"><circle cy="-3.200" r="2.400"/><circle cx="-3" cy="2" r="2.400"/><circle cx="3" cy="2" r="2.400"/><circle cx="6" cy="3.800" r="1.400" fill="#fff"/><circle r="2.100" fill="#5b4630"/></g>
+        <g id="m-cl"><circle r="2.800"/><path d="M-1.500 0H1.500" stroke="#fff" stroke-width=".9" stroke-linecap="round"/></g>
       </defs>
-      <rect class="tissue" x="0" y="0" width="400" height="406"/>
-      <path id="airPath" class="air" d="M165 -4 L165 26 C165 42 150 48 122 50 C62 54 32 88 32 148 L32 300 L368 300 L368 148 C368 88 338 54 278 50 C250 48 235 42 235 26 L235 -4 Z"/>
-      <rect class="epi" x="0" y="300" width="400" height="5"/>
-      <rect class="bm" x="0" y="305" width="400" height="4"/>
+      <rect class="tissue" x="0" y="0" width="400" height="418"/>
+      <g><circle class="nachbar" cx="-2" cy="86" r="30"/><circle class="nachbar" cx="402" cy="86" r="30"/><circle class="nachbar" cx="-24" cy="196" r="30"/><circle class="nachbar" cx="424" cy="196" r="30"/></g>
+      <g id="airPath">
+        <path class="wand-rand" d="M165 -14 L165 26 C165 42 150 48 122 50 C62 54 32 88 32 148 L32 270 Q32 300 62 300 L338 300 Q368 300 368 270 L368 148 C368 88 338 54 278 50 C250 48 235 42 235 26 L235 -14"/><path class="wand" d="M165 -14 L165 26 C165 42 150 48 122 50 C62 54 32 88 32 148 L32 270 Q32 300 62 300 L338 300 Q368 300 368 270 L368 148 C368 88 338 54 278 50 C250 48 235 42 235 26 L235 -14"/><path class="air" d="M165 -14 L165 26 C165 42 150 48 122 50 C62 54 32 88 32 148 L32 270 Q32 300 62 300 L338 300 Q368 300 368 270 L368 148 C368 88 338 54 278 50 C250 48 235 42 235 26 L235 -14"/>
+        <ellipse class="kern" cx="29.500" cy="236" rx="2.600" ry="9"/><ellipse class="kern" cx="370.500" cy="244" rx="2.600" ry="9"/><ellipse class="kern" cx="80" cy="60" rx="9" ry="2.600" transform="rotate(-27 80 60)"/><ellipse class="kern" cx="320" cy="60" rx="9" ry="2.600" transform="rotate(27 320 60)"/>
+        <path class="naht" d="M27.500 172H32M368 180H372.500M120 300.500V304.500M232 300.500V304.500M322 300.500V304.500"/>
+      </g>
       <rect class="endo" x="0" y="309" width="400" height="7"/>
+      <rect class="bm" x="0" y="305" width="400" height="4"/>
+      <path class="naht" d="M0 309H400M0 316H400M66 309.500V315.500M178 309.500V315.500M290 309.500V315.500"/>
+      <ellipse class="kern" cx="382" cy="312.500" rx="10" ry="2.500"/>
       <rect class="plasma" x="0" y="316" width="400" height="80"/>
       <rect x="0" y="316" width="400" height="80" fill="url(#venArt)"/>
+      <rect x="0" y="316" width="400" height="80" fill="url(#gefaess)"/>
       <rect class="endo" x="0" y="396" width="400" height="10"/>
+      <path class="naht" d="M0 396H400M0 406H400M34 396.500V405.500M164 396.500V405.500M300 396.500V405.500"/>
+      <ellipse class="kern" cx="98" cy="401" rx="12" ry="3.200"/><ellipse class="kern" cx="352" cy="401" rx="12" ry="3.200"/>
 
       <g id="gTrail"></g>
       <g id="gEry"></g>
@@ -148,16 +176,18 @@ details.facts li + li{margin-top:5px;}
         <text class="lbl" x="243" y="27">Ein- und Ausatmung</text>
         <text class="lbl-strong" x="200" y="140" text-anchor="middle">Alveole (Atemluft)</text>
         <text class="lbl" x="200" y="156" text-anchor="middle">pO₂ ≈ 100 mmHg, pCO₂ ≈ 40 mmHg</text>
-        <text class="lbl-wall" x="394" y="294" text-anchor="end">Blut-Luft-Schranke, ca. 0,5 µm</text>
-        <text class="lbl-strong" x="6" y="421">venös</text>
-        <text id="venT" class="lbl" x="6" y="434">pO₂ ≈ 40, pCO₂ ≈ 46 mmHg</text>
-        <text class="lbl-strong" x="394" y="421" text-anchor="end">arteriell</text>
-        <text class="lbl" x="394" y="434" text-anchor="end">pO₂ ≈ 100, pCO₂ ≈ 40 mmHg</text>
-        <text class="lbl" x="200" y="421" text-anchor="middle">Blutfluss ➜</text>
-        <text id="contactT" class="lbl" x="200" y="434" text-anchor="middle">Kontaktzeit ≈ 0,75 s</text>
-        <text class="lbl-wall" x="200" y="403.5" text-anchor="middle">Kapillarwand</text>
+        <path class="zeiger" d="M345 286H352V306"/><circle cx="352" cy="306" r="1.800" fill="#8a5a4c"/>
+        <text class="lbl-wall" x="342" y="289" text-anchor="end">Blut-Luft-Schranke, ca. 0,5 µm</text>
+        <text class="lbl-strong" x="6" y="433">venös</text>
+        <text id="venT" class="lbl" x="6" y="446">pO₂ ≈ 40, pCO₂ ≈ 46 mmHg</text>
+        <text class="lbl-strong" x="394" y="433" text-anchor="end">arteriell</text>
+        <text class="lbl" x="394" y="446" text-anchor="end">pO₂ ≈ 100, pCO₂ ≈ 40 mmHg</text>
+        <text class="lbl" x="200" y="433" text-anchor="middle">Blutfluss ➜</text>
+        <text id="contactT" class="lbl" x="200" y="446" text-anchor="middle">Kontaktzeit ≈ 0,75 s</text>
+        <text class="lbl-wall" x="200" y="415.5" text-anchor="middle">Kapillarwand</text>
       </g>
       <g id="gPhase">
+        <g id="strom" class="strom"><path d="M200 4V30M191 21L200 31L209 21"/></g>
         <rect class="phase-bg" x="6" y="6" width="128" height="38" rx="8"/>
         <text id="phaseT" class="phase-t" x="16" y="23">Einatmen ↓</text>
         <text class="phase-s" x="16" y="37">Diffusion läuft weiter</text>
@@ -166,8 +196,8 @@ details.facts li + li{margin-top:5px;}
   </figure>
 
   <div class="track" id="track" aria-live="polite">
-    <div class="row"><span class="dot o2"></span><span id="capO2">Tippe auf „Weg verfolgen“: Ein O₂- und ein CO₂-Teilchen werden markiert und ihr Weg wird nachgezeichnet.</span></div>
-    <div class="row"><span class="dot co2"></span><span id="capCO2">–</span></div>
+    <div class="row"><svg class="mol p-o2" viewBox="-9 -6.300 18 12.600" aria-hidden="true"><use href="#m-o2"/></svg><span id="capO2">Tippe auf „Weg verfolgen“: Ein O₂- und ein CO₂-Teilchen werden markiert und ihr Weg wird nachgezeichnet.</span></div>
+    <div class="row"><svg class="mol p-co2" viewBox="-9 -6.300 18 12.600" aria-hidden="true"><use href="#m-co2"/></svg><span id="capCO2">–</span></div>
   </div>
 
   <div class="controls">
@@ -185,10 +215,10 @@ details.facts li + li{margin-top:5px;}
   </div>
 
   <div class="legend">
-    <span><span class="dot o2"></span>Sauerstoff (O₂)</span>
-    <span><span class="dot co2"></span>Kohlenstoffdioxid (CO₂)</span>
-    <span class="ext" hidden><span class="dot hco3"></span>Hydrogencarbonat (HCO₃⁻)</span>
-    <span class="ext" hidden><span class="dot cl"></span>Chlorid (Cl⁻)</span>
+    <span><svg class="mol p-o2" viewBox="-9 -6.300 18 12.600" aria-hidden="true"><use href="#m-o2"/></svg>Sauerstoff (O₂)</span>
+    <span><svg class="mol p-co2" viewBox="-9 -6.300 18 12.600" aria-hidden="true"><use href="#m-co2"/></svg>Kohlenstoffdioxid (CO₂)</span>
+    <span class="ext" hidden><svg class="mol p-hco3" viewBox="-9 -6.300 18 12.600" aria-hidden="true"><use href="#m-hco3"/></svg>Hydrogencarbonat (HCO₃⁻)</span>
+    <span class="ext" hidden><svg class="mol p-cl" viewBox="-9 -6.300 18 12.600" aria-hidden="true"><use href="#m-cl"/></svg>Chlorid (Cl⁻)</span>
     <span><span class="ery-swatch"></span>Erythrozyt: sauerstoffarm bis sauerstoffreich</span>
   </div>
 
@@ -257,7 +287,7 @@ const CAP={
     wander:'O₂ bewegt sich frei im Alveolarraum. Hier ist sein Partialdruck hoch (ca. 100 mmHg).',
     toMembrane:'O₂ diffundiert zur Alveolarwand, in Richtung des niedrigeren Partialdrucks im Blut.',
     cross:'O₂ diffundiert durch die Blut-Luft-Schranke: Alveolarepithel, Basalmembran, Kapillarendothel.',
-    toEry:'O₂ löst sich im Blutplasma und diffundiert in einen roten Blutkörperchen (Erythrozyten).',
+    toEry:'O₂ löst sich im Blutplasma und diffundiert in ein rotes Blutkörperchen (Erythrozyt).',
     bound:'O₂ ist an Hämoglobin gebunden und wird mit dem jetzt hellroten Blut abtransportiert.',
     boundExt:'Hb + O₂ ⇌ HbO₂: O₂ ist als Oxyhämoglobin gebunden und wird zum Herzen transportiert.',
     o2exhale:'Dieses O₂ wird wieder ausgeatmet. Nicht jedes O₂-Teilchen gelangt ins Blut.',
@@ -285,36 +315,41 @@ const CAP={
 
 function makeEry(x){
   const g=mk('g',{},gEry);
-  const body=mk('ellipse',{rx:20,ry:11,cx:0,cy:0},g);
-  mk('ellipse',{rx:10,ry:4.5,cx:0,cy:0,fill:'rgba(0,0,0,0.16)'},g);
+  const body=mk('g',{class:'ery'},g);
+  mk('path',{d:'M-20.500 0C-20.500 -7 -11 -11.500 0 -11.500S20.500 -7 20.500 0V2.500C20.500 9.500 11 13.500 0 13.500S-20.500 9.500 -20.500 2.500Z'},body);
+  mk('path',{d:'M-20 2C-18 9 -9 11.500 0 11.500S18 9 20 2C20 9.500 11 13 0 13S-20 9.500 -20 2Z',fill:'#3d0010','fill-opacity':.3,stroke:'none'},g);
+  mk('ellipse',{rx:14.500,ry:7.500,cy:-.3,fill:'url(#delle)'},g);
+  mk('path',{d:'M-15.500 -5.500Q-9 -9.800 1 -9.800',fill:'none',stroke:'#fff','stroke-opacity':.55,'stroke-width':1.500,'stroke-linecap':'round'},g);
   const e={x,y:G.capMid+rnd(-6,6),o2:0,reserved:0,g,body,removed:false};
   eries.push(e);return e;
 }
 function makeEl(type){
   const parent=type==='o2'?gO2:gCO2;
-  const el=type==='hco3'?mk('rect',{width:6,height:6,rx:1.2},parent):mk('circle',{r:type==='cl'?2.3:3.2},parent);
+  const el=mk('use',{href:'#m-'+type},parent);
   el.setAttribute('class','p-'+type);
   return el;
 }
 function makePart(type,x,y,o){
-  const p=Object.assign({type,x,y,state:'',el:makeEl(type),timer:0,vx:0,vy:0,dead:false,seed:Math.random()*10},o||{});
+  const p=Object.assign({type,x,y,state:'',el:makeEl(type),timer:0,vx:0,vy:0,dead:false,seed:Math.random()*10,rot:rnd(0,360),dreh:rnd(-70,70),gross:1},o||{});
   parts.push(p);return p;
 }
 function styleTracked(p,on){
   if(!p||!p.el)return;
-  if(on){p.el.classList.add('tracked');if(p.el.tagName==='circle')p.el.setAttribute('r',5);else{p.el.setAttribute('width',9);p.el.setAttribute('height',9);}}
-  else{p.el.classList.remove('tracked');if(p.el.tagName==='circle')p.el.setAttribute('r',p.type==='cl'?2.3:3.2);else{p.el.setAttribute('width',6);p.el.setAttribute('height',6);}}
+  p.el.classList.toggle('tracked',on);p.gross=on?1.55:1;
 }
 function setType(p,type){
   p.el.remove();p.type=type;p.el=makeEl(type);
   if(p===track.co2){styleTracked(p,true);p.el.parentNode.appendChild(p.el);}
 }
 function setWander(p,sp){const a=rnd(0,Math.PI*2);p.vx=Math.cos(a)*sp;p.vy=Math.sin(a)*sp;}
+/* linker Rand des Luftraums in Höhe y (oben gewölbt), rechts spiegelbildlich */
+const rand=y=>y>=148?G.ax0:130-86*Math.sqrt(Math.max(0,1-((148-y)/90)**2));
 function wander(p,dt){
   p.vx+=rnd(-40,40)*dt;p.vy+=rnd(-40,40)*dt;
   const sp=Math.hypot(p.vx,p.vy)||1, m=24;p.vx=p.vx/sp*m;p.vy=p.vy/sp*m;
   p.x+=p.vx*dt;p.y+=p.vy*dt;
-  if(p.x<G.ax0){p.x=G.ax0;p.vx=Math.abs(p.vx);} if(p.x>G.ax1){p.x=G.ax1;p.vx=-Math.abs(p.vx);}
+  const l=rand(p.y);
+  if(p.x<l){p.x=l;p.vx=Math.abs(p.vx);} if(p.x>400-l){p.x=400-l;p.vx=-Math.abs(p.vx);}
   if(p.y<G.ay0){p.y=G.ay0;p.vy=Math.abs(p.vy);} if(p.y>G.ay1){p.y=G.ay1;p.vy=-Math.abs(p.vy);}
 }
 function moveTo(p,tx,ty,sp,dt){
@@ -351,7 +386,7 @@ function spawnInflow(n){
   }
 }
 function spawnPool(n){
-  for(let i=0;i<n;i++){const p=makePart('o2',rnd(G.ax0,G.ax1),rnd(G.ay0,G.ay1),{state:'wander',timer:rnd(0.3,4)});setWander(p,24);}
+  for(let i=0;i<n;i++){const y=rnd(G.ay0,G.ay1),l=rand(y),p=makePart('o2',rnd(l,400-l),y,{state:'wander',timer:rnd(0.3,4)});setWander(p,24);}
 }
 function spawnCl(e){
   const off=[rnd(-26,26),Math.random()<.5?-22:22];
@@ -372,6 +407,9 @@ function assignO2(p){
 
 function updatePart(p,dt){
   const e=p.ery;
+  if(!ATTACHED.includes(p.state))p.rot+=p.dreh*dt; /* freie Moleküle drehen sich, gebundene nicht */
+  /* im Hals erst senkrecht nach unten, sonst schneidet der Weg die Wand */
+  if((p.state==='inflow'||p.state==='pushBack')&&p.y<54){p.x=clamp(p.x,176,224);p.y+=(p.state==='inflow'?70:60)*L().vent*dt;return;}
   switch(p.state){
     case 'inflow': if(moveTo(p,p.tx,p.ty,70*L().vent,dt)){p.state='wander';p.timer=rnd(0.8,3)/L().vent;setWander(p,24);} break;
     case 'wander': wander(p,dt);p.timer-=dt;if(p.timer<=0&&!assignO2(p))p.timer=rnd(0.3,1);break;
@@ -398,10 +436,10 @@ function updatePart(p,dt){
     case 'toMem': if(moveTo(p,p.tx,G.memBot+1,45,dt))p.state='crossUp';break;
     case 'crossUp': if(moveTo(p,p.tx,G.memTop-3,22,dt)){p.state='drift';p.timer=rnd(0.6,1.6);setWander(p,24);} break;
     case 'drift': wander(p,dt);p.timer-=dt;if(p.timer<=0&&(!S.cycle||phase==='exhale')){p.state='exhale';p.tx=rnd(186,214);} break;
-    case 'exhale': if(moveTo(p,p.tx,48,S.cycle?95*L().vent:55,dt))p.state='exhale2';break;
+    case 'exhale': if(moveTo(p,p.tx,p.y>58&&Math.abs(p.x-p.tx)>1?58:48,S.cycle?95*L().vent:55,dt)&&p.y<50)p.state='exhale2';break;
     case 'exhale2': if(moveTo(p,p.tx,-12,S.cycle?95*L().vent:55,dt))p.dead=true;break;
     case 'pushBack': if(moveTo(p,p.tx,p.ty,60*L().vent,dt)){p.state='drift';p.timer=rnd(0.5,1.5);setWander(p,24);} break;
-    case 'o2exhale': if(moveTo(p,p.tx,48,95*L().vent,dt))p.state='o2exhale2';break;
+    case 'o2exhale': if(moveTo(p,p.tx,p.y>58&&Math.abs(p.x-p.tx)>1?58:48,95*L().vent,dt)&&p.y<50)p.state='o2exhale2';break;
     case 'o2exhale2': if(moveTo(p,p.tx,-12,95*L().vent,dt))p.dead=true;break;
     case 'clOut': if(moveTo(p,e.x+p.off[0],e.y+p.off[1],70+L().eryV,dt))p.state='clFollow';break;
   }
@@ -486,9 +524,9 @@ function render(){
     e.body.setAttribute('fill','rgb('+r+','+g+','+b+')');
   }
   for(const p of parts){
-    if(p.el.tagName==='rect'){const s=+p.el.getAttribute('width');p.el.setAttribute('x',(p.x-s/2).toFixed(1));p.el.setAttribute('y',(p.y-s/2).toFixed(1));}
-    else{p.el.setAttribute('cx',p.x.toFixed(1));p.el.setAttribute('cy',p.y.toFixed(1));}
+    p.el.setAttribute('transform','translate('+p.x.toFixed(1)+' '+p.y.toFixed(1)+') rotate('+p.rot.toFixed(0)+') scale('+p.gross+')');
   }
+  $('strom').setAttribute('transform',phase==='inhale'?'':'rotate(180 200 18)');
 }
 
 function setTrack(kind,p){
@@ -524,6 +562,8 @@ function reset(){
   phase='inhale';phaseT=0;$('phaseT').textContent='Einatmen ↓';
   applyLoadUI();
   if(S.cycle)spawnInflow(6);else airPath.removeAttribute('transform');
+  /* Einschwingen: gut 20 Sekunden (ganze Atemzüge) unsichtbar vorrechnen, damit die Beladung von Anfang an stimmt */
+  for(let z=L().inh+L().exh,i=Math.round(Math.round(21/z)*z*30);i>0;i--)update(1/30);
   render();
 }
 

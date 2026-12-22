@@ -10,7 +10,7 @@
   --bg:#EAF0EA; --panel:#FFFFFF; --panel-2:#F2F6F1; --ink:#16251D; --ink-soft:#4F6258; --line:#C8D5CB;
   --paper:#FBFDFB; --grid-minor:#E3ECE4; --grid-major:#BFD0C3; --axis:#26372E;
   --A:#2F6FDB; --H:#7A57D1; --a:#E07B22; --poly:#6F7F76; --mean:#16251D; --det:#B3261E;
-  --stage:#0F2219; --stage-2:#18362B; --stage-ink:#E7F2EB; --stage-soft:#9CB7A6; --dotA:#5E9CFF; --dota:#FF9B4F;
+  --buehne:#0F2219; --stage-2:#18362B; --stage-ink:#E7F2EB; --stage-soft:#9CB7A6; --dotA:#5E9CFF; --dota:#FF9B4F;
   --btn:#16251D; --btn-ink:#FFFFFF; --focus:#0B57D0; --accent:#F2B84B;
   --good:#17693B; --good-bg:#DCF1E4; --bad:#A3241B; --bad-bg:#FBE0DC; --note:#6B4A00; --note-bg:#FFF2CF;
   --display:'Schibsted Grotesk','Segoe UI',system-ui,sans-serif;
@@ -22,7 +22,7 @@
     --bg:#0C1511; --panel:#15221B; --panel-2:#1B2C23; --ink:#E7F2EB; --ink-soft:#A3BAAB; --line:#2B4235;
     --paper:#0F1B15; --grid-minor:#18271F; --grid-major:#2B4538; --axis:#CFE3D6;
     --A:#6FA3FF; --H:#A58BFF; --a:#FF9B4F; --poly:#9DB0A5; --mean:#E7F2EB; --det:#FF8A80;
-    --stage:#08120D; --stage-2:#123023; --btn:#E7F2EB; --btn-ink:#0C1511; --focus:#8AB4FF;
+    --buehne:#08120D; --stage-2:#123023; --btn:#E7F2EB; --btn-ink:#0C1511; --focus:#8AB4FF;
     --good:#66D394; --good-bg:#173A26; --bad:#FF938A; --bad-bg:#421C19; --note:#F2C25B; --note-bg:#3A2F12;
   }
 }
@@ -30,7 +30,7 @@
   --bg:#0C1511; --panel:#15221B; --panel-2:#1B2C23; --ink:#E7F2EB; --ink-soft:#A3BAAB; --line:#2B4235;
   --paper:#0F1B15; --grid-minor:#18271F; --grid-major:#2B4538; --axis:#CFE3D6;
   --A:#6FA3FF; --H:#A58BFF; --a:#FF9B4F; --poly:#9DB0A5; --mean:#E7F2EB; --det:#FF8A80;
-  --stage:#08120D; --stage-2:#123023; --btn:#E7F2EB; --btn-ink:#0C1511; --focus:#8AB4FF;
+  --buehne:#08120D; --stage-2:#123023; --btn:#E7F2EB; --btn-ink:#0C1511; --focus:#8AB4FF;
   --good:#66D394; --good-bg:#173A26; --bad:#FF938A; --bad-bg:#421C19; --note:#F2C25B; --note-bg:#3A2F12;
 }
 html{ scroll-padding-top:calc(env(safe-area-inset-top,0px) + 8px); }
@@ -122,7 +122,7 @@ label.fl{ display:block; font-weight:700; font-size:.92rem; color:var(--ink-soft
 .seedrow{ display:flex; gap:8px; align-items:center; }
 
 /* Genpool */
-.stage{ background:radial-gradient(120% 100% at 50% 40%,var(--stage-2) 0%,var(--stage) 75%); color:var(--stage-ink); border-radius:16px; padding:10px; }
+.stage{ background:radial-gradient(120% 100% at 50% 40%,var(--stage-2) 0%,var(--buehne) 75%); color:var(--stage-ink); border-radius:16px; padding:10px; }
 .stage svg{ display:block; width:100%; height:auto; }
 .pop-in{ animation:pop .45s ease both; transform-box:fill-box; transform-origin:center; }
 @keyframes pop{ from{ transform:scale(.5); opacity:0; } to{ transform:scale(1); opacity:1; } }

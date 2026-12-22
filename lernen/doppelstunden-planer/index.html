@@ -355,7 +355,7 @@ footer{margin-top:3rem;padding:1.25rem 0 2rem;border-top:1px solid var(--linie);
   </div>
 </section>
 
-<footer><span>Schulzentrum Bruchhausen-Vilsen · Fachbereich Sport</span><span id="zaehler"></span></footer>
+<footer><span>Gymnasium Bruchhausen-Vilsen · Fachbereich Sport</span><span id="zaehler"></span></footer>
 </div>
 
 <div class="mobilbalken" id="mobilbalken"><span id="mobilText">Noch keine Bausteine</span><a class="knopf klein" href="#stunde">Zur Stunde</a></div>
@@ -1084,7 +1084,7 @@ function druckHTML(){
   .hp{box-shadow:none;break-inside:avoid;page-break-inside:avoid;margin-bottom:1rem}
   @page{size:A4;margin:12mm} @media print{body{padding:0}.hp{grid-template-columns:1.4fr 1fr}.hinweis-druck{display:none}}
   </style></head><body>
-  <div class="druck-kopf"><div><p>Schulzentrum Bruchhausen-Vilsen · Sport</p><h1>Doppelstunde ${esc(SPORT[set.sport])}</h1><p>${esc(kopf)} · ${SLOTS[set.slot][0]} (${SLOTS[set.slot][1]}–${SLOTS[set.slot][2]}) · ${set.half ? 'halbe' : 'ganze'} ${HALLEN[set.halle][0]} ${String(set.half ? set.L / 2 : set.L).replace('.', ',')} × ${set.B} m</p></div><p>Lerngruppe: ________ &nbsp; Datum: ________</p></div>
+  <div class="druck-kopf"><div><p>Gymnasium Bruchhausen-Vilsen · Sport</p><h1>Doppelstunde ${esc(SPORT[set.sport])}</h1><p>${esc(kopf)} · ${SLOTS[set.slot][0]} (${SLOTS[set.slot][1]}–${SLOTS[set.slot][2]}) · ${set.half ? 'halbe' : 'ganze'} ${HALLEN[set.halle][0]} ${String(set.half ? set.L / 2 : set.L).replace('.', ',')} × ${set.B} m</p></div><p>Lerngruppe: ________ &nbsp; Datum: ________</p></div>
   <p class="hinweis hinweis-druck">Zum Drucken oder als PDF: Strg/Cmd + P.</p>
   <table class="verlauf"><thead><tr><th>Zeit</th><th>Phase</th><th>Inhalt</th><th>Organisation</th></tr></thead><tbody>
   ${hb.map(({ u, b, org }) => `<tr><td>${uhr(b.von)}–${uhr(b.bis)}</td><td>${PHASE_KURZ[u.p]}</td><td><b>${esc(u.n)}</b></td><td>${esc(org)}</td></tr>`).join('')}</tbody></table>

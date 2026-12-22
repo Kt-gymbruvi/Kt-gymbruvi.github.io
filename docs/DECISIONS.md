@@ -2,6 +2,11 @@
 
 Neue Entscheidungen oben anfügen: Datum, Entscheidung, Grund, verworfene Alternativen.
 
+## 2026-12-22 – Lernangebote: Fachfarben mit eigenen Namen, plastische Organzeichnungen
+- **Fachfarben bekommen eigene Variablennamen** (`--blutblau`, `--mutter`, `--buehne`): `lernstil.css` überschreibt allgemeine Namen wie `--blue`, `--mat`, `--stage`. Dadurch war sauerstoffarmes Blut grün und das mütterliche Chromosom fast unsichtbar. Verworfen: die Namen aus `lernstil.css` entfernen – andere Angebote brauchen sie.
+- **Organe in natürlichen Farben statt Grün/Violett:** besser erkennbar; Hilfsorgane sind an violetter Schrift und in der Legende erkennbar. Nicht mehr Beschriftungen als vorher.
+- **Kopf von der Seite, Rumpf von vorn** (übliche Lehrbuchdarstellung), auf der Seite als Vereinfachung genannt.
+
 ## 2026-12-22 – Krawall-Karts online: direkt von Gerät zu Gerät, Server nur als Ausweichweg
 - **Direktverbindung (WebRTC) zuerst:** Ein Rennspiel braucht viele Stände je Sekunde. Der Gratis-Tarif von Supabase erlaubt 100 Echtzeit-Nachrichten je Sekunde und 2 Mio. im Monat für alle Anwendungen zusammen; ein Rennen mit sechs Personen und 20 Ständen je Sekunde läge bei 720 je Sekunde und würde auch Quizzo und Klassenfunk stören (Supabase trennt dann Verbindungen).
 - **Ausweichweg mit festem Budget** (70 Nachrichten je Sekunde für alle Rennen einer Lobby): bleibt unter der Grenze, die anderen Karts ruckeln dafür. Mehrere Lobbys gleichzeitig wissen nichts voneinander.
