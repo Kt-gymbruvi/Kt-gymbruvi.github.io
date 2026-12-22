@@ -41,7 +41,7 @@ footer{margin-top:44px;color:var(--muted);font-size:15px;max-width:64ch}
 .modes{margin-top:6px}
 .stage{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:24px;align-items:start;margin-top:18px}
 .fig{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;justify-content:center}
-#sk{width:100%;height:auto;max-height:80vh;display:block;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#sk{width:100%;height:auto;max-height:84vh;display:block;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .side{position:sticky;top:calc(12px + env(safe-area-inset-top,0px))}
 @media (max-width:720px){
   .stage{grid-template-columns:minmax(0,1fr);gap:12px}
@@ -61,17 +61,24 @@ footer{margin-top:44px;color:var(--muted);font-size:15px;max-width:64ch}
 .opts .btn{font-weight:700;min-height:52px}
 .next{margin-top:10px}
 #sk .b{cursor:pointer;outline:none}
-#sk .b .s{fill:var(--bone);stroke:var(--boneline);stroke-width:1.6;stroke-linejoin:round}
-#sk .b .o{fill:none;stroke:var(--boneline);stroke-linecap:round}
-#sk .b .i{fill:none;stroke:var(--bone);stroke-linecap:round}
-#sk .b .dk{fill:var(--boneline);stroke:none}
-#sk .b .ln{stroke:var(--boneline);stroke-width:1.2;fill:none}
+#sk{--kn-rand:#8b734c;--kn-linie:#b39a6d;--kn-hell:#fbf4e3;--kn-tief:#dcc99f;--kn-dunkel:#4d3b28;--knorpel:#cfe0e6;--knorpel-rand:#7f9aa5;--koerper:#f6ece3;--gewaehlt:#ffc53d;--richtig:#63c08c;--falsch:#f08a7c}
+#sk .koerper *{fill:var(--koerper);stroke:var(--koerper);stroke-linecap:round;stroke-linejoin:round}
+#sk .b .s{fill:url(#kn);stroke:var(--kn-rand);stroke-width:1.3;stroke-linejoin:round}
+#sk .b .o{fill:none;stroke:var(--kn-rand);stroke-linecap:round}
+#sk .b .i{fill:none;stroke:var(--kn-hell);stroke-linecap:round}
+#sk .b .i.tief{stroke:var(--kn-tief)}
+#sk .b .o.knorpel{stroke:var(--knorpel-rand)} #sk .b .i.knorpel{stroke:var(--knorpel)}
+#sk .b .kf{fill:var(--knorpel);stroke:var(--knorpel-rand);stroke-width:1}
+#sk .b .dk{fill:var(--kn-dunkel);stroke:none}
+#sk .b .zahn{fill:#fffdf6;stroke:var(--kn-rand);stroke-width:.6}
+#sk .b .ln{stroke:var(--kn-linie);stroke-width:1;fill:none;stroke-linecap:round}
 #sk .b .hit{fill:transparent;stroke:none;pointer-events:all}
 #sk .b .hitl{fill:none;stroke:transparent;stroke-width:18;pointer-events:stroke}
-#sk .b.sel .s{fill:var(--yellow)} #sk .b.sel .i{stroke:var(--yellow)}
-#sk .b.good .s{fill:var(--ok)} #sk .b.good .i{stroke:var(--ok)}
-#sk .b.wrong .s{fill:var(--bad)} #sk .b.wrong .i{stroke:var(--bad)}
-#sk .b:focus-visible .s{stroke:var(--focus);stroke-width:3}
+#sk .b.sel{--w:var(--gewaehlt)} #sk .b.good{--w:var(--richtig)} #sk .b.wrong{--w:var(--falsch)}
+#sk .b:is(.sel,.good,.wrong) .s{fill:var(--w)} #sk .b:is(.sel,.good,.wrong) .i:not(.knorpel){stroke:var(--w)}
+#sk .b:is(.sel,.good,.wrong) .ln{stroke:var(--kn-rand)}
+@media (hover:hover){#sk:not(.locked) .b:hover .s{stroke-width:2.2}}
+#sk .b:focus-visible .s{stroke:var(--focus);stroke-width:2.6} #sk .b:focus-visible .o{stroke:var(--focus)}
 #sk.locked .b{cursor:default}
 </style>
 <link rel="stylesheet" href="../schriften/schriften.css">
@@ -89,10 +96,10 @@ footer{margin-top:44px;color:var(--muted);font-size:15px;max-width:64ch}
     <button class="btn" data-mode="benennen" aria-pressed="false">Üben: Knochen benennen</button>
   </div>
   <div class="stage">
-    <div class="fig"><svg id="sk" viewBox="0 0 300 640" role="group" aria-label="Skelett des Menschen von vorn"></svg></div>
+    <div class="fig"><svg id="sk" viewBox="-10 0 340 884" role="group" aria-label="Skelett des Menschen von vorn"></svg></div>
     <div class="side" id="side" aria-live="polite"></div>
   </div>
-  <footer>Vereinfachte Zeichnung von vorn. Die Arme sind in Grundstellung: Die Handflächen zeigen nach vorn, deshalb liegen Elle und Speiche nebeneinander. Es sind nicht alle Knochen einzeln gezeichnet, zum Beispiel nur ein Teil der 12 Rippenpaare.</footer>
+  <footer>Vereinfachte Zeichnung von vorn. Die Arme sind in Grundstellung: Die Handflächen zeigen nach vorn, deshalb liegen Elle und Speiche nebeneinander. Bläulich gezeichnet ist Knorpel: Er verbindet die Rippen mit dem Brustbein und vorn die beiden Beckenhälften. Das Schulterblatt liegt hinter den Rippen.</footer>
 </div>
 <script>
 const NS = "http://www.w3.org/2000/svg";
@@ -129,62 +136,108 @@ function G(id){
   }
   return groups[id];
 }
-function seg(g, x1, y1, x2, y2, w, knob = true){
-  const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy), ang = Math.atan2(dy, dx) * 180 / Math.PI;
-  if(knob){
-    const ux = dx / len, uy = dy / len, r = w * 0.62, o = r * 0.55;
-    mk("circle", {cx:x1 + ux * o, cy:y1 + uy * o, r, class:"s"}, g);
-    mk("circle", {cx:x2 - ux * o, cy:y2 - uy * o, r, class:"s"}, g);
-  }
-  const h = knob ? w * 0.72 : w;
-  mk("rect", {x:-len / 2, y:-h / 2, width:len, height:h, rx:h / 2, class:"s", transform:`translate(${(x1 + x2) / 2} ${(y1 + y2) / 2}) rotate(${ang})`}, g);
+/* Zeichnung: Mitte bei x = 0, eine Körperhälfte wird gezeichnet und gespiegelt.
+   Reihenfolge = Ebenen von hinten nach vorn. */
+const f = (v) => +v.toFixed(1);
+const HAELFTEN = [1, -1];
+function halb(g, zeichne){ for(const m of HAELFTEN) zeichne(mk("g", {transform:`translate(160 0) scale(${m} 1)`}, g)); }
+function mitte(g){ return mk("g", {transform:"translate(160 0)"}, g); }
+/* symmetrische Form aus der rechten Bildhälfte (kubische Stützpunkte von oben nach unten) */
+function sym(p){
+  const c = (q) => { let t = ""; for(let i = 0; i < q.length; i += 3) t += "C" + q.slice(i, i + 3).map(a => a.join(" ")).join(" "); return t; };
+  return `M${p[0].join(" ")}` + c(p.slice(1)) + c(p.slice(0, -1).reverse().map(a => [-a[0], a[1]])) + "Z";
 }
-function strokeP(g, d, w){ mk("path", {d, class:"o", "stroke-width":w + 3.2}, g); mk("path", {d, class:"i", "stroke-width":w}, g); }
-const SIDES = [false, true];
-const X = (m, x) => m ? 300 - x : x;
+function strich(g, d, w, art = ""){ mk("path", {d, class:"o " + art, "stroke-width":f(w + 2.4)}, g); mk("path", {d, class:"i " + art, "stroke-width":w}, g); }
+/* kleiner Röhrenknochen mit verdickten Enden (Hand, Fuß) */
+function roehre(g, x1, y1, x2, y2, w){
+  const L = Math.hypot(x2 - x1, y2 - y1), a = w / 2, b = w * .31, k = Math.min(w * .8, L * .3);
+  mk("path", {class:"s", transform:`translate(${f(x1)} ${f(y1)}) rotate(${f(Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI)})`,
+    d:`M0 0C0 ${f(-a * 1.2)} ${f(k * .7)} ${f(-a * 1.2)} ${f(k)} ${f(-b)}L${f(L - k)} ${f(-b)}C${f(L - k * .7)} ${f(-a * 1.2)} ${f(L)} ${f(-a * 1.2)} ${f(L)} 0C${f(L)} ${f(a * 1.2)} ${f(L - k * .7)} ${f(a * 1.2)} ${f(L - k)} ${f(b)}L${f(k)} ${f(b)}C${f(k * .7)} ${f(a * 1.2)} 0 ${f(a * 1.2)} 0 0Z`}, g);
+}
+function kette(g, x, y, wx, wy, stuecke){ /* Glieder hintereinander: [Länge, Breite] */
+  const n = Math.hypot(wx, wy); wx /= n; wy /= n;
+  for(const [l, w] of stuecke){ roehre(g, x, y, x + wx * l, y + wy * l, w); x += wx * (l + 1.2); y += wy * (l + 1.2); }
+}
 
-/* Zeichnung: Reihenfolge = Ebenen von hinten nach vorn */
-{ const g = G("schulterblatt"); for(const m of SIDES) mk("path", {d:`M${X(m,103)},116 L${X(m,131)},121 L${X(m,121)},188 Z`, class:"s"}, g); mk("path",{d:"M95,112 L135,112 L125,192 Z",class:"hit"},g); mk("path",{d:"M205,112 L165,112 L175,192 Z",class:"hit"},g); }
-{ const g = G("becken"); for(const m of SIDES) mk("path", {d:`M150,332 C${X(m,130)},320 ${X(m,106)},314 ${X(m,103)},334 C${X(m,101)},352 ${X(m,116)},366 ${X(m,128)},372 C${X(m,132)},380 ${X(m,136)},388 ${X(m,143)},388 C${X(m,147)},382 150,374 150,366 Z`, class:"s"}, g); }
-{ const g = G("wirbelsaeule");
-  for(let i = 0; i < 24; i++){ const y = 96 + i * 9.7, w = 10 + i * 0.45; mk("rect", {x:150 - w / 2, y, width:w, height:7.2, rx:2, class:"s"}, g); }
-  mk("path", {d:"M139,330 L161,330 L156,360 L150,372 L144,360 Z", class:"s"}, g);
-  mk("circle", {cx:150, cy:378, r:3.2, class:"s"}, g);
+{ const d = mk("defs", {}, svg), v = mk("linearGradient", {id:"kn", x1:0, x2:1, y1:0, y2:.25}, d);
+  for(const [o, c] of [[0, "#e6d7b4"], [.4, "#fdf8ea"], [1, "#d8c59b"]]) mk("stop", {offset:o, "stop-color":c}, v); }
+{ const k = mk("g", {class:"koerper", "aria-hidden":"true"}, svg);
+  mk("path", {d:sym([[0,4],[32,4],[50,26],[48,58],[48,84],[42,104],[28,124],[27,136],[28,142],[34,146],[52,150],[78,144],[96,156],[102,180],[90,240],[82,290],[76,320],[78,350],[86,390],[92,430],[70,490],[0,476]])}, mitte(k));
+  halb(k, h => { mk("path", {d:"M88 176L100 318L122 440", "stroke-width":34, style:"fill:none"}, h); mk("path", {d:"M122 440L132 500", "stroke-width":38, style:"fill:none"}, h); mk("path", {d:"M132 456L163 481", "stroke-width":15, style:"fill:none"}, h);
+    mk("path", {d:"M126 480L136 536M136 480L146 530", "stroke-width":15, style:"fill:none"}, h);
+    mk("path", {d:"M62 440C58 520 48 570 44 620", "stroke-width":62, style:"fill:none"}, h); mk("path", {d:"M44 620C52 680 46 740 45 810", "stroke-width":46, style:"fill:none"}, h); mk("path", {d:"M44 820L30 862L66 856Z", "stroke-width":18}, h); }); }
+
+{ const g = G("schulterblatt"); halb(g, h => {
+    mk("path", {d:"M40 168C48 164 58 168 66 170C72 172 72 184 67 188C62 206 56 232 50 250C46 256 42 250 41 244C36 220 36 190 40 168Z", class:"s"}, h);
+    mk("path", {d:"M56 170C62 156 78 151 88 157C91 163 83 165 76 165C70 165 66 171 62 173Z", class:"s"}, h);
+    mk("path", {d:"M38 166L74 166L68 192L50 256L38 246Z", class:"hit"}, h); }); }
+{ const g = G("becken"); halb(g, h => {
+    mk("path", {"fill-rule":"evenodd", class:"s", d:"M19 388C26 366 52 356 68 372C74 380 74 390 68 396C62 402 62 408 64 414C70 424 68 440 58 446C54 456 52 472 42 480C34 484 30 474 24 466C18 460 10 460 4 456L4 438C14 434 26 434 32 424C36 412 28 404 19 398ZM30 446C38 440 48 446 46 454C44 464 36 470 31 464C25 458 24 450 30 446Z"}, h);
+    mk("path", {d:"M27 382C36 370 54 366 64 376M32 424C42 418 50 412 60 412M36 396C44 392 52 394 58 400", class:"ln"}, h); });
+  mk("path", {d:sym([[0,438],[3,438],[4,438],[4,440],[4,446],[4,450],[4,455],[4,457],[2,458],[0,458]]), class:"kf"}, mitte(g)); }
+{ const g = G("wirbelsaeule"), h = mitte(g);
+  const wirbel = (y, ho, w, quer) => { const u = y + ho - 1.6, q = y + ho * .45;
+    for(const m of HAELFTEN) mk("path", {d:`M${m * w * .7} ${f(q - ho * .2)}L${f(m * (w + quer))} ${f(q - ho * .16)}Q${f(m * (w + quer + 2.5))} ${f(q)} ${f(m * (w + quer))} ${f(q + ho * .18)}L${m * w * .7} ${f(q + ho * .24)}Z`, class:"s"}, h);
+    mk("path", {d:`M${-w} ${f(y)}Q0 ${f(y + 1.2)} ${w} ${f(y)}Q${f(w - 2.2)} ${f((y + u) / 2)} ${w} ${f(u)}Q0 ${f(u + 1.4)} ${-w} ${f(u)}Q${f(-w + 2.2)} ${f((y + u) / 2)} ${-w} ${f(y)}Z`, class:"s"}, h); };
+  for(let i = 0; i < 7; i++) wirbel(104 + i * 7.2, 7.2, 8 + i * .25, 4);
+  for(let i = 0; i < 12; i++) wirbel(154.4 + i * 11.3, 11.3, 8.5 + i * .35, 4);
+  for(let i = 0; i < 5; i++) wirbel(290 + i * 19.4, 19.4, 13 + i * .9, 9);
+  mk("path", {d:sym([[0,388],[14,388],[20,386],[22,392],[23,406],[15,424],[7,433],[4,435],[2,435],[0,435]]), class:"s"}, h);
+  for(let i = 0; i < 4; i++) for(const m of HAELFTEN) mk("ellipse", {cx:m * (10.5 - i * 1.7), cy:398 + i * 9, rx:2 - i * .2, ry:1.6, class:"dk"}, h);
+  mk("path", {d:"M-12 403Q0 406 12 403M-9 412Q0 415 9 412M-6.500 421Q0 424 6.500 421", class:"ln"}, h);
+  mk("path", {d:sym([[0,435],[3.5,435],[5,437],[4,440],[3,444],[2,449],[0,450]]), class:"s"}, h);
 }
-{ const g = G("rippen"); const LAT = [118,108,102,98,96,95,96,98,101,105];
-  for(const m of SIDES) for(let i = 0; i < 10; i++){
-    const yb = 128 + i * 10.4, lat = LAT[i], ex = i < 7 ? 144 : 126 - (i - 7) * 6, mx = (lat + ex) / 2;
-    strokeP(g, `M${X(m,146)},${yb} C${X(m,lat + 14)},${yb - 5} ${X(m,lat)},${yb + 2} ${X(m,lat)},${yb + 12} C${X(m,lat)},${yb + 22} ${X(m,mx)},${yb + 27} ${X(m,ex)},${yb + 24}`, 3.2);
-  }
+{ const g = G("rippen");
+  /* je Rippe: seitlich (x, y), vorderes Ende (x, y), Knorpel bis zum Ziel */
+  const R = [[30,166,18,176,"C15 176 13 172 10 171"],[42,183,24,195,"C19 195 14 188 9 186"],[52,201,30,213,"C24 213 16 203 9 199"],[59,218,35,231,"C28 231 18 218 10 211"],[64,234,40,249,"C32 249 20 233 10 222"],[68,250,46,268,"C36 268 24 248 10 233"],
+    [70,264,52,288,"C42 286 28 262 9 243"],[71,277,56,302,"C47 299 41 288 36 274"],[70,288,59,313,"C54 312 49 304 46 291"],[67,298,60,322,"C57 321 55 315 53 306"],[60,302,56,318,""],[48,308,45,316,""]];
+  halb(g, h => {
+    R.forEach(([L, yl], i) => { const y = 160 + i * 11.3; strich(h, `M${f(12 + i * .3)} ${f(y)}C${f(L * .55)} ${f(y - 7)} ${L} ${f(y + 1)} ${L} ${yl}`, 3.4, "tief"); });
+    for(let i = 11; i >= 0; i--){ const [L, yl, x, y, k] = R[i];
+      if(k) strich(h, `M${x} ${y}${k}`, 3.6, "knorpel");
+      strich(h, k ? `M${L} ${yl}C${L} ${yl + 9} ${f((x + L) / 2 + 5)} ${y + 1} ${x} ${y}` : `M${L} ${yl}Q${L} ${f((yl + y) / 2 + 3)} ${x} ${y}`, 4); }
+  }); }
+{ const g = G("brustbein"), h = mitte(g);
+  mk("path", {d:sym([[0,252],[3,252],[4,262],[0,271]]), class:"s"}, h);
+  mk("path", {d:sym([[0,163],[6,163],[9,158],[13,164],[14,174],[8,180],[7,185],[8,200],[11,224],[10,240],[8,250],[4,253],[0,254]]), class:"s"}, h);
+  mk("path", {d:"M-7 185H7M-7 201Q0 203 7 201M-8 216Q0 218 8 216M-8 231Q0 233 8 231", class:"ln"}, h);
+  mk("rect", {x:-11, y:158, width:22, height:112, class:"hit"}, h); }
+{ const g = G("schluesselbein"); halb(g, h => { mk("path", {d:"M6 160C10 156 18 158 24 162C36 166 46 154 60 150C70 148 80 150 84 155C84 161 76 160 70 159C60 158 50 166 38 171C26 174 14 172 8 170C5 168 4 163 6 160Z", class:"s"}, h); mk("path", {d:"M12 163Q28 170 42 162T72 154", class:"ln"}, h); mk("path", {d:"M10 164Q34 172 50 158T80 154", class:"hitl", "stroke-width":15}, h); }); }
+{ const g = G("schaedel"), h = mitte(g);
+  mk("path", {d:sym([[0,100],[20,100],[28,84],[33,78],[37,90],[35,102],[31,110],[25,119],[15,127],[0,127]]), class:"s"}, h);
+  mk("path", {d:sym([[0,12],[27,12],[43,30],[42,56],[42,66],[37,70],[37,76],[39,84],[35,91],[29,94],[23,96],[21,99],[19,105],[14,108],[6,108],[0,108]]), class:"s"}, h);
+  for(const m of HAELFTEN){
+    mk("path", {d:`M${m * 7} 65C${m * 8} 55 ${m * 19} 53 ${m * 26} 57C${m * 31} 62 ${m * 28} 74 ${m * 21} 76C${m * 13} 78 ${m * 6} 74 ${m * 7} 65Z`, class:"dk"}, h);
+    mk("path", {d:`M${m * 6} 50Q${m * 18} 44 ${m * 31} 54M${m * 38} 40Q${m * 33} 52 ${m * 35} 64M${m * 33} 78Q${m * 27} 88 ${m * 19} 90M${m * 28} 102Q${m * 24} 113 ${m * 15} 119`, class:"ln"}, h); }
+  mk("path", {d:sym([[0,72],[3,72],[8,85],[6,89],[4,92],[1,88],[0,87]]), class:"dk"}, h);
+  for(let i = 0; i < 8; i++){ const x = -15.2 + i * 3.8, z = Math.abs(i - 3.5) * .35; mk("rect", {x:f(x), y:f(102 - z), width:3.8, height:6.4, rx:1.2, class:"zahn"}, h); mk("rect", {x:f(x), y:f(109 - z), width:3.8, height:6, rx:1.2, class:"zahn"}, h); }
+  mk("path", {d:"M0 13V24M-8 121Q0 124 8 121", class:"ln"}, h);
 }
-{ const g = G("brustbein"); mk("path", {d:"M143,122 L157,122 L156,150 L157,206 L150,216 L143,206 L144,150 Z", class:"s"}, g); }
-{ const g = G("schluesselbein"); for(const m of SIDES){ const d = `M${X(m,145)},121 Q${X(m,124)},109 ${X(m,101)},114`; strokeP(g, d, 5); mk("path", {d, class:"hitl"}, g); } }
-{ const g = G("schaedel");
-  mk("ellipse", {cx:150, cy:48, rx:32, ry:37, class:"s"}, g);
-  mk("path", {d:"M124,60 C124,90 136,104 150,104 C164,104 176,90 176,60 Z", class:"s"}, g);
-  mk("ellipse", {cx:138, cy:56, rx:7, ry:8, class:"dk"}, g);
-  mk("ellipse", {cx:162, cy:56, rx:7, ry:8, class:"dk"}, g);
-  mk("path", {d:"M150,67 L146,79 L154,79 Z", class:"dk"}, g);
-  mk("path", {d:"M137,90 L163,90 M143,86 L143,94 M150,86 L150,94 M157,86 L157,94", class:"ln"}, g);
-}
-{ const g = G("oberarm"); for(const m of SIDES) seg(g, X(m,101), 124, X(m,87), 236, 11); }
-{ const g = G("speiche"); for(const m of SIDES){ seg(g, X(m,80), 246, X(m,66), 344, 6.5); mk("path", {d:`M${X(m,80)},246 L${X(m,66)},344`, class:"hitl", "stroke-width":11}, g); } }
-{ const g = G("elle"); for(const m of SIDES){ seg(g, X(m,93), 243, X(m,81), 348, 7); mk("path", {d:`M${X(m,93)},243 L${X(m,81)},348`, class:"hitl", "stroke-width":11}, g); } }
-{ const g = G("hand"); for(const m of SIDES){
-    mk("ellipse", {cx:X(m,74), cy:360, rx:11, ry:8, class:"s"}, g);
-    seg(g, X(m,63), 366, X(m,52), 392, 4.5);
-    const ends = [414, 421, 419, 410];
-    for(let j = 0; j < 4; j++) seg(g, X(m,68 + j * 5.5), 368, X(m,64 + j * 7.5), ends[j], 4, false);
-    mk("ellipse", {cx:X(m,72), cy:388, rx:22, ry:36, class:"hit"}, g);
-} }
-{ const g = G("oberschenkel"); for(const m of SIDES) seg(g, X(m,119), 362, X(m,130), 486, 12.5); }
-{ const g = G("schienbein"); for(const m of SIDES) seg(g, X(m,137), 506, X(m,137), 596, 9.5); }
-{ const g = G("wadenbein"); for(const m of SIDES){ seg(g, X(m,121), 510, X(m,124), 594, 5); mk("path", {d:`M${X(m,120)},510 L${X(m,123)},594`, class:"hitl", "stroke-width":11}, g); } }
-{ const g = G("kniescheibe"); for(const m of SIDES){ mk("ellipse", {cx:X(m,131), cy:494, rx:7.5, ry:9, class:"s"}, g); mk("circle", {cx:X(m,131), cy:494, r:13, class:"hit"}, g); } }
-{ const g = G("fuss"); for(const m of SIDES){
-    mk("path", {d:`M${X(m,118)},600 L${X(m,148)},600 L${X(m,153)},621 L${X(m,113)},623 Z`, class:"s"}, g);
-    for(let j = 0; j < 5; j++) mk("circle", {cx:X(m,116 + j * 8.5), cy:628, r:3.6, class:"s"}, g);
-} }
+{ const g = G("oberarm"); halb(g, h => { mk("path", {d:"M66 178C64 168 74 162 82 164C92 165 96 174 93 184C92 200 96 240 101 280C102 296 106 304 112 312C113 320 106 325 100 323C96 321 92 325 87 323C80 322 78 315 82 310C88 302 90 290 88 276C84 240 80 210 78 196C74 192 68 188 66 178Z", class:"s"}, h); mk("path", {d:"M77 166Q83 176 78 192M92 312Q97 306 103 312", class:"ln"}, h); }); }
+{ const g = G("elle"); halb(g, h => { mk("path", {d:"M83 330C84 322 96 322 98 329C98 336 97 342 98 350C101 380 107 410 110 432C112 438 111 443 107 444C102 445 101 440 102 434C99 410 93 380 90 352C88 342 82 338 83 330Z", class:"s"}, h); mk("path", {d:"M86 332Q91 328 95 332", class:"ln"}, h); mk("path", {d:"M90 334L104 440", class:"hitl", "stroke-width":13}, h); }); }
+{ const g = G("speiche"); halb(g, h => { mk("path", {d:"M100 328C103 325 111 325 113 329C114 334 110 337 110 342C113 360 122 395 127 420C131 430 134 436 132 442C126 446 118 446 115 443C114 436 117 430 116 420C112 395 105 365 103 344C102 338 98 334 100 328Z", class:"s"}, h); mk("path", {d:"M102 334H111", class:"ln"}, h); mk("path", {d:"M108 332L125 440", class:"hitl", "stroke-width":13}, h); }); }
+{ const g = G("hand"); halb(g, t => { const h = mk("g", {transform:"translate(119 447) rotate(-11)"}, t);
+    mk("path", {d:"M-14 0L14 0L40 48L22 96L-20 90Z", class:"hit"}, h);
+    for(const [x, y, a, b] of [[-9,5,3.4,3.6],[-3,4.4,3.6,3.8],[3.6,4.4,3.8,4],[10,5.5,3.6,3.8],[-8,12.5,3.8,3.6],[-1.5,12.6,3.4,4.4],[5,12.8,3.2,3.6],[11,13,3.6,3.2]]) mk("ellipse", {cx:x, cy:y, rx:a, ry:b, class:"s"}, h);
+    kette(h, 14, 15, 11, 16, [[18,6],[13,5.4],[9,4.8]]);
+    kette(h, 8, 17, 4, 29, [[27,6],[19,5.4],[12,4.8],[8,4.4]]);
+    kette(h, 2.6, 17.5, 1, 29, [[28,6],[21,5.4],[14,4.8],[8.5,4.4]]);
+    kette(h, -3, 17.5, -2, 27, [[25,5.8],[20,5.2],[13,4.6],[8,4.2]]);
+    kette(h, -8.4, 17, -4.4, 25, [[22,5.4],[15,4.8],[9,4.4],[7,4]]); }); }
+{ const g = G("oberschenkel"); halb(g, h => { mk("path", {d:"M42 424C46 415 58 416 62 424C66 428 70 426 74 421C82 418 88 428 86 440C86 452 82 464 80 478C74 520 64 565 60 598C60 606 64 612 63 622C62 634 50 636 45 629C43 626 41 626 39 629C34 636 23 634 23 622C23 612 30 606 33 596C42 560 58 510 66 474C66 466 62 464 61 458C60 448 56 444 52 442C44 440 39 432 42 424Z", class:"s"}, h); mk("path", {d:"M61 424Q58 434 53 441M76 426Q74 440 66 452M72 484Q62 530 52 574", class:"ln"}, h); }); }
+{ const g = G("wadenbein"); halb(g, h => { mk("path", {d:"M60 654C64 648 71 650 70 658C69 664 67 668 66.500 676C65 710 63 750 62 780C63 790 66 796 64 806C61 814 56 810 55 802C54 794 57 786 57 776C58 740 60 710 61 676C61 666 58 660 60 654Z", class:"s"}, h); mk("path", {d:"M65 654L61 806", class:"hitl", "stroke-width":13}, h); }); }
+{ const g = G("schienbein"); halb(g, h => { mk("path", {d:"M24 642C30 637 38 640 42 637C46 640 56 637 62 642C64 650 58 656 54 664C50 690 48 730 49 770C50 784 53 790 52 798C46 802 40 800 37 802C34 808 29 808 29 800C29 790 34 780 34 766C34 730 32 690 31 668C29 658 22 652 24 642Z", class:"s"}, h); mk("path", {d:"M38 654Q43 664 47 654M43 670Q39 720 41 770", class:"ln"}, h); }); }
+{ const g = G("kniescheibe"); halb(g, h => { mk("circle", {cx:43, cy:613, r:17, class:"hit"}, h); mk("path", {d:"M33 606C36 600 50 600 53 606C55 614 48 624 43 627C38 624 31 614 33 606Z", class:"s"}, h); }); }
+{ const g = G("fuss"); halb(g, h => {
+    mk("path", {d:"M28 806L64 812L78 866L18 878Z", class:"hit"}, h);
+    mk("path", {d:"M52 812C58 808 66 814 65 822C62 828 54 826 51 822Z", class:"s"}, h);
+    mk("path", {d:"M34 807C39 802 50 802 54 807C57 814 52 821 44 821C36 821 31 814 34 807Z", class:"s"}, h);
+    for(const [x, y] of [[34,824],[41,825.5],[48,826],[56,825]]) mk("ellipse", {cx:x, cy:y, rx:4.4, ry:4.2, class:"s"}, h);
+    kette(h, 32, 829, -4, 20, [[19,8],[11,7.4],[8,7]]);
+    kette(h, 39, 830, -.6, 20, [[20,5.8],[8.5,5],[5,4.6],[4,4.2]]);
+    kette(h, 46, 830.5, 2.4, 20, [[18.5,5.6],[8,4.8],[4.5,4.4],[4,4]]);
+    kette(h, 52.5, 830, 5, 20, [[17,5.4],[7,4.6],[4.200,4.2],[4,4]]);
+    kette(h, 59, 828.5, 7.5, 19, [[16,5.4],[6.500,4.6],[4,4.200],[3.500,4]]); }); }
 
 /* Zustand */
 let mode = "entdecken", sel = null;
