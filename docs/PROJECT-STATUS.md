@@ -3,7 +3,7 @@
 Stand: 21.11.2026 · live unter https://kt-gymbruvi.github.io/ (`main` = `origin/main`). Zweig `sofort-paket` (Fehler aus dem Audit vom 21.11.2026) wartet auf Zustimmung. Die neue Startseite „Lehrraum“ ist damit die Startseite der Plattform; der Zweig `lehrraum-phase-1` ist in `main` aufgegangen.
 Plan und Hintergrund: `docs/PROJECT_AUDIT.md`, `FEATURE_INVENTORY.md`, `ARCHITECTURE.md`, `IMPLEMENTATION_ROADMAP.md`.
 
-## Krawall-Karts: Spielzeug-Rallye ohne Fahrbahn – 22.12.2026 (nicht veröffentlicht, Zweig `claude/hopeful-ramanujan-2yp0jy`)
+## Krawall-Karts: Spielzeug-Rallye ohne Fahrbahn – 22.12.2026
 - Rückmeldung der Lehrkraft: Bei den Vorbildern war die Strecke nicht als solche zu erkennen; man fuhr irgendwo durch und wich Hindernissen aus. Deshalb nur auf dieser Welt (`T.frei`): keine Fahrbahn und keine Banden mehr, freies Fahren in Räumen. Fest sind nur Wände, Möbel und Gegenstände (`festes()` in `haus.js`), rund 60 Hindernisse, wenige Kreidepfeile, Minikarte mit gestricheltem Weg.
 - Wer über die Tischkante fährt, fällt herunter und startet nach etwa 1 s wieder auf dem Tisch; im Kinder-Modus fällt niemand. Trennreihen (Klötze, Blumenkästen, Baumstämme) verhindern große Abkürzungen.
 - Neues Hindernis: in `KLOETZE` eintragen und auf Lücken unter 3 Einheiten achten (dort klemmen Karts).
