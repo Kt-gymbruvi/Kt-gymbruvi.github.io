@@ -3,7 +3,7 @@
 Stand: 21.11.2026 · live unter https://kt-gymbruvi.github.io/ (`main` = `origin/main`). Zweig `sofort-paket` (Fehler aus dem Audit vom 21.11.2026) wartet auf Zustimmung. Die neue Startseite „Lehrraum“ ist damit die Startseite der Plattform; der Zweig `lehrraum-phase-1` ist in `main` aufgegangen.
 Plan und Hintergrund: `docs/PROJECT_AUDIT.md`, `FEATURE_INVENTORY.md`, `ARCHITECTURE.md`, `IMPLEMENTATION_ROADMAP.md`.
 
-## Krawall-Karts: neue Strecke „Spielzeug-Rallye“ – 22.12.2026 (nicht veröffentlicht, Zweig `claude/hopeful-ramanujan-2yp0jy`)
+## Krawall-Karts: neue Strecke „Spielzeug-Rallye“ – 22.12.2026
 - Wunsch der Lehrkraft: eine Strecke im Stil von Micro Machines und Re-Volt, Runde so lang wie dort. Neu `vertretung/krawall-karts/haus.js` (Welt `haus`), Vorschaubild `img/welt-haus.jpg`, in `index.html` Einträge und Haken (Suche nach „HAUS“ und „T.klotz“).
 - Kinderzimmer → Wohnzimmer → Küche → Lineal-Rampe → Frühstückstisch → Fenster → Terrasse → Garten → unter der Rampe zurück. Neu im Spiel: Hindernisse auf der Fahrbahn und rutschige Pfützen (nur auf dieser Strecke).
 - Länge 1,4 km im Spielmaßstab; schnellste Runde der Computergegner 45 s (schwer) bis 54 s (leicht). Vorbild: „Toys in the Hood 1“ in Re-Volt, je nach Können etwa 40 bis 50 s; Micro Machines V3 liegt bei rund 20 s.
