@@ -2,6 +2,11 @@
 
 Neue Entscheidungen oben anfügen: Datum, Entscheidung, Grund, verworfene Alternativen.
 
+## 2026-12-23 – Startseite holt Klassen nach dem Anmelden selbst (Meldung der Lehrkraft)
+- **Ursache:** Seit Abmelden das Gerät leert, lagen nach dem Anmelden keine Klassen mehr dort; geholt wurden sie erst unter „Verwalten“.
+- **Die Tafel-App läuft dafür kurz unsichtbar mit** (iframe `/Lehrraum/#/holen`) und meldet nur „klassen“/„fertig“/„fehler“. Verworfen: Entschlüsseln und Zusammenführen auf der Startseite nachbauen (doppelter Code, Gefahr für Daten); bei jedem Öffnen laden (kostet Zeit, nur nötig ohne Klassen und nach der Passworteingabe).
+- Ohne Passwort steht dort „Deine Klassen sind noch gesperrt“ mit Knopf statt „Noch keine Klassen“.
+
 ## 2026-12-23 – Jedes Lehrkraft-Konto hat auf dem Gerät einen eigenen Speicher (Zustimmung der Lehrkraft)
 - **Grund:** Am selben PC sah eine zweite Lehrkraft Klassen und Namen der ersten, und der Abgleich mischte die Konten. Einzelheiten in den DECISIONS von `Lehrraum` und `Notenbuch`.
 - `gemeinsam/konto.js` nennt die Datenbank des angemeldeten Kontos; ohne Anmeldung liest die Startseite nichts. Bewusst doppelt zu `konto.ts` der Lehrraum-App (kein gemeinsamer Build), wie beim Schlüsselbund.

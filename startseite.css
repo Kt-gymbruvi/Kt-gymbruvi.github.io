@@ -356,6 +356,18 @@ body[data-rolle='lehrkraft'] .oben {
   color: var(--text-2);
   font-size: 0.9rem;
 }
+.klassen-leer-knopf {
+  min-height: 2.75rem;
+  padding: 0 0.35rem;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
 
 /* Tafel als Gast: große Karte neben der PIN */
 .oben-gast {

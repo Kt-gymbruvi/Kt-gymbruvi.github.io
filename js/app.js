@@ -344,6 +344,8 @@
     neuKnopf.href = KLASSEN.neu
     if (!neuKnopf.firstChild) neuKnopf.append(zeichen('plus'))
     if (!lehrkraft) {
+      beendeHolen()
+      geholt = false
       klassenLauf++ // ein noch laufendes Zeichnen verwerfen
       klassenListe = []
       liste.textContent = ''
@@ -375,7 +377,12 @@
       liste.append(li)
     })
     // Noch keine Klasse: Hinweis statt leerer Karte (das + steht oben neben der Überschrift)
-    if (!klassen.length) liste.append(el('li', 'klassen-leer', 'Noch keine Klassen – mit + eine anlegen.'))
+    if (!klassen.length) {
+      const zeile = el('li', 'klassen-leer', 'Klassen werden geladen …')
+      zeile.setAttribute('role', 'status')
+      liste.append(zeile)
+      void klassenFehlen(zeile, lauf)
+    }
     markiereLaufende()
     if (!stundenplanLaden) {
       stundenplanLaden = ladeStundenplan().then((plan) => {
@@ -384,6 +391,70 @@
         markiereLaufende()
       })
     }
+  }
+
+  // ---------- Klassen vom Server holen ----------
+  // Abmelden leert das Gerät. Entschlüsseln und zusammenführen kann nur die Tafel-App – sie läuft dafür kurz unsichtbar
+  // mit (/Lehrraum/#/holen, src/konto/Holen.tsx) und meldet „klassen“, dann „fertig“ oder „fehler“ (keine Inhalte).
+  let holen = null // { rahmen, uhr }, solange geladen wird
+  let geholt = false // je Anmeldung höchstens einmal von selbst
+  let holenFehler = false
+  function beendeHolen() {
+    if (!holen) return
+    clearTimeout(holen.uhr)
+    holen.rahmen.remove()
+    holen = null
+  }
+  function holeKlassen() {
+    beendeHolen()
+    geholt = true
+    holenFehler = false
+    const rahmen = el('iframe')
+    rahmen.hidden = true
+    rahmen.title = 'Klassen laden'
+    rahmen.src = '/Lehrraum/#/holen'
+    const uhr = setTimeout(() => holenStand('fehler'), 30000)
+    holen = { rahmen, uhr }
+    document.body.append(rahmen)
+  }
+  function holenStand(stand) {
+    if (stand === 'fehler') holenFehler = true
+    if (stand !== 'klassen') beendeHolen()
+    void zeichneKlassen()
+  }
+  window.addEventListener('message', (e) => {
+    if (!holen || e.origin !== location.origin || e.source !== holen.rahmen.contentWindow) return
+    const stand = e.data && e.data.lehrraumHolen
+    if (['klassen', 'fertig', 'fehler'].includes(stand)) holenStand(stand)
+  })
+  /** Keine Klassen auf dem Gerät: laden, nach dem Passwort fragen oder sagen, dass es noch keine gibt */
+  async function klassenFehlen(zeile, lauf) {
+    const knopf = (text, beschriftung, tun) => {
+      const k = el('button', 'klassen-leer-knopf', beschriftung)
+      k.type = 'button'
+      k.addEventListener('click', tun)
+      zeile.textContent = text + ' '
+      zeile.append(k)
+    }
+    const bund = SB ? await SB.laden() : null
+    if (lauf !== klassenLauf) return
+    if (bund) {
+      if (!geholt) holeKlassen()
+      if (holen) return // „Klassen werden geladen …“ bleibt stehen
+      if (holenFehler) {
+        return knopf('Die Klassen konnten nicht geladen werden.', 'Erneut versuchen', () => {
+          holeKlassen()
+          void zeichneKlassen()
+        })
+      }
+    } else {
+      const noetig = await passwortNoetig(sitzungJetzt)
+      if (lauf !== klassenLauf) return
+      if (noetig === null) return knopf('Keine Verbindung zum Server.', 'Erneut versuchen', () => void zeichneKlassen())
+      // Sitzung frisch holen: Die Seite kann schon länger offen sein als der Zugang gilt
+      if (noetig) return knopf('Deine Klassen sind noch gesperrt.', 'Passwort eingeben', async () => fragePasswort((await DB.sitzung().catch(() => null)) || sitzungJetzt))
+    }
+    if (lauf === klassenLauf) zeile.textContent = 'Noch keine Klassen – mit + eine anlegen.'
   }
 
   // ---------- Werkzeuge und Links: je Bereich ein Dock (Logo + kurze Beschriftung) ----------
@@ -614,7 +685,9 @@
     return k.toUpperCase() || '?'
   }
 
+  let sitzungJetzt = null
   function setzeRolle(sitzung) {
+    sitzungJetzt = sitzung
     lehrkraft = !!sitzung
     document.body.dataset.rolle = lehrkraft ? 'lehrkraft' : 'gast'
     $('anmelde-knopf').hidden = lehrkraft || !DB
@@ -690,15 +763,18 @@
   const passwortDialog = $('passwort-dialog')
   let passwortSitzung = null
   /** Direkt nach der Anmeldung: gibt es schon Notenbuch oder Klassen, aber noch keinen Bund, einmal fragen. */
-  async function fragePasswort(sitzung) {
-    if (!SB || !DB || (await SB.laden())) return
+  async function passwortNoetig(sitzung) {
+    if (!SB || !DB || !sitzung || (await SB.laden())) return false
     try {
       const t = sitzung.access_token
-      const da = (await DB.tresor('namen', t)) || (await DB.tresor('klassen', t)) || (await DB.tresor('notenbuch', t))
-      if (!da) return // noch kein Notenbuch: das Passwort wird in Tafel oder Notenbuch festgelegt
+      // Nichts davon da: Das Passwort wird erst in Tafel oder Notenbuch festgelegt
+      return !!((await DB.tresor('namen', t)) || (await DB.tresor('klassen', t)) || (await DB.tresor('notenbuch', t)))
     } catch {
-      return // ohne Verbindung nicht fragen – Tafel und Notenbuch fragen dann selbst
+      return null // ohne Verbindung nicht fragen – Tafel und Notenbuch fragen dann selbst
     }
+  }
+  async function fragePasswort(sitzung) {
+    if (!(await passwortNoetig(sitzung)) || passwortDialog.open || !lehrkraft) return
     passwortSitzung = sitzung
     $('passwort-feld').value = ''
     $('passwort-fehler').hidden = true
@@ -724,7 +800,8 @@
       if (erg === 'falsch') return zeige('Das Passwort passt nicht zum Notenbuch.')
       feld.value = ''
       passwortDialog.close()
-      stundenplanLaden = null // jetzt gibt es den Schlüsselbund: Stundenplan laden
+      stundenplanLaden = null // jetzt gibt es den Schlüsselbund: Stundenplan und Klassen laden
+      holeKlassen()
       void zeichneKlassen()
     } catch {
       zeige('Keine Verbindung zum Server.')
