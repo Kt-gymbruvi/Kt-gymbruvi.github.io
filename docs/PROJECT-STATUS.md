@@ -304,7 +304,7 @@ Offen aus dem Audit (Reihenfolge nach Nutzen):
 - Nach der Anmeldung fragt die Startseite einmal je Gerät nach dem Notenbuch-Passwort (Dialog „Notenbuch-Passwort für dieses Gerät“, „Später“ möglich) – nur, wenn es schon Notenbuch oder Klassen gibt und noch kein Schlüsselbund da ist. Geprüft wird an den verschlüsselten Tresoren (`LernDB.tresor`), abgelegt nur ein nicht exportierbarer Schlüssel (`gemeinsam/schluesselbund.js`). Abmelden löscht ihn; fehlt beim Start die gemeinsame Anmeldung, ebenso. Der Schlüssel öffnet nur Tafel und „Meine Klassen“; das Notenbuch fragt seit 15.11.2026 bei jedem Öffnen nach dem Passwort.
 - Geprüft in der Vorschau: Prüfung „passt nicht“ / „passt“ / „noch nichts da“ mit nachgestelltem Tresor, Löschen, Dialog hell/dunkel am Handy. Mit echtem Konto ungeprüft. Spezifikation: `../Lehrraum/docs/SPEC-tafeln-abgleich-pdf-tabelle.md`, Etappe B.
 
-## Klassen erscheinen nach dem Anmelden von selbst (23.12.2026) – nicht veröffentlicht (Zweig `konten-trennen`)
+## Klassen erscheinen nach dem Anmelden von selbst (23.12.2026) – veröffentlicht am 23.12.2026
 - Braucht die Route `#/holen` der Tafel-App: **erst Lehrraum, dann die Startseite veröffentlichen.** Holt auch das Thema der Stunde.
 - Geprüft im Probelauf mit erfundenen Konten (`pruefen-konten.mjs holen`). Nicht geprüft: echtes Konto, iPad.
 
