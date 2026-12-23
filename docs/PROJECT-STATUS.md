@@ -3,8 +3,8 @@
 Stand: 21.11.2026 · live unter https://kt-gymbruvi.github.io/ (`main` = `origin/main`). Zweig `sofort-paket` (Fehler aus dem Audit vom 21.11.2026) wartet auf Zustimmung. Die neue Startseite „Lehrraum“ ist damit die Startseite der Plattform; der Zweig `lehrraum-phase-1` ist in `main` aufgegangen.
 Plan und Hintergrund: `docs/PROJECT_AUDIT.md`, `FEATURE_INVENTORY.md`, `ARCHITECTURE.md`, `IMPLEMENTATION_ROADMAP.md`.
 
-## Krawall-Karts: neue Buchstaben-Strecke – fertig 23.12.2026, noch nicht veröffentlicht
-- Gehört auf die **Lernseite** (`vertretung/krawall-karts/`), hier ändert sich nur die Zahl „22 Welten“ in `vertretung/angebote.js`. Erst die Lernseite veröffentlichen, dann diese Änderung.
+## Krawall-Karts: neue Buchstaben-Strecke – veröffentlicht 23.12.2026
+- Liegt auf der **Lernseite** (`vertretung/krawall-karts/`), hier ändert sich nur die Zahl „22 Welten“ in `vertretung/angebote.js`.
 - Flugabschnitte stehen in `T.flug`, die Mittellinie läuft durch, dadurch stimmen Runden, Computergegner und Online-Spiel. Welten mit eigener Datei stehen in `eigenerBau`; gemeinsame Bausteine gibt `HAUS.bau` heraus.
 - Geprüft: `pruefen.mjs`, `darstellung.mjs`, alle Spielarten, Kinder-Modus, Zufallsfahrer, Kamera, online direkt und über nachgestellten Server. Offen: echte iPads/Handys, Schul-WLAN, echter Supabase-Server.
 
