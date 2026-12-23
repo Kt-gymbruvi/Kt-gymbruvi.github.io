@@ -344,6 +344,9 @@
     neuKnopf.href = KLASSEN.neu
     if (!neuKnopf.firstChild) neuKnopf.append(zeichen('plus'))
     if (!lehrkraft) {
+      klassenLauf++ // ein noch laufendes Zeichnen verwerfen
+      klassenListe = []
+      liste.textContent = ''
       stundenplan = null
       stundenplanLaden = null
       themen = null
@@ -660,8 +663,11 @@
     try {
       const sitzung = await DB.anmelden(email, passwort)
       // Die Anmeldung auch dort ablegen, wo Quizzo, Klassenfunk und die Tafel sie suchen – dann gilt sie überall
-      if (window.LehrraumSitzung) window.LehrraumSitzung.speichern(sitzung)
-      else {
+      if (window.LehrraumSitzung) {
+        window.LehrraumSitzung.speichern(sitzung)
+        // Nur noch die gemeinsame Anmeldung gilt: Sonst bliebe dieser Tab angemeldet, wenn in Quizzo o. Ä. abgemeldet wird
+        if (window.LehrraumSitzung.lesen()) DB.abmelden()
+      } else {
         try {
           localStorage.setItem(GEMEINSAM, JSON.stringify(sitzung))
         } catch {
@@ -670,6 +676,7 @@
       }
       $('anmelde-passwort').value = ''
       anmeldeDialog.close()
+      if (window.LehrraumKonto) konto = window.LehrraumKonto.jetzt()
       setzeRolle(sitzung)
       void fragePasswort(sitzung)
     } catch (err) {
@@ -726,7 +733,26 @@
     }
   })
 
-  $('abmelde-knopf').addEventListener('click', () => {
+  // Abmelden: Die Tafel-App sichert Klassen und Tafeln, nimmt sie von diesem Gerät und meldet überall ab (#/abmelden),
+  // danach geht es hierher zurück. Ist sie nicht erreichbar, wird hier abgemeldet; die Klassen bleiben dann in ihrem
+  // Speicher liegen, den nur dieses Konto wieder öffnet (gemeinsam/konto.js).
+  $('abmelde-knopf').addEventListener('click', async () => {
+    $('abmelde-knopf').disabled = true
+    try {
+      const abbruch = new AbortController()
+      const uhr = setTimeout(() => abbruch.abort(), 5000)
+      const r = await fetch('/Lehrraum/', { cache: 'reload', signal: abbruch.signal }) // nie eine ältere Fassung aus dem Zwischenspeicher
+      clearTimeout(uhr)
+      if (!r.ok) throw new Error('Fehler ' + r.status)
+      if (DB) DB.abmelden()
+      location.href = '/Lehrraum/#/abmelden'
+    } catch {
+      hierAbmelden()
+    } finally {
+      $('abmelde-knopf').disabled = false
+    }
+  })
+  function hierAbmelden() {
     if (SB) void SB.loeschen() // Schlüsselbund weg: Tafel und „Meine Klassen“ fragen wieder nach dem Passwort
     if (DB) DB.abmelden()
     try {
@@ -735,7 +761,22 @@
       /* egal */
     }
     setzeRolle(null)
-  })
+  }
+  // In einem anderen Tab an-, ab- oder umgemeldet
+  let konto = window.LehrraumKonto ? window.LehrraumKonto.jetzt() : null
+  const kontoPruefen = () => {
+    if (!window.LehrraumKonto || !DB) return
+    const neu = window.LehrraumKonto.jetzt()
+    if (neu === konto) return
+    konto = neu
+    if (passwortDialog.open) passwortDialog.close()
+    DB.abmelden() // eine eigene Anmeldung dieses Tabs gilt nicht mehr
+    setzeRolle(null) // nichts vom vorigen Konto stehen lassen
+    if (neu) DB.sitzung().then(setzeRolle, () => setzeRolle(null))
+  }
+  window.addEventListener('storage', kontoPruefen)
+  window.addEventListener('pageshow', kontoPruefen)
+  document.addEventListener('visibilitychange', kontoPruefen)
 
   // ---------- Start: erst die schlanke Fassung, dann nachsehen, ob jemand angemeldet ist ----------
   setzeRolle(null)

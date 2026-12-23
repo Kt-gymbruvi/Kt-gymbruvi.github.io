@@ -1,6 +1,6 @@
 /* Lehrraum – Thema der Stunde für „Meine Klassen“ (SPEC-thema-startseite im Lehrraum-Repo, Etappe T2).
    Die Lehrraum-App rechnet die Jahrespläne und legt eine Vorschau der nächsten 14 Tage auf dieses Gerät
-   (IndexedDB „lehrraum“, Lager „einstellungen“, Schlüssel „startseite:themen“). Hier wird sie nur gelesen und geprüft –
+   (IndexedDB des angemeldeten Kontos, gemeinsam/konto.js; Lager „einstellungen“, Schlüssel „startseite:themen“). Hier wird sie nur gelesen und geprüft –
    nichts wird geändert oder gesendet. Darin stehen nur Reihe, Stunde, Stichwort und Uhrzeit, keine Namen.
    Gleiche Prüfregeln wie `pruefeThemen` in Lehrraum (src/kern/startseite.ts). */
 ;(function () {
@@ -36,11 +36,13 @@
   }
 
   /** Liest die Vorschau aus dem Speicher der Lehrraum-App. Nie ein Fehler – notfalls null. */
-  function laden() {
+  async function laden() {
+    const name = window.LehrraumKonto ? await window.LehrraumKonto.datenbank() : null
+    if (!name) return null
     return new Promise((fertig) => {
       let anfrage
       try {
-        anfrage = indexedDB.open('lehrraum') // ohne Versionsnummer: die Datenbank bleibt, wie die App sie angelegt hat
+        anfrage = indexedDB.open(name) // ohne Versionsnummer: die Datenbank bleibt, wie die App sie angelegt hat
       } catch {
         return fertig(null)
       }

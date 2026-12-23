@@ -1,6 +1,6 @@
 /* Lehrraum – legt eine Tabelle in die Ablage der Tafel („Kopieren und Einfügen“ der Lehrraum-App), damit die Lehrkraft
    sie auf der Tafel einer Klasse einfügen kann (lange drücken › Einfügen, am PC Strg + V).
-   Die Ablage liegt im Speicher dieses Geräts (IndexedDB „lehrraum“, Lager „einstellungen“, Schlüssel „ablage“) – derselbe
+   Die Ablage liegt im Speicher dieses Geräts (IndexedDB des angemeldeten Kontos, gemeinsam/konto.js; Lager „einstellungen“, Schlüssel „ablage“) – derselbe
    Speicher, aus dem gemeinsam/klassen.js die Klassen liest. Hier wird nur dieser eine Wert geschrieben; er ersetzt die
    vorige Kopie, wie beim Kopieren in der Tafel. Nichts wird gesendet.
    Format wie in der Lehrraum-App (src/kern/ablage.ts, src/kern/modell.ts): { schema: 'lehrraum/ablage', version: 1,
@@ -70,11 +70,13 @@
   }
 
   /** Schreibt die Elemente als Ablage der Tafel. Liefert true, wenn es geklappt hat. */
-  function ablegen(elemente) {
+  async function ablegen(elemente) {
+    const name = window.LehrraumKonto ? await window.LehrraumKonto.datenbank() : null
+    if (!name) return false
     return new Promise((fertig) => {
       let anfrage
       try {
-        anfrage = indexedDB.open('lehrraum') // ohne Versionsnummer: die Datenbank bleibt, wie die App sie angelegt hat
+        anfrage = indexedDB.open(name) // ohne Versionsnummer: die Datenbank bleibt, wie die App sie angelegt hat
       } catch {
         return fertig(false)
       }

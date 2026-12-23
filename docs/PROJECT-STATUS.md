@@ -304,6 +304,11 @@ Offen aus dem Audit (Reihenfolge nach Nutzen):
 - Nach der Anmeldung fragt die Startseite einmal je Gerät nach dem Notenbuch-Passwort (Dialog „Notenbuch-Passwort für dieses Gerät“, „Später“ möglich) – nur, wenn es schon Notenbuch oder Klassen gibt und noch kein Schlüsselbund da ist. Geprüft wird an den verschlüsselten Tresoren (`LernDB.tresor`), abgelegt nur ein nicht exportierbarer Schlüssel (`gemeinsam/schluesselbund.js`). Abmelden löscht ihn; fehlt beim Start die gemeinsame Anmeldung, ebenso. Der Schlüssel öffnet nur Tafel und „Meine Klassen“; das Notenbuch fragt seit 15.11.2026 bei jedem Öffnen nach dem Passwort.
 - Geprüft in der Vorschau: Prüfung „passt nicht“ / „passt“ / „noch nichts da“ mit nachgestelltem Tresor, Löschen, Dialog hell/dunkel am Handy. Mit echtem Konto ungeprüft. Spezifikation: `../Lehrraum/docs/SPEC-tafeln-abgleich-pdf-tabelle.md`, Etappe B.
 
+## Konten auf gemeinsam genutzten Geräten getrennt (23.12.2026) – nicht veröffentlicht (Zweig `konten-trennen`)
+- Drei gleichnamige Zweige: `Lehrraum`, `Notenbuch`, Startseite. **Erst Lehrraum und Notenbuch veröffentlichen, dann die Startseite.** Danach auf jedem Gerät jede Seite einmal neu laden.
+- Geprüft mit `../Lehrraum-Trennung/pruefen-konten.mjs` (erfundene Konten, nachgestellter Server). **Nicht** geprüft: echte Konten, Schul-PC, iPad.
+- Offen: Die acht hier verbliebenen Lernangebote speichern weiter ohne Kontobezug. In einer offenen Stoppuhr bleiben Namen bis zum Schließen stehen.
+
 ## Implementiert
 - **Rückwege (geprüft am 12.11.2026 an den veröffentlichten Seiten):** Quizzo (Knopf „← Lehrraum“ auf Startseite, Anmeldung und in der Lehrkraft-Kopfzeile), Klassenfunk (Knopf „Lehrraum“ in jeder Ansicht), Lehrraum-App (Haus-Knopf), Lernübersicht und Werkzeuge („← Startseite“) führen alle auf `https://kt-gymbruvi.github.io/`. Lernangebote führen über „← Lernangebote“ zur Lernübersicht und von dort zur Startseite.
 - **Startseite „Lehrraum“** (`index.html`, `startseite.css`, `js/app.js`, `js/inhalte.js`), nach dem Bildentwurf der Lehrkraft:

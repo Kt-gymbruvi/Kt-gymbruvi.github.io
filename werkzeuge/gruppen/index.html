@@ -340,6 +340,7 @@
 
     <script src="../../gemeinsam/symbole.js"></script>
     <script src="../../gemeinsam/sitzung.js"></script>
+    <script src="../../gemeinsam/konto.js"></script>
     <script src="../../gemeinsam/klassen.js"></script>
     <script src="../werkzeug.js"></script>
     <script src="gluecksrad.js"></script>
@@ -347,7 +348,27 @@
       ;(function () {
         'use strict'
         const $ = (id) => document.getElementById(id)
-        const SPEICHER = 'werkzeug-gruppen'
+        // Gemerkte Namen je Lehrkraft-Konto. Die frühere Liste ohne Zusatz gehört dem Konto, dem auch der ältere Speicher der
+        // Tafel gehört (gemeinsam/konto.js); solange der niemandem gehört, gilt sie ohne Anmeldung weiter.
+        let speicher = null // steht fest, sobald das Konto geklärt ist
+        const KONTO = window.LehrraumKonto
+        const konto = KONTO ? KONTO.jetzt() : null
+        async function speicherKlaeren() {
+          if (KONTO) await KONTO.datenbank()
+          const besitzer = localStorage.getItem('lehrraum-altbestand')
+          speicher = 'werkzeug-gruppen' + ((konto ? besitzer === konto : !besitzer) ? '' : ':' + (konto || 'ohne-konto'))
+          const alt = localStorage.getItem(speicher)
+          if (alt && !klasse && !$('namen').value) {
+            $('namen').value = alt
+            $('merken').checked = true
+          }
+          speichern()
+        }
+        // An- oder abgemeldet (auch in einem anderen Tab): neu laden, damit keine Namen der vorigen Lehrkraft stehen bleiben
+        const kontoPruefen = () => KONTO && KONTO.jetzt() !== konto && location.reload()
+        window.addEventListener('storage', kontoPruefen)
+        window.addEventListener('pageshow', kontoPruefen)
+        document.addEventListener('visibilitychange', kontoPruefen)
         const RAD_DAUER = 5200 // ms, bis das Rad stillsteht
         let modus = 'groesse'
         let gezogen = [] // bereits gezogene Namen (Modi „ziehen“ und „rad“)
@@ -528,10 +549,10 @@
           const n = namen()
           $('anzahl').textContent = n.length === 1 ? '1 Name' : `${n.length} Namen`
           // Namen einer Klasse werden nie auf dem Gerät „gemerkt“ – sie liegen ohnehin nur in Lehrraum
-          if (klasse) return
+          if (klasse || !speicher) return
           try {
-            if ($('merken').checked) localStorage.setItem(SPEICHER, $('namen').value)
-            else localStorage.removeItem(SPEICHER)
+            if ($('merken').checked) localStorage.setItem(speicher, $('namen').value)
+            else localStorage.removeItem(speicher)
           } catch {
             /* egal */
           }
@@ -647,16 +668,8 @@
         })
         $('merken').addEventListener('change', speichern)
 
-        try {
-          const alt = localStorage.getItem(SPEICHER)
-          if (alt) {
-            $('namen').value = alt
-            $('merken').checked = true
-          }
-        } catch {
-          /* egal */
-        }
         speichern()
+        speicherKlaeren().catch(() => undefined) // ohne localStorage wird nichts gemerkt
         modusSetzen('groesse')
         klassenLaden()
       })()

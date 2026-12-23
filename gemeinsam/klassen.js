@@ -1,4 +1,5 @@
-/* Lehrraum – liest die Klassen der Lehrkraft aus dem Speicher dieses Geräts (IndexedDB „lehrraum“, Lager „klassen“).
+/* Lehrraum – liest die Klassen der Lehrkraft aus dem Speicher dieses Geräts (IndexedDB, Lager „klassen“; Name der Datenbank
+   je Konto aus gemeinsam/konto.js, das vorher geladen sein muss). Ohne Anmeldung ist die Liste leer.
    Angelegt und geändert werden sie in der Lehrraum-App (/Lehrraum/#/klassen); hier wird nur gelesen.
    Hier wird nichts gesendet (den verschlüsselten Abgleich zwischen Geräten macht die Lehrraum-App). Standardmäßig werden
    nur Kennung, Bezeichnung, Fach, Jahrgang und die Kennung der Notenbuch-Lerngruppe gelesen. Nur mit `laden({ mitNamen: true })` kommen auch die Namen der
@@ -21,12 +22,14 @@
   }
 
   /** Liefert die aktiven (nicht archivierten) Klassen, sortiert nach Bezeichnung und Fach. Nie ein Fehler – notfalls leer. */
-  function ladeKlassen(optionen) {
+  async function ladeKlassen(optionen) {
     const mitNamen = !!(optionen && optionen.mitNamen)
+    const name = window.LehrraumKonto ? await window.LehrraumKonto.datenbank() : null
+    if (!name) return []
     return new Promise((fertig) => {
       let anfrage
       try {
-        anfrage = indexedDB.open('lehrraum') // ohne Versionsnummer: die Datenbank bleibt, wie die App sie angelegt hat
+        anfrage = indexedDB.open(name) // ohne Versionsnummer: die Datenbank bleibt, wie die App sie angelegt hat
       } catch {
         return fertig([])
       }

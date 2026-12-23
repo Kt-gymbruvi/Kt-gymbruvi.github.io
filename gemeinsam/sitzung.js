@@ -10,9 +10,10 @@
    LehrraumSitzung.erneuern()   Promise: gültige Sitzung (ggf. neu geholt und zurückgeschrieben) oder null
    LehrraumSitzung.speichern(s) Sitzung ablegen (nach der Anmeldung)
    LehrraumSitzung.loeschen()   Abmelden
+   LehrraumSitzung.tafelKennungen(token, signal) Kennungen der eigenen Tafeln auf dem Server, ohne Inhalt (für konto.js)
 
-   Nur der öffentliche publishable-Schlüssel steht hier; die Zugriffsregeln prüft die Datenbank. Gesendet wird nur der
-   Erneuerungstoken an Supabase (Frankfurt), sonst nichts. Der Server rotiert den Erneuerungstoken bei jeder Erneuerung:
+   Nur der öffentliche publishable-Schlüssel steht hier; die Zugriffsregeln prüft die Datenbank. Gesendet werden nur
+   Erneuerungs- und Zugriffstoken an Supabase (Frankfurt), sonst nichts. Der Server rotiert den Erneuerungstoken bei jeder Erneuerung:
    Das alte Token gilt danach nur noch kurz (Wiederverwendungsfenster). Deshalb erneuert immer nur ein Tab (Web Lock). */
 ;(function () {
   'use strict'
@@ -91,5 +92,12 @@
     return laufend
   }
 
-  window.LehrraumSitzung = { lesen, gueltig, erneuern, speichern, loeschen, GEMEINSAM }
+  /** Damit stellt konto.js fest, ob ältere Klassen auf diesem Gerät dem angemeldeten Konto gehören */
+  async function tafelKennungen(token, signal) {
+    const r = await fetch(URL_BASIS + '/rest/v1/lr_tafeln?select=tafel&tafel=like.k-%25', { headers: { apikey: SCHLUESSEL, Authorization: 'Bearer ' + token }, signal })
+    if (!r.ok) throw new Error('Fehler ' + r.status)
+    return (await r.json()).map((z) => z.tafel)
+  }
+
+  window.LehrraumSitzung = { lesen, gueltig, erneuern, speichern, loeschen, tafelKennungen, GEMEINSAM }
 })()

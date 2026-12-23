@@ -2,6 +2,12 @@
 
 Neue Entscheidungen oben anfügen: Datum, Entscheidung, Grund, verworfene Alternativen.
 
+## 2026-12-23 – Jedes Lehrkraft-Konto hat auf dem Gerät einen eigenen Speicher (Zustimmung der Lehrkraft)
+- **Grund:** Am selben PC sah eine zweite Lehrkraft Klassen und Namen der ersten, und der Abgleich mischte die Konten. Einzelheiten in den DECISIONS von `Lehrraum` und `Notenbuch`.
+- `gemeinsam/konto.js` nennt die Datenbank des angemeldeten Kontos; ohne Anmeldung liest die Startseite nichts. Bewusst doppelt zu `konto.ts` der Lehrraum-App (kein gemeinsamer Build), wie beim Schlüsselbund.
+- **Abmelden führt über die Tafel-App** (`/Lehrraum/#/abmelden`): Nur sie kann prüfen, ob alles auf dem Server liegt. Ist sie nicht erreichbar, wird hier abgemeldet und nichts gelöscht.
+- „Gruppen & Zufall“ merkt Namen je Konto und lädt bei einem Kontowechsel neu. Die Stoppuhr nicht, damit ein laufender Lauf nicht abbricht.
+
 ## 2026-12-22 – Lernangebote auf eigener Adresse (lehrraum-lernwelt.github.io)
 - **Grund:** Alles unter einer Adresse teilt sich den Browserspeicher. Ein Fehler in einem Lernangebot oder Spiel könnte Anmeldung, Klassen und Notenbuch lesen. Vor dem Teilen mit Kolleg:innen soll das getrennt sein.
 - **Die Lernangebote ziehen um, nicht Tafel und Notenbuch:** Umgekehrt müssten Daten auf jedem Gerät umziehen. So bleiben alle Daten, und alte Adressen leiten weiter.

@@ -1,5 +1,6 @@
 /* Lehrraum – Schlüsselbund dieses Geräts, gemeinsam mit Notenbuch und Tafel (gleiche Adresse, gleicher Speicher).
-   IndexedDB „lehrraum-schluessel“, Lager „bund“, Eintrag „bund“: { version: 1, basis: CryptoKey, am: ISO-Zeit }.
+   IndexedDB „lehrraum-schluessel“, Lager „bund“, Eintrag „bund“: { version: 1, basis: CryptoKey, am: ISO-Zeit, konto? }.
+   `konto`: Kennung des Lehrkraft-Kontos (gemeinsam/konto.js); für ein anderes Konto gilt der Bund als nicht vorhanden.
    `basis` ist das Notenbuch-Passwort als nicht exportierbarer PBKDF2-Schlüssel; das Passwort selbst wird nie gespeichert.
    Daraus leiten Tafel und „Meine Klassen“ ihre Schlüssel ab – einmal je Gerät eingegeben, öffnen sie ohne Rückfrage.
    Das Notenbuch fragt dagegen bei jedem Öffnen nach dem Passwort (es legt den Bund nur an).
@@ -40,10 +41,12 @@
     }
   }
 
+  const konto = () => (window.LehrraumKonto ? window.LehrraumKonto.jetzt() : null)
+
   async function laden() {
     try {
       const b = await vorgang('readonly', (l) => l.get(LAGER))
-      return b && b.version === 1 && b.basis instanceof CryptoKey ? b : null
+      return b && b.version === 1 && b.basis instanceof CryptoKey && (!b.konto || b.konto === konto()) ? b : null
     } catch {
       return null
     }
@@ -91,7 +94,7 @@
       const zeile = await holeTresor(art)
       if (!zeile) continue
       if (!(await passt(basis, zeile))) return 'falsch'
-      await vorgang('readwrite', (l) => l.put({ version: 1, basis, am: new Date().toISOString() }, LAGER))
+      await vorgang('readwrite', (l) => l.put({ version: 1, basis, am: new Date().toISOString(), ...(konto() ? { konto: konto() } : {}) }, LAGER))
       return 'ok'
     }
     return 'keins'
