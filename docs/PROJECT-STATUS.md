@@ -3,6 +3,13 @@
 Stand: 21.11.2026 · live unter https://kt-gymbruvi.github.io/ (`main` = `origin/main`). Zweig `sofort-paket` (Fehler aus dem Audit vom 21.11.2026) wartet auf Zustimmung. Die neue Startseite „Lehrraum“ ist damit die Startseite der Plattform; der Zweig `lehrraum-phase-1` ist in `main` aufgegangen.
 Plan und Hintergrund: `docs/PROJECT_AUDIT.md`, `FEATURE_INVENTORY.md`, `ARCHITECTURE.md`, `IMPLEMENTATION_ROADMAP.md`.
 
+## Sprungwurf-Check (Prototyp) – 29.12.2026 (nicht veröffentlicht, Zweig `claude/awesome-maxwell-e9n8p9`)
+- Neues Werkzeug `werkzeuge/sprungwurf/`: filmt einen Handball-Sprungwurf von der Seite, erkennt die Körperhaltung auf dem Gerät (MediaPipe 0.10.35, liegt im Ordner `erkennung/`, 17 MB) und gibt einen Tipp. Zeitlupe, Selbstauslöser, Videodatei und Strichfigur als Beispiel. Noch nicht in `js/inhalte.js` eingetragen.
+- Kein Bild wird gespeichert oder gesendet: Ringspeicher im Arbeitsspeicher, dazu eine Content-Security-Policy, die fremde Server sperrt.
+- Aufbau: `auswertung.js` (reine Rechnung, Grenzwerte in `GRENZEN`), `beispiel.js` (künstliche Bewegungen), `sprungwurf.js` (Kamera und Anzeige).
+- Geprüft: `node werkzeuge/sprungwurf/pruefen-auswertung.mjs` (20 künstliche Bewegungen), Kamera und Videodatei mit nachgestelltem Film in Chromium, `pruefen.mjs`, `darstellung.mjs`.
+- Offen: **echte Sprungwürfe, echte iPads (Safari, Tempo, Bildrate)**, Grenzwerte durch die Lehrkraft, Regelung der Schule zum Filmen.
+
 ## Neurobiologie-Labor 3D – veröffentlicht 29.12.2026
 - Neues Angebot auf der **Lernseite** (`lernen/neurobiologie-labor/`), hervorgegangen aus einem Claude-Artefakt der Lehrkraft und vollständig neu gezeichnet. Hier: Eintrag in `lernen/angebote.js`, Weiterleitung, Verknüpfung im Kerncurriculum (sechs Kompetenzen).
 - Acht Modelle mit zusammen 73 Schritten; Aufbau und Farbregeln in der `LIESMICH.md` des Ordners. Schritte direkt verlinkbar (`#sy-4`).

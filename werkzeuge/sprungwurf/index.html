@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Technische Zusage: Die Seite darf keine Verbindung zu einem anderen Server aufbauen. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: data:; script-src 'self' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; connect-src 'self' blob:; form-action 'none'" />
+    <title>Sprungwurf-Check</title>
+    <meta name="claude:search" content="Sprungwurf-Check für den Handballunterricht: iPad filmt einen Sprungwurf von der Seite, erkennt die Körperhaltung direkt auf dem Gerät und gibt sofort einen Tipp zu Absprungbein, Schwungbein, Ausholen, Ellenbogen, Abwurf und Landung. Mit Zeitlupe und Beispiel ohne Kamera. Prototyp, auch: Bewegungsanalyse, Videofeedback Sport." />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <script src="../../gemeinsam/design.js"></script>
+    <link rel="stylesheet" href="../../gemeinsam/tokens.css" />
+    <link rel="stylesheet" href="../../gemeinsam/grundlage.css" />
+    <link rel="stylesheet" href="../werkzeug.css" />
+    <link rel="stylesheet" href="sprungwurf.css" />
+  </head>
+  <body>
+    <header class="werkzeug-kopf">
+      <a href="../../">Startseite</a>
+      <h1>Sprungwurf-Check</h1>
+    </header>
+
+    <!-- 1. Einrichten -->
+    <main id="einrichten" class="werkzeug-inhalt ansicht">
+      <section class="werkzeug-karte">
+        <p class="chip">Prototyp</p>
+        <h2>Sprungwurf filmen, sofort einen Tipp bekommen</h2>
+        <p class="feld-titel" id="arm-titel">Mit welchem Arm wirfst du?</p>
+        <div class="umschalter" role="group" aria-labelledby="arm-titel">
+          <button type="button" data-arm="links" aria-pressed="false">Links</button>
+          <button type="button" data-arm="rechts" aria-pressed="true">Rechts</button>
+        </div>
+        <p class="feld-titel" id="art-titel">Wer tippt auf das iPad?</p>
+        <div class="umschalter" role="group" aria-labelledby="art-titel">
+          <button type="button" data-art="partner" aria-pressed="true">Jemand hilft</button>
+          <button type="button" data-art="allein" aria-pressed="false">Ich bin allein</button>
+        </div>
+        <div class="knopf-reihe">
+          <button type="button" class="knopf gross" id="kamera-start">Kamera starten</button>
+        </div>
+        <p id="meldung" class="meldung" role="status" hidden></p>
+        <p class="hinweis">Kein Bild wird gespeichert oder verschickt. Die Aufnahme liegt nur im Arbeitsspeicher und ist weg, sobald du neu filmst oder die Seite schließt.</p>
+      </section>
+
+      <section class="werkzeug-karte">
+        <h2>So stellt ihr das iPad auf</h2>
+        <svg class="aufbau" viewBox="0 0 320 170" role="img" aria-labelledby="aufbau-text">
+          <title id="aufbau-text">Blick von oben: Anlauf und Wurf nach rechts zum Tor, das iPad steht seitlich mit etwa fünf Metern Abstand.</title>
+          <path class="feldlinie" d="M20 45H262" />
+          <path class="weg" d="M30 45H196" /><path class="weg" d="M188 38l9 7-9 7" />
+          <circle class="kopf" cx="110" cy="45" r="8" />
+          <path class="tor" d="M282 18v54M282 18h14M282 72h14" />
+          <path class="blick" d="M110 142 35 62M110 142l75-80" />
+          <rect class="geraet" x="92" y="140" width="36" height="8" rx="3" />
+          <text x="110" y="92" text-anchor="middle">etwa 5 m</text><text x="288" y="92" text-anchor="middle">Tor</text><text x="110" y="165" text-anchor="middle">iPad</text>
+        </svg>
+        <ul class="liste">
+          <li>Genau von der Seite, auf der Seite des <b id="armseite">rechten</b> Arms.</li>
+          <li>iPad quer und fest aufstellen, nicht in der Hand halten.</li>
+          <li>Der ganze Sprung passt ins Bild, von den Füßen bis zur Hand.</li>
+          <li>Nur eine Person ist im Bild.</li>
+        </ul>
+      </section>
+
+      <section class="werkzeug-karte breit">
+        <h2>Ohne Kamera ausprobieren</h2>
+        <p>Die Strichfigur zeigt, wie eine Rückmeldung aussieht. Du kannst auch ein Video von der Seite auswählen, höchstens 12 Sekunden lang.</p>
+        <div class="knopf-reihe">
+          <button type="button" class="knopf zweit" data-beispiel="fehler">Beispiel mit Fehlern</button>
+          <button type="button" class="knopf zweit" data-beispiel="gut">Gutes Beispiel</button>
+          <label class="knopf zweit datei">Video auswählen<input type="file" id="datei" accept="video/*" /></label>
+        </div>
+      </section>
+    </main>
+
+    <!-- 2. Filmen -->
+    <main id="filmen" class="werkzeug-inhalt" hidden>
+      <div class="buehne">
+        <video id="video" playsinline muted></video>
+        <p id="anzeige" class="anzeige" role="status"></p>
+        <p id="countdown" class="countdown" aria-live="assertive" hidden></p>
+      </div>
+      <div class="knopf-reihe mitte">
+        <button type="button" class="knopf gross" id="ausloesen">Wurf auswerten</button>
+        <button type="button" class="knopf zweit" id="wechseln">Kamera wechseln</button>
+        <button type="button" class="knopf leise" id="abbrechen">Beenden</button>
+      </div>
+      <p class="hinweis mitte" id="filmhinweis"></p>
+    </main>
+
+    <!-- 3. Rechnen -->
+    <main id="rechnen" class="werkzeug-inhalt" hidden>
+      <section class="werkzeug-karte warten">
+        <h2 id="rechnen-titel">Dein Wurf wird ausgewertet</h2>
+        <progress id="fortschritt" max="1" value="0" aria-labelledby="rechnen-titel"></progress>
+        <p class="hinweis" id="rechnen-text"></p>
+      </section>
+    </main>
+
+    <!-- 4. Ergebnis -->
+    <main id="ergebnis" class="werkzeug-inhalt ergebnis" hidden>
+      <div class="spalte">
+        <canvas id="bild" class="bild" role="img" aria-label="Aufnahme des Wurfs mit eingezeichneter Körperhaltung"></canvas>
+        <div class="abspielen">
+          <button type="button" class="knopf zweit klein" id="spielen">Zeitlupe</button>
+          <input type="range" id="regler" min="0" value="0" aria-label="Stelle im Wurf" />
+        </div>
+        <div class="momente" id="momente" role="group" aria-label="Zu einem Moment springen"></div>
+      </div>
+      <div class="spalte">
+        <section class="werkzeug-karte tipp" id="tipp" aria-live="polite">
+          <p class="klein" id="tipp-klein"></p>
+          <h2 id="tipp-titel"></h2>
+          <p id="tipp-text"></p>
+        </section>
+        <div class="knopf-reihe">
+          <button type="button" class="knopf gross" id="nochmal">Nächster Versuch</button>
+          <button type="button" class="knopf leise" id="fertig">Beenden</button>
+        </div>
+        <details class="werkzeug-karte" id="alles">
+          <summary>Alle Beobachtungen</summary>
+          <ul id="kriterien" class="kriterien"></ul>
+          <p class="hinweis" id="werte"></p>
+        </details>
+        <p class="hinweis">Die Erkennung kann sich irren. Schaut euch die Zeitlupe an: Stimmt der Tipp? Das Ergebnis ist keine Note.</p>
+      </div>
+    </main>
+
+    <script src="../../gemeinsam/symbole.js"></script>
+    <script src="../werkzeug.js"></script>
+    <script type="module" src="sprungwurf.js"></script>
+  </body>
+</html>

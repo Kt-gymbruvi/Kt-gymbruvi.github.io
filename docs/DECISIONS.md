@@ -2,6 +2,12 @@
 
 Neue Entscheidungen oben anfügen: Datum, Entscheidung, Grund, verworfene Alternativen.
 
+## 2026-12-29 – Sprungwurf-Check: Webseite statt App, Auswertung nach dem Wurf (Prototyp)
+- **Webseite statt iPad-App:** braucht weder Mac noch Geräteverwaltung und passt zur Plattform. Verworfen: eigene App.
+- **MediaPipe 0.10.35 statt der neuesten Fassung 1.5.0:** 1.5.0 sendet Nutzungszahlen an Google (`odml.pa.googleapis.com`). Vor jeder Aktualisierung prüfen (`erkennung/LIESMICH.md`).
+- **Erst merken, dann rechnen:** Die letzten 3 Sekunden bleiben im Arbeitsspeicher und werden nach dem Tippen Bild für Bild ausgewertet. So gehen bei langsamen Geräten keine Bilder verloren, und es gibt eine Zeitlupe.
+- **Nur ein Tipp je Versuch, keine Punkte und keine Note:** Die Grenzwerte sind ein fachlicher Vorschlag und nicht an echten Würfen geeicht. Unsichere Punkte heißen „unklar“, statt zu raten.
+
 ## 2026-12-29 – Lernangebote: Niveau, Lehrkraft-Teile, Farben (mit Zustimmung der Lehrkraft veröffentlicht)
 - **Angebote mit zwei Niveaus starten mit dem niedrigeren** (Herzzyklus: Sek I, Gasaustausch: Basis). Grund: Die Übersicht führt sie unter Klasse 7; `#sek2` und eine gespeicherte Wahl gelten weiter.
 - **Punktzahlen und Hinweise zum Einsatz gelten als Lehrkraft-Teil** und sind für Gäste ausgeblendet (`teacher`/`data-lehrkraft`).
