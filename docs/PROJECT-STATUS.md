@@ -3,11 +3,10 @@
 Stand: 21.11.2026 · live unter https://kt-gymbruvi.github.io/ (`main` = `origin/main`). Zweig `sofort-paket` (Fehler aus dem Audit vom 21.11.2026) wartet auf Zustimmung. Die neue Startseite „Lehrraum“ ist damit die Startseite der Plattform; der Zweig `lehrraum-phase-1` ist in `main` aufgegangen.
 Plan und Hintergrund: `docs/PROJECT_AUDIT.md`, `FEATURE_INVENTORY.md`, `ARCHITECTURE.md`, `IMPLEMENTATION_ROADMAP.md`.
 
-## Lernangebote überarbeitet – 29.12.2026 (vorbereitet, noch nicht veröffentlicht)
+## Lernangebote überarbeitet – veröffentlicht 29.12.2026
 - Alle 68 Lernangebote durchgesehen (Handy 390 px, breit 1180 px), rund 45 geändert. Hier: Turnierplaner (gewählter Reiter erkennbar, Hinweis „nur auf diesem Gerät“), Taktikboard (Auswahlfelder ragten aus der Karte, Werkzeuge am Handy in zwei Reihen), Beobachtungsbogen (leere Leiste oben weg), Lebensmittel sortieren (ohne Emojis), Texte in `lernen/angebote.js`.
-- Die übrigen Änderungen liegen auf der **Lernseite** (Zweig `verbesserung-lernangebote`): Fachfehler, Klasse-7-Niveau (Gasaustausch ohne Partialdruck in der Basis, mit Quiz; Herzzyklus startet mit Sek I), Lehrkraft-Teile für Gäste ausgeblendet, Farbangaben passend zum Plattformstil, Bedienung am Handy.
+- Die übrigen Änderungen liegen auf der **Lernseite**: Fachfehler, Klasse-7-Niveau (Gasaustausch ohne Partialdruck in der Basis, mit Quiz; Herzzyklus startet mit Sek I), Lehrkraft-Teile für Gäste ausgeblendet, Farbangaben passend zum Plattformstil, Bedienung am Handy.
 - „Synapse“ heißt jetzt „Erregungsübertragung an der Synapse“ (vorher „Reizweiterleitung“). Steht in der Tabelle `lernangebote` noch der alte Titel, dort unter `lernen/#bearbeiten` ändern.
-- Reihenfolge: erst die Lernseite veröffentlichen, dann diesen Zweig.
 - Geprüft: `pruefen.mjs`, `darstellung.mjs` für alle geänderten Angebote. Offen: echte iPads, Handys und SMART-Board; kleine Beschriftungen in einigen Schaubildern am Handy (Synapse, Stammbaumanalyse, Enzymaktivität).
 
 ## Krawall-Karts: neue Buchstaben-Strecke – veröffentlicht 23.12.2026

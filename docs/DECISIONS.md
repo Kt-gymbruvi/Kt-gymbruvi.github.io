@@ -2,7 +2,7 @@
 
 Neue Entscheidungen oben anfügen: Datum, Entscheidung, Grund, verworfene Alternativen.
 
-## 2026-12-29 – Lernangebote: Niveau, Lehrkraft-Teile, Farben (Vorschlag, noch nicht bestätigt)
+## 2026-12-29 – Lernangebote: Niveau, Lehrkraft-Teile, Farben (mit Zustimmung der Lehrkraft veröffentlicht)
 - **Angebote mit zwei Niveaus starten mit dem niedrigeren** (Herzzyklus: Sek I, Gasaustausch: Basis). Grund: Die Übersicht führt sie unter Klasse 7; `#sek2` und eine gespeicherte Wahl gelten weiter.
 - **Punktzahlen und Hinweise zum Einsatz gelten als Lehrkraft-Teil** und sind für Gäste ausgeblendet (`teacher`/`data-lehrkraft`).
 - **Texte nennen die Farbe, die man sieht:** `lernstil.css` macht aus Gelb Orange und aus Blau Grün; Aufgabentexte wurden daran angepasst, nicht der Stil. Verworfen: Ausnahmen je Angebot im Stil.
