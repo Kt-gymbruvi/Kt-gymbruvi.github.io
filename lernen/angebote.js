@@ -398,6 +398,15 @@ window.ANGEBOTE = [
     datum: '2026-10-01',
   },
   {
+    ordner: 'neurobiologie-labor',
+    titel: 'Neurobiologie-Labor 3D',
+    fach: 'bio',
+    stufen: ['sek2'],
+    thema: 'neuro',
+    text: 'Acht 3D-Modelle zum Drehen und Experimentieren: Nervenzelle, Ruhe- und Aktionspotenzial, Erregungsleitung, Synapse, Muskel, Verrechnung und neuroaktive Stoffe.',
+    datum: '2026-12-29',
+  },
+  {
     ordner: 'synapse',
     titel: 'Erregungsübertragung an der Synapse',
     fach: 'bio',

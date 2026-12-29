@@ -242,3 +242,8 @@ Grundlage: `docs/PROJECT_AUDIT.md`, `ARCHITECTURE.md`, `IMPLEMENTATION_ROADMAP.m
 - Wunsch der Lehrkraft: Die Schritte der Erregungsübertragung sollen deutlich anschaulicher werden. Das bisherige Angebot war ein flaches Schema mit sehr kleinen Teilchen; deshalb neu gebaut, Simulation, Gifte und Übungen behalten.
 - Das Schema bleibt umschaltbar: Vorlage fürs Heft und Ersatz für Geräte ohne WebGL.
 - Farben haben feste Bedeutung (Blau Ca²⁺, Violett Na⁺ und Rezeptor, Orange/Gelb ACh, Grün AChE, Rot Gift); neue Teile daran anpassen.
+
+## Neurobiologie-Labor: ein Angebot mit acht Modellen (29.12.2026)
+- Wunsch der Lehrkraft: ohne Kapitelnummern, Vorgänge und Strukturen deutlich anschaulicher. Das Artefakt wurde deshalb neu gezeichnet; Texte und Rechnungen im Kern übernommen.
+- Eine Seite statt acht Angebote, weil Farben und Bausteine (Membran, Kanäle, Ionen) durchgehend dieselben sind. Jedes Modell wird erst beim Öffnen gebaut.
+- „Synapse“ bleibt als eigenes Angebot bestehen: dort Übungen, Bewertung der Gegengifte und das Schema fürs Heft; im Labor der Überblick im Zusammenhang.
