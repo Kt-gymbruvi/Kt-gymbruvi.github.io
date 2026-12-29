@@ -3,10 +3,9 @@
 Stand: 21.11.2026 · live unter https://kt-gymbruvi.github.io/ (`main` = `origin/main`). Zweig `sofort-paket` (Fehler aus dem Audit vom 21.11.2026) wartet auf Zustimmung. Die neue Startseite „Lehrraum“ ist damit die Startseite der Plattform; der Zweig `lehrraum-phase-1` ist in `main` aufgegangen.
 Plan und Hintergrund: `docs/PROJECT_AUDIT.md`, `FEATURE_INVENTORY.md`, `ARCHITECTURE.md`, `IMPLEMENTATION_ROADMAP.md`.
 
-## Neurobiologie-Labor 3D – fertig, wartet auf Zustimmung (29.12.2026)
-- Neues Angebot auf der **Lernseite** (`lernen/neurobiologie-labor/`, dort lokaler Zweig `neurobiologie-labor`), hervorgegangen aus einem Claude-Artefakt der Lehrkraft und vollständig neu gezeichnet. Hier: Eintrag in `lernen/angebote.js`, Weiterleitung, Verknüpfung im Kerncurriculum (sechs Kompetenzen).
+## Neurobiologie-Labor 3D – veröffentlicht 29.12.2026
+- Neues Angebot auf der **Lernseite** (`lernen/neurobiologie-labor/`), hervorgegangen aus einem Claude-Artefakt der Lehrkraft und vollständig neu gezeichnet. Hier: Eintrag in `lernen/angebote.js`, Weiterleitung, Verknüpfung im Kerncurriculum (sechs Kompetenzen).
 - Acht Modelle mit zusammen 73 Schritten; Aufbau und Farbregeln in der `LIESMICH.md` des Ordners. Schritte direkt verlinkbar (`#sy-4`).
-- Reihenfolge beim Veröffentlichen: erst Lernseite, dann Startseite (sonst führt die Kachel ins Leere).
 - Geprüft: `pruefen.mjs`, `darstellung.mjs` (320, 375, 768 px), alle Schritte, Knöpfe und Regler automatisch bedient, ohne WebGL, reduzierte Bewegung. Offen: echte iPads, Handys und SMART-Board (Tempo).
 
 ## Synapse als 3D-Modell – veröffentlicht 29.12.2026
