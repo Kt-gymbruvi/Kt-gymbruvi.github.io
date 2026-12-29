@@ -3,8 +3,8 @@
 Stand: 21.11.2026 · live unter https://kt-gymbruvi.github.io/ (`main` = `origin/main`). Zweig `sofort-paket` (Fehler aus dem Audit vom 21.11.2026) wartet auf Zustimmung. Die neue Startseite „Lehrraum“ ist damit die Startseite der Plattform; der Zweig `lehrraum-phase-1` ist in `main` aufgegangen.
 Plan und Hintergrund: `docs/PROJECT_AUDIT.md`, `FEATURE_INVENTORY.md`, `ARCHITECTURE.md`, `IMPLEMENTATION_ROADMAP.md`.
 
-## Synapse als 3D-Modell – vorbereitet 29.12.2026, noch nicht veröffentlicht
-- Liegt auf der **Lernseite** (`lernen/synapse/`, dort Zweig `synapse-3d`); hier ändert sich nur der Text in `lernen/angebote.js`. Reihenfolge: erst Lernseite, dann hier.
+## Synapse als 3D-Modell – veröffentlicht 29.12.2026
+- Liegt auf der **Lernseite** (`lernen/synapse/`); hier ändert sich nur der Text in `lernen/angebote.js`.
 - `szene.js` zeichnet das Modell nur aus Schritt, Fortschritt und Simulation; Texte, Gifte und Rechnung stehen weiter in `index.html`. Schema umschaltbar, ohne WebGL automatisch.
 - Neu: Schrittleiste zum Spulen, „Reihenfolge üben“, große Ansicht, Beschriftung abschaltbar. Erwartungshorizonte dort nur noch für die Lehrkraft.
 - Offen: echte iPads, Handys und SMART-Board (Tempo des 3D-Bilds). Erwartungshorizonte für Gäste noch sichtbar in `biomechanische-prinzipien`, `plasmolyse`, `raeuber-beute`, `stammbaumanalyse`, `zellzyklus`.
