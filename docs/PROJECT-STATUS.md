@@ -7,7 +7,8 @@ Plan und Hintergrund: `docs/PROJECT_AUDIT.md`, `FEATURE_INVENTORY.md`, `ARCHITEC
 - Liegt auf der **Lernseite** (`lernen/synapse/`); hier ändert sich nur der Text in `lernen/angebote.js`.
 - `szene.js` zeichnet das Modell nur aus Schritt, Fortschritt und Simulation; Texte, Gifte und Rechnung stehen weiter in `index.html`. Schema umschaltbar, ohne WebGL automatisch.
 - Neu: Schrittleiste zum Spulen, „Reihenfolge üben“, große Ansicht, Beschriftung abschaltbar. Erwartungshorizonte dort nur noch für die Lehrkraft.
-- Offen: echte iPads, Handys und SMART-Board (Tempo des 3D-Bilds). Erwartungshorizonte für Gäste noch sichtbar in `biomechanische-prinzipien`, `plasmolyse`, `raeuber-beute`, `stammbaumanalyse`, `zellzyklus`.
+- Offen: echte iPads, Handys und SMART-Board (Tempo des 3D-Bilds).
+- Am selben Tag auch in `biomechanische-prinzipien`, `plasmolyse`, `raeuber-beute`, `stammbaumanalyse`, `zellzyklus`: Erwartungshorizonte nur noch für die Lehrkraft (`data-lehrkraft`).
 
 ## Lernangebote überarbeitet – veröffentlicht 29.12.2026
 - Alle 68 Lernangebote durchgesehen (Handy 390 px, breit 1180 px), rund 45 geändert. Hier: Turnierplaner (gewählter Reiter erkennbar, Hinweis „nur auf diesem Gerät“), Taktikboard (Auswahlfelder ragten aus der Karte, Werkzeuge am Handy in zwei Reihen), Beobachtungsbogen (leere Leiste oben weg), Lebensmittel sortieren (ohne Emojis), Texte in `lernen/angebote.js`.
