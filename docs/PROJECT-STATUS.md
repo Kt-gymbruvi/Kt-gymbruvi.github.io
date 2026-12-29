@@ -5,6 +5,7 @@ Plan und Hintergrund: `docs/PROJECT_AUDIT.md`, `FEATURE_INVENTORY.md`, `ARCHITEC
 
 ## Neurobiologie-Labor 3D – veröffentlicht 29.12.2026
 - Neues Angebot auf der **Lernseite** (`lernen/neurobiologie-labor/`), hervorgegangen aus einem Claude-Artefakt der Lehrkraft und vollständig neu gezeichnet. Hier: Eintrag in `lernen/angebote.js`, Weiterleitung, Verknüpfung im Kerncurriculum (sechs Kompetenzen).
+- Nachtrag am selben Tag: Natrium-Kalium-Pumpe auch im Modell Aktionspotenzial (läuft unabhängig von der Kurve; Schritt 9 mit „ATP fehlt“).
 - Acht Modelle mit zusammen 73 Schritten; Aufbau und Farbregeln in der `LIESMICH.md` des Ordners. Schritte direkt verlinkbar (`#sy-4`).
 - Geprüft: `pruefen.mjs`, `darstellung.mjs` (320, 375, 768 px), alle Schritte, Knöpfe und Regler automatisch bedient, ohne WebGL, reduzierte Bewegung. Offen: echte iPads, Handys und SMART-Board (Tempo).
 
