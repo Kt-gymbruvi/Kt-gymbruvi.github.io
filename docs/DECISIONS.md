@@ -238,3 +238,7 @@ Grundlage: `docs/PROJECT_AUDIT.md`, `ARCHITECTURE.md`, `IMPLEMENTATION_ROADMAP.m
 - Eine Zeile unter den Karten statt Text in jeder Karte (Wunsch der Lehrkraft): Die Karten bleiben schmal, iPad quer passt weiter ohne Scrollen.
 - Geändert am selben Tag: Die Zeile steht in der grünen Karte statt „Bereit für die nächste Stunde?“. Grund: Bei 13 Klassen (drei Reihen) schob die Zeile unter den Karten die Seite über den Bildschirm; die grüne Karte ist genauso hoch und hatte Platz. Abends zeigt sie die nächste Stunde an einem späteren Tag statt nichts.
 
+## Synapse: 3D-Modell neben dem Schema (29.12.2026)
+- Wunsch der Lehrkraft: Die Schritte der Erregungsübertragung sollen deutlich anschaulicher werden. Das bisherige Angebot war ein flaches Schema mit sehr kleinen Teilchen; deshalb neu gebaut, Simulation, Gifte und Übungen behalten.
+- Das Schema bleibt umschaltbar: Vorlage fürs Heft und Ersatz für Geräte ohne WebGL.
+- Farben haben feste Bedeutung (Blau Ca²⁺, Violett Na⁺ und Rezeptor, Orange/Gelb ACh, Grün AChE, Rot Gift); neue Teile daran anpassen.

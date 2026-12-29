@@ -403,7 +403,7 @@ window.ANGEBOTE = [
     fach: 'bio',
     stufen: ['sek2'],
     thema: 'neuro',
-    text: 'Die chemische Synapse an der motorischen Endplatte in neun Schritten – mit Synapsengiften, Gegengiften und dem Frequenzdiagramm.',
+    text: 'Vom Nerv zum Muskel in neun Schritten als 3D-Modell – mit Synapsengiften, Gegengiften, Messung und Übungen.',
     datum: '2026-10-25',
   },
   {
