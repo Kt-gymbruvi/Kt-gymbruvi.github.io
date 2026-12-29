@@ -67,13 +67,20 @@ function erkennungLaden() {
     geladen = 0
     const mehr = (n) => { geladen += n }
     const [bibliothek, wasm, modell] = await Promise.all([import('./erkennung/vision_bundle.js'), lade('erkennung/vision_wasm_internal.wasm', mehr), lade('erkennung/koerper_lite.bin', mehr)])
-    const dateien = { wasmLoaderPath: new URL('erkennung/vision_wasm_internal.js', import.meta.url).href, wasmBinaryPath: URL.createObjectURL(wasm) }
+    const pfad = (d) => new URL('erkennung/' + d, import.meta.url).href
+    const blob = URL.createObjectURL(wasm)
     const daten = new Uint8Array(await modell.arrayBuffer())
-    const erzeuge = (delegate) => bibliothek.PoseLandmarker.createFromOptions(dateien, {
+    const erzeuge = (delegate, wasmBinaryPath) => bibliothek.PoseLandmarker.createFromOptions({ wasmLoaderPath: pfad('vision_wasm_internal.js'), wasmBinaryPath }, {
       baseOptions: { modelAssetBuffer: daten.slice(), delegate }, runningMode: 'VIDEO', numPoses: 1,
       minPoseDetectionConfidence: 0.4, minPosePresenceConfidence: 0.4, minTrackingConfidence: 0.4,
     })
-    try { erkenner = await erzeuge('GPU') } catch { erkenner = await erzeuge('CPU') }
+    // Erst Grafikchip, dann Prozessor; der direkte Pfad hilft, wo der Browser blob:-Adressen sperrt
+    let grund
+    for (const [delegate, adresse] of [['GPU', blob], ['GPU', pfad('vision_wasm_internal.wasm')], ['CPU', pfad('vision_wasm_internal.wasm')]]) {
+      try { erkenner = await erzeuge(delegate, adresse); break } catch (e) { grund = e }
+    }
+    URL.revokeObjectURL(blob)
+    if (!erkenner) throw grund
     return erkenner
   })()
   ladevorgang.catch(() => { ladevorgang = null })
