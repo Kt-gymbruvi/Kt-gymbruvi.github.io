@@ -519,9 +519,9 @@ function renderSort(v){
   v.innerHTML = `
   <div class="toolbar">
     <button class="btn primary" id="addCat">＋ Neue Gruppe</button>
-    ${settings.modes.timer?(timerOn?`<span class="timer" id="timerDisp">--:--</span><button class="btn" id="stopTimer">Zeit stoppen</button>`:`<button class="btn" id="startTimer">⏱ Zeitdruck (${settings.timerMin} min)</button>`):""}
+    ${settings.modes.timer?(timerOn?`<span class="timer" id="timerDisp">--:--</span><button class="btn" id="stopTimer">Zeit stoppen</button>`:`<button class="btn" id="startTimer">Zeitdruck (${settings.timerMin} min)</button>`):""}
     ${lateAvail?`<button class="btn" id="showLate">✚ ${lateCount} neue Lebensmittel</button>`:""}
-    ${settings.modes.compare?`<button class="btn" id="snap">📌 Sortierung festhalten</button>`:""}
+    ${settings.modes.compare?`<button class="btn" id="snap">Sortierung festhalten</button>`:""}
     <span class="hint">${uns.length?`${total-uns.length} von ${total} sortiert`:`Alle ${total} Lebensmittel sortiert`}</span>
     <div class="spacer"></div>
     <button class="btn" id="toRefl">Weiter zur Reflexion →</button>
@@ -790,7 +790,7 @@ function renderCompare(v){
   const side=(snap)=>`${snap.cats.length?snap.cats.map(c=>`<div class="sumcat" style="--c:${c.color}"><h3>${esc(c.name)} <span class="count" style="--c:${c.color}">${c.items.length}</span></h3>${c.reason?.trim()?`<div class="why">„${esc(c.reason)}“</div>`:""}<div class="chips">${c.items.map(it=>chip(it.id,it.name)).join("")}</div></div>`).join(""):'<p class="na">Noch keine Gruppen.</p>'}`;
   v.innerHTML=`<div class="page">
     <h1>Sortierungen vergleichen</h1>
-    <p class="sub">Haltet beim Sortieren eine Sortierung fest (📌) oder ladet die Ergebnisdatei einer anderen Gruppe. Es gibt kein Richtig oder Falsch – es geht um die Kriterien.</p>
+    <p class="sub">Haltet beim Sortieren eine Sortierung fest (Knopf „Sortierung festhalten“) oder ladet die Ergebnisdatei einer anderen Gruppe. Es gibt kein Richtig oder Falsch – es geht um die Kriterien.</p>
     <div class="panel row noprint">
       <label class="field" style="flex:1;min-width:220px">Sortierung A<select id="selA">${opts(ui.cmpA)}</select></label>
       <label class="field" style="flex:1;min-width:220px">Sortierung B<select id="selB">${opts(ui.cmpB)}</select></label>
@@ -800,7 +800,7 @@ function renderCompare(v){
         ${session.snapshots.length?`<button class="btn danger" id="delSnaps">Festgehaltene löschen</button>`:""}
       </div>
     </div>
-    ${src.length<2?`<div class="infobox" style="margin-bottom:16px">Es gibt noch keine festgehaltene Sortierung. Geht zu „Sortieren“ und tippt auf „📌 Sortierung festhalten“, sortiert dann nach einem anderen Kriterium neu – oder ladet das Ergebnis einer anderen Gruppe.</div>`:""}
+    ${src.length<2?`<div class="infobox" style="margin-bottom:16px">Es gibt noch keine festgehaltene Sortierung. Geht zu „Sortieren“ und tippt auf „Sortierung festhalten“, sortiert dann nach einem anderen Kriterium neu – oder ladet das Ergebnis einer anderen Gruppe.</div>`:""}
     <div class="cmpgrid">
       <div class="panel"><h2>A: ${esc(A.group?A.group+" – ":"")}${esc(A.name)}</h2>${side(A)}</div>
       <div class="panel"><h2>B: ${esc(B.group?B.group+" – ":"")}${esc(B.name)}</h2>${side(B)}</div>

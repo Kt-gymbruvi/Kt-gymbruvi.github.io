@@ -75,7 +75,7 @@ Hell-/Dunkel-Anpassung. Technische Merkmale: **G** = speichert im Gerät · **Z*
 | 10, 12/13 | Gentechnik: Pro und Contra abwägen | Urteilsbildung | D |
 | 12/13 | Räuber-Beute-Modell | Simulation | Z D |
 | 12/13 | Enzymaktivität | Simulation mit Diagramm | |
-| 12/13 | Reizweiterleitung an der Synapse | Animation in neun Schritten | D |
+| 12/13 | Erregungsübertragung an der Synapse | Animation in neun Schritten | D |
 | 12/13 | Plasmolyse und Deplasmolyse | Simulation | D |
 | 12/13 | Diffusion und Osmose am Zellmodell | Simulation | Z |
 | 12/13 | Stammbaumanalyse | Werkzeug und Übung | D |

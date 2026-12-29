@@ -39,6 +39,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 .zurueck:hover{background:var(--schwebe)}
 .nav-titel{font-weight:600;font-size:.95rem;opacity:0;transition:opacity var(--schnell);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:50vw}
 .nav-titel.sichtbar{opacity:1}
+/* Ohne sichtbaren Titel wäre die Leiste nur eine leere weiße Pille */
+.nav-innen{transition:opacity var(--schnell)}
+.nav-innen:has(.nav-titel:not(.sichtbar)){opacity:0;pointer-events:none}
+.nav:has(.nav-titel:not(.sichtbar)){margin-bottom:-3.5rem;pointer-events:none}
 .rundknopf{justify-self:end;width:2.75rem;height:2.75rem;border-radius:50%;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;color:var(--text)}
 .rundknopf:hover{background:var(--schwebe)}
 .rundknopf svg,.sym svg{width:1.3rem;height:1.3rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}

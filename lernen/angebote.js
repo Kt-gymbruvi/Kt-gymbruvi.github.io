@@ -361,7 +361,7 @@ window.ANGEBOTE = [
     titel: 'Gasaustausch in der Alveole',
     fach: 'bio',
     stufen: ['7'],
-    text: 'Wie Sauerstoff ins Blut gelangt und Kohlenstoffdioxid ausgeatmet wird – in Ruhe und unter Belastung, mit Basis- und erweiterter Stufe.',
+    text: 'Wie Sauerstoff ins Blut gelangt und Kohlenstoffdioxid ausgeatmet wird – in Ruhe und unter Belastung, mit Basis- und erweiterter Stufe und kurzem Quiz.',
     datum: '2026-10-29',
   },
   {
@@ -385,7 +385,7 @@ window.ANGEBOTE = [
     titel: 'Zellzyklus, Mitose und Meiose',
     fach: 'bio',
     stufen: ['10', 'sek2'],
-    text: 'Chromosomen Schritt für Schritt als Animation: Zellzyklus, Mitose und Meiose mit Crossing-over und Kontrollpunkten – wahlweise für Klasse 9 oder die Oberstufe.',
+    text: 'Chromosomen Schritt für Schritt als Animation: Zellzyklus, Mitose und Meiose mit Crossing-over und Kontrollpunkten – wahlweise für Klasse 9/10 oder die Oberstufe.',
     datum: '2026-10-07',
   },
   {
@@ -399,7 +399,7 @@ window.ANGEBOTE = [
   },
   {
     ordner: 'synapse',
-    titel: 'Reizweiterleitung an der Synapse',
+    titel: 'Erregungsübertragung an der Synapse',
     fach: 'bio',
     stufen: ['sek2'],
     thema: 'neuro',
@@ -598,7 +598,7 @@ window.ANGEBOTE = [
     titel: 'Bosskampf: Gesunde Ernährung',
     fach: 'bio',
     stufen: ['7'],
-    text: 'Gegen den Fast-Food-Giganten Kalorius kämpfen: Nährstoffe, Nachweise und Energiegehalt in drei Stufen üben.',
+    text: 'Gegen den Fast-Food-Giganten Kalorius kämpfen: Nährstoffe, Nachweise und Energiegehalt in vier Kampfphasen üben, auf zwei Schwierigkeitsstufen.',
     datum: '2026-11-16',
   },
 ]

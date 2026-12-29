@@ -2,6 +2,11 @@
 
 Neue Entscheidungen oben anfügen: Datum, Entscheidung, Grund, verworfene Alternativen.
 
+## 2026-12-29 – Lernangebote: Niveau, Lehrkraft-Teile, Farben (Vorschlag, noch nicht bestätigt)
+- **Angebote mit zwei Niveaus starten mit dem niedrigeren** (Herzzyklus: Sek I, Gasaustausch: Basis). Grund: Die Übersicht führt sie unter Klasse 7; `#sek2` und eine gespeicherte Wahl gelten weiter.
+- **Punktzahlen und Hinweise zum Einsatz gelten als Lehrkraft-Teil** und sind für Gäste ausgeblendet (`teacher`/`data-lehrkraft`).
+- **Texte nennen die Farbe, die man sieht:** `lernstil.css` macht aus Gelb Orange und aus Blau Grün; Aufgabentexte wurden daran angepasst, nicht der Stil. Verworfen: Ausnahmen je Angebot im Stil.
+
 ## 2026-12-23 – Startseite holt Klassen nach dem Anmelden selbst (Meldung der Lehrkraft)
 - **Ursache:** Seit Abmelden das Gerät leert, lagen nach dem Anmelden keine Klassen mehr dort; geholt wurden sie erst unter „Verwalten“.
 - **Die Tafel-App läuft dafür kurz unsichtbar mit** (iframe `/Lehrraum/#/holen`) und meldet nur „klassen“/„fertig“/„fehler“. Verworfen: Entschlüsseln und Zusammenführen auf der Startseite nachbauen (doppelter Code, Gefahr für Daten); bei jedem Öffnen laden (kostet Zeit, nur nötig ohne Klassen und nach der Passworteingabe).

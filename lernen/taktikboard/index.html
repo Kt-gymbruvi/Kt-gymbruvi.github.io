@@ -19,7 +19,7 @@
 }
 :root[data-theme="dark"]{--bg:#131920;--panel:#1c242e;--ink:#e6ecf2;--muted:#98a5b3;--line:#334050;--soft:#242e3a;}
 html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
-*,*::before,*::after{box-sizing:inherit}
+*,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.45}
 body[data-sport="football"]{--acc:#2f7d3c}
@@ -42,8 +42,11 @@ button{cursor:pointer}
 @media (min-width:980px){.layout{grid-template-columns:minmax(0,1fr) 340px;align-items:start}}
 
 .boardcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px}
+select{min-width:0;max-width:100%}
+.field{grid-template-columns:minmax(0,1fr)}
 .tools{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .tool{display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid transparent;background:var(--soft);border-radius:10px;padding:6px 2px 5px;font-family:var(--cond);font-weight:600;font-size:.85rem;line-height:1.1}
+@media (max-width:520px){.tools{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .tool svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tool[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink)}
 .row2{display:flex;align-items:center;gap:8px;margin:8px 2px;flex-wrap:wrap}
